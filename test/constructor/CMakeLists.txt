@@ -29,6 +29,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+fail("1x893_fail" BACKENDS "eigexed")
 fail("2x2_mp_units_eigen_fail" BACKENDS "mp_units_eigen")
 fail("underlying_in_place_fail" BACKENDS "eigexed")
 
@@ -58,6 +59,7 @@ pass(
   "1x3"
   BACKENDS
     "eigen" "eigexed" "nested_typed_eigen" "armadilloxed" "armadillo" "sparse")
+pass("1x892" BACKENDS "eigexed")
 pass("copy" BACKENDS "eigexed" "nested_typed_eigen")
 pass(
   "initializer_lists"
