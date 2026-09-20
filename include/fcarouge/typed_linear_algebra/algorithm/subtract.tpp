@@ -174,8 +174,10 @@ concept subtraction_assignable =
       "Matrix subtraction requires elements of the same scale, "
       "convert first.");
 
-  using row_indexes = typename lhs_matrix::row_indexes;
-  using column_indexes = typename lhs_matrix::column_indexes;
+  using row_indexes = tla::subtraction<typename lhs_matrix::row_indexes,
+                                       typename rhs_matrix::row_indexes>;
+  using column_indexes = tla::subtraction<typename lhs_matrix::column_indexes,
+                                          typename rhs_matrix::column_indexes>;
 
   const auto difference{[&] -> auto { return lhs.data() - rhs.data(); }};
 

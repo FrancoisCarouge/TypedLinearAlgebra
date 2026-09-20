@@ -161,8 +161,10 @@ concept addition_assignable =
           }),
       "Matrix addition requires elements of the same scale, convert first.");
 
-  using row_indexes = typename lhs_matrix::row_indexes;
-  using column_indexes = typename lhs_matrix::column_indexes;
+  using row_indexes = tla::addition<typename lhs_matrix::row_indexes,
+                                    typename rhs_matrix::row_indexes>;
+  using column_indexes = tla::addition<typename lhs_matrix::column_indexes,
+                                       typename rhs_matrix::column_indexes>;
 
   const auto sum{[&] -> auto { return lhs.data() + rhs.data(); }};
 
