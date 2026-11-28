@@ -2,6 +2,12 @@
 
 All notable changes to TypedLinearAlgebra are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Requires CMake 4.5, up from 4.3.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added
@@ -105,6 +111,7 @@ All notable changes to TypedLinearAlgebra are documented here. The format follow
 
 - CI established across multiple compilers and Windows, with CppCheck and CodeQL integrated.
 
+[Unreleased]: https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.4.0...HEAD
 [0.4.0]: https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.1.0...0.2.0
