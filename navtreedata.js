@@ -27,7 +27,7 @@ var NAVTREE =
   [ "Typed Linear Algebra", "index.xhtml", [
     [ "François Carouge / Typed Linear Algebra", "index.xhtml", "index" ],
     [ "Changelog", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml", [
-      [ "[0.4.0] - 2026-11-27", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md040---2026-11-27", [
+      [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.3.0...0.4.0\">0.4.0</a> - 2026-11-27", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md040---2026-11-27", [
         [ "Added", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
         [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ],
         [ "Removed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#removed", null ],
