@@ -47,7 +47,6 @@ using mp_units::si::unit_symbols::s;
 
   // Intended:
   // using quantity = matrix::element<0, 0>;
-
   using quantity = matrix::element<0>;
   [[maybe_unused]] quantity value;
 

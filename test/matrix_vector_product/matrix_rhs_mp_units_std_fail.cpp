@@ -42,6 +42,7 @@ template <auto QuantityReference>
 using quantity = mp_units::quantity<QuantityReference, representation>;
 
 using mp_units::si::unit_symbols::m;
+using mp_units::si::unit_symbols::m3;
 
 namespace {
 //! @test Verifies a rank two matrix is rejected in the vector position of
@@ -49,6 +50,7 @@ namespace {
 //! non-vector `rhs`.
 [[maybe_unused]] const auto test{[] -> int {
   using length = quantity<mp_units::isq::length[m]>;
+  using volume = quantity<mp_units::isq::volume[m3]>;
   using indexes = std::tuple<length, length>;
 
   double storage_a[4]{};
@@ -62,11 +64,11 @@ namespace {
   matrix<representation, indexes, indexes> a{span_a};
 
   // Intended:
-  // column_vector<representation, length, length> b{...};
-
+  // column_vector<representation, length, length> b{
+  // std::mdspan{&storage_b[0], std::extents<std::size_t, 2, 1>{}}};
   matrix<representation, indexes, indexes> b{span_b};
 
-  column_vector<representation, length, length> y{span_y};
+  column_vector<representation, volume, volume> y{span_y};
 
   matrix_vector_product(a, b, y);
 

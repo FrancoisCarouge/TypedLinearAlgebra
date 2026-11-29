@@ -46,11 +46,10 @@ namespace {
 [[maybe_unused]] const auto test{[] {
   using length = units::length::meters<representation>;
 
-  // Intended:
-  // const row_vector<representation, length> a{3. * m};
-
   using area = units::area::square_meters<representation>;
 
+  // Intended:
+  // const row_vector<representation, length> a{3. * m};
   const row_vector<representation, area> a{3. * m2};
 
   const row_vector<representation, length> b{2. * m};

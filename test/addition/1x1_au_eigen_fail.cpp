@@ -47,11 +47,10 @@ namespace {
 
   using length = au::QuantityD<au::Meters>;
 
-  // Intended:
-  // const row_vector<representation, length> a{3. * m};
-
   using area = au::QuantityD<au::UnitPowerT<au::Meters, 2>>;
 
+  // Intended:
+  // const row_vector<representation, length> a{3. * m};
   const row_vector<representation, area> a{3. * m2};
 
   const row_vector<representation, length> b{2. * m};

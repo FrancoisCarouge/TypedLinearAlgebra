@@ -42,6 +42,9 @@ constexpr auto corner(const rank_typed_matrix<2> auto &value) {
 [[maybe_unused]] const auto test{[] {
   const matrix<double, 1, 3> row{1., 2., 3.};
 
+  // Intended:
+  // [[maybe_unused]] const auto value{corner(matrix<double, 2, 2>{{1., 2.},
+  // {3., 4.}})};
   [[maybe_unused]] const auto value{corner(row)};
 
   return 0;

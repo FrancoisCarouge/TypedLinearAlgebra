@@ -47,10 +47,6 @@ namespace {
       std::chrono::time_point<std::chrono::system_clock,
                               std::chrono::duration<representation>>;
 
-  // Intended: a duration singleton.
-  // row_vector<representation, std::chrono::duration<representation>>
-  // a{span_a};
-
   representation storage_a{0.};
   representation storage_b{0.};
   representation storage_r{0.};
@@ -65,6 +61,8 @@ namespace {
 
   a = instant{};
   b = instant{};
+  // Intended:
+  // r = a + (b - a);
   r = a + b;
 
   assert(instant{} == r.at());

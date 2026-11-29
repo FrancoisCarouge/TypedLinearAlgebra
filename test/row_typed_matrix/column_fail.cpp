@@ -42,6 +42,8 @@ constexpr auto first(const row_typed_matrix auto &row) {
 [[maybe_unused]] const auto test{[] {
   const matrix<double, 3, 1> column{1., 2., 3.};
 
+  // Intended:
+  // [[maybe_unused]] const auto value{first(transposed(column))};
   [[maybe_unused]] const auto value{first(column)};
 
   return 0;

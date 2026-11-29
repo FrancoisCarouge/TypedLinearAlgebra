@@ -46,6 +46,7 @@ namespace {
 //! non-vector `rhs`.
 [[maybe_unused]] const auto test{[] -> int {
   using length = au::QuantityD<au::Meters>;
+  using volume = au::QuantityD<au::UnitPowerT<au::Meters, 3>>;
   using indexes = std::tuple<length, length>;
 
   double storage_a[4]{};
@@ -59,11 +60,11 @@ namespace {
   matrix<representation, indexes, indexes> a{span_a};
 
   // Intended:
-  // column_vector<representation, length, length> b{...};
-
+  // column_vector<representation, length, length> b{
+  // std::mdspan{&storage_b[0], std::extents<std::size_t, 2, 1>{}}};
   matrix<representation, indexes, indexes> b{span_b};
 
-  column_vector<representation, length, length> y{span_y};
+  column_vector<representation, volume, volume> y{span_y};
 
   matrix_vector_product(a, b, y);
 

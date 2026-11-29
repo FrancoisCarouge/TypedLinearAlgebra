@@ -53,6 +53,8 @@ using column = std::tuple<first, second>;
 [[maybe_unused]] const auto test{[] -> int {
   typed_matrix<Eigen::Matrix<double, 1, 2>, row, column> x{};
 
+  // Intended:
+  // [[maybe_unused]] const auto value{x.at<first>()};
   [[maybe_unused]] const auto value{x.at<base>()};
 
   return 0;

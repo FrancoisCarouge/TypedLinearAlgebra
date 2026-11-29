@@ -44,6 +44,9 @@ using velocity = units::velocity::meters_per_second<double>;
 
 //! @test Verifies the magnitude operation rejects a non-uniform vector.
 [[maybe_unused]] const auto test{[] {
+  // Intended:
+  // const matrix<double, std::tuple<position, position>,
+  // std::tuple<std::identity>> v{};
   const matrix<double, std::tuple<position, velocity>,
                std::tuple<std::identity>>
       v{};

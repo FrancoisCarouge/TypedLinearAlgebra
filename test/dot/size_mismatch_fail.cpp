@@ -39,7 +39,6 @@ namespace {
 
   // Intended:
   // const matrix<double, 1, 2> b{3., 4.};
-
   const matrix<double, 1, 3> b{3., 4., 5.};
 
   [[maybe_unused]] const auto value{dot(a, b)};

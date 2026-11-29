@@ -59,8 +59,6 @@ namespace {
   std::mdspan span_b{&storage_b, std::extents<std::size_t, 1, 1>{}};
   std::mdspan span_r{&storage_r, std::extents<std::size_t, 1, 1>{}};
 
-  // Intended:
-  // row_vector<representation, length> a{span_a};
   row_vector<representation, area> a{span_a};
 
   row_vector<representation, length> b{span_b};
@@ -68,6 +66,8 @@ namespace {
 
   a = 3. * m2;
   b = 2. * m;
+  // Intended:
+  // r = b - b;
   r = a - b;
 
   assert(1. * m == r.at());

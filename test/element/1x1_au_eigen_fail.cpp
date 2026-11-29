@@ -48,7 +48,6 @@ namespace {
 
   // Intended:
   // using quantity = matrix::element<>;
-
   using quantity = matrix::element<0, 0>;
   [[maybe_unused]] quantity value;
 

@@ -68,10 +68,10 @@ namespace {
 
   mixed_rows lhs{span_lhs};
   gain identity{span_identity};
+  // Intended:
+  // mixed_rows result{span_result};
   small_rows result{span_result};
 
-  // Intended, on a result of the same units: matrix_product(lhs, identity,
-  // mixed);
   matrix_product(lhs, identity, result);
 
   return 0;

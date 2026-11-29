@@ -47,11 +47,10 @@ namespace {
 [[maybe_unused]] const auto test{[] {
   using length = quantity<mp_units::isq::length[m]>;
 
-  // Intended:
-  // const row_vector<representation, length> a{3. * m};
-
   using area = quantity<mp_units::isq::area[m2]>;
 
+  // Intended:
+  // const row_vector<representation, length> a{3. * m};
   const row_vector<representation, area> a{3. * m2};
 
   const row_vector<representation, length> b{2. * m};

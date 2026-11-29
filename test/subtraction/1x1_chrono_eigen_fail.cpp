@@ -48,10 +48,8 @@ namespace {
   const row_vector<representation, instant> a{instant{}};
   const row_vector<representation, instant> b{instant{}};
 
-  // Intended: a duration singleton.
-  // const row_vector<representation, std::chrono::duration<representation>>
-  // r{a - b};
-
+  // Intended:
+  // const row_vector<representation, instant> r{a - (b - a)};
   const row_vector<representation, instant> r{a - b};
 
   assert(instant{} == r.at());
