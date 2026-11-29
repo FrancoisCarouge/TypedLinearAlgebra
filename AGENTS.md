@@ -100,13 +100,14 @@ Checks route through the *typed* element access, never the raw storage: storage 
 
 Known Au friction (see also the `au` backend note above): Au's `Quantity` hidden-friend `operator*` can win ADL over this library's, needing an explicit `fcarouge::operator*(...)`; and Au's lvalue-only `Quantity::operator=` fails the `add()`/`subtract()` result-assignability probe, so those free functions have no `au_std` tests — use `operator+` / `operator-` instead.
 
-### Test/benchmark generation (`support/support.cmake`)
+### Test/sample/benchmark generation (`support/support.cmake`)
 
-Tests and benchmarks are not hand-declared per backend; four CMake functions generate them from a test name + a `BACKENDS` list:
+Tests, samples, and benchmarks are not hand-declared per backend; five CMake functions generate them from a file name + a `BACKENDS` list:
 
 - `pass(NAME BACKENDS ...)` — compiles `NAME.cpp` once per backend and registers it as a CTest test (assertions run at static-init via `main` from `support/main`).
 - `build(NAME BACKENDS ...)` — compile-only (`OBJECT` library, `EXCLUDE_FROM_ALL`, no `main` linked); the CTest test just builds the target. Use it for `static_assert`-only tests such as the concept checks in `same_as_typed_matrix/`, `nested/`, `underlying/`.
 - `fail(NAME BACKENDS ...)` — same shape as `build`, but expects a **compile failure** (`OBJECT` library, `EXCLUDE_FROM_ALL` target invoked via `cmake --build --target`, no `main` linked, `WILL_FAIL TRUE`): only a compilation error makes it pass, never a link error.
+- `sample(NAME BACKENDS ...)` — compiles `NAME.cpp` once, linked against the backends it is written for, into the CTest test `typed_linear_algebra_sample_<name>` (see `sample/` below).
 - `bench(NAME SIZE BACKENDS ...)` — configures `NAME.cpp` → `NAME_SIZE.cpp` and registers a nanobench-based benchmark.
 
 Generated target/test names follow `typed_linear_algebra_<backend>_<dir>_<name>_pass` (`pass` and `build` both use the `_pass` suffix; `..._<name>` for `fail`, `..._<name>_<size>_bench`), where `<dir>` is the calling directory's name. Those are CTest names; the build targets append `_driver`, and a `build()` target is `..._<name>_build_driver`, so build a test with e.g. `cmake --build build --target typed_linear_algebra_<backend>_<dir>_<name>_pass_driver`. `test/` is organized one directory per operation/feature/concept — `addition/`, `assign/`, `at/`, `common_with/`, `constructor/`, `copy/`, `distinct/`, `division/`, `element/`, `equal_to/`, `format/`, `magnitude/`, `matrix_frob_norm/`, `matrix_inf_norm/`, `matrix_one_norm/`, `matrix_product/`, `matrix_rank_1_update/`, `matrix_vector_product/`, `minus/`, `mp_units/`, `multiplication/`, `nested/`, `operator/`, `row_typed_matrix/`, `same_as_typed_matrix/`, `scale/`, `sparse/`, `structured_bindings/`, `subtraction/`, `transposed/`, `underlying/`, `unit_scale/` — each with its own `CMakeLists.txt` listing `pass(...)`/`build(...)`/`fail(...)` calls per test file and backend combination (some dirs, e.g. `element/` and `row_typed_matrix/`, mix `build()` concept checks with `fail()` cases); `test/CMakeLists.txt` itself only `add_subdirectory`s them. Follow that pattern when adding a new test case rather than writing a bespoke `add_test`.
