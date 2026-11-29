@@ -17,6 +17,11 @@ commands:
     kwargs:
       BACKENDS:
         nargs: "+"
+  sample:
+    pargs: 1
+    kwargs:
+      BACKENDS:
+        nargs: "+"
   bench:
     pargs: 2
     kwargs:

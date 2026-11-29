@@ -33,164 +33,18 @@ if(NOT BUILD_TESTING OR CMAKE_CROSSCOMPILING)
   return()
 endif()
 
-add_executable(typed_linear_algebra_sample_au_armadillo_driver
-               "au_armadillo.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_au_armadillo_driver
-  PRIVATE
-    typed_linear_algebra_au_armadillo typed_linear_algebra_main
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_au_armadillo
-  COMMAND typed_linear_algebra_sample_au_armadillo_driver)
-
-add_executable(typed_linear_algebra_sample_chrono_armadillo_driver
-               "chrono_armadillo.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_chrono_armadillo_driver
-  PRIVATE
-    typed_linear_algebra_chrono_armadillo typed_linear_algebra_main
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_chrono_armadillo
-  COMMAND typed_linear_algebra_sample_chrono_armadillo_driver)
-
-add_executable(typed_linear_algebra_sample_mp_units_armadillo_driver
-               "mp_units_armadillo.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_mp_units_armadillo_driver
-  PRIVATE
-    typed_linear_algebra_mp_units_armadillo typed_linear_algebra_main
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_mp_units_armadillo
-  COMMAND typed_linear_algebra_sample_mp_units_armadillo_driver)
-
-add_executable(typed_linear_algebra_sample_nholthaus_armadillo_driver
-               "nholthaus_armadillo.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_nholthaus_armadillo_driver
-  PRIVATE
-    typed_linear_algebra_nholthaus_armadillo typed_linear_algebra_main
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_nholthaus_armadillo
-  COMMAND typed_linear_algebra_sample_nholthaus_armadillo_driver)
-
-add_executable(typed_linear_algebra_sample_au_eigen_driver "au_eigen.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_au_eigen_driver
-  PRIVATE
-    typed_linear_algebra_au_eigen typed_linear_algebra_main
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_au_eigen
-  COMMAND typed_linear_algebra_sample_au_eigen_driver)
-
-add_executable(typed_linear_algebra_sample_au_std_driver "au_std.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_au_std_driver
-  PRIVATE
-    typed_linear_algebra_main typed_linear_algebra_options
-    typed_linear_algebra_au_std)
-add_test(
-  NAME typed_linear_algebra_sample_au_std
-  COMMAND typed_linear_algebra_sample_au_std_driver)
-
-add_executable(typed_linear_algebra_sample_chrono_eigen_driver
-               "chrono_eigen.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_chrono_eigen_driver
-  PRIVATE
-    typed_linear_algebra_chrono_eigen typed_linear_algebra_main
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_chrono_eigen
-  COMMAND typed_linear_algebra_sample_chrono_eigen_driver)
-
-add_executable(typed_linear_algebra_sample_chrono_std_driver "chrono_std.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_chrono_std_driver
-  PRIVATE
-    typed_linear_algebra_main typed_linear_algebra_options
-    typed_linear_algebra_chrono_std)
-add_test(
-  NAME typed_linear_algebra_sample_chrono_std
-  COMMAND typed_linear_algebra_sample_chrono_std_driver)
-
-add_executable(typed_linear_algebra_sample_mp_units_eigen_driver
-               "mp_units_eigen.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_mp_units_eigen_driver
-  PRIVATE
-    typed_linear_algebra_mp_units_eigen typed_linear_algebra_main
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_mp_units_eigen
-  COMMAND typed_linear_algebra_sample_mp_units_eigen_driver)
-
-add_executable(typed_linear_algebra_sample_mp_units_sparse_driver
-               "mp_units_sparse.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_mp_units_sparse_driver
-  PRIVATE
-    typed_linear_algebra_main typed_linear_algebra_mp_units_sparse
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_mp_units_sparse
-  COMMAND typed_linear_algebra_sample_mp_units_sparse_driver)
-
-add_executable(typed_linear_algebra_sample_mp_units_std_driver
-               "mp_units_std.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_mp_units_std_driver
-  PRIVATE
-    typed_linear_algebra_main typed_linear_algebra_options
-    typed_linear_algebra_mp_units_std)
-add_test(
-  NAME typed_linear_algebra_sample_mp_units_std
-  COMMAND typed_linear_algebra_sample_mp_units_std_driver)
-
-add_executable(typed_linear_algebra_sample_mp_units_std_array_driver
-               "mp_units_std_array.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_mp_units_std_array_driver
-  PRIVATE
-    typed_linear_algebra_main typed_linear_algebra_options
-    typed_linear_algebra_mp_units_std)
-add_test(
-  NAME typed_linear_algebra_sample_mp_units_std_array
-  COMMAND typed_linear_algebra_sample_mp_units_std_array_driver)
-
-add_executable(typed_linear_algebra_sample_mp_units_std_boost_multi_driver
-               "mp_units_std_boost_multi.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_mp_units_std_boost_multi_driver
-  PRIVATE
-    typed_linear_algebra_main typed_linear_algebra_options
-    typed_linear_algebra_mp_units_std_boost_multi)
-add_test(
-  NAME typed_linear_algebra_sample_mp_units_std_boost_multi
-  COMMAND typed_linear_algebra_sample_mp_units_std_boost_multi_driver)
-
-add_executable(typed_linear_algebra_sample_nholthaus_eigen_driver
-               "nholthaus_eigen.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_nholthaus_eigen_driver
-  PRIVATE
-    typed_linear_algebra_nholthaus_eigen typed_linear_algebra_main
-    typed_linear_algebra_options)
-add_test(
-  NAME typed_linear_algebra_sample_nholthaus_eigen
-  COMMAND typed_linear_algebra_sample_nholthaus_eigen_driver)
-
-add_executable(typed_linear_algebra_sample_nholthaus_std_driver
-               "nholthaus_std.cpp")
-target_link_libraries(
-  typed_linear_algebra_sample_nholthaus_std_driver
-  PRIVATE
-    typed_linear_algebra_main typed_linear_algebra_options
-    typed_linear_algebra_nholthaus_std)
-add_test(
-  NAME typed_linear_algebra_sample_nholthaus_std
-  COMMAND typed_linear_algebra_sample_nholthaus_std_driver)
+sample("au_armadillo" BACKENDS "au_armadillo")
+sample("au_eigen" BACKENDS "au_eigen")
+sample("au_std" BACKENDS "au_std")
+sample("chrono_armadillo" BACKENDS "chrono_armadillo")
+sample("chrono_eigen" BACKENDS "chrono_eigen")
+sample("chrono_std" BACKENDS "chrono_std")
+sample("mp_units_armadillo" BACKENDS "mp_units_armadillo")
+sample("mp_units_eigen" BACKENDS "mp_units_eigen")
+sample("mp_units_sparse" BACKENDS "mp_units_sparse")
+sample("mp_units_std" BACKENDS "mp_units_std")
+sample("mp_units_std_array" BACKENDS "mp_units_std")
+sample("mp_units_std_boost_multi" BACKENDS "mp_units_std_boost_multi")
+sample("nholthaus_armadillo" BACKENDS "nholthaus_armadillo")
+sample("nholthaus_eigen" BACKENDS "nholthaus_eigen")
+sample("nholthaus_std" BACKENDS "nholthaus_std")
