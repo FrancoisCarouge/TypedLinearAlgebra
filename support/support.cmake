@@ -67,7 +67,7 @@ function(pass NAME)
     target_link_libraries(
       typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass_driver
       PRIVATE
-        tlinalg typed_linear_algebra_options typed_linear_algebra_main
+        tlinalg typed_linear_algebra_main typed_linear_algebra_options
         typed_linear_algebra_${BACKEND})
     separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
     add_test(
@@ -204,7 +204,7 @@ function(bench NAME SIZE)
     target_link_libraries(
       typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver
       PRIVATE
-        tlinalg typed_linear_algebra_options typed_linear_algebra_realtime
+        tlinalg typed_linear_algebra_realtime typed_linear_algebra_options
         typed_linear_algebra_${BACKEND} nanobench::nanobench)
     if(IPO_SUPPORTED)
       set_target_properties(
