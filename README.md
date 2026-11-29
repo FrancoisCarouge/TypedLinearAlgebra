@@ -84,6 +84,8 @@ For forward declarations only, include instead:
 #include "fcarouge/typed_linear_algebra_forward.hpp"
 ```
 
+The library is header-only. Two single-header amalgamations are also published: [`typed_linear_algebra.h`](https://francoiscarouge.github.io/TypedLinearAlgebra/amalgamate/fcarouge/typed_linear_algebra.h), the library alone, and [`typed_linear_algebra_mp_units_eigen.h`](https://francoiscarouge.github.io/TypedLinearAlgebra/amalgamate/fcarouge/typed_linear_algebra_mp_units_eigen.h), the library with its mp-units and Eigen plug-in, for use with those libraries.
+
 ### Public API
 
 ![The public API of Typed Linear Algebra: the typed_matrix class template, its member types, construction, and element access, the concepts and customization points around it, its operations, aliases, literal, and standard library specializations, and the plug-in a user supplies.](https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/api.svg)
