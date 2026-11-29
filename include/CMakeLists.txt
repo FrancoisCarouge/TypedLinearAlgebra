@@ -36,7 +36,7 @@ target_sources(
   FILE_SET "typed_linear_algebra_headers"
     TYPE "HEADERS"
     FILES
-      "fcarouge/typed_linear_algebra_forward.hpp"
+      "fcarouge/typed_linear_algebra.hpp"
       "fcarouge/typed_linear_algebra/algorithm/add.tpp"
       "fcarouge/typed_linear_algebra/algorithm/divide.tpp"
       "fcarouge/typed_linear_algebra/algorithm/dot.tpp"
@@ -57,11 +57,11 @@ target_sources(
       "fcarouge/typed_linear_algebra/chrono.tpp"
       "fcarouge/typed_linear_algebra/common_type.tpp"
       "fcarouge/typed_linear_algebra/format.tpp"
-      "fcarouge/typed_linear_algebra/tuple.tpp"
-      "fcarouge/typed_linear_algebra/typed_linear_algebra.tpp"
       "fcarouge/typed_linear_algebra/internal/as_vector_span.hpp"
       "fcarouge/typed_linear_algebra/internal/utility.hpp"
-      "fcarouge/typed_linear_algebra.hpp")
+      "fcarouge/typed_linear_algebra/tuple.tpp"
+      "fcarouge/typed_linear_algebra/typed_linear_algebra.tpp"
+      "fcarouge/typed_linear_algebra_forward.hpp")
 install(
   TARGETS tlinalg
   EXPORT "fcarouge-typed-linear-algebra-target"
