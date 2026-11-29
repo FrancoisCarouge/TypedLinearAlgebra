@@ -41,6 +41,13 @@ For more information, please refer to <https://unlicense.org> */
 //! using-declarations or namespace-alias-definition per your project
 //! guidelines.
 
+//! @namespace fcarouge::benchmark
+//!
+//! @brief Benchmark implementation.
+//!
+//! @details Supporting benchmarking code and tools supporting verifications and
+//! evaluations of the library.
+
 //! @namespace fcarouge::typed_linear_algebra
 //!
 //! @brief Typed linear algebra library namespace.
@@ -54,6 +61,13 @@ For more information, please refer to <https://unlicense.org> */
 //!
 //! @details Solely intended for this library usage. Do not rely on these
 //! details in your projects.
+
+//! @namespace fcarouge::sample
+//!
+//! @brief Examples, tutorials, demonstrators of the library.
+//!
+//! @details Presentation of a variety of usages of the library complementary to
+//! the library documentation, definitions, and tests.
 
 //! @namespace fcarouge::test
 //!
