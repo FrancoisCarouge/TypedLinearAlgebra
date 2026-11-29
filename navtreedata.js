@@ -27,23 +27,26 @@ var NAVTREE =
   [ "Typed Linear Algebra", "index.xhtml", [
     [ "François Carouge / Typed Linear Algebra", "index.xhtml", "index" ],
     [ "Changelog", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml", [
+      [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.4.0...HEAD\">Unreleased</a>", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased", [
+        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ]
+      ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.3.0...0.4.0\">0.4.0</a> - 2026-11-27", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md040---2026-11-27", [
         [ "Added", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
-        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ],
+        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1", null ],
         [ "Removed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#removed", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build", null ],
         [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.2.0...0.3.0\">0.3.0</a> - 2026-09-12", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md030---2026-09-12", [
         [ "Added", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-1", null ],
-        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1", null ],
+        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-2", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build-1", null ],
         [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-1", null ],
         [ "Dependencies", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#dependencies", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.1.0...0.2.0\">0.2.0</a> - 2026-06-30", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md020---2026-06-30", [
         [ "Added", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-2", null ],
-        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-2", null ],
+        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-3", null ],
         [ "Breaking Changes &amp; Build Requirements", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#breaking-changes--build-requirements", null ],
         [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-2", null ],
         [ "Dependencies", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#dependencies-1", null ]
@@ -132,13 +135,13 @@ var NAVTREEINDEX =
 "conceptfcarouge_1_1test_1_1anonymous__namespace_02scalar__constraint_8cpp_03_1_1multipliable__by.xhtml",
 "dot__nholthaus__fail_8cpp.xhtml",
 "matrix__frob__norm_22x1__mp__units__eigen__fail_8cpp.xhtml",
-"mp__units__armadillo_2fcarouge_2linalg_8hpp.xhtml",
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02mp__units__std_8cpp_03.xhtml#afbc261b1054d2dca1459c359f5a8058a",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_022x2__mp__units__eigen_8cpp_03.xhtml#ac30caf7bcf8b09b646ae5f15d7cf1384",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02division__chrono__fail_8cpp_03.xhtml#aca3b127b2ec450c32005730e7c8443c4",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction__nholthaus__fail_8cpp_03.xhtml",
-"same__as__typed__matrix_8cpp_source.xhtml",
-"structured__bindings_21x3_8cpp.xhtml"
+"mp__units_8hpp.xhtml",
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02mp__units__std_8cpp_03.xhtml#abd406f490d56f485399dbc56ea600d92",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_022x2__mp__units__eigen_8cpp_03.xhtml#a6683f33973f3890f945af3e48d7733ba",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02division__chrono_8cpp_03.xhtml#a4ceeb80e75867c11af4a32c2c5376629",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction__mp__units__fail_8cpp_03.xhtml",
+"row__typed__matrix_8cpp_source.xhtml",
+"structured__bindings_21x1__const_8cpp.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

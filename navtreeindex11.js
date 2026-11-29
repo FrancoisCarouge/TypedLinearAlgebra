@@ -1,5 +1,7 @@
 var NAVTREEINDEX11 =
 {
+"structured__bindings_21x1__const_8cpp.xhtml":[16,0,6,35,1],
+"structured__bindings_21x1__const_8cpp_source.xhtml":[16,0,6,35,1],
 "structured__bindings_21x3_8cpp.xhtml":[16,0,6,35,2],
 "structured__bindings_21x3_8cpp_source.xhtml":[16,0,6,35,2],
 "structured__bindings_21x3__const_8cpp.xhtml":[16,0,6,35,3],
