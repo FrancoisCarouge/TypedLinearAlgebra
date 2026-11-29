@@ -2,8 +2,8 @@ format:
   command_case: unchanged
 
 commands:
-  pass:
-    pargs: 1
+  bench:
+    pargs: 2
     kwargs:
       BACKENDS:
         nargs: "+"
@@ -17,13 +17,13 @@ commands:
     kwargs:
       BACKENDS:
         nargs: "+"
-  sample:
+  pass:
     pargs: 1
     kwargs:
       BACKENDS:
         nargs: "+"
-  bench:
-    pargs: 2
+  sample:
+    pargs: 1
     kwargs:
       BACKENDS:
         nargs: "+"
