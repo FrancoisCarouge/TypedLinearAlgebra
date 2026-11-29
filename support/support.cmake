@@ -158,6 +158,32 @@ function(fail NAME)
   endforeach()
 endfunction(fail)
 
+# Add a given sample.
+#
+# The sample is a run-time test named `typed_linear_algebra_sample_<name>`.
+#
+# * NAME The name of the sample file without extension.
+# * BACKENDS The backends the sample is written for, linked into it.
+function(sample NAME)
+  set(multiValueArgs BACKENDS)
+  cmake_parse_arguments(PARSE_ARGV 0 SAMPLE "" "${oneValueArgs}"
+                        "${multiValueArgs}")
+
+  list(TRANSFORM SAMPLE_BACKENDS PREPEND "typed_linear_algebra_")
+  add_executable(typed_linear_algebra_sample_${NAME}_driver "${NAME}.cpp")
+  target_link_libraries(
+    typed_linear_algebra_sample_${NAME}_driver
+    PRIVATE
+      tlinalg typed_linear_algebra_options typed_linear_algebra_main
+      ${SAMPLE_BACKENDS})
+  separate_arguments(SAMPLE_COMMAND UNIX_COMMAND $ENV{COMMAND})
+  add_test(
+    NAME typed_linear_algebra_sample_${NAME}
+    COMMAND
+      ${SAMPLE_COMMAND}
+      $<TARGET_FILE:typed_linear_algebra_sample_${NAME}_driver>)
+endfunction(sample)
+
 # Add a given benchmark.
 #
 # * NAME The name of the benchmark file without extension.
