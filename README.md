@@ -393,7 +393,7 @@ Thank you to everyone who has contributed code, tests, or documentation!
 - [François Carouge](https://github.com/FrancoisCarouge) — creator and maintainer.
 - [Shin Umeda](https://github.com/DolphinGui) — compile-time subscripting.
 
-See [CONTRIBUTORS.md](https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/CONTRIBUTORS.md) for the full, credited list.
+See [CONTRIBUTORS.md](https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/CONTRIBUTORS.md) for the full, credited list, [CHANGELOG.md](https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/CHANGELOG.md) for notable changes, and [CONTRIBUTING.md](https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/CONTRIBUTING.md) to join.
 
 ### Sponsors
 
