@@ -31,6 +31,6 @@ For more information, please refer to <https://unlicense.org> */
 
 //! @brief Entry point to support the library.
 //!
-//! @details A valid and empty point of entry is provided to support the tests.
-//! No further code necessary here.
+//! @details A valid and empty point of entry is provided to support the tests
+//! and samples. No further code necessary here.
 auto main() -> int { return 0; }
