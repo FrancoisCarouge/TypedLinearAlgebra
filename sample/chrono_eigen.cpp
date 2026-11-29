@@ -58,6 +58,8 @@ template <typename... Types>
 using column_vector = column_vector<representation, Types...>;
 
 //! @brief Time typed linear algebra samples.
+//!
+//! @example chrono_eigen.cpp
 [[maybe_unused]] const auto sample{[] -> int {
   const not_realtime opt_out;
   // A heterogeneous vector: each element keeps its own period.

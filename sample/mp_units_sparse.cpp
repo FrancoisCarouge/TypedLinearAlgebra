@@ -60,6 +60,8 @@ using inverse_position = quantity<one / mp_units::isq::length[m]>;
 using inverse_velocity = quantity<one / mp_units::isq::speed[m / s]>;
 
 //! @brief Strongly typed sparse linear algebra samples.
+//!
+//! @example mp_units_sparse.cpp
 [[maybe_unused]] const auto sample{[] -> int {
   // A state transition, a linear map: the column indexes are reciprocal to the
   // state's. The pattern is part of the type: the bottom left element is a

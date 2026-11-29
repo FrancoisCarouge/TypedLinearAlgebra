@@ -144,7 +144,7 @@ Concept checks that inspect element types (`uniform_typed_matrix`, `element/`, a
    - **`fail` test per rejected shape/rank/type mismatch:** keep the correct line as an `// Intended:` comment directly above the broken one; `fail(...)` sets `WILL_FAIL`.
    - Use `build(...)` instead of `pass(...)` for `static_assert`-only tests. A `requires` probe at namespace scope hard-errors instead of yielding `false` on substitution failure, since it is not in a template: wrap a negative probe (`not requires { f(bad); }`) in a test-local concept.
    - `WILL_FAIL` accepts any compile error, so build each `fail` target once and read its diagnostic to confirm it fails for the intended reason, not a typo or a missing include.
-8. **Sample** (optional): extend an existing sample, or add a `sample/<name>.cpp` wired by hand in `sample/CMakeLists.txt` (`add_executable`, `target_link_libraries`, `add_test`), if the algorithm is user-facing and illustrative.
+8. **Sample** (optional): extend an existing sample, or add a `sample/<name>.cpp`, its `sample` lambda tagged `//! @example <name>.cpp`, wired by hand in `sample/CMakeLists.txt` (`add_executable`, `target_link_libraries`, `add_test`), if the algorithm is user-facing and illustrative.
 9. **Verify.** `cmake --build build --parallel && ctest --test-dir build --parallel`; single test: `ctest --test-dir build -R typed_linear_algebra_<backend>_<name>_<file>_pass --output-on-failure`. Keep `clang-format-22 --Werror` / `clang-tidy '*'` clean and doxygen warning-free.
 
 ## Completion checklist

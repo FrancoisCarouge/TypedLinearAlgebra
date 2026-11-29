@@ -66,6 +66,8 @@ template <std::size_t Rows>
 using column_extents = std::extents<std::size_t, Rows, 1>;
 
 //! @brief Time typed linear algebra samples with std::mdspan and std::linalg.
+//!
+//! @example chrono_std.cpp
 [[maybe_unused]] const auto sample{[] -> int {
   const not_realtime opt_out;
   using durations = column_vector<seconds, minutes, hours>;
