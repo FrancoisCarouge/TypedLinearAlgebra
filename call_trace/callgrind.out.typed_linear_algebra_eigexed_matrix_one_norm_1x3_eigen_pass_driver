@@ -1,7 +1,7 @@
 # callgrind format
 version: 1
 creator: callgrind-3.26.0
-pid: 27674
+pid: 27755
 cmd:  /home/runner/work/TypedLinearAlgebra/TypedLinearAlgebra/build/test/matrix_one_norm/typed_linear_algebra_eigexed_matrix_one_norm_1x3_eigen_pass_driver
 part: 1
 
@@ -10,42 +10,16 @@ desc: I1 cache:
 desc: D1 cache: 
 desc: LL cache: 
 
-desc: Timerange: Basic block 0 - 32734
+desc: Timerange: Basic block 0 - 32764
 desc: Trigger: Program termination
 
 positions: instr line
 events: Ir
-summary: 145751
+summary: 145869
 
 
 ob=(3) ???
 fl=(152) ???
-fn=(528) 0x0000000004848000
-0x4848000 0 1
-+4 0 1
-+4 0 1
-+7 0 1
-+3 0 1
-jcnd=1/1 +4 0 
-* 0 
-+4 0 1
-+4 0 1
-
-fn=(844) 0x0000000004001050
-0x4001050 0 1
-+4 0 1
-cob=(2) /usr/lib/x86_64-linux-gnu/libc.so.6
-cfi=(176) ./stdlib/./stdlib/cxa_finalize.c
-cfn=(846) __cxa_finalize
-calls=1 0x4a0c0 45 
-* 0 76
-
-fn=(860) 0x0000000004002df4
-0x4002df4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-
 fn=(810) 0x000000000487f770
 0x487f770 0 1
 +4 0 1
@@ -58,9 +32,9 @@ calls=1 0x1e0e0 118
 fn=(870) 0x0000000004848030
 0x4848030 0 1
 +4 0 1
-cob=(2)
-cfi=(176)
-cfn=(846)
+cob=(2) /usr/lib/x86_64-linux-gnu/libc.so.6
+cfi=(176) ./stdlib/./stdlib/cxa_finalize.c
+cfn=(846) __cxa_finalize
 calls=1 0x4a0c0 45 
 * 0 76
 
@@ -99,8 +73,599 @@ fn=(880) 0x0000000004848294
 +4 0 1
 +4 0 1
 
+fn=(528) 0x0000000004848000
+0x4848000 0 1
++4 0 1
++4 0 1
++7 0 1
++3 0 1
+jcnd=1/1 +4 0 
+* 0 
++4 0 1
++4 0 1
+
+fn=(844) 0x0000000004001050
+0x4001050 0 1
++4 0 1
+cob=(2)
+cfi=(176)
+cfn=(846)
+calls=1 0x4a0c0 45 
+* 0 76
+
+fn=(860) 0x0000000004002df4
+0x4002df4 0 1
++4 0 1
++4 0 1
++4 0 1
+
 ob=(5) /home/runner/work/TypedLinearAlgebra/TypedLinearAlgebra/build/test/matrix_one_norm/typed_linear_algebra_eigexed_matrix_one_norm_1x3_eigen_pass_driver
 fl=(163) ???
+fn=(584) Eigen::EigenBase<Eigen::Matrix<double, 1, 3, 1, 1, 3> >::derived() const
+0x1454 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++1 0 1
+
+fn=(594) Eigen::VectorwiseOp<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 0>::sum() const
+0x17a8 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++9 0 1
++4 0 1
++2 0 1
++4 0 1
++3 0 1
+cfn=(596) Eigen::VectorwiseOp<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 0>::_expression() const
+calls=1 0x18ba 0 
+* 0 7
++5 0 1
++3 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(598) Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0>::PartialReduxExpr(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&, Eigen::internal::member_sum<double, double> const&)
+calls=1 0x18cc 0 
+* 0 16
++5 0 1
++4 0 1
++9 0 1
+jcnd=1/1 +7 0 
+* 0 
++7 0 1
++4 0 1
++1 0 1
+
+fn=(600) double Eigen::DenseBase<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >::maxCoeff<0>() const
+0x1808 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++9 0 1
++4 0 1
++2 0 1
++4 0 1
++3 0 1
+cfn=(602) Eigen::EigenBase<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >::derived() const
+calls=1 0x18fe 0 
+* 0 7
++5 0 1
++3 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(604) double Eigen::DenseBase<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >::redux<Eigen::internal::scalar_max_op<double, double, 0> >(Eigen::internal::scalar_max_op<double, double, 0> const&) const
+calls=1 0x1910 0 
+* 0 2326
++5 0 1
++4 0 1
++9 0 1
+jcnd=1/1 +7 0 
+* 0 
++7 0 1
++1 0 1
+
+fn=(632) Eigen::BlockImpl<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false, Eigen::Dense>::BlockImpl(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&, long, long, long, long)
+0x2130 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
++3 0 1
+cfn=(634) Eigen::internal::BlockImpl_dense<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false, false>::BlockImpl_dense(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&, long, long, long, long)
+calls=1 0x22ea 0 
+* 0 87
++5 0 1
++1 0 1
++1 0 1
+
+fn=(650) Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> >::redux_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const&)
+0x2008 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(652) Eigen::internal::evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const>::evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const&)
+calls=1 0x217e 0 
+* 0 406
++5 0 1
++1 0 1
++1 0 1
+
+fn=(656) Eigen::internal::block_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false, false>::block_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const&)
+0x24fc 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(658) Eigen::internal::unary_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false>, Eigen::internal::IndexBased, double>::unary_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const&)
+calls=1 0x262e 0 
+* 0 364
++5 0 1
++1 0 1
++1 0 1
+
+fn=(664) Eigen::internal::evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> >::evaluator(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&)
+0x29b2 0 2
++4 0 2
++1 0 2
++3 0 2
++4 0 2
++4 0 2
++4 0 2
++4 0 2
++4 0 2
++3 0 2
++3 0 2
+cfn=(666) Eigen::internal::unary_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const>, Eigen::internal::IndexBased, double>::unary_evaluator(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&)
+calls=2 0x2a92 0 
+* 0 278
++5 0 2
++1 0 2
++1 0 2
+
+fn=(686) void Eigen::internal::ignore_unused_variable<long>(long const&)
+0x1592 0 2
++4 0 2
++1 0 2
++3 0 2
++4 0 2
++1 0 2
++1 0 2
+
+fn=(706) double __vector(2) Eigen::internal::unary_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false>, Eigen::internal::IndexBased, double>::packet<0, double __vector(2)>(long, long) const
+0x2536 0 1
++4 0 1
++1 0 1
++3 0 1
++2 0 1
++1 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
+cfn=(694) Eigen::internal::variable_if_dynamic<long, -1>::value() const
+calls=1 0x26f2 0 
+* 0 8
++5 0 1
++4 0 1
++4 0 1
+cfn=(690) Eigen::internal::variable_if_dynamic<long, 0>::value()
+calls=1 -71 0 
+* 0 6
++5 0 1
++4 0 1
++3 0 1
++3 0 1
++3 0 1
++3 0 1
+cfn=(708) double __vector(2) Eigen::internal::unary_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const>, Eigen::internal::IndexBased, double>::packet<0, double __vector(2)>(long, long) const
+calls=1 0x2708 0 
+* 0 165
++5 0 1
++4 0 1
++1 0 1
++2 0 1
++1 0 1
+
+fn=(710) Eigen::internal::unary_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const>, Eigen::internal::IndexBased, double>::Data::func() const
+0x28de 0 2
++4 0 2
++1 0 2
++3 0 2
++4 0 2
++4 0 2
++1 0 2
+
+fn=(718) double __vector(2) Eigen::internal::evaluator<Eigen::PlainObjectBase<Eigen::Matrix<double, 1, 3, 1, 1, 3> > >::packet<0, double __vector(2)>(long) const
+0x29dc 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++4 0 1
++4 0 1
++3 0 1
++4 0 1
++4 0 1
++3 0 1
+cfn=(720) double __vector(2) Eigen::internal::ploadu<double __vector(2)>(Eigen::internal::unpacket_traits<double __vector(2)>::type const*)
+calls=1 0x134e 0 
+* 0 10
++5 0 1
++1 0 1
++1 0 1
+
+fn=(730) double Eigen::internal::predux_min_max_helper_impl<0, double __vector(2)>::run_max<true, true>(double __vector(2) const&)
+0x2082 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
+cfn=(732) Eigen::internal::unpacket_traits<double __vector(2)>::type Eigen::internal::predux_max<double __vector(2)>(double __vector(2) const&)
+calls=1 0x13af 0 
+* 0 98
++5 0 1
++1 0 1
+
+fn=(734) double __vector(2) Eigen::internal::preverse<double __vector(2)>(double __vector(2) const&)
+0x136c 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++5 0 1
++1 0 1
+
+fn=(758) double Eigen::internal::member_sum<double, double>::operator()<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> >(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&) const
+0x20e0 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
+cfn=(760) Eigen::DenseBase<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> >::sum() const
+calls=1 0x226c 0 
+* 0 667
++5 0 1
++1 0 1
+
+fn=(776) Eigen::internal::BlockImpl_dense<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false, false>::nestedExpression() const
+0x2d06 0 2
++4 0 2
++1 0 2
++3 0 2
++4 0 2
++4 0 2
++1 0 2
+
+fn=(574) fcarouge::test::(anonymous namespace)::test::{lambda()#1}::operator()() const
+0x116a 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++9 0 1
++4 0 1
++2 0 1
++4 0 1
++5 0 1
++5 0 1
++8 0 1
++5 0 1
++8 0 1
++5 0 1
++8 0 1
++5 0 1
++4 0 1
++3 0 1
+cfn=(576) auto fcarouge::matrix_one_norm<fcarouge::typed_matrix<Eigen::Matrix<double, 1, 3, 1, 1, 3>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<Eigen::Matrix<double, 1, 3, 1, 1, 3>, std::tuple<double>, std::tuple<double, double, double> > const&)
+calls=1 0x1681 0 
+* 0 2548
++5 0 1
++5 0 1
++5 0 1
++8 0 1
++2 0 1
++5 0 1
++8 0 1
+jcnd=1/1 +39 0 
+* 0 
++39 0 1
++5 0 1
++4 0 1
++9 0 1
+jcnd=1/1 +7 0 
+* 0 
++7 0 1
++1 0 1
+
+fn=(582) Eigen::MatrixBase<Eigen::Matrix<double, 1, 3, 1, 1, 3> >::cwiseAbs() const
+0x16ec 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++9 0 1
++4 0 1
++2 0 1
++4 0 1
++3 0 1
+cfn=(584)
+calls=1 0x1454 0 
+* 0 7
++5 0 1
++3 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(586) Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const>::CwiseUnaryOp(Eigen::Matrix<double, 1, 3, 1, 1, 3> const&, Eigen::internal::scalar_abs_op<double> const&)
+calls=1 0x185c 0 
+* 0 12
++5 0 1
++4 0 1
++4 0 1
++4 0 1
++9 0 1
+jcnd=1/1 +7 0 
+* 0 
++7 0 1
++1 0 1
+
+fn=(596)
+0x18ba 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++1 0 1
+
+fn=(618) double Eigen::internal::redux_impl<Eigen::internal::scalar_max_op<double, double, 0>, Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >, 3, 2>::run<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >(Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> > const&, Eigen::internal::scalar_max_op<double, double, 0> const&, Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> const&)
+0x1a66 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++9 0 1
++4 0 1
++2 0 1
++8 0 1
++5 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(620) double __vector(2) Eigen::internal::redux_vec_linear_unroller<Eigen::internal::scalar_max_op<double, double, 0>, Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >, 0l, 1l>::run<double __vector(2)>(Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> > const&, Eigen::internal::scalar_max_op<double, double, 0> const&)
+calls=1 0x1b61 0 
+* 0 1018
++5 0 1
++5 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(726) double Eigen::internal::scalar_max_op<double, double, 0>::predux<double __vector(2)>(double __vector(2) const&) const
+calls=1 0x1ba0 0 
+* 0 129
++5 0 1
++5 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(742) Eigen::internal::redux_novec_linear_unroller<Eigen::internal::scalar_max_op<double, double, 0>, Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >, 2l, 1l>::run(Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> > const&, Eigen::internal::scalar_max_op<double, double, 0> const&)
+calls=1 0x1bc2 0 
+* 0 913
++5 0 1
++5 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(800) Eigen::internal::scalar_max_op<double, double, 0>::operator()(double const&, double const&) const
+calls=1 0x1bea 0 
+* 0 89
++5 0 1
++5 0 1
++4 0 1
++5 0 1
++4 0 1
++9 0 1
+jcnd=1/1 +7 0 
+* 0 
++7 0 1
++1 0 1
+
+fn=(662) Eigen::internal::evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const>::evaluator(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&)
+0x28b4 0 2
++4 0 2
++1 0 2
++3 0 2
++4 0 2
++4 0 2
++4 0 2
++4 0 2
++4 0 2
++3 0 2
++3 0 2
+cfn=(664)
+calls=2 0x29b2 0 
+* 0 306
++5 0 2
++1 0 2
++1 0 2
+
+fn=(688) Eigen::internal::BlockImpl_dense<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false, false>::startRow() const
+0x287a 0 2
++4 0 2
++1 0 2
++3 0 2
++4 0 2
++4 0 2
+cfn=(690)
+calls=2 0x2526 0 
+* 0 12
++5 0 2
++1 0 2
+
+fn=(700) double __vector(2) Eigen::internal::packetwise_redux_impl<Eigen::internal::scalar_sum_op<double, double>, Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> >, 2>::run<double __vector(2)>(Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> > const&, Eigen::internal::scalar_sum_op<double, double> const&, long)
+0x2055 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(702) double __vector(2) Eigen::internal::redux_vec_unroller<Eigen::internal::scalar_sum_op<double, double>, Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> >, 0l, 1l>::run<double __vector(2)>(Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> > const&, Eigen::internal::scalar_sum_op<double, double> const&)
+calls=1 0x21a8 0 
+* 0 240
++5 0 1
++1 0 1
+
+fn=(716) Eigen::internal::plainobjectbase_evaluator_data<double, 0>::outerStride() const
+0x15d8 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++5 0 1
++1 0 1
+
+fn=(766) Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> >::redux_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&)
+0x2956 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(768) Eigen::internal::evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const>::evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&)
+calls=1 0x2a16 0 
+* 0 406
++5 0 1
++1 0 1
++1 0 1
+
+fn=(772) Eigen::internal::block_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false, false>::block_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&)
+0x2b56 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(774) Eigen::internal::unary_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false>, Eigen::internal::IndexBased, double>::unary_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&)
+calls=1 0x2c00 0 
+* 0 364
++5 0 1
++1 0 1
++1 0 1
+
+fn=(802) double Eigen::internal::pmax<0, double>(double const&, double const&)
+0x1ea5 0 1
++4 0 1
++1 0 1
++3 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+cfn=(804) double Eigen::internal::pminmax_impl<0, false, false>::run<double, Eigen::internal::pmax<0, double>(double const&, double const&)::{lambda(double const&, double const&)#1}>(double const&, double const&, Eigen::internal::pmax<0, double>(double const&, double const&)::{lambda(double const&, double const&)#1})
+calls=1 0x2102 0 
+* 0 60
++5 0 1
++1 0 1
+
+fn=(854) 0x00000000000010b0
+0x10b0 0 1
++7 0 1
++7 0 1
++3 0 1
+jcnd=1/1 +23 0 
+* 0 
++23 0 1
+
 fn=(552) (below main)
 0x1080 0 1
 +4 0 1
@@ -120,7 +685,7 @@ cfn=(554) __libc_start_main@@GLIBC_2.34
 calls=1 0x2a950 242 
 * 0 4287
 
-fn=(586) Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const>::CwiseUnaryOp(Eigen::Matrix<double, 1, 3, 1, 1, 3> const&, Eigen::internal::scalar_abs_op<double> const&)
+fn=(586)
 0x185c 0 1
 +4 0 1
 +1 0 1
@@ -134,7 +699,7 @@ fn=(586) Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matr
 +1 0 1
 +1 0 1
 
-fn=(598) Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0>::PartialReduxExpr(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&, Eigen::internal::member_sum<double, double> const&)
+fn=(598)
 0x18cc 0 1
 +4 0 1
 +1 0 1
@@ -185,14 +750,14 @@ fn=(684) Eigen::internal::plainobjectbase_evaluator_data<double, 0>::plainobject
 +3 0 2
 +4 0 2
 +3 0 2
-cfn=(686) void Eigen::internal::ignore_unused_variable<long>(long const&)
+cfn=(686)
 calls=2 +8 0 
 * 0 14
 +5 0 2
 +1 0 2
 +1 0 2
 
-fn=(708) double __vector(2) Eigen::internal::unary_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const>, Eigen::internal::IndexBased, double>::packet<0, double __vector(2)>(long, long) const
+fn=(708)
 0x2708 0 1
 +4 0 1
 +1 0 1
@@ -207,7 +772,7 @@ fn=(708) double __vector(2) Eigen::internal::unary_evaluator<Eigen::CwiseUnaryOp
 +2 0 1
 +4 0 1
 +3 0 1
-cfn=(710) Eigen::internal::unary_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const>, Eigen::internal::IndexBased, double>::Data::func() const
+cfn=(710)
 calls=1 0x28de 0 
 * 0 7
 +5 0 1
@@ -238,7 +803,7 @@ jcnd=1/1 +7 0
 +4 0 1
 +1 0 1
 
-fn=(732) Eigen::internal::unpacket_traits<double __vector(2)>::type Eigen::internal::predux_max<double __vector(2)>(double __vector(2) const&)
+fn=(732)
 0x13af 0 1
 +4 0 1
 +1 0 1
@@ -252,7 +817,7 @@ fn=(732) Eigen::internal::unpacket_traits<double __vector(2)>::type Eigen::inter
 +5 0 1
 +4 0 1
 +3 0 1
-cfn=(734) double __vector(2) Eigen::internal::preverse<double __vector(2)>(double __vector(2) const&)
+cfn=(734)
 calls=1 0x136c 0 
 * 0 11
 +5 0 1
@@ -288,7 +853,7 @@ jcnd=1/1 +7 0
 +7 0 1
 +1 0 1
 
-fn=(742) Eigen::internal::redux_novec_linear_unroller<Eigen::internal::scalar_max_op<double, double, 0>, Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >, 2l, 1l>::run(Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> > const&, Eigen::internal::scalar_max_op<double, double, 0> const&)
+fn=(742)
 0x1bc2 0 1
 +4 0 1
 +1 0 1
@@ -314,7 +879,7 @@ fn=(756) Eigen::internal::block_vector_start<Eigen::CwiseUnaryOp<Eigen::internal
 +4 0 1
 +1 0 1
 
-fn=(760) Eigen::DenseBase<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> >::sum() const
+fn=(760)
 0x226c 0 1
 +4 0 1
 +1 0 1
@@ -385,7 +950,7 @@ calls=1 0x27ae 0
 +5 0 1
 +3 0 1
 +3 0 1
-cfn=(766) Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> >::redux_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&)
+cfn=(766)
 calls=1 0x2956 0 
 * 0 420
 +5 0 1
@@ -411,7 +976,7 @@ jcnd=1/1 +7 0
 +7 0 1
 +1 0 1
 
-fn=(576) auto fcarouge::matrix_one_norm<fcarouge::typed_matrix<Eigen::Matrix<double, 1, 3, 1, 1, 3>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<Eigen::Matrix<double, 1, 3, 1, 1, 3>, std::tuple<double>, std::tuple<double, double, double> > const&)
+fn=(576)
 0x1681 0 1
 +4 0 1
 +1 0 1
@@ -432,7 +997,7 @@ calls=1 0x1440 0
 +5 0 1
 +1 0 1
 
-fn=(602) Eigen::EigenBase<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >::derived() const
+fn=(602)
 0x18fe 0 3
 +4 0 3
 +1 0 3
@@ -498,7 +1063,7 @@ calls=1 0x1f1a 0
 +8 0 1
 +3 0 1
 +3 0 1
-cfn=(650) Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> >::redux_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const&)
+cfn=(650)
 calls=1 0x2008 0 
 * 0 420
 +5 0 1
@@ -523,7 +1088,7 @@ calls=1 0x2032 0
 +3 0 1
 +3 0 1
 +3 0 1
-cfn=(700) double __vector(2) Eigen::internal::packetwise_redux_impl<Eigen::internal::scalar_sum_op<double, double>, Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> >, 2>::run<double __vector(2)>(Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> > const&, Eigen::internal::scalar_sum_op<double, double> const&, long)
+cfn=(700)
 calls=1 0x2055 0 
 * 0 254
 +5 0 1
@@ -562,7 +1127,7 @@ fn=(628) Eigen::internal::DenseStorage_impl<double, 3, 1, 3, 1>::rows() const
 +5 0 2
 +1 0 2
 
-fn=(634) Eigen::internal::BlockImpl_dense<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false, false>::BlockImpl_dense(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&, long, long, long, long)
+fn=(634)
 0x22ea 0 1
 +4 0 1
 +1 0 1
@@ -646,7 +1211,7 @@ fn=(654) Eigen::internal::evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::inte
 +4 0 1
 +3 0 1
 +3 0 1
-cfn=(656) Eigen::internal::block_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false, false>::block_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const&)
+cfn=(656)
 calls=1 0x24fc 0 
 * 0 378
 +5 0 1
@@ -676,13 +1241,13 @@ fn=(704) double __vector(2) Eigen::internal::redux_evaluator<Eigen::Block<Eigen:
 +4 0 1
 +3 0 1
 +3 0 1
-cfn=(706) double __vector(2) Eigen::internal::unary_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false>, Eigen::internal::IndexBased, double>::packet<0, double __vector(2)>(long, long) const
+cfn=(706)
 calls=1 0x2536 0 
 * 0 207
 +5 0 1
 +1 0 1
 
-fn=(720) double __vector(2) Eigen::internal::ploadu<double __vector(2)>(Eigen::internal::unpacket_traits<double __vector(2)>::type const*)
+fn=(720)
 0x134e 0 1
 +4 0 1
 +1 0 1
@@ -694,7 +1259,7 @@ fn=(720) double __vector(2) Eigen::internal::ploadu<double __vector(2)>(Eigen::i
 +4 0 1
 +1 0 1
 
-fn=(726) double Eigen::internal::scalar_max_op<double, double, 0>::predux<double __vector(2)>(double __vector(2) const&) const
+fn=(726)
 0x1ba0 0 1
 +4 0 1
 +1 0 1
@@ -778,7 +1343,7 @@ fn=(790) Eigen::internal::unary_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen
 +4 0 1
 +4 0 1
 +3 0 1
-cfn=(694) Eigen::internal::variable_if_dynamic<long, -1>::value() const
+cfn=(694)
 calls=1 0x26f2 0 
 * 0 8
 +5 0 1
@@ -793,7 +1358,7 @@ calls=1 +88 0
 +4 0 1
 +1 0 1
 
-fn=(800) Eigen::internal::scalar_max_op<double, double, 0>::operator()(double const&, double const&) const
+fn=(800)
 0x1bea 0 1
 +4 0 1
 +1 0 1
@@ -806,7 +1371,7 @@ fn=(800) Eigen::internal::scalar_max_op<double, double, 0>::operator()(double co
 +4 0 1
 +3 0 1
 +3 0 1
-cfn=(802) double Eigen::internal::pmax<0, double>(double const&, double const&)
+cfn=(802)
 calls=1 0x1ea5 0 
 * 0 75
 +5 0 1
@@ -868,7 +1433,7 @@ fn=(630)
 +3 0 1
 +3 0 1
 +3 0 1
-cfn=(632) Eigen::BlockImpl<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false, Eigen::Dense>::BlockImpl(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&, long, long, long, long)
+cfn=(632)
 calls=1 0x2130 0 
 * 0 110
 +5 0 1
@@ -909,7 +1474,7 @@ jcnd=1/1 +39 0
 +1 0 1
 +1 0 1
 
-fn=(666) Eigen::internal::unary_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const>, Eigen::internal::IndexBased, double>::unary_evaluator(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&)
+fn=(666)
 0x2a92 0 2
 +4 0 2
 +1 0 2
@@ -964,7 +1529,7 @@ fn=(728)
 +4 0 1
 +4 0 1
 +3 0 1
-cfn=(730) double Eigen::internal::predux_min_max_helper_impl<0, double __vector(2)>::run_max<true, true>(double __vector(2) const&)
+cfn=(730)
 calls=1 0x2082 0 
 * 0 108
 +5 0 1
@@ -1046,7 +1611,7 @@ fn=(770) Eigen::internal::evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::inte
 +4 0 1
 +3 0 1
 +3 0 1
-cfn=(772) Eigen::internal::block_evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false, false>::block_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&)
+cfn=(772)
 calls=1 0x2b56 0 
 * 0 378
 +5 0 1
@@ -1108,7 +1673,7 @@ fn=(580) decltype(auto) fcarouge::typed_matrix<Eigen::Matrix<double, 1, 3, 1, 1,
 +4 0 1
 +1 0 1
 
-fn=(604) double Eigen::DenseBase<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >::redux<Eigen::internal::scalar_max_op<double, double, 0> >(Eigen::internal::scalar_max_op<double, double, 0> const&) const
+fn=(604)
 0x1910 0 1
 +4 0 1
 +1 0 1
@@ -1196,7 +1761,7 @@ jcnd=1/1 +39 0
 +1 0 1
 +1 0 1
 
-fn=(658) Eigen::internal::unary_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false>, Eigen::internal::IndexBased, double>::unary_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const&)
+fn=(658)
 0x262e 0 1
 +4 0 1
 +1 0 1
@@ -1215,7 +1780,7 @@ calls=1 0x2868 0
 +5 0 1
 +3 0 1
 +3 0 1
-cfn=(662) Eigen::internal::evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const>::evaluator(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&)
+cfn=(662)
 calls=1 0x28b4 0 
 * 0 167
 +5 0 1
@@ -1223,7 +1788,7 @@ calls=1 0x28b4 0
 +4 0 1
 +4 0 1
 +3 0 1
-cfn=(688) Eigen::internal::BlockImpl_dense<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false, false>::startRow() const
+cfn=(688)
 calls=1 0x287a 0 
 * 0 14
 +5 0 1
@@ -1316,7 +1881,7 @@ fn=(694)
 +3 0 6
 +1 0 6
 
-fn=(702) double __vector(2) Eigen::internal::redux_vec_unroller<Eigen::internal::scalar_sum_op<double, double>, Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> >, 0l, 1l>::run<double __vector(2)>(Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> > const&, Eigen::internal::scalar_sum_op<double, double> const&)
+fn=(702)
 0x21a8 0 1
 +4 0 1
 +1 0 1
@@ -1361,7 +1926,7 @@ calls=1 0x15a2 0
 +4 0 1
 +3 0 1
 +3 0 1
-cfn=(718) double __vector(2) Eigen::internal::evaluator<Eigen::PlainObjectBase<Eigen::Matrix<double, 1, 3, 1, 1, 3> > >::packet<0, double __vector(2)>(long) const
+cfn=(718)
 calls=1 0x29dc 0 
 * 0 28
 +5 0 1
@@ -1449,7 +2014,7 @@ calls=1 0x127c 0
 +1 0 1
 +1 0 1
 
-fn=(804) double Eigen::internal::pminmax_impl<0, false, false>::run<double, Eigen::internal::pmax<0, double>(double const&, double const&)::{lambda(double const&, double const&)#1}>(double const&, double const&, Eigen::internal::pmax<0, double>(double const&, double const&)::{lambda(double const&, double const&)#1})
+fn=(804)
 0x2102 0 1
 +4 0 1
 +1 0 1
@@ -1479,7 +2044,7 @@ fn=(572) __static_initialization_and_destruction_0()
 +2 0 1
 +4 0 1
 +3 0 1
-cfn=(574) fcarouge::test::(anonymous namespace)::test::{lambda()#1}::operator()() const
+cfn=(574)
 calls=1 0x116a 0 
 * 0 2580
 +5 0 1
@@ -1509,7 +2074,7 @@ calls=1 -64 0
 * 0 9
 +5 0 1
 +3 0 1
-cfn=(582) Eigen::MatrixBase<Eigen::Matrix<double, 1, 3, 1, 1, 3> >::cwiseAbs() const
+cfn=(582)
 calls=1 0x16ec 0 
 * 0 43
 +5 0 1
@@ -1525,13 +2090,13 @@ calls=1 0x174c 0
 +4 0 1
 +3 0 1
 +3 0 1
-cfn=(594) Eigen::VectorwiseOp<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 0>::sum() const
+cfn=(594)
 calls=1 0x17a8 0 
 * 0 47
 +5 0 1
 +4 0 1
 +3 0 1
-cfn=(600) double Eigen::DenseBase<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >::maxCoeff<0>() const
+cfn=(600)
 calls=1 0x1808 0 
 * 0 2354
 +5 0 1
@@ -1566,13 +2131,13 @@ fn=(616)
 +4 0 1
 +3 0 1
 +3 0 1
-cfn=(618) double Eigen::internal::redux_impl<Eigen::internal::scalar_max_op<double, double, 0>, Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >, 3, 2>::run<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >(Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> > const&, Eigen::internal::scalar_max_op<double, double, 0> const&, Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> const&)
+cfn=(618)
 calls=1 +50 0 
 * 0 2195
 +5 0 1
 +1 0 1
 
-fn=(652) Eigen::internal::evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const>::evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 2, false> const&)
+fn=(652)
 0x217e 0 1
 +4 0 1
 +1 0 1
@@ -1610,7 +2175,7 @@ calls=2 0x14ca 0
 +1 0 2
 +1 0 2
 
-fn=(690) Eigen::internal::variable_if_dynamic<long, 0>::value()
+fn=(690)
 0x2526 0 5
 +4 0 5
 +1 0 5
@@ -1679,7 +2244,7 @@ fn=(724) double __vector(2) Eigen::internal::pabs<double __vector(2), 0>(double 
 +5 0 1
 +1 0 1
 
-fn=(774) Eigen::internal::unary_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false>, Eigen::internal::IndexBased, double>::unary_evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&)
+fn=(774)
 0x2c00 0 1
 +4 0 1
 +1 0 1
@@ -1692,7 +2257,7 @@ fn=(774) Eigen::internal::unary_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen
 +4 0 1
 +4 0 1
 +3 0 1
-cfn=(776) Eigen::internal::BlockImpl_dense<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false, false>::nestedExpression() const
+cfn=(776)
 calls=1 0x2d06 0 
 * 0 7
 +5 0 1
@@ -1832,7 +2397,7 @@ cfn=(844)
 calls=1 0x4001050 0 
 * 0 78
 +5 0 1
-cfn=(854) 0x00000000000010b0
+cfn=(854)
 calls=1 0x10b0 0 
 * 0 5
 +5 0 1
@@ -2050,7 +2615,7 @@ calls=1 0x20a0 0
 +4 0 1
 +3 0 1
 +3 0 1
-cfn=(758) double Eigen::internal::member_sum<double, double>::operator()<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> >(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&) const
+cfn=(758)
 calls=1 0x20e0 0 
 * 0 678
 +5 0 1
@@ -2092,7 +2657,7 @@ fn=(762)
 +4 0 3
 +1 0 3
 
-fn=(768) Eigen::internal::evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const>::evaluator(Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 1, 1, false> const&)
+fn=(768)
 0x2a16 0 1
 +4 0 1
 +1 0 1
@@ -2236,7 +2801,7 @@ calls=1 0x1c56 0
 +4 0 1
 +1 0 1
 
-fn=(620) double __vector(2) Eigen::internal::redux_vec_linear_unroller<Eigen::internal::scalar_max_op<double, double, 0>, Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> >, 0l, 1l>::run<double __vector(2)>(Eigen::internal::redux_evaluator<Eigen::PartialReduxExpr<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, Eigen::internal::member_sum<double, double>, 0> > const&, Eigen::internal::scalar_max_op<double, double, 0> const&)
+fn=(620)
 0x1b61 0 1
 +4 0 1
 +1 0 1
@@ -2306,7 +2871,7 @@ fn=(714)
 +4 0 1
 +4 0 1
 +3 0 1
-cfn=(716) Eigen::internal::plainobjectbase_evaluator_data<double, 0>::outerStride() const
+cfn=(716)
 calls=1 +23 0 
 * 0 7
 +5 0 1
@@ -2379,573 +2944,26 @@ calls=2 0x26f2 0
 +5 0 2
 +1 0 2
 
-fn=(584) Eigen::EigenBase<Eigen::Matrix<double, 1, 3, 1, 1, 3> >::derived() const
-0x1454 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+1 0 1
-
-fn=(594)
-0x17a8 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+9 0 1
-+4 0 1
-+2 0 1
-+4 0 1
-+3 0 1
-cfn=(596) Eigen::VectorwiseOp<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const, 0>::_expression() const
-calls=1 0x18ba 0 
-* 0 7
-+5 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(598)
-calls=1 0x18cc 0 
-* 0 16
-+5 0 1
-+4 0 1
-+9 0 1
-jcnd=1/1 +7 0 
-* 0 
-+7 0 1
-+4 0 1
-+1 0 1
-
-fn=(600)
-0x1808 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+9 0 1
-+4 0 1
-+2 0 1
-+4 0 1
-+3 0 1
-cfn=(602)
-calls=1 0x18fe 0 
-* 0 7
-+5 0 1
-+3 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(604)
-calls=1 0x1910 0 
-* 0 2326
-+5 0 1
-+4 0 1
-+9 0 1
-jcnd=1/1 +7 0 
-* 0 
-+7 0 1
-+1 0 1
-
-fn=(632)
-0x2130 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-+3 0 1
-cfn=(634)
-calls=1 0x22ea 0 
-* 0 87
-+5 0 1
-+1 0 1
-+1 0 1
-
-fn=(650)
-0x2008 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(652)
-calls=1 0x217e 0 
-* 0 406
-+5 0 1
-+1 0 1
-+1 0 1
-
-fn=(656)
-0x24fc 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(658)
-calls=1 0x262e 0 
-* 0 364
-+5 0 1
-+1 0 1
-+1 0 1
-
-fn=(664) Eigen::internal::evaluator<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> >::evaluator(Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs_op<double>, Eigen::Matrix<double, 1, 3, 1, 1, 3> const> const&)
-0x29b2 0 2
-+4 0 2
-+1 0 2
-+3 0 2
-+4 0 2
-+4 0 2
-+4 0 2
-+4 0 2
-+4 0 2
-+3 0 2
-+3 0 2
-cfn=(666)
-calls=2 0x2a92 0 
-* 0 278
-+5 0 2
-+1 0 2
-+1 0 2
-
-fn=(686)
-0x1592 0 2
-+4 0 2
-+1 0 2
-+3 0 2
-+4 0 2
-+1 0 2
-+1 0 2
-
-fn=(706)
-0x2536 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+2 0 1
-+1 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-cfn=(694)
-calls=1 0x26f2 0 
-* 0 8
-+5 0 1
-+4 0 1
-+4 0 1
-cfn=(690)
-calls=1 -71 0 
-* 0 6
-+5 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-+3 0 1
-+3 0 1
-cfn=(708)
-calls=1 0x2708 0 
-* 0 165
-+5 0 1
-+4 0 1
-+1 0 1
-+2 0 1
-+1 0 1
-
-fn=(710)
-0x28de 0 2
-+4 0 2
-+1 0 2
-+3 0 2
-+4 0 2
-+4 0 2
-+1 0 2
-
-fn=(718)
-0x29dc 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-cfn=(720)
-calls=1 0x134e 0 
-* 0 10
-+5 0 1
-+1 0 1
-+1 0 1
-
-fn=(730)
-0x2082 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-cfn=(732)
-calls=1 0x13af 0 
-* 0 98
-+5 0 1
-+1 0 1
-
-fn=(734)
-0x136c 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+5 0 1
-+1 0 1
-
-fn=(758)
-0x20e0 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-cfn=(760)
-calls=1 0x226c 0 
-* 0 667
-+5 0 1
-+1 0 1
-
-fn=(776)
-0x2d06 0 2
-+4 0 2
-+1 0 2
-+3 0 2
-+4 0 2
-+4 0 2
-+1 0 2
-
-fn=(574)
-0x116a 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+9 0 1
-+4 0 1
-+2 0 1
-+4 0 1
-+5 0 1
-+5 0 1
-+8 0 1
-+5 0 1
-+8 0 1
-+5 0 1
-+8 0 1
-+5 0 1
-+4 0 1
-+3 0 1
-cfn=(576)
-calls=1 0x1681 0 
-* 0 2548
-+5 0 1
-+5 0 1
-+5 0 1
-+8 0 1
-+2 0 1
-+5 0 1
-+8 0 1
-jcnd=1/1 +39 0 
-* 0 
-+39 0 1
-+5 0 1
-+4 0 1
-+9 0 1
-jcnd=1/1 +7 0 
-* 0 
-+7 0 1
-+1 0 1
-
-fn=(582)
-0x16ec 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+9 0 1
-+4 0 1
-+2 0 1
-+4 0 1
-+3 0 1
-cfn=(584)
-calls=1 0x1454 0 
-* 0 7
-+5 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(586)
-calls=1 0x185c 0 
-* 0 12
-+5 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+9 0 1
-jcnd=1/1 +7 0 
-* 0 
-+7 0 1
-+1 0 1
-
-fn=(596)
-0x18ba 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+1 0 1
-
-fn=(618)
-0x1a66 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+9 0 1
-+4 0 1
-+2 0 1
-+8 0 1
-+5 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(620)
-calls=1 0x1b61 0 
-* 0 1018
-+5 0 1
-+5 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(726)
-calls=1 0x1ba0 0 
-* 0 129
-+5 0 1
-+5 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(742)
-calls=1 0x1bc2 0 
-* 0 913
-+5 0 1
-+5 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(800)
-calls=1 0x1bea 0 
-* 0 89
-+5 0 1
-+5 0 1
-+4 0 1
-+5 0 1
-+4 0 1
-+9 0 1
-jcnd=1/1 +7 0 
-* 0 
-+7 0 1
-+1 0 1
-
-fn=(662)
-0x28b4 0 2
-+4 0 2
-+1 0 2
-+3 0 2
-+4 0 2
-+4 0 2
-+4 0 2
-+4 0 2
-+4 0 2
-+3 0 2
-+3 0 2
-cfn=(664)
-calls=2 0x29b2 0 
-* 0 306
-+5 0 2
-+1 0 2
-+1 0 2
-
-fn=(688)
-0x287a 0 2
-+4 0 2
-+1 0 2
-+3 0 2
-+4 0 2
-+4 0 2
-cfn=(690)
-calls=2 0x2526 0 
-* 0 12
-+5 0 2
-+1 0 2
-
-fn=(700)
-0x2055 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(702)
-calls=1 0x21a8 0 
-* 0 240
-+5 0 1
-+1 0 1
-
-fn=(716)
-0x15d8 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+5 0 1
-+1 0 1
-
-fn=(766)
-0x2956 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(768)
-calls=1 0x2a16 0 
-* 0 406
-+5 0 1
-+1 0 1
-+1 0 1
-
-fn=(772)
-0x2b56 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(774)
-calls=1 0x2c00 0 
-* 0 364
-+5 0 1
-+1 0 1
-+1 0 1
-
-fn=(802)
-0x1ea5 0 1
-+4 0 1
-+1 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-cfn=(804)
-calls=1 0x2102 0 
-* 0 60
-+5 0 1
-+1 0 1
-
-fn=(854)
-0x10b0 0 1
-+7 0 1
-+7 0 1
-+3 0 1
-jcnd=1/1 +23 0 
-* 0 
-+23 0 1
-
 ob=(4) /usr/libexec/valgrind/vgpreload_core-amd64-linux.so
 fl=(157) ???
+fn=(532) 0x0000000000001110
+0x1090 0 1
++7 0 1
++7 0 1
++3 0 1
++3 0 1
++4 0 1
++4 0 1
++3 0 1
++3 0 1
+jcnd=1/1 +22 0 
+* 0 
++22 0 1
++72 0 1
++4 0 1
+jump=1 0x1090 0 
+* 0 
+
 fn=(874) 0x0000000000001060
 0x1060 0 1
 +7 0 1
@@ -2978,34 +2996,779 @@ calls=1 0x1060 0
 +7 0 1
 +1 0 1
 
-fn=(532) 0x0000000000001110
-0x1090 0 1
-+7 0 1
-+7 0 1
-+3 0 1
-+3 0 1
-+4 0 1
-+4 0 1
-+3 0 1
-+3 0 1
-jcnd=1/1 +22 0 
-* 0 
-+22 0 1
-+72 0 1
-+4 0 1
-jump=1 0x1090 0 
-* 0 
-
 ob=(1)
-fl=(27) ./elf/./elf/dl-minimal-malloc.c
-fn=(144) __minimal_free
-0xe3c0 97 1
-+4 +2 1
-+7 * 1
+fl=(45) ./string/../sysdeps/x86_64/multiarch/../multiarch/memset-vec-unaligned-erms.S
+fn=(132) memset
+0x2c800 137 8
++4 +1 8
++4 * 8
++3 +5 8
++4 +1 8
+jcnd=5/8 0x2c8c0 341 
+* * 
++6 +1 3
++5 +2 3
++4 +1 3
+jcnd=2/3 +32 +88 
+* * 
++2 +2 1
++6 +1 1
++4 +1 1
++3 * 1
++3 +69 1
++5 +1 1
++5 +2 1
++3 * 1
++1 +12 2
++4 +1 2
++5 +12 2
++3 +3 2
++7 +1 2
+jcnd=1/2 -33 -32 
+* * 
++2 +12 1
++5 +1 1
++5 +13 1
++4 +1 1
++7 +2 1
++2 +3 1
++7 +3 1
++4 * 1
++11 +3 1
++4 +1 1
++5 +1 1
++5 +1 1
++5 +1 1
++4 +1 1
++3 +1 1
+jcnd=1/1 -26 -6 
+* * 
+-26 -6 16
++4 +1 16
++5 +1 16
++5 +1 16
++5 +1 16
++4 +1 16
++3 +1 16
+jcnd=15/16 -26 -6 
+* * 
++2 * 1
++4 +3 1
++4 +1 1
++5 +1 1
++5 +1 1
++5 +3 1
++3 * 1
++10 +35 5
++5 +9 5
++3 +1 5
++2 +5 5
++3 +1 5
+jcnd=5/5 +35 +36 
+* * 
++35 +36 5
++4 +1 5
++6 +5 5
+
+fl=(25) ./elf/./elf/dl-environ.c
+fn=(68) _dl_next_ld_env_entry
+0x209a0 28 3
++4 +1 3
++3 +3 3
++3 * 3
++3 * 3
+jcnd=2/3 +32 +2 
+* * 
++2 * 1
++17 * 114
++4 +13 114
++4 -13 114
++3 * 114
++2 +2 116
++3 * 116
+jcnd=112/116 -16 -2 
+* * 
++2 +1 4
++4 * 4
+jcnd=2/4 -22 -3 
+* * 
++2 * 2
++4 * 2
++2 +5 2
++4 -3 2
++4 +3 2
++3 +2 2
+
+fl=(58) ./io/../sysdeps/unix/sysv/linux/read_nocancel.c
+fn=(186) __read_nocancel
+0x2a920 25 2
++4 +1 2
++2 * 2
++2 * 2
++6 * 2
++2 +1 2
+
+fl=(61) ./misc/../sysdeps/unix/sysv/linux/mmap64.c
+fn=(194) mmap
+0x2aaa0 47 12
++4 +3 12
++7 * 12
++2 -3 12
++1 * 12
++3 * 12
++2 * 12
++3 * 12
++1 * 12
++3 +6 12
++3 * 12
+jcnd=5/12 +59 * 
+* * 
++2 +5 12
++3 * 12
++3 * 12
++5 * 12
++2 * 12
++6 * 12
++2 +2 12
++1 * 12
++2 * 12
++1 * 12
++32 -7 5
++2 * 5
++6 * 5
++3 * 5
++2 * 5
+jcnd=3/5 -70 +5 
+* * 
++2 * 2
++7 * 2
+jcnd=2/2 -79 +5 
+* * 
+
+fl=(47) ./elf/./elf/dl-debug.c
+fn=(152) _dl_debug_change_state
+0x38b0 104 2
++4 +3 2
++7 -2 2
++3 +2 2
++3 * 2
+jcnd=2/2 +15 * 
+* * 
++2 +4 2
+cfi=(50) ./elf/./elf/dl-debug_state.c
+cfn=(154) _dl_debug_state
+calls=2 0x3a00 -83 
+* * 4
++13 -4 2
++7 * 2
++3 * 2
+jcnd=2/2 -23 +4 
+* * 
+
+fn=(214) _dl_debug_update
+0x3860 94 3
++4 -17 3
++7 -1 3
++3 * 3
+jcnd=3/3 +18 +20 
+* * 
++18 +20 3
++5 * 3
++2 +4 3
+
+fn=(146) _dl_debug_initialize
+0x38f0 120 1
++4 -44 1
++3 * 1
++2 +46 1
++8 * 1
++2 +5 1
 +3 * 1
 +2 * 1
++7 +1 1
++7 +26 1
++10 -26 1
++7 +29 1
++8 * 1
+jcnd=1/1 0x39b8 +3 
+* * 
++6 -37 1
++7 +49 1
++3 * 1
+0x39b8 -9 1
++7 * 1
++7 +2 1
++7 * 1
++3 * 1
+jcnd=1/1 0x3935 -42 
+* * 
 
-fn=(72) __minimal_calloc
+fn=(484) _dl_debug_post_relocate
+0x37d0 46 1
++4 * 1
++1 +6 1
++3 * 1
++3 * 1
++3 -6 1
++3 * 1
++4 +6 1
++7 * 1
++7 * 1
++2 * 1
++4 * 1
++2 -1 1
++8 +1 1
+cfi=(83) ./elf/./elf/dl-lookup.c
+cfn=(296) _dl_lookup_symbol_x
+calls=1 0xcdb0 767 
+* * 503
++5 +2 1
++1 * 1
++1 -2 1
++3 +2 1
++4 * 1
++5 * 1
++2 +2 1
++5 * 1
++2 * 1
++3 * 1
++2 * 1
++3 * 1
++4 * 1
++3 +1 1
++7 * 1
++3 * 1
+jcnd=1/1 +15 +13 
+* * 
++15 +13 1
++1 * 1
+
+fl=(76) ./elf/./elf/dl-version.c
+fn=(258) _dl_check_all_versions
+0x19310 399 1
++4 * 1
++1 * 1
++3 * 1
++2 * 1
++2 * 1
++2 * 1
++1 +4 1
++3 * 1
++2 * 1
++3 * 1
++3 * 1
++3 -2 1
++3 * 1
++5 * 1
++11 +4 1
++7 * 1
+jcnd=1/1 +25 * 
+* * 
+-7 * 3
++7 * 3
+jcnd=3/3 +25 * 
+* * 
++25 * 4
++3 * 4
++3 * 4
++3 * 4
+cfn=(260) _dl_check_map_versions
+calls=4 0x18a00 155 
+* * 3963
++5 -2 4
++4 +1 4
++3 -1 4
++3 * 4
+jcnd=3/4 -56 +2 
+* * 
++2 +5 1
++1 * 1
++3 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
+
+fn=(260)
+0x18a00 155 4
++4 * 4
++1 * 4
++3 * 4
++2 * 4
++2 * 4
++2 * 4
++2 * 4
++1 * 4
++7 +15 4
++4 * 4
++3 * 4
++6 +2 4
++4 * 4
++7 * 4
++6 +2 4
++7 * 4
++6 * 4
++3 +1 4
++7 +2 4
++3 * 4
+jcnd=2/4 0x19084 -13 
+* * 
++6 +3 2
++4 * 2
++3 +4 2
++4 * 2
++6 -20 2
++7 -8 2
++10 +69 2
++7 * 2
++7 * 2
++7 * 2
++3 * 2
++3 * 2
++2 * 2
++11 36 2
++5 * 2
++7 200 2
++3 * 2
++7 36 2
++4 * 2
++3 * 2
++6 * 2
++3 * 2
++3 * 2
+jump=2 +21 +2 
+* * 
++7 +1 5
++5 -1 5
++3 * 5
++6 +2 7
++3 * 7
++3 * 7
+cfi=(56) ./elf/./elf/dl-misc.c
+cfn=(176) _dl_name_match_p
+calls=7 0xe550 +30 
+* * 509
++5 * 7
++2 * 7
+jcnd=5/7 -27 -1 
+* * 
++2 * 2
++3 * 2
++3 208 2
++3 * 2
++6 +5 2
++3 99 2
++7 * 2
++7 * 2
++4 * 2
++7 213 2
++3 * 2
++5 +4 2
++3 * 2
++7 +1 2
++4 * 2
++3 -1 2
++4 +4 2
++4 * 2
++7 -3 2
++7 * 2
++4 * 2
++4 * 2
+jcnd=1/2 +26 56 
+* * 
+-47 -1 5
++3 * 5
++7 +1 5
++4 * 5
++3 -1 5
++4 +4 5
++4 * 5
++7 -3 5
++7 * 5
++4 * 5
++4 * 5
+jcnd=3/5 +26 56 
+* * 
++2 * 3
++7 * 3
++3 * 3
++7 * 3
++3 * 3
++4 56 3
++4 * 3
++4 * 3
++8 * 3
+jcnd=3/3 +6 +8 
+* * 
+-16 * 4
++4 * 4
++4 * 4
++8 * 4
+jcnd=4/4 +6 +8 
+* * 
++6 +8 7
++7 * 7
++6 +6 7
++7 * 7
++3 * 7
++6 +16 7
++4 +1 7
++3 * 7
++6 +2 7
++4 +5 7
++4 * 7
++2 * 7
++7 * 7
++3 * 7
++3 * 7
++7 * 7
++3 * 7
++4 * 7
++3 +14 7
++4 * 7
+-4 * 56
++4 * 56
+jcnd=7/56 0x18ca0 +2 
+* * 
++6 +12 56
++4 * 56
++2 * 56
++6 +4 56
++3 -30 56
++6 * 56
+jcnd=56/56 -31 +14 
+* * 
+0x18c7e 231 7
++4 * 7
++5 * 7
++3 * 7
++4 +3 7
++3 * 7
++2 * 7
+jcnd=2/7 +93 -6 
+* * 
++2 +5 5
++3 -24 5
+jump=5 0x18b20 +2 
+* * 
++8 110 7
++4 +3 7
++4 * 7
++5 * 7
++3 * 7
+cfi=(34) ./string/../sysdeps/x86_64/multiarch/../multiarch/strcmp-avx2.S
+cfn=(98) strcmp
+calls=7 0x2cdc0 +93 
+* * 140
++5 * 7
++4 * 7
++2 * 7
++6 * 7
++4 224 7
++3 * 7
++6 * 7
+jcnd=7/7 -80 +7 
+* * 
++34 +4 2
++4 * 2
++7 * 2
++7 +15 2
++3 * 2
++2 * 2
+jcnd=2/2 0x18eaa +14 
+* * 
+0x18eaa +14 2
++7 * 2
++7 * 2
++7 * 2
++3 * 2
+jcnd=1/2 0x19185 +17 
+* * 
++6 +3 2
++4 * 2
++3 +3 2
++4 * 2
++3 * 2
++5 * 2
++2 * 2
++3 * 2
++3 * 2
++2 +3 2
++3 * 2
++2 * 2
++2 * 2
++9 * 2
++11 +4 2
++3 -7 2
++4 * 2
++5 * 2
++2 * 2
++3 +3 2
++3 * 2
++2 * 2
+jcnd=2/2 -22 +4 
+* * 
+-22 +4 49
++3 -7 49
++4 * 49
++5 * 49
++2 * 49
++3 +3 49
++3 * 49
++2 * 49
+jcnd=47/49 -22 +4 
+* * 
++2 * 2
++3 +8 2
++3 * 2
++2 * 2
++6 +6 3
++3 * 3
+fi=(28) ./elf/../include/rtld-malloc.h
++4 44 3
+fe=(76)
++5 280 3
++3 * 3
+fi=(28)
++3 44 3
+cfi=(27) ./elf/./elf/dl-minimal-malloc.c
+cfn=(72) __minimal_calloc
+calls=3 0xe380 +36 
+* * 87
+fe=(76)
++6 281 3
++4 * 3
++3 -2 3
+fi=(28)
++7 44 3
+fe=(76)
++3 281 3
++6 +13 3
++7 -3 3
++7 +3 3
++4 * 3
++8 * 3
++6 * 3
++7 +2 3
++3 * 3
+jcnd=1/3 0x19178 +38 
+* * 
++6 +3 2
++3 * 2
++4 * 2
++3 * 2
++1 +4 2
++3 * 2
++3 * 2
+jump=2 +68 +3 
+* * 
++10 +7 7
++4 +1 7
++6 -1 7
++3 * 7
++4 +1 7
++5 +1 7
++3 -2 7
++5 +2 7
++3 * 7
++4 +1 7
++3 * 7
++3 * 7
++5 +3 7
++3 * 7
++2 * 7
+jcnd=2/7 +43 +8 
+* * 
++2 +5 5
++3 -15 5
++4 +2 5
++3 -2 5
++3 +2 5
++7 -2 5
++6 +2 5
++3 * 5
+jcnd=5/5 -84 +2 
+* * 
+-26 -2 2
++4 +2 2
++3 -2 2
++3 +2 2
++7 -2 2
++6 +2 2
++3 * 2
+jcnd=2/2 -84 +2 
+* * 
++12 +16 2
++3 * 2
++2 * 2
+jcnd=2/2 0x190a0 +10 
+* * 
++11 +48 3
++3 * 3
+jcnd=1/3 +33 +22 
+* * 
++2 +1 2
++5 * 2
++2 +1 2
++8 * 2
+jcnd=1/2 +16 +20 
+* * 
++2 +1 1
++8 * 1
+jcnd=1/1 0x1921c +2 
+* * 
++6 +19 4
++6 * 4
++7 * 4
++1 * 4
++2 * 4
++2 * 4
++2 * 4
++2 * 4
++1 * 4
++57 164 2
++7 -8 2
++10 257 2
++3 * 2
+jcnd=1/2 0x18ec8 +3 
+* * 
++6 * 1
+jump=1 0x19034 394 
+* * 
++2 +77 2
++3 * 2
+jcnd=1/2 0x19108 +19 
+* * 
++2 +3 2
++4 * 2
+jump=2 +80 +6 
+* * 
++23 +4 51
++4 +6 51
++5 +1 51
++4 +1 51
++4 -1 51
++5 * 51
++4 +1 51
++3 -1 51
++4 +1 51
++4 +1 51
++9 +3 51
++4 * 51
++2 * 51
+jcnd=2/51 +20 * 
+* * 
++2 +4 51
++3 -14 51
++5 * 51
+jcnd=51/51 -62 -2 
+* * 
+-5 * 2
++5 * 2
++2 +10 2
++4 * 2
++2 * 2
+jcnd=2/2 -16 +4 
+* * 
++2 * 3
++3 * 3
++4 * 3
++5 * 3
+jump=3 +25 +12 
+* * 
++12 +11 64
++4 * 64
++3 * 64
+jcnd=3/64 0x19010 +8 
+* * 
++6 +1 64
++4 * 64
+jcnd=58/64 -17 -1 
+* * 
++2 +1 6
++7 * 6
++3 * 6
+jump=6 -29 -2 
+* * 
++59 -32 1
++3 * 1
++2 -40 1
++3 * 1
+jump=1 0x190a5 +43 
+* * 
++5 -20 1
++3 * 1
++2 * 1
+jcnd=1/1 0x18f26 +6 
+* * 
+0x1921c 377 1
++4 * 1
++4 * 1
++8 * 1
+jcnd=1/1 +5 +2 
+* * 
++5 +2 1
++4 * 1
++3 * 1
++3 * 1
+jcnd=1/1 +54 +1 
+* * 
++37 * 30
++4 * 30
++4 * 30
++3 * 30
+jcnd=1/30 0x19034 +15 
+* * 
++6 +1 30
++4 * 30
+jcnd=29/30 -21 -1 
+* * 
++2 +2 1
++4 +1 1
++5 * 1
++7 -1 1
++3 +1 1
+cfi=(34)
+cfn=(262) strncmp
+calls=1 0x2d4a0 206 
+* * 25
++5 * 1
++2 * 1
+jcnd=1/1 -49 -4 
+* * 
+
+fl=(8) ./elf/./elf/dl-setup_hash.c
+fn=(14) _dl_setup_hash
+0x15b00 25 4
++4 +3 4
++7 * 4
++3 * 4
++2 +3 4
++4 * 4
++7 * 4
++2 +1 4
++2 * 4
++6 +2 4
++3 -1 4
++3 +3 4
++4 * 4
++3 * 4
++6 +1 4
++7 +1 4
++4 * 4
++3 +2 4
++7 -2 4
++6 +3 4
++3 * 4
++4 +4 4
++2 * 4
++3 -2 4
++7 +2 4
++4 * 4
++7 +5 4
+
+fl=(27)
+fn=(72)
 0xe380 80 8
 +4 +4 8
 +3 -4 8
@@ -3016,7 +3779,7 @@ fn=(72) __minimal_calloc
 +3 +1 8
 +4 * 8
 +3 * 8
-jfi=(28) ./elf/../include/rtld-malloc.h
+jfi=(28)
 jcnd=8/8 +7 -32 
 * * 
 fi=(28)
@@ -3026,6 +3789,13 @@ cfn=(76) __minimal_malloc
 calls=8 0xe230 -20 
 * * 256
 fe=(27)
+
+fn=(144) __minimal_free
+0xe3c0 97 1
++4 +2 1
++7 * 1
++3 * 1
++2 * 1
 
 fn=(76)
 0xe230 36 24
@@ -3077,8 +3847,8 @@ jcnd=2/2 +11 -21
 +5 * 2
 +3 -24 2
 +4 +24 2
-cfi=(61) ./misc/../sysdeps/unix/sysv/linux/mmap64.c
-cfn=(194) mmap
+cfi=(61)
+cfn=(194)
 calls=2 0x2aaa0 -13 
 * * 52
 +5 +2 2
@@ -3128,560 +3898,128 @@ fn=(208) __GI___close_nocancel
 +6 * 3
 +2 +1 3
 
-fl=(26) ./elf/./elf/dl-object.c
-fn=(70) _dl_new_object
-0xe8c0 59 3
-+4 * 3
-+1 * 3
-+3 * 3
-+2 * 3
-+3 * 3
-+2 * 3
-+2 * 3
-+3 * 3
-+2 * 3
-+1 * 3
-+4 * 3
-+4 * 3
-+3 * 3
-+4 * 3
-+4 +3 3
-+7 * 3
-jcnd=1/3 0xec70 +2 
-* * 
-+6 +18 2
-+6 +3 2
-+3 * 2
-cfi=(22) ./string/../sysdeps/x86_64/multiarch/../multiarch/strlen-avx2.S
-cfn=(60) strlen
-calls=2 0x2d320 -31 
-* * 36
-+5 +4 2
-+2 -4 2
-+3 +4 2
-+4 +5 2
-+8 -9 2
-+4 * 2
-+4 * 2
-fi=(28)
-+4 -39 2
-+5 * 2
-cfi=(27)
-cfn=(72)
-calls=2 0xe380 +36 
-* * 164
-fe=(26)
--9 +39 1
-fi=(28)
-+4 -39 1
-+5 * 1
-cfi=(27)
-cfn=(72)
-calls=1 0xe380 +36 
-* * 35
-+6 * 3
-fe=(26)
-+3 +51 3
-+3 * 3
-+6 +4 3
-+4 -1 3
-+4 +6 3
-+3 -5 3
-+8 +5 3
-+4 -5 3
-+7 +4 3
-+4 +1 3
-+4 -1 3
-+4 +1 3
-+4 * 3
-cfi=(29) ./string/../sysdeps/x86_64/multiarch/../multiarch/memmove-vec-unaligned-erms.S
-cfn=(80) memcpy
-calls=3 0x2c5b0 210 
-* * 41
-+5 * 3
-+4 +15 3
-+4 -15 3
-+4 +2 3
-+8 +13 3
-+3 * 3
-jcnd=2/3 0xeb90 +4 
-* * 
-+6 +6 1
-+4 +2 1
-+8 * 1
-+4 * 1
-+4 * 1
+fl=(52) ./string/../sysdeps/x86_64/multiarch/../multiarch/strcspn-sse4.c
+fn=(160) strcspn
+0x2e000 87 1
++4 +1 1
 +3 * 1
-+3 * 1
-+2 * 1
-+7 +3 1
-+7 * 1
-jcnd=1/1 0xeb80 +1 
-* * 
--38 -3 2
-+8 * 2
-+4 * 2
-+4 * 2
-+3 * 2
-+3 * 2
-+2 * 2
-+7 +3 2
-+7 * 2
-jcnd=2/2 0xeb80 +1 
-* * 
-+6 +6 3
-+4 -4 3
-+7 +4 3
-+4 +3 3
-+2 * 3
-jcnd=2/3 +77 +16 
-* * 
-+2 * 1
-+7 * 1
-+3 * 1
-+6 * 1
-+4 +2 1
-+3 * 1
-+4 * 1
-+3 * 1
-jcnd=1/1 +22 * 
-* * 
-+22 * 8
-+7 -2 8
-+4 +2 8
-+7 -2 8
-+3 * 8
-jcnd=7/8 -21 +2 
-* * 
-+2 +16 3
-+5 * 3
-+7 -5 3
-+11 -1 3
-+7 * 3
-+7 +6 3
-+4 * 3
-+3 * 3
-jcnd=1/3 0xeba8 -2 
-* * 
-+6 +2 2
-+7 * 2
-+7 +3 2
-+3 * 2
-+6 -3 2
-+5 * 2
-+11 +7 2
-+3 * 2
-+7 * 2
-+3 * 2
-+2 +4 2
-+7 * 2
-+2 * 2
-jcnd=2/2 0xebc0 * 
-* * 
 +6 +8 1
-+3 +13 1
-+4 -10 1
-+7 * 1
-+7 +10 1
-+4 * 1
++2 * 1
 +3 * 1
-jcnd=1/1 0xeb6d +74 
+jcnd=1/1 0x2e100 +3 
 * * 
--25 * 2
-+4 -10 2
-+7 * 2
++58 +40 1
++3 +3 1
++2 -3 1
+fi=(183) /usr/lib/gcc/x86_64-linux-gnu/15/include/tmmintrin.h
++4 +2 1
++4 * 1
+fi=(53) /usr/lib/gcc/x86_64-linux-gnu/15/include/smmintrin.h
++6 687 1
+fe=(52)
++6 144 1
++6 +4 1
+fi=(53)
++5 634 1
+fe=(52)
++6 150 1
++4 -2 1
++2 * 1
++2 * 1
+fi=(53)
++6 634 1
++4 +53 1
+fe=(52)
++6 160 1
+fi=(53)
++6 711 1
++6 * 1
++4 * 1
++4 * 1
+jfi=(52)
+jump=1 +65 162 
+* * 
++30 -77 3
+fe=(52)
++5 166 3
+fi=(53)
++4 687 3
++5 * 3
++6 +24 3
++4 -24 3
++3 +24 3
+fe=(52)
++4 160 3
++2 * 3
++2 +2 4
++2 * 4
+jfi=(53)
+jcnd=3/4 -37 634 
+* * 
+fi=(53)
++2 634 1
+fe=(52)
++6 163 1
++3 * 1
++3 * 1
++3 +5 1
++10 -69 1
+fi=(184) /usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h
++3 1342 1
+fe=(52)
++4 99 1
+fi=(184)
++4 1342 1
++4 * 1
++4 1462 1
+fe=(52)
++4 104 1
++5 +1 1
++2 * 1
++6 +2 1
+fi=(184)
++2 707 1
+fe=(52)
++7 109 1
+fi=(183)
++2 +29 1
+fe=(52)
++6 -29 1
++3 * 1
+jcnd=1/1 0x2e04c +27 
+* * 
+
+fl=(74) ./malloc/./malloc/scratch_buffer_set_array_size.c
+fn=(246) __libc_scratch_buffer_set_array_size
+0x2a980 30 2
++4 * 2
++1 * 2
++3 * 2
++3 * 2
++3 * 2
++2 * 2
++2 * 2
++1 * 2
++3 * 2
++4 * 2
++3 * 2
++3 * 2
++3 +4 2
++3 +1 2
++4 * 2
+jcnd=2/2 +7 +10 
+* * 
 +7 +10 2
 +4 * 2
-+3 * 2
-+6 +2 2
-cfi=(22)
-cfn=(60)
-calls=2 0x2d320 52 
-* * 44
-+5 +21 2
-+3 -21 2
-+3 * 2
-+4 * 2
-+4 +17 2
-+3 -13 2
-+4 * 2
-+2 * 2
-jfi=(28)
-jump=2 0xec50 56 
+jcnd=2/2 +41 +18 
 * * 
-0xeb39 +50 2
-+4 * 2
-+4 * 2
-cfi=(29)
-cfn=(128) mempcpy
-calls=2 0x2c5a0 -48 
-* * 28
-+5 * 2
-+10 +5 2
-+3 * 2
-+4 +1 2
-+3 * 2
-jcnd=2/2 -10 -1 
-* * 
--10 -1 40
-+3 * 40
-+4 +1 40
-+3 * 40
-jcnd=38/40 -10 -1 
-* * 
-+2 +4 2
-+3 * 2
-+4 +1 2
-+3 +3 2
-+7 +4 2
-+4 * 2
-+3 * 2
++41 +18 2
++4 -17 2
++5 +17 2
 +1 * 2
 +2 * 2
 +2 * 2
-+2 * 2
-+2 * 2
 +1 * 2
--17 * 1
-+4 * 1
-+3 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+2 131 3
-+11 * 3
-jump=3 0xe9b9 +5 
-* * 
-+5 -8 2
-+3 -4 2
-+4 * 2
-jcnd=2/2 0xe98d +8 
-* * 
-+17 +34 1
-+2 +7 1
-+3 * 1
-+6 * 1
-+7 * 1
-jump=1 0xea8e +16 
-* * 
-+6 +8 2
-+7 * 2
-+7 * 2
-+3 * 2
-jcnd=2/2 0xea91 +21 
-* * 
-fi=(28)
-0xec50 56 2
-+3 * 2
-cfi=(27)
-cfn=(76)
-calls=2 0xe230 -20 
-* * 36
-+6 * 2
-fe=(26)
-+3 200 2
-+3 * 2
-+2 -1 2
-+3 * 2
-jump=2 0xeb39 +46 
-* * 
-+12 64 1
-+7 * 1
-jcnd=1/1 +73 +2 
-* * 
-+73 +2 1
-+3 * 1
-+2 * 1
-+6 +1 1
-+5 * 1
-+6 * 1
-+8 * 1
-+5 * 1
-+5 * 1
-+3 +10 1
-+5 -6 1
-+7 * 1
-jump=1 0xe91e +12 
-* * 
-
-fn=(82) _dl_add_to_namespace_list
-0xe820 31 3
-+4 * 3
-+1 * 3
-+3 * 3
-+2 * 3
-+3 +2 3
-+7 -2 3
-+1 * 3
-+3 +2 3
-cfi=(24) ./elf/../sysdeps/nptl/dl-tls_init_tp.c
-cfn=(84) rtld_mutex_dummy
-calls=3 0x17c20 +10 
-* * 9
-+6 +2 3
-+4 * 3
-+7 * 3
-+4 * 3
-+3 * 3
-jcnd=1/3 +96 +10 
-* * 
-+2 * 2
-+3 * 2
-+11 +3 2
-+3 * 2
-+4 * 2
-+3 * 2
-jcnd=2/2 -10 * 
-* * 
--10 * 3
-+3 * 3
-+4 * 3
-+3 * 3
-jcnd=1/3 -10 * 
-* * 
-+2 +2 2
-+5 +2 2
-+4 +4 2
-+4 +1 2
-+7 +3 2
-+7 -4 2
-+5 +1 2
-+8 +1 2
-+4 +3 2
-+1 -3 2
-+7 +3 2
-+2 * 2
-+1 -1 2
-cfi=(24)
-cfn=(84)
-calls=2 0x17c20 -7 
-* * 6
--46 -4 1
-+4 +1 1
-+7 +3 1
-+7 -4 1
-+5 +1 1
-+8 +1 1
-+4 +3 1
-+1 -3 1
-+7 +3 1
-+2 * 1
-+1 -1 1
-cfi=(24)
-cfn=(84)
-calls=1 0x17c20 -7 
-* * 3
-+13 -5 1
-+4 * 1
-jump=1 -63 +1 
-* * 
-
-fl=(34) ./string/../sysdeps/x86_64/multiarch/../multiarch/strcmp-avx2.S
-fn=(262) strncmp
-0x2d4a0 206 1
-+4 +24 1
-+4 +5 1
-+2 +14 1
-+5 +25 1
-+2 +1 1
-+2 +1 1
-+3 +2 1
-+5 +1 1
-+6 +4 1
-+4 +4 1
-+4 +2 1
-+4 +2 1
-+4 +3 1
-+4 +2 1
-+4 +1 1
-jcnd=1/1 +25 +34 
-* * 
-+7 +11 1
-+4 +10 1
-+4 +1 1
-+4 +3 1
-+2 +4 1
-+3 * 1
-+1 +5 1
-+2 +1 1
-+5 +1 1
-jcnd=1/1 -25 -25 
-* * 
-
-fn=(98) strcmp
-0x2cdc0 206 168
-+4 +43 168
-+5 +25 168
-+2 +1 168
-+2 +1 168
-+3 +2 168
-+5 +1 168
-jcnd=9/168 0x2d100 953 
-* * 
-+6 +4 165
-+4 +4 165
-+4 +2 165
-+4 +2 165
-+4 +3 165
-+4 +9 165
-+2 +1 165
-+2 +4 165
-+4 +10 165
-+4 +1 165
-+4 +3 165
-+2 +4 165
-+3 * 165
-0x2d100 953 9
-+5 +1 9
-+6 +3 9
-+2 +1 9
-+2 +1 9
-+5 +1 9
-+6 +2 9
-+2 +3 9
-+2 +1 9
-jcnd=8/9 0x2d1a0 1076 
-* * 
-+6 +4 1
-+5 +1 1
-jcnd=1/1 0x2cddb 283 
-* * 
-+23 +22 2
-+5 +1 2
-+5 +1 2
-+4 +1 2
-+4 +1 2
-+4 +1 2
-+2 +2 2
-jcnd=2/2 +42 +35 
-* * 
-+42 +35 3
-+4 +1 3
-+2 +11 3
-+4 +1 3
-+4 +3 3
-+2 +1 3
-+3 +1 3
-+3 +3 3
-+3 * 3
-+5 +20 8
-+6 +1 8
-jcnd=5/8 0x2cddb 283 
-* * 
-+6 +3 3
-+2 +1 3
-+3 +1 3
-+3 +1 3
-+3 +6 3
-+6 +2 3
-+2 +3 3
-+3 +1 3
-jcnd=2/3 0x2d140 993 
-* * 
-+6 +5 1
-+3 +1 1
-+2 +2 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+3 +1 1
-jcnd=1/1 -98 -74 
-* * 
-
-fl=(29)
-fn=(128)
-0x2c5a0 197 13
-+4 +1 13
-+3 +1 13
-+3 +1 13
-jump=13 +13 +17 
-* * 
-+13 +17 13
-+4 +1 13
-jcnd=10/13 +37 +87 
-* * 
-+2 +2 3
-+4 +1 3
-+4 +1 3
-+6 +2 3
-+6 +1 3
-+4 +1 3
-+6 +2 3
-+3 * 3
-+2 +77 10
-+3 +1 10
-jcnd=2/10 +47 +36 
-* * 
-+2 +2 8
-+3 +1 8
-jcnd=7/8 +72 +55 
-* * 
-+2 +2 1
-+3 +4 1
-+2 +1 1
-+3 +1 1
-jcnd=1/1 +18 +8 
-* * 
-+18 +8 1
-+14 +17 2
-+4 +1 2
-+6 +1 2
-+4 +1 2
-+6 +2 2
-+10 +17 7
-+5 +1 7
-+3 +1 7
-+3 +1 7
-+5 +1 7
-
-fn=(80)
-0x2c5b0 210 16
-+4 +1 16
-+3 +6 16
-+4 +1 16
-jcnd=8/16 +37 +87 
-* * 
-+2 +2 8
-+4 +1 8
-+4 +1 8
-+6 +2 8
-+6 +1 8
-+4 +1 8
-+6 +2 8
-+3 * 8
-+2 +77 8
-+3 +1 8
-jcnd=2/8 +47 +36 
-* * 
-+2 +2 6
-+3 +1 6
-jcnd=5/6 +72 +55 
-* * 
-+2 +2 1
-+3 +4 1
-+2 +1 1
-+3 +1 1
-+2 +1 1
-+2 +1 1
-jcnd=1/1 +12 +4 
-* * 
-+12 +4 1
-+2 +2 1
-+14 +17 2
-+4 +1 2
-+6 +1 2
-+4 +1 2
-+6 +2 2
-+10 +17 5
-+5 +1 5
-+3 +1 5
-+3 +1 5
-+5 +1 5
 
 fl=(9) ./elf/../sysdeps/unix/sysv/linux/dl-sysdep.c
 fn=(16) _dl_sysdep_start
@@ -3696,13 +4034,13 @@ fn=(16) _dl_sysdep_start
 +7 +3 1
 cfn=(18) _dl_sysdep_parse_arguments
 calls=1 0x22840 -28 
-* * 664
+* * 661
 +5 +4 1
 +7 * 1
 cfi=(11)
 cfn=(22) __GI___tunables_init
 calls=1 0x18240 294 
-* * 32817
+* * 32560
 +5 +3 1
 cfi=(13) ./elf/./elf/dl-sort-maps.c
 cfn=(26) _dl_sort_maps_init
@@ -3725,8 +4063,8 @@ fe=(9)
 +7 * 1
 +3 * 1
 +2 +1 1
-cfi=(22)
-cfn=(60)
+cfi=(22) ./string/../sysdeps/x86_64/multiarch/../multiarch/strlen-avx2.S
+cfn=(60) strlen
 calls=1 0x2d320 -71 
 * * 14
 +5 * 1
@@ -3750,7 +4088,7 @@ calls=1 0x29f90 -88
 cfi=(2) ./elf/./elf/rtld.c
 cfn=(64) dl_main
 calls=1 0x25200 1356 
-* * 99613
+* * 99991
 +2 +3 1
 +4 * 1
 +4 * 1
@@ -3784,10 +4122,10 @@ fn=(18)
 +4 * 1
 jcnd=1/1 -8 -1 
 * * 
--8 -1 116
-+4 +1 116
-+4 * 116
-jcnd=115/116 -8 -1 
+-8 -1 115
++4 +1 115
++4 * 115
+jcnd=114/115 -8 -1 
 * * 
 +2 +7 1
 +2 * 1
@@ -3919,370 +4257,6 @@ jcnd=1/1 +30 +16
 +30 +16 1
 +1 * 1
 +3 * 1
-
-fl=(39) ./elf/./elf/dl-hwcaps.c
-fn=(112) _dl_important_hwcaps
-0x20ac0 171 1
-+4 * 1
-+1 * 1
-+3 * 1
-+2 * 1
-+3 * 1
-+2 +3 1
-+3 -3 1
-+2 * 1
-+4 * 1
-+2 +3 1
-+3 -3 1
-+1 * 1
-+3 * 1
-+7 * 1
-+4 * 1
-+4 * 1
-+7 +2 1
-cfi=(40) ./elf/../sysdeps/x86_64/dl-hwcaps-subdirs.c
-cfn=(114) _dl_hwcaps_subdirs_active
-calls=1 0x20f20 29 
-* * 36
-fi=(41) ./elf/./dl-hwcaps.h
-+5 43 1
-fe=(39)
-+4 173 1
-fi=(41)
-+3 45 1
-+8 +32 1
-+7 +1 1
-+8 +1 1
-jfi=(39)
-jump=1 +24 -28 
-* * 
-fe=(39)
-+24 -28 1
-+3 * 1
-cfi=(42) ./elf/./elf/dl-hwcaps_split.c
-cfn=(120) _dl_hwcaps_split_masked
-calls=1 0x21070 * 
-* * 22
-+5 * 1
-+2 * 1
-fi=(41)
-+2 -8 1
-+7 +2 1
-+8 -2 1
-+4 +34 1
-+3 * 1
-+3 +1 1
-+4 * 1
-+4 +1 1
-jfi=(39)
-jump=1 +27 -28 
-* * 
-fe=(39)
-+9 -25 2
-+4 -1 2
-+4 +1 2
-+3 +2 2
-+3 * 2
-+4 -5 2
-+3 * 2
-cfi=(42)
-cfn=(120)
-calls=2 0x21070 * 
-* * 122
--3 * 1
-+3 * 1
-cfi=(42)
-cfn=(120)
-calls=1 0x21070 * 
-* * 119
-+5 * 3
-+2 * 3
-jcnd=2/3 -28 +3 
-* * 
-+2 +48 1
-+3 * 1
-+4 * 1
-+4 * 1
-fi=(28)
-+7 -43 1
-+3 * 1
-cfi=(27)
-cfn=(76)
-calls=1 0xe230 -20 
-* * 18
-fe=(39)
-+6 +45 1
-+4 * 1
-+3 -2 1
-+7 +2 1
-fi=(41)
-+6 -58 1
-+4 * 1
-+3 * 1
-fe=(39)
-+2 +61 1
-fi=(41)
-+7 -59 1
-fe=(39)
-+8 +66 1
-fi=(41)
-+4 -65 1
-jfi=(39)
-jump=1 +45 +65 
-* * 
-fe=(39)
-+45 +65 1
-+3 * 1
-cfi=(42)
-cfn=(124) _dl_hwcaps_split
-calls=1 0x20fc0 -86 
-* * 7
-+5 * 1
-+2 * 1
-fi=(41)
-+2 -68 1
-+3 * 1
-+3 +2 1
-+8 -2 1
-+3 * 1
-+7 * 1
-+4 +34 1
-+3 * 1
-+3 +1 1
-+4 * 1
-fe=(39)
-+4 +46 1
-+3 * 1
-+3 * 1
-fi=(41)
-+3 -45 1
-jfi=(39)
-jump=1 +41 +45 
-* * 
-fe=(39)
-+3 +47 2
-+4 * 2
-+3 * 2
-+4 * 2
-+7 * 2
-+3 +1 2
-+4 * 2
-+3 +1 2
-+3 +1 2
-+4 -1 2
-+3 -4 2
-+3 * 2
-cfi=(42)
-cfn=(120)
-calls=2 0x21070 -73 
-* * 122
--3 * 1
-+3 * 1
-cfi=(42)
-cfn=(120)
-calls=1 0x21070 -73 
-* * 119
-+5 * 3
-+2 * 3
-jcnd=2/3 -48 +2 
-* * 
-+2 +8 1
-+3 * 1
-+4 * 1
-+3 * 1
-+6 +9 1
-+6 * 1
-+3 * 1
-+6 +3 1
-+7 -3 1
-+4 * 1
-+5 * 1
-+7 * 1
-+4 * 1
-+7 * 1
-+7 * 1
-+7 * 1
-+7 * 1
-+8 +1 1
-+4 * 1
-+3 * 1
-+4 * 1
-+3 * 1
-+4 * 1
-+4 * 1
-+10 +8 1
-+4 * 1
-+4 +4 1
-+4 * 1
-+3 -4 1
-+3 * 1
-+3 +4 1
-+4 * 1
-+3 * 1
-cfi=(44) ./string/../sysdeps/x86_64/multiarch/../multiarch/memcmp-avx2-movbe.S
-cfn=(126) bcmp
-calls=1 0x2c1a0 -81 
-* * 22
-+5 +1 1
-+2 * 1
-+2 +1 1
-jcnd=1/1 +7 +5 
-* * 
-+7 +5 1
-+4 * 1
-+5 +1 1
-+3 -20 1
-+4 * 1
-+7 +19 1
-+4 +1 1
-+5 -20 1
-+4 * 1
-+2 * 1
-+4 -1 1
-+4 * 1
-+4 * 1
-+2 * 1
-+7 * 1
-+7 * 1
-+7 * 1
-+7 * 1
-+7 +47 1
-+4 * 1
-+5 * 1
-+4 * 1
-+3 -3 1
-+4 +7 1
-+7 -7 1
-+3 +7 1
-fi=(28)
-+5 56 1
-cfi=(27)
-cfn=(76)
-calls=1 0xe230 -20 
-* * 18
-fe=(39)
-+6 193 1
-+4 * 1
-fi=(28)
-+3 56 1
-fe=(39)
-+3 193 1
-+6 -9 1
-fi=(41)
-+4 43 1
-fe=(39)
-+4 +36 1
-+10 200 1
-+3 -16 1
-+4 +17 1
-+4 79 1
-fi=(41)
-+10 -34 1
-fe=(39)
-+8 201 1
-fi=(41)
-+3 77 1
-+7 +1 1
-fe=(39)
-+8 201 1
-+4 * 1
-+4 * 1
-fi=(41)
-+4 79 1
-jfi=(39)
-jump=1 +60 -3 
-* * 
-fe=(39)
-+60 -3 1
-+3 * 1
-cfi=(42)
-cfn=(120)
-calls=1 0x21070 -25 
-* * 22
-+5 * 1
-+2 * 1
-fi=(41)
-+2 -33 1
-+7 +2 1
-fe=(39)
-+8 +34 1
-+10 * 1
-fi=(41)
-+10 -36 1
-+4 +34 1
-+3 * 1
-+3 +1 1
-+4 * 1
-+4 +1 1
-jfi=(39)
-jump=1 +63 -3 
-* * 
-fe=(39)
-+10 -1 2
-+3 +1 2
-+4 * 2
-+5 +7 2
-+4 -7 2
-+4 * 2
-+4 * 2
-+5 * 2
-cfi=(29)
-cfn=(128)
-calls=2 0x2c5a0 197 
-* * 30
-+5 +4 2
-+3 +2 2
-+4 +2 2
-+4 -2 2
-+4 * 2
-+4 -9 2
-+3 * 2
-cfi=(42)
-cfn=(120)
-calls=2 0x21070 -25 
-* * 122
--3 * 1
-+3 * 1
-cfi=(42)
-cfn=(120)
-calls=1 0x21070 -25 
-* * 119
-+5 * 3
-+2 * 3
-jcnd=2/3 -63 +2 
-* * 
-+2 212 1
-+7 * 1
-+4 -5 1
-+3 * 1
-+4 +1 1
-+8 +4 1
-+3 +3 1
-+7 * 1
-+1 * 1
-+3 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-
-fl=(70) ./io/../sysdeps/unix/sysv/linux/fstatat64.c
-fn=(230) fstatat
-0x2a650 146 3
-+4 * 3
-+3 -55 3
-+5 * 3
-+2 +70 3
-+5 * 3
-jcnd=2/3 +13 -1 
-* * 
-+2 * 1
-+2 +1 1
-+9 -2 2
-+2 * 2
-+6 +1 2
-+5 * 2
 
 fl=(141) ./elf/./elf/dl-find_object.c
 fn=(464) _dl_find_object_init
@@ -4511,87 +4485,38 @@ calls=3 0x5280 105
 jump=6 0x5390 -17 
 * * 
 
-fl=(14)
-fn=(30)
-0x29630 36 1
-fi=(183) ./elf/../sysdeps/unix/sysv/linux/brk_call.h
-+4 -12 1
-+5 * 1
-fe=(14)
-+2 +13 1
-+7 +1 1
-+3 * 1
-+2 +6 1
-+2 +1 1
-
-fl=(46) ./string/./string/strdup.c
-fn=(140) strdup
-0x2b490 40 3
-+4 * 3
-+1 * 3
-+3 * 3
-+2 * 3
-+3 * 3
-+1 +1 3
-cfi=(22)
-cfn=(60)
-calls=3 0x2d320 +11 
-* * 58
-+5 * 3
-fi=(184) ./string/../include/rtld-malloc.h
-+4 +15 3
-+3 * 3
-cfi=(27)
-cfn=(76)
-calls=3 0xe230 -20 
-* * 54
-fe=(46)
-+6 -12 3
-+3 * 3
-+2 +3 3
-+3 * 3
-+3 +1 3
-+1 -1 3
-+3 +1 3
-+2 * 3
-+1 -1 3
-cfi=(29)
-cfn=(80)
-calls=3 0x2c5b0 210 
-* * 37
-
-fl=(57) ./io/../sysdeps/unix/sysv/linux/open64_nocancel.c
-fn=(184) __open_nocancel
-0x2a880 28 6
-+4 * 6
-+1 +3 6
-+3 -3 6
-+3 * 6
-+3 * 6
-+4 +3 6
-+4 * 6
-+2 * 6
-+2 * 6
-+2 * 6
-+6 * 6
-+2 +8 6
-+2 * 6
-+5 * 6
-+3 * 6
-+5 * 6
-+2 * 6
-+6 * 6
-jcnd=3/6 +37 * 
+fl=(15)
+fn=(34)
+0x1d4d0 37 1
++4 +2 1
++6 * 1
++2 * 1
+jcnd=1/1 +4 -2 
 * * 
-+2 +2 3
-+1 * 3
-+34 -2 3
-+2 * 3
-+6 * 3
-+5 +2 3
-+1 * 3
++4 -2 1
++1 * 1
++3 +4 1
+cfi=(16) ./elf/../sysdeps/x86/cpu-features.c
+cfn=(36) init_cpu_features.constprop.0
+calls=1 0x1be30 728 
+* * 7115
++5 +8 1
++6 * 1
++2 * 1
++2 +6 1
++2 * 1
++2 +19 1
++1 * 1
 
-fl=(83) ./elf/./elf/dl-lookup.c
+fn=(472) __x86_cpu_features
+0x1d470 76 1
++4 -37 1
++6 * 1
++2 * 1
++2 +37 1
++2 * 1
+
+fl=(83)
 fn=(302) check_match
 0xc040 71 93
 +5 +2 93
@@ -4695,7 +4620,7 @@ jcnd=3/3 -56 +16
 +6 +86 2
 +2 * 2
 
-fn=(296) _dl_lookup_symbol_x
+fn=(296)
 0xcdb0 767 98
 +4 * 98
 +5 * 98
@@ -5310,34 +5235,34 @@ jcnd=3/4 0x6900 +2
 jump=1 -83 +17 
 * * 
 
-fl=(25) ./elf/./elf/dl-environ.c
-fn=(68) _dl_next_ld_env_entry
-0x209a0 28 3
-+4 +1 3
-+3 +3 3
-+3 * 3
-+3 * 3
-jcnd=2/3 +32 +2 
+fl=(44) ./string/../sysdeps/x86_64/multiarch/../multiarch/memcmp-avx2-movbe.S
+fn=(126) bcmp
+0x2c1a0 73 1
++4 +7 1
++4 +1 1
+jcnd=1/1 0x2c480 401 
 * * 
-+2 * 1
-+17 * 115
-+4 +13 115
-+4 -13 115
-+3 * 115
-+2 +2 117
-+3 * 117
-jcnd=113/117 -16 -2 
+0x2c280 +75 1
++4 +10 1
++4 +1 1
++4 +1 1
++2 +3 1
++3 * 1
+0x2c480 401 1
++3 +1 1
++2 +5 1
++2 +1 1
++2 +1 1
++5 +1 1
++5 +1 1
++2 +3 1
++4 +1 1
++4 +1 1
++4 +1 1
++2 +3 1
++5 +1 1
+jcnd=1/1 0x2c280 156 
 * * 
-+2 +1 4
-+4 * 4
-jcnd=2/4 -22 -3 
-* * 
-+2 * 2
-+4 * 2
-+2 +5 2
-+4 -3 2
-+4 +3 2
-+3 +2 2
 
 fl=(11)
 fn=(58) __GI___tunable_set_val
@@ -5413,45 +5338,45 @@ jcnd=26/27 * *
 +3 +2 1
 +5 43 1
 +3 * 1
--3 * 117
-+3 * 117
-+6 * 118
-+4 * 118
-+3 * 118
-jcnd=1/118 0x18401 337 
-* * 
-+6 +6 117
-+3 -3 117
-+4 +3 117
-+3 * 117
-+2 * 117
-+4 * 117
+-3 * 116
++3 * 116
 +6 * 117
-+5 * 117
-+9 * 117
-+11 * 117
-+11 * 117
 +4 * 117
 +3 * 117
-+4 * 117
-+2 * 117
--13 * 1725
-+4 * 1725
-+3 * 1725
-+4 * 1725
-+2 * 1725
-+2 * 1842
-+3 * 1842
-jcnd=1725/1842 -18 * 
+jcnd=1/117 0x18401 337 
 * * 
-+2 +4 117
-+2 * 117
-+2 +4 117
++6 +6 116
++3 -3 116
++4 +3 116
++3 * 116
++2 * 116
++4 * 116
++6 * 116
++5 * 116
++9 * 116
++11 * 116
++11 * 116
++4 * 116
++3 * 116
++4 * 116
++2 * 116
+-13 * 1713
++4 * 1713
++3 * 1713
++4 * 1713
++2 * 1713
++2 * 1829
++3 * 1829
+jcnd=1713/1829 -18 * 
+* * 
++2 +4 116
++2 * 116
++2 +4 116
 fi=(12) ./elf/./elf/dl-tunables.h
-+5 161 117
-+4 * 117
++5 161 116
++4 * 116
 jfi=(11)
-jcnd=70/117 +90 +27 
+jcnd=69/116 +90 +27 
 * * 
 +2 * 47
 +4 * 47
@@ -5470,45 +5395,45 @@ jfi=(11)
 jcnd=2/2 +60 +27 
 * * 
 fe=(11)
-+60 +27 117
-+3 319 117
-+7 * 117
-+3 * 117
-+4 * 117
-+7 +1 117
-+5 +2 117
-+3 * 117
-+2 * 117
++60 +27 116
++3 319 116
++7 * 116
++3 * 116
++4 * 116
++7 +1 116
++5 +2 116
++3 * 116
++2 * 116
 jfi=(12)
-jcnd=117/117 +19 160 
+jcnd=116/116 +19 160 
 * * 
--31 -3 936
-+7 * 936
-+3 * 936
-+4 * 936
-+7 +1 936
-+5 +2 936
-+3 * 936
-+2 * 936
+-31 -3 928
++7 * 928
++3 * 928
++4 * 928
++7 +1 928
++5 +2 928
++3 * 928
++2 * 928
 jfi=(12)
-jcnd=936/936 +19 160 
+jcnd=928/928 +19 160 
 * * 
-+2 -5 1053
-+4 * 1053
-+4 * 1053
-jcnd=936/1053 -41 +2 
++2 -5 1044
++4 * 1044
++4 * 1044
+jcnd=928/1044 -41 +2 
 * * 
-+2 * 117
-jump=117 0x18290 43 
++2 * 116
+jump=116 0x18290 43 
 * * 
 fi=(12)
-+7 160 1080
-+3 +1 1080
-+3 * 1080
-+2 * 1080
-+3 * 1080
++7 160 1071
++3 +1 1071
++3 * 1071
++2 * 1071
++3 * 1071
 jfi=(11)
-jcnd=1053/1080 -28 317 
+jcnd=1044/1071 -28 317 
 * * 
 +2 -1 27
 +4 * 27
@@ -5586,532 +5511,2489 @@ jump=12 -45 +16
 jump=3 -58 * 
 * * 
 
-fl=(76) ./elf/./elf/dl-version.c
-fn=(258) _dl_check_all_versions
-0x19310 399 1
+fl=(31) ./elf/./elf/dl-load.c
+fn=(180) _dl_map_new_object
+0xb000 1928 2
++4 * 2
++1 * 2
++3 * 2
++2 * 2
++3 * 2
++2 * 2
++2 * 2
++3 * 2
++2 * 2
++3 * 2
++1 * 2
++3 * 2
++7 * 2
++6 * 2
++6 +10 2
++7 * 2
+jcnd=2/2 +11 +12 
+* * 
++11 +12 2
++7 -5 2
++7 -15 2
++11 +20 2
++3 * 2
++6 +14 2
++5 * 2
++3 * 2
+cfi=(43) ./string/../sysdeps/x86_64/multiarch/../multiarch/strchr-avx2.S
+cfn=(122) index
+calls=2 0x2cb80 53 
+* * 42
++5 * 2
++3 * 2
+jcnd=1/2 0xb1e0 +4 
+* * 
++6 2116 1
++3 * 1
++6 -1 1
++3 * 1
++3 * 1
+cfn=(138) expand_dynamic_string_token
+calls=1 0x8410 351 
+* * 121
++5 +6 1
++3 -6 1
++3 +2 1
++3 * 1
++6 +4 1
++7 * 1
++2 * 1
++6 * 1
++7 * 1
++7 * 1
++3 * 1
+cfn=(182) open_verify.constprop.0
+calls=1 0x6da0 1487 
+* * 105
++5 +3 1
++7 * 1
++3 -3 1
++2 +3 1
++6 +12 2
++2 * 2
++7 * 2
++4 +46 2
++6 * 2
++2 * 2
++3 * 2
++3 * 2
++6 * 2
++7 * 2
++3 * 2
++3 * 2
++2 * 2
++1 * 2
+cfn=(188) _dl_map_object_from_fd
+calls=2 0x93d0 924 
+* * 4102
++5 * 2
++4 +2 2
++4 * 2
++1 * 2
++2 * 2
++2 * 2
++2 * 2
++2 * 2
++1 * 2
+0xb1e0 1968 1
++3 * 1
+cfi=(22)
+cfn=(60)
+calls=1 0x2d320 52 
+* * 14
++5 * 1
++4 * 1
++7 +2 1
++7 * 1
++6 +7 1
++3 * 1
++6 * 1
++8 * 1
+jcnd=1/1 0xb2d8 +4 
+* * 
++20 +51 1
++4 * 1
++3 * 1
++3 * 1
++7 * 1
++7 * 1
++7 * 1
++1 * 1
++3 * 1
++7 * 1
++7 * 1
++2 * 1
++1 * 1
+cfn=(226) open_path
+calls=1 0x7190 1736 
+* * 574
++5 +6 1
++4 -6 1
++2 +6 1
++3 * 1
+jcnd=1/1 0xb520 632 
+* * 
+0xb2d8 -53 1
++7 +1 1
++7 646 1
++3 * 1
++7 * 1
++7 * 1
++7 * 1
+jump=1 +97 -14 
+* * 
++85 1986 1
++7 * 1
++3 * 1
+jcnd=1/1 0xb3cc * 
+* * 
++2 632 1
++7 * 1
++4 * 1
+jcnd=1/1 -23 1986 
+* * 
++98 1986 1
++7 * 1
++7 * 1
++7 +15 1
++7 * 1
++6 +1 1
++3 * 1
++6 * 1
++8 * 1
++3 * 1
++2 * 1
++6 * 1
++6 632 1
++7 * 1
++4 * 1
+jcnd=1/1 0xba96 2012 
+* * 
+0xb49a 2027 1
++8 * 1
++2 +1 1
++3 * 1
+jcnd=1/1 0xb225 * 
+* * 
+0xb520 632 1
++7 * 1
++4 * 1
+jcnd=1/1 0xb903 2043 
+* * 
+0xb5a0 2049 1
++3 * 1
+cfi=(71) ./elf/./elf/dl-cache.c
+cfn=(232) _dl_load_cache_lookup
+calls=1 0x194d0 386 
+* * 1317
++5 * 1
++3 +2 1
++3 * 1
++6 +4 1
++3 * 1
++6 +31 1
++3 -23 1
++7 * 1
++6 +23 1
++7 * 1
++3 * 1
++7 * 1
++5 * 1
++3 * 1
++7 * 1
+cfn=(182)
+calls=1 0x6da0 1487 
+* * 135
++5 +4 1
++7 * 1
++3 -4 1
++2 +4 1
++6 +1 1
++7 +17 1
++7 * 1
+jcnd=1/1 0xb0d4 +28 
+* * 
+0xb903 -65 1
++7 * 1
++6 +2 1
++6 * 1
++2 * 1
+jcnd=1/1 0xb5a0 +4 
+* * 
+0xba96 -33 1
++7 * 1
+jcnd=1/1 0xb49a +15 
+* * 
+
+fn=(182)
+0x6da0 1487 5
++1 * 5
++3 * 5
++2 * 5
++3 * 5
++2 * 5
++2 * 5
++2 * 5
++1 * 5
++3 * 5
++4 +32 5
++6 -32 5
++4 * 5
++4 +32 5
++2 * 5
++6 +19 5
++5 * 5
++3 * 5
++2 * 5
+cfi=(57) ./io/../sysdeps/unix/sysv/linux/open64_nocancel.c
+cfn=(184) __open_nocancel
+calls=5 0x2a880 28 
+* * 114
++5 * 5
++3 +2 5
++3 * 5
+jcnd=3/5 0x710f 1718 
+* * 
++6 +8 2
++10 +1 2
++2 * 2
++7 +6 2
++5 -1 2
++5 * 2
++3 +1 2
++3 -1 2
+cfi=(58)
+cfn=(186)
+calls=2 0x2a920 25 
+* * 12
++5 * 2
++3 +4 2
++3 -2 2
++3 * 2
++2 +2 2
++3 * 2
++3 +2 2
++4 * 2
++2 +6 2
++4 * 2
++6 +15 2
++10 * 2
++4 * 2
+jcnd=1/2 0x7018 * 
+* * 
++6 * 2
++5 * 2
++2 * 2
++6 * 2
++4 * 2
++2 * 2
++2 * 2
++4 * 2
++2 * 2
+jcnd=2/2 0x6ed8 * 
+* * 
+0x6ed8 * 2
++3 +83 2
++5 * 2
++2 +5 2
++6 * 2
++6 +8 2
++5 * 2
++3 * 2
++4 * 2
++6 +6 2
++6 * 2
++6 +6 2
++5 +1 2
++4 -1 2
++4 +1 2
++4 * 2
++3 * 2
+jcnd=1/2 +40 +4 
+* * 
++2 +33 5
++4 * 5
++3 * 5
++1 * 5
++2 * 5
++2 * 5
++2 * 5
++2 * 5
++1 * 5
++21 -29 1
++5 * 1
++3 * 1
++3 * 1
++6 * 1
++3 * 1
++3 * 1
+jcnd=1/1 +23 * 
+* * 
++23 * 1
++5 * 1
++3 * 1
++3 * 1
+jcnd=1/1 0x70a0 * 
+* * 
++6 * 1
++5 +1 1
++3 * 1
++3 -1 1
++4 +1 1
+cfi=(73) ./io/../sysdeps/unix/sysv/linux/pread64_nocancel.c
+cfn=(240) __pread64_nocancel
+calls=1 0x2a8f0 25 
+* * 7
++5 * 1
++3 * 1
+jcnd=1/1 0x6f22 +28 
+* * 
++66 1524 3
++6 * 3
+jump=3 0x6f22 1723 
+* * 
++50 +57 1
++10 * 1
++4 * 1
+jcnd=1/1 0x6e45 * 
+* * 
+0x70a0 1694 1
++6 * 1
+jump=1 0x6f87 * 
+* * 
+0x710f +24 3
++7 * 3
+jcnd=3/3 0x6fe0 1524 
+* * 
+
+fn=(222) _dl_dst_count
+0x7dd0 199 2
++4 * 2
++1 +3 2
++5 -3 2
++3 * 2
++2 +7 2
++3 -7 2
++2 * 2
++1 * 2
++4 +3 2
+cfi=(43)
+cfn=(122)
+calls=2 0x2cb80 53 
+* * 42
++5 +3 2
++3 * 2
++2 +20 2
++4 * 2
++3 * 2
++1 * 2
++2 * 2
++2 * 2
++1 * 2
+
+fn=(110) _dl_init_paths
+0x8dc0 656 1
 +4 * 1
 +1 * 1
 +3 * 1
 +2 * 1
 +2 * 1
 +2 * 1
-+1 +4 1
++2 * 1
++1 * 1
++4 * 1
++4 * 1
++3 +14 1
++7 -14 1
++4 * 1
++3 +14 1
++7 * 1
+cfi=(39) ./elf/./elf/dl-hwcaps.c
+cfn=(112) _dl_important_hwcaps
+calls=1 0x20ac0 171 
+* * 1172
+fi=(28)
++5 56 1
+fe=(31)
++5 670 1
+fi=(28)
++7 56 1
+cfi=(27)
+cfn=(76)
+calls=1 0xe230 -20 
+* * 18
+fe=(31)
++6 675 1
++7 +2 1
++3 * 1
++6 +7 1
++10 * 1
++3 +1 1
++7 -1 1
++8 * 1
++3 * 1
++4 +5 1
++4 * 1
++3 * 1
+fi=(28)
++4 56 1
+cfi=(27)
+cfn=(76)
+calls=1 0xe230 -20 
+* * 18
+fe=(31)
++6 689 1
++4 +2 1
++7 * 1
++3 * 1
++3 * 1
++6 * 1
++7 +7 1
++7 +8 1
++5 * 1
++5 +5 1
++7 -14 1
++10 +16 1
++7 -7 1
++4 +11 1
++7 -6 1
++4 +9 1
++8 * 1
++7 * 1
++4 -2 1
++8 +2 1
++3 -8 1
++8 +6 1
++4 +2 1
++4 * 1
++5 -12 1
++6 +9 1
++3 * 1
++2 +1 4
++4 * 4
++4 * 4
++2 * 4
+cfi=(45)
+cfn=(132)
+calls=4 0x2c800 137 
+* * 52
++5 +2 4
++7 * 4
++3 * 4
+jcnd=1/4 +87 +12 
+* * 
++2 * 3
++4 * 3
++4 -14 3
++4 +10 3
++4 -8 3
++5 +12 3
++4 -8 3
++3 -6 3
++4 +5 3
++4 +1 3
++4 -4 3
++6 +8 3
++5 * 3
++6 * 3
++5 +1 3
++3 * 3
+jcnd=3/3 -92 +1 
+* * 
++20 +15 1
++7 +3 1
++7 -15 1
++7 +7 1
++7 -1 1
++11 +9 1
++3 * 1
++4 +2 1
++7 * 1
++3 * 1
++2 * 1
++6 +2 1
++7 * 1
++3 * 1
+jcnd=1/1 0x9049 +19 
+* * 
++75 +36 1
++4 * 1
 +3 * 1
 +2 * 1
 +3 * 1
+jcnd=1/1 +33 +2 
+* * 
++33 +2 1
 +3 * 1
-+3 -2 1
+cfi=(22)
+cfn=(60)
+calls=1 0x2d320 52 
+* * 14
++5 * 1
++3 * 1
++4 * 1
++4 * 1
++3 * 1
++7 * 1
++3 * 1
++3 * 1
+jcnd=1/1 0x90a6 * 
+* * 
++20 -19 1
++7 -2 1
++11 +2 1
++3 * 1
+jcnd=1/1 0x9171 +14 
+* * 
++72 +19 1
++5 * 1
++3 * 1
++3 * 1
+jcnd=1/1 0x9194 * 
+* * 
++6 * 1
 +3 * 1
 +5 * 1
-+11 +4 1
-+7 * 1
-jcnd=1/1 +25 * 
++4 * 1
++4 * 1
+cfi=(29) ./string/../sysdeps/x86_64/multiarch/../multiarch/memmove-vec-unaligned-erms.S
+cfn=(80) memcpy
+calls=1 0x2c5b0 210 
+* * 13
++5 * 1
++3 +5 1
++3 * 1
++2 * 1
++6 * 1
++3 -1 1
++5 * 1
++8 * 1
++11 * 1
++11 +2 1
++3 +1 1
++2 * 1
++4 -2 1
++4 * 1
++4 * 1
++2 * 1
+jcnd=1/1 -19 +1 
 * * 
--7 * 3
-+7 * 3
-jcnd=3/3 +25 * 
-* * 
-+25 * 4
-+3 * 4
-+3 * 4
-+3 * 4
-cfn=(260) _dl_check_map_versions
-calls=4 0x18a00 155 
-* * 3963
-+5 -2 4
-+4 +1 4
-+3 -1 4
-+3 * 4
-jcnd=3/4 -56 +2 
+-19 +1 13
++3 +1 13
++2 * 13
++4 -2 13
++4 * 13
++4 * 13
++2 * 13
+jcnd=12/13 -19 +1 
 * * 
 +2 +5 1
+fi=(28)
++8 56 1
+cfi=(27)
+cfn=(76)
+calls=1 0xe230 -20 
+* * 18
+fe=(31)
++6 786 1
++7 +2 1
++3 * 1
++2 +6 1
++4 * 1
++3 * 1
++3 * 1
++3 * 1
++7 * 1
++3 * 1
+cfn=(134) fillin_rpath.isra.0
+calls=1 0x8580 418 
+* * 556
++5 +3 1
++7 * 1
++4 * 1
++2 +6 1
++10 +4 1
++4 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
++1 -35 1
++11 * 1
+jump=1 0x8fe5 +3 
+* * 
++24 +5 1
++6 * 1
+jump=1 0x90b7 * 
+* * 
+
+fn=(226)
+0x7190 1736 1
 +1 * 1
 +3 * 1
 +2 * 1
 +2 * 1
 +2 * 1
++2 * 1
 +1 * 1
-
-fn=(260)
-0x18a00 155 4
-+4 * 4
-+1 * 4
-+3 * 4
-+2 * 4
-+2 * 4
-+2 * 4
-+2 * 4
-+1 * 4
-+7 +15 4
-+4 * 4
-+3 * 4
-+6 +2 4
-+4 * 4
-+7 * 4
-+6 +2 4
-+7 * 4
-+6 * 4
-+3 +1 4
-+7 +2 4
-+3 * 4
-jcnd=2/4 0x19084 -13 
++7 +1 1
++3 * 1
++7 +6 1
++3 * 1
++6 +5 1
++7 * 1
++7 * 1
++3 * 1
++5 * 1
++3 * 1
++7 * 1
++3 * 1
++3 * 1
+jcnd=1/1 +23 * 
 * * 
-+6 +3 2
++23 * 1
++5 * 1
++3 * 1
++3 * 1
+jcnd=1/1 0x7652 * 
+* * 
++6 +57 1
++7 * 1
++7 -57 1
++5 * 1
++6 * 1
++4 * 1
++7 * 1
++7 * 1
++7 -7 1
++10 -1 1
++11 +65 1
++7 -20 1
++7 * 1
++7 -34 1
++7 +8 1
++4 -8 1
++3 +8 1
++4 * 1
++6 +7 1
++4 * 1
++4 * 1
++3 * 1
++7 * 1
+cfi=(29)
+cfn=(128) mempcpy
+calls=1 0x2c5a0 197 
+* * 15
++5 * 1
++7 * 1
++7 * 1
++3 +1 1
++6 * 1
++5 * 1
++6 * 1
++2 * 1
++7 * 1
++3 * 1
++3 * 1
++10 * 1
++6 * 1
++4 * 1
++11 +3 1
++6 * 1
+-6 * 2
++6 * 2
++6 +5 3
++3 * 3
++3 * 3
++4 * 3
++7 * 3
++4 * 3
++3 * 3
+cfi=(29)
+cfn=(128)
+calls=3 0x2c5a0 197 
+* * 41
++5 * 3
++7 * 3
++7 * 3
++3 * 3
+cfi=(29)
+cfn=(128)
+calls=3 0x2c5a0 197 
+* * 45
++5 +3 3
++3 * 3
++7 +6 3
++5 * 3
++6 +3 3
++4 * 3
++3 * 3
++3 * 3
++3 * 3
++4 * 3
++7 * 3
+cfn=(182)
+calls=3 0x6da0 1487 
+* * 177
++5 * 3
++3 +2 3
++5 * 3
++2 * 3
++6 +2 3
++4 * 3
+jcnd=3/3 0x74a0 +6 
+* * 
++92 +98 1
++4 * 1
++3 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
++25 1767 3
++7 * 3
+jcnd=2/3 0x72e0 +3 
+* * 
++6 * 1
++7 +99 1
++3 * 1
++2 * 1
++6 * 1
++3 * 1
++2 * 1
++5 * 1
++4 * 1
++2 +6 1
++8 * 1
++7 -2 1
++7 +2 1
++4 * 1
++6 +3 1
++7 * 1
++7 * 1
+jcnd=1/1 +50 1746 
+* * 
++50 1746 1
++6 * 1
+jump=1 0x73c1 1889 
+* * 
++32 +51 3
++4 * 3
++7 * 3
++5 * 3
++4 * 3
++7 * 3
+jcnd=3/3 +53 +6 
+* * 
++53 +6 3
++7 * 3
++7 +2 3
++3 -2 3
++5 +2 3
++7 * 3
+cfi=(69) ./io/../sysdeps/unix/sysv/linux/stat64.c
+cfn=(228) stat
+calls=3 0x2a730 28 
+* * 46
++5 * 3
++2 +3 3
++5 -3 3
+jcnd=2/3 +43 +5 
+* * 
++2 +1 1
++6 +4 1
++6 -4 1
++6 * 1
++6 +4 1
++5 * 1
++3 * 1
++3 * 1
++6 * 1
++5 -43 1
++4 * 1
+jump=1 0x73eb * 
+* * 
+-9 +43 2
++5 -43 2
 +4 * 2
-+3 +4 2
+jump=2 0x73eb * 
+* * 
+0x7652 -19 1
++6 * 1
+jump=1 0x7205 +57 
+* * 
+
+fn=(138)
+0x8410 351 2
++1 * 2
++3 * 2
++2 * 2
++3 * 2
++2 * 2
++2 * 2
++3 202 2
++5 351 2
++1 202 2
++3 * 2
+cfi=(43)
+cfn=(122)
+calls=2 0x2cb80 53 
+* * 51
++5 +3 2
++3 * 2
++2 376 2
++1 -11 2
++3 +11 2
++2 * 2
++2 * 2
++2 * 2
++1 -11 2
+cfi=(46) ./string/./string/strdup.c
+cfn=(140) strdup
+calls=2 0x2b490 40 
+* * 135
+
+fn=(212) _dl_notify_new_object
+0x6d00 884 2
++1 * 2
++3 * 2
++2 * 2
++3 +2 2
++3 -2 2
++2 * 2
++3 * 2
++2 * 2
++3 * 2
++1 +2 2
+cfi=(47)
+cfn=(214)
+calls=2 0x3860 94 
+* * 14
++5 * 2
++3 +1 2
++3 * 2
++2 * 2
+jcnd=2/2 +60 +17 
+* * 
++25 +21 2
++5 * 2
++7 * 2
 +4 * 2
-+6 -20 2
-+7 -8 2
-+10 +69 2
++7 * 2
+jcnd=2/2 +28 +3 
+* * 
++12 -4 2
++3 * 2
+jcnd=2/2 -38 +4 
+* * 
++13 +7 2
++1 -2 2
++3 * 2
++3 +2 2
++2 * 2
++2 * 2
++2 * 2
++1 -2 2
+cfi=(51)
+cfn=(216) _dl_audit_objopen
+calls=2 0x1de50 77 
+* * 10
+
+fn=(134)
+0x8580 418 1
++1 * 1
++3 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++3 * 1
++1 +4 1
++2 -4 1
++4 * 1
++4 * 1
++5 * 1
++5 * 1
++5 * 1
++4 * 1
++5 * 1
++5 * 1
++5 * 1
++4 +6 1
++5 * 1
++5 * 1
+cfi=(7) ./elf/./elf/dl-minimal.c
+cfn=(136) strsep
+calls=1 0x21d40 239 
+* * 242
+-10 * 1
++5 * 1
++5 * 1
+cfi=(7)
+cfn=(136)
+calls=1 0x21d40 239 
+* * 9
++5 * 2
++3 * 2
++3 * 2
+jcnd=1/2 0x8b4e +97 
+* * 
++6 +7 1
++4 * 1
++2 +2 1
++5 * 1
++3 * 1
+cfn=(138)
+calls=1 0x8410 -82 
+* * 105
++5 * 1
++3 +4 1
++3 * 1
++2 +5 1
++3 * 1
+cfi=(22)
+cfn=(60)
+calls=1 0x2d320 52 
+* * 14
++5 * 1
++3 +1 1
++3 * 1
+jcnd=1/1 0x89d0 +72 
+* * 
++32 +16 1
++7 * 1
++3 * 1
+jcnd=1/1 +31 +1 
+* * 
++18 * 4
++4 * 4
++3 * 4
+jcnd=1/4 0x8830 +19 
+* * 
++6 +1 4
++4 * 4
+jcnd=4/4 -17 -1 
+* * 
+fi=(28)
+0x881c 50 1
++5 * 1
+cfi=(27)
+cfn=(144)
+calls=1 0xe3c0 +47 
+* * 5
++6 +1 1
+jfi=(31)
+jump=1 0x85c0 424 
+* * 
+fe=(31)
++9 478 1
++9 * 1
++5 * 1
++3 * 1
+jcnd=1/1 +19 +4 
+* * 
++19 +4 1
++7 * 1
++5 * 1
+fi=(28)
++5 56 1
+cfi=(27)
+cfn=(76)
+calls=1 0xe230 -20 
+* * 18
++6 * 1
+fe=(31)
++3 484 1
++3 * 1
++6 +5 1
++7 +1 1
++3 * 1
++3 -1 1
++5 -1 1
++4 +2 1
+cfi=(29)
+cfn=(128)
+calls=1 0x2c5a0 197 
+* * 15
++5 +3 1
++7 -3 1
++3 +1 1
++4 +2 1
+jcnd=1/1 +9 +7 
+* * 
++9 +7 1
++7 * 1
++3 * 1
++6 -1 1
++3 * 1
++4 * 1
++4 * 1
++4 * 1
++3 * 1
++4 * 1
+jcnd=1/1 0x8b92 +1 
+* * 
++92 +2 1
++5 -1 1
++4 +1 1
++4 -1 1
++3 * 1
++2 * 1
++4 +1 1
++4 -1 1
++3 * 1
++2 * 1
++4 +1 1
++4 -1 1
++3 * 1
+jcnd=1/1 +45 +3 
+* * 
++45 +3 1
++4 * 1
++4 +1 1
++2 * 1
++6 * 1
+jcnd=1/1 +25 +1 
+* * 
++25 +1 1
++4 +6 1
++7 * 1
++4 +1 1
++7 +3 1
++4 * 1
++4 * 1
+jfi=(28)
+jump=1 0x881c 50 
+* * 
++7 * 1
++4 * 1
++4 * 1
+jcnd=1/1 0x8aec -65 
+* * 
+0x8ab3 -60 1
++5 * 1
++4 -22 1
++5 * 1
+jump=1 0x8624 +26 
+* * 
++31 +17 1
++6 * 1
+jcnd=1/1 -51 +5 
+* * 
++6 * 1
++4 * 1
+jcnd=1/1 -16 * 
+* * 
++94 +71 1
++8 +3 1
++4 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
++46 -24 1
++2 * 1
+jump=1 0x892b +1 
+* * 
+
+fn=(188)
+0x93d0 924 2
++5 * 2
++4 * 2
++4 * 2
++1 * 2
++3 * 2
++2 * 2
++2 * 2
++3 * 2
++2 * 2
++2 * 2
++3 * 2
++2 * 2
++1 * 2
++7 * 2
++4 * 2
++7 * 2
++4 * 2
++3 * 2
++7 * 2
++6 +15 2
++5 -15 2
++7 * 2
++4 * 2
++7 * 2
++6 * 2
++7 +15 2
++6 * 2
+jcnd=2/2 0x9988 +3 
+* * 
++81 +85 2
++6 * 2
++3 * 2
++6 * 2
++6 +10 2
++7 * 2
++6 +7 2
++7 * 2
++3 * 2
++3 * 2
 +7 * 2
 +7 * 2
 +7 * 2
+cfi=(26) ./elf/./elf/dl-object.c
+cfn=(70) _dl_new_object
+calls=2 0xe8c0 59 
+* * 765
++5 * 2
++3 +1 2
++3 * 2
++6 +11 2
++7 * 2
++4 +1 2
++5 -1 2
++7 +2 2
++4 +3 2
++4 -1 2
++4 -2 2
++7 +3 2
++4 * 2
++3 * 2
+jcnd=1/2 0x9ba0 +4 
+* * 
++6 +1 1
++5 * 1
++7 +19 1
++7 * 1
++3 -2 1
++7 +2 1
++4 * 1
++4 * 1
++3 * 1
++6 * 1
++3 * 1
++3 * 1
+jcnd=1/1 +23 * 
+* * 
+-40 * 1
++7 * 1
++3 -2 1
++7 +2 1
++4 * 1
++4 * 1
++3 * 1
++6 * 1
++3 * 1
++3 * 1
+jcnd=1/1 +23 * 
+* * 
++23 * 2
++5 * 2
 +3 * 2
 +3 * 2
 +2 * 2
-+11 36 2
++6 * 2
 +5 * 2
-+7 200 2
++7 * 2
++5 * 2
++7 +10 2
++7 * 2
 +3 * 2
-+7 36 2
++3 * 2
++6 +27 2
++7 -33 2
++2 -3 2
++2 +2 2
++7 -1 2
++7 +44 2
+fi=(30) ./elf/../include/stackinfo.h
++3 62 2
+fe=(31)
++8 1115 2
++4 -41 2
++10 +50 2
+fi=(30)
++3 62 2
++7 * 2
+jfi=(31)
+jump=2 0x96c9 1089 
+* * 
+fe=(31)
++12 1089 18
++3 * 18
+jcnd=2/18 0x9a80 +6 
+* * 
++6 * 16
++3 * 16
+jcnd=1/16 0x9a68 +20 
+* * 
++6 * 15
++3 * 15
+jcnd=7/15 0x96c0 -1 
+* * 
++6 +26 8
++4 * 8
++4 * 8
++3 * 8
++3 * 8
++3 * 8
++6 +10 8
++4 * 8
++4 -1 8
++3 -1 8
++4 +1 8
++7 * 8
++3 +1 8
++3 +2 8
++4 -3 8
++3 +3 8
++4 -2 8
++4 +4 8
++4 -4 8
++3 +1 8
++4 +3 8
++3 -4 8
++4 +4 8
++3 * 8
++4 * 8
++5 * 8
++4 +2 8
++3 * 8
++4 +13 8
++4 * 8
+jfi=(30)
+jcnd=2/8 +17 62 
+* * 
++2 * 6
++4 * 6
++4 * 6
+fi=(30)
++7 62 6
+fe=(31)
++3 1149 6
+fi=(30)
++4 62 6
++7 * 6
++6 * 6
++3 * 6
++3 * 6
++5 * 6
++3 * 6
+fe=(31)
++5 1123 6
++3 * 6
++11 -35 6
++4 * 6
++3 * 6
+fi=(30)
+-60 62 2
+fe=(31)
++3 1149 2
+fi=(30)
++4 62 2
++7 * 2
++6 * 2
++3 * 2
++3 * 2
++5 * 2
++3 * 2
+fe=(31)
++5 1123 2
++3 * 2
++11 -35 2
 +4 * 2
++3 * 2
+-7 * 17
++4 * 17
++3 * 17
++2 +1 27
++2 * 27
++3 * 27
+jcnd=1/27 0x9af8 +64 
+* * 
++6 * 26
+jcnd=18/26 0x95f0 * 
+* * 
++6 * 8
++6 * 8
+jfi=(30)
+jcnd=2/8 0x9ad0 62 
+* * 
++6 * 6
++6 * 6
+jcnd=4/6 -44 -1 
+* * 
++2 1190 2
++5 1088 2
++4 1190 2
++7 * 2
++8 1088 2
++3 * 2
++2 * 2
++5 1195 2
++7 * 2
++3 * 2
++6 1054 2
++7 1205 2
++3 1054 2
++6 * 2
++7 * 2
++4 * 2
++5 1206 2
++3 -1 2
++4 +1 2
++3 -1 2
++4 * 2
++3 * 2
+jcnd=2/2 -17 +1 
+* * 
+-17 +1 6
++3 -1 6
++4 +1 6
++3 -1 6
++4 * 6
++3 * 6
+jcnd=4/6 -17 +1 
+* * 
++2 +7 2
++7 * 2
++6 +10 2
++5 * 2
++6 * 2
++7 * 2
++6 +7 2
++4 * 2
++7 * 2
++7 * 2
+fi=(63) ./elf/./dl-map-segments.h
++8 29 2
+fe=(31)
++8 1229 2
++5 * 2
++3 * 2
+fi=(63)
++7 29 2
++3 * 2
++6 * 2
++3 +1 2
++7 * 2
++5 * 2
++3 * 2
++7 * 2
++8 * 2
++7 * 2
+cfi=(61)
+cfn=(194)
+calls=2 0x2aaa0 +17 
+* * 56
++5 +72 2
++7 -72 2
++3 +73 2
++4 * 2
++6 +3 2
++7 +1 2
++3 * 2
++3 -1 2
++3 +1 2
++3 -1 2
++7 +3 2
++7 * 2
+jcnd=2/2 +63 +17 
+* * 
++63 +17 2
++7 -44 2
+fi=(64) ./elf/./dl-load.h
++7 +9 2
++8 * 2
+jcnd=1/2 0x9e33 +1 
+* * 
+-8 * 6
++8 * 6
+fi=(63)
++6 +59 8
++4 * 8
++4 * 8
++3 * 8
+jcnd=6/8 0x98ed +74 
+* * 
++2 +6 2
++3 +2 2
++7 -2 2
++4 +3 2
++3 -2 2
++3 +2 2
++3 -1 2
++5 * 2
++3 +3 2
++3 * 2
++3 * 2
++4 +5 2
++3 * 2
++2 +3 2
++4 * 2
++4 * 2
++6 +8 2
++3 * 2
++2 * 2
++3 * 2
++7 * 2
++3 * 2
++7 * 2
+cfi=(45)
+cfn=(132)
+calls=2 0x2c800 -40 
+* * 160
++5 * 2
++7 * 2
++7 +6 2
++3 * 2
+jcnd=1/2 0xa52e +6 
+* * 
++6 +41 8
++4 -88 8
++4 * 8
++7 * 8
++3 * 8
+jfi=(31)
+jcnd=2/8 0x9da8 1245 
+* * 
++6 +2 6
++4 * 6
++4 * 6
++3 * 6
++6 +2 6
++3 * 6
++4 +1 6
++3 -1 6
++5 * 6
++4 * 6
++7 * 6
++3 * 6
+cfi=(61)
+cfn=(194)
+calls=6 0x2aaa0 -93 
+* * 126
++5 * 6
++4 * 6
+jfi=(64)
+jcnd=6/6 0x9861 -49 
+* * 
+fe=(31)
++76 942 2
+fi=(60) ./elf/../sysdeps/posix/dl-fileid.h
++2 37 2
++7 * 2
+cfi=(59) ./io/../sysdeps/unix/sysv/linux/fstat64.c
+cfn=(190) fstat
+calls=2 0x2a620 -7 
+* * 12
++5 * 2
++2 * 2
++6 +3 2
+fe=(31)
++7 975 2
+fi=(60)
++7 40 2
++7 +1 2
++7 * 2
+fe=(31)
++7 975 2
++8 * 2
++4 * 2
++7 * 2
++7 * 2
++3 * 2
+jcnd=2/2 +47 +1 
+* * 
++34 * 5
++4 * 5
++3 * 5
+jcnd=2/5 0x9c18 +19 
+* * 
++6 +1 5
++7 * 5
+fi=(60)
++2 49 5
++7 * 5
+jfi=(31)
+jcnd=4/5 -29 975 
+* * 
++2 * 1
++7 * 1
+jfi=(31)
+jcnd=1/1 -38 975 
+* * 
+fe=(31)
++38 1434 2
++4 * 2
++3 * 2
++1 * 2
++2 * 2
++2 * 2
++2 * 2
++2 * 2
++2 * 2
++1 * 2
++4 * 2
++5 1109 1
++4 * 1
++7 +1 1
+jump=1 0x96c0 -22 
+* * 
++13 -15 2
++5 * 2
++6 +7 2
++4 +2 2
++8 -2 2
++4 +1 2
++5 * 2
++6 +1 2
++4 -1 2
++7 +1 2
++4 * 2
++3 * 2
++3 * 2
++3 * 2
++3 * 2
++3 * 2
++7 * 2
+jump=2 0x96c0 -16 
+* * 
+fi=(30)
++5 62 2
 +3 * 2
 +6 * 2
 +3 * 2
 +3 * 2
-jump=2 +21 +2 
-* * 
-+7 +1 5
-+5 -1 5
-+3 * 5
-+6 +2 7
-+3 * 7
-+3 * 7
-cfi=(56) ./elf/./elf/dl-misc.c
-cfn=(176) _dl_name_match_p
-calls=7 0xe550 +30 
-* * 509
-+5 * 7
-+2 * 7
-jcnd=5/7 -27 -1 
-* * 
-+2 * 2
-+3 * 2
-+3 208 2
-+3 * 2
-+6 +5 2
-+3 99 2
-+7 * 2
-+7 * 2
-+4 * 2
-+7 213 2
-+3 * 2
-+5 +4 2
-+3 * 2
-+7 +1 2
-+4 * 2
-+3 -1 2
-+4 +4 2
-+4 * 2
-+7 -3 2
-+7 * 2
-+4 * 2
-+4 * 2
-jcnd=1/2 +26 56 
-* * 
--47 -1 5
-+3 * 5
-+7 +1 5
-+4 * 5
-+3 -1 5
-+4 +4 5
-+4 * 5
-+7 -3 5
-+7 * 5
-+4 * 5
-+4 * 5
-jcnd=3/5 +26 56 
-* * 
-+2 * 3
-+7 * 3
-+3 * 3
-+7 * 3
-+3 * 3
-+4 56 3
-+4 * 3
-+4 * 3
-+8 * 3
-jcnd=3/3 +6 +8 
-* * 
--16 * 4
-+4 * 4
-+4 * 4
-+8 * 4
-jcnd=4/4 +6 +8 
-* * 
-+6 +8 7
-+7 * 7
-+6 +6 7
-+7 * 7
-+3 * 7
-+6 +16 7
-+4 +1 7
-+3 * 7
-+6 +2 7
-+4 +5 7
-+4 * 7
-+2 * 7
-+7 * 7
-+3 * 7
-+3 * 7
-+7 * 7
-+3 * 7
-+4 * 7
-+3 +14 7
-+4 * 7
--4 * 56
-+4 * 56
-jcnd=7/56 0x18ca0 +2 
-* * 
-+6 +12 56
-+4 * 56
-+2 * 56
-+6 +4 56
-+3 -30 56
-+6 * 56
-jcnd=56/56 -31 +14 
-* * 
-0x18c7e 231 7
-+4 * 7
-+5 * 7
-+3 * 7
-+4 +3 7
-+3 * 7
-+2 * 7
-jcnd=2/7 +93 -6 
-* * 
-+2 +5 5
-+3 -24 5
-jump=5 0x18b20 +2 
-* * 
-+8 110 7
-+4 +3 7
-+4 * 7
-+5 * 7
-+3 * 7
-cfi=(34)
-cfn=(98)
-calls=7 0x2cdc0 +93 
-* * 140
-+5 * 7
-+4 * 7
-+2 * 7
-+6 * 7
-+4 224 7
-+3 * 7
-+6 * 7
-jcnd=7/7 -80 +7 
-* * 
-+34 +4 2
-+4 * 2
-+7 * 2
-+7 +15 2
-+3 * 2
-+2 * 2
-jcnd=2/2 0x18eaa +14 
-* * 
-0x18eaa +14 2
-+7 * 2
-+7 * 2
-+7 * 2
-+3 * 2
-jcnd=1/2 0x19185 +17 
-* * 
-+6 +3 2
-+4 * 2
-+3 +3 2
-+4 * 2
-+3 * 2
 +5 * 2
-+2 * 2
 +3 * 2
-+3 * 2
-+2 +3 2
-+3 * 2
-+2 * 2
-+2 * 2
-+9 * 2
-+11 +4 2
-+3 -7 2
-+4 * 2
-+5 * 2
-+2 * 2
-+3 +3 2
-+3 * 2
-+2 * 2
-jcnd=2/2 -22 +4 
+fe=(31)
++6 1187 2
+jump=2 0x96c0 -99 
 * * 
--22 +4 49
-+3 -7 49
-+4 * 49
-+5 * 49
-+2 * 49
-+3 +3 49
-+3 * 49
-+2 * 49
-jcnd=47/49 -22 +4 
++11 -34 1
++4 * 1
++3 * 1
++6 +5 1
++4 -1 1
++5 * 1
++6 +5 1
++4 -5 1
++8 -55 1
++4 +60 1
++3 * 1
++3 * 1
++4 * 1
++7 +1 1
++4 +3 1
++7 -3 1
++7 +8 1
++7 * 1
++3 * 1
++4 * 1
+jcnd=1/1 0x96c0 -83 
 * * 
-+2 * 2
-+3 +8 2
-+3 * 2
-+2 * 2
-+6 +6 3
-+3 * 3
-fi=(28)
-+4 44 3
-fe=(76)
-+5 280 3
-+3 * 3
-fi=(28)
-+3 44 3
-cfi=(27)
-cfn=(72)
-calls=3 0xe380 +36 
-* * 87
-fe=(76)
-+6 281 3
-+4 * 3
-+3 -2 3
-fi=(28)
-+7 44 3
-fe=(76)
-+3 281 3
-+6 +13 3
-+7 -3 3
-+7 +3 3
-+4 * 3
-+8 * 3
-+6 * 3
-+7 +2 3
-+3 * 3
-jcnd=1/3 0x19178 +38 
++75 1062 1
++4 * 1
++3 * 1
++3 * 1
++6 * 1
++3 * 1
++3 * 1
+jcnd=1/1 +23 * 
 * * 
-+6 +3 2
-+3 * 2
-+4 * 2
-+3 * 2
-+1 +4 2
-+3 * 2
-+3 * 2
-jump=2 +68 +3 
-* * 
-+10 +7 7
-+4 +1 7
-+6 -1 7
-+3 * 7
-+4 +1 7
-+5 +1 7
-+3 -2 7
-+5 +2 7
-+3 * 7
-+4 +1 7
-+3 * 7
-+3 * 7
-+5 +3 7
-+3 * 7
-+2 * 7
-jcnd=2/7 +43 +8 
-* * 
-+2 +5 5
-+3 -15 5
-+4 +2 5
-+3 -2 5
-+3 +2 5
-+7 -2 5
-+6 +2 5
-+3 * 5
-jcnd=5/5 -84 +2 
-* * 
--26 -2 2
-+4 +2 2
-+3 -2 2
-+3 +2 2
-+7 -2 2
-+6 +2 2
-+3 * 2
-jcnd=2/2 -84 +2 
-* * 
-+12 +16 2
-+3 * 2
-+2 * 2
-jcnd=2/2 0x190a0 +10 
-* * 
-+11 +48 3
-+3 * 3
-jcnd=1/3 +33 +22 
-* * 
-+2 +1 2
-+5 * 2
-+2 +1 2
-+8 * 2
-jcnd=1/2 +16 +20 
-* * 
-+2 +1 1
-+8 * 1
-jcnd=1/1 0x1921c +2 
-* * 
-+6 +19 4
-+6 * 4
-+7 * 4
-+1 * 4
-+2 * 4
-+2 * 4
-+2 * 4
-+2 * 4
-+1 * 4
-+57 164 2
-+7 -8 2
-+10 257 2
-+3 * 2
-jcnd=1/2 0x18ec8 +3 
++23 * 1
++5 * 1
++3 * 1
++3 * 1
+jcnd=1/1 0xa301 * 
 * * 
 +6 * 1
-jump=1 0x19034 394 
++5 +1 1
++6 * 1
++3 -1 1
++4 +1 1
++3 -1 1
++7 +1 1
+cfi=(73)
+cfn=(240)
+calls=1 0x2a8f0 25 
+* * 7
++5 * 1
++3 * 1
+jcnd=1/1 0x952b +15 
 * * 
-+2 +77 2
++22 -69 2
++8 * 2
+jcnd=2/2 0xa2e8 -34 
+* * 
+0x9da8 1245 2
++4 * 2
++7 * 2
 +3 * 2
-jcnd=1/2 0x19108 +19 
-* * 
-+2 +3 2
++6 +1 2
++3 * 2
 +4 * 2
-jump=2 +80 +6 
+fi=(65) ./elf/./elf/get-dynamic-info.h
++4 39 2
++3 * 2
++6 +6 2
++3 -2 2
++4 +2 2
++3 * 2
+jcnd=2/2 +41 +4 
 * * 
-+23 +4 51
-+4 +6 51
-+5 +1 51
-+4 +1 51
-+4 -1 51
-+5 * 51
-+4 +1 51
-+3 -1 51
-+4 +1 51
-+4 +1 51
-+9 +3 51
-+4 * 51
-+2 * 51
-jcnd=2/51 +20 * 
-* * 
-+2 +4 51
-+3 -14 51
-+5 * 51
-jcnd=51/51 -62 -2 
-* * 
--5 * 2
-+5 * 2
-+2 +10 2
-+4 * 2
-+2 * 2
-jcnd=2/2 -16 +4 
-* * 
-+2 * 3
-+3 * 3
++14 +8 3
++6 +15 3
++4 -23 3
 +4 * 3
-+5 * 3
-jump=3 +25 +12 
++4 * 3
++3 * 3
+-15 +23 44
++4 -23 44
++4 * 44
++4 * 44
++3 * 44
+jcnd=2/44 0x9eb3 +27 
 * * 
-+12 +11 64
-+4 * 64
-+3 * 64
-jcnd=3/64 0x19010 +8 
++6 +4 47
++4 * 47
+jcnd=34/47 -25 +19 
 * * 
-+6 +1 64
-+4 * 64
-jcnd=58/64 -17 -1 
++2 +3 13
++7 -1 13
++4 * 13
+jcnd=3/13 -44 +2 
 * * 
-+2 +1 6
++2 +3 10
++6 * 10
++3 * 10
++4 * 10
+jcnd=2/10 +88 +2 
+* * 
++2 +1 8
++6 * 8
++3 * 8
++3 * 8
+jump=8 -67 +13 
+* * 
+fi=(64)
++2 +37 1
++7 * 1
++4 * 1
++4 * 1
++3 * 1
++6 +2 1
++4 -1 1
++4 +1 1
++4 -1 1
++3 * 1
++3 +1 1
++3 -1 1
++3 * 1
++6 +3 1
++3 * 1
++3 * 1
++7 * 1
+jfi=(63)
+jump=1 0x986f +54 
+* * 
+fi=(65)
++5 -40 2
++4 * 2
++3 * 2
++3 * 2
++4 * 2
++6 +3 2
++6 * 2
++3 * 2
++4 * 2
+jcnd=2/2 0xaa20 +3 
+* * 
++23 +13 2
++3 * 2
++6 * 2
++7 * 2
++6 +12 2
++4 * 2
++3 * 2
+jcnd=1/2 +6 +1 
+* * 
++2 * 1
++4 +1 1
++4 * 1
++3 * 1
+-7 * 1
++4 * 1
++3 * 1
++2 * 2
++4 +1 2
++4 * 2
++3 * 2
++2 * 2
++4 +1 2
++4 * 2
++3 * 2
++2 * 2
++4 +1 2
++7 * 2
++3 * 2
+jcnd=1/2 +6 +1 
+* * 
++2 * 1
++4 +1 1
++7 * 1
++3 * 1
+-10 * 1
++7 * 1
++3 * 1
+jcnd=1/1 +6 +1 
+* * 
++2 * 1
++4 +1 1
++7 * 1
++3 * 1
+-10 * 1
++7 * 1
++3 * 1
+jcnd=1/1 +6 +1 
+* * 
++2 * 1
++4 +1 1
++7 * 1
++3 * 1
+-10 * 1
++7 * 1
++3 * 1
++2 * 2
++4 +12 2
++4 +7 2
++7 -7 2
++3 * 2
++6 * 2
++4 * 2
++3 * 2
++2 * 2
++3 * 2
++4 +7 2
++3 * 2
+jcnd=1/2 +20 +13 
+* * 
++2 +5 1
++5 * 1
++6 +7 1
++5 * 1
++2 +1 2
++7 * 2
++5 * 2
++6 +6 2
++7 * 2
++3 * 2
+jcnd=1/2 +20 +18 
+* * 
++2 +1 1
++7 * 1
++5 * 1
++6 +17 2
++7 * 2
++3 * 2
+jcnd=1/2 +48 +15 
+* * 
++2 +5 1
++4 * 1
++6 +2 1
++3 * 1
+jcnd=1/1 +9 +2 
+* * 
++9 +2 1
++3 * 1
+jcnd=1/1 +9 +2 
+* * 
++9 +2 1
++3 * 1
++2 +1 1
++7 +3 1
++7 * 1
++3 * 1
+-10 * 1
++7 * 1
++3 * 1
++6 +2 2
++4 * 2
++6 * 2
++2 +1 2
++3 * 2
+jcnd=2/2 +9 +9 
+* * 
++9 +9 2
++7 * 2
++6 +6 2
++2 * 2
+jcnd=1/2 +16 +4 
+* * 
++2 +1 1
++7 * 1
++7 +3 1
++8 * 1
+jfi=(31)
+jcnd=1/1 +13 1252 
+* * 
+-8 * 1
++8 * 1
+jfi=(31)
+jcnd=1/1 +13 1252 
+* * 
+fe=(31)
++13 1252 2
++2 * 2
++6 +1 2
++2 * 2
+jcnd=2/2 +16 +2 
+* * 
++16 +2 2
++2 * 2
+jcnd=2/2 +16 +10 
+* * 
++16 +10 2
++7 * 2
++3 * 2
++6 +19 2
++3 * 2
++7 * 2
++3 +2 2
++6 * 2
++9 * 2
++2 * 2
++6 +20 2
++7 * 2
++3 * 2
+jcnd=1/2 +12 +7 
+* * 
++2 +1 1
++3 * 1
++7 +6 1
++7 * 1
++7 * 1
++4 * 1
++4 * 1
++3 * 1
+jcnd=1/1 +48 +1 
+* * 
+-25 * 1
++7 * 1
++7 * 1
++4 * 1
++4 * 1
++3 * 1
+jcnd=1/1 +48 +1 
+* * 
++11 +1 21
++5 * 21
+jcnd=19/21 +23 -1 
+* * 
++2 +6 2
++3 * 2
++3 * 2
++3 * 2
+cfn=(88) _dl_process_pt_gnu_property
+calls=2 0x91e0 818 
+* * 149
++5 -7 2
++7 * 2
++3 * 2
+-3 * 25
++3 * 25
+jcnd=2/25 0xa317 +12 
+* * 
++6 +1 27
++5 +6 27
++4 -6 27
++3 * 27
+jcnd=21/27 -49 * 
+* * 
+fi=(32) ./elf/../sysdeps/x86/dl-prop.h
++2 149 6
 +7 * 6
-+3 * 6
-jump=6 -29 -2 
+jfi=(31)
+jcnd=6/6 -30 1313 
 * * 
-+59 -32 1
-+3 * 1
-+2 -40 1
-+3 * 1
-jump=1 0x190a5 +43 
+fe=(31)
+0xa2e8 960 2
++7 * 2
+jump=2 0x9493 +64 
 * * 
-+5 -20 1
++18 1062 1
++6 * 1
+jump=1 0x9bde * 
+* * 
++16 1325 2
++6 * 2
+cfi=(66)
+cfn=(208)
+calls=2 0x2a750 25 
+* * 12
++5 * 2
++2 * 2
++6 +13 2
++7 * 2
++6 +2 2
++7 * 2
++3 * 2
++3 * 2
++7 +2 2
++7 * 2
++6 +16 2
++3 * 2
+cfi=(8)
+cfn=(14)
+calls=2 0x15b00 25 
+* * 54
++5 +4 2
++7 * 2
++2 +1 2
++8 * 2
++6 +17 2
++7 * 2
+jcnd=1/2 +9 +4 
+* * 
++2 +1 1
++7 +3 1
++7 * 1
++7 * 1
++7 * 1
++7 +5 1
++8 * 1
+-36 -5 1
++7 * 1
++7 * 1
++7 * 1
++7 +5 1
++8 * 1
++6 +5 2
++8 * 2
++6 +10 2
++8 * 2
++7 * 2
++6 * 2
+jfi=(4)
+jcnd=2/2 0xa948 96 
+* * 
++6 +8 2
++8 * 2
+jcnd=1/2 +28 +13 
+* * 
++2 +1 1
++7 * 1
 +3 * 1
 +2 * 1
-jcnd=1/1 0x18f26 +6 
++6 +5 1
++3 * 1
+cfi=(48) ./elf/../elf/dl-tls.c
+cfn=(244) _dl_assign_tls_modid
+calls=1 0x16a10 161 
+* * 12
++5 +7 2
++7 * 2
++3 * 2
++3 * 2
+cfi=(26)
+cfn=(82) _dl_add_to_namespace_list
+calls=2 0xe820 31 
+* * 90
++5 +3 2
++6 * 2
++6 * 2
++6 +3 2
++3 * 2
++3 * 2
+cfn=(212)
+calls=2 0x6d00 884 
+* * 84
++5 +2 2
+jump=2 0x9a4c +1 
 * * 
-0x1921c 377 1
+fi=(63)
+0xa52e 189 1
++7 * 1
++3 * 1
++3 * 1
++3 -3 1
++8 +3 1
 +4 * 1
++5 * 1
++3 * 1
++6 -3 1
++8 * 1
 +4 * 1
 +8 * 1
-jcnd=1/1 +5 +2 
-* * 
-+5 +2 1
 +4 * 1
++5 +3 1
 +3 * 1
-+3 * 1
-jcnd=1/1 +54 +1 
-* * 
-+37 * 30
-+4 * 30
-+4 * 30
-+3 * 30
-jcnd=1/30 0x19034 +15 
-* * 
-+6 +1 30
-+4 * 30
-jcnd=29/30 -21 -1 
-* * 
-+2 +2 1
-+4 +1 1
-+5 * 1
-+7 -1 1
-+3 +1 1
-cfi=(34)
-cfn=(262)
-calls=1 0x2d4a0 206 
-* * 25
+cfi=(61)
+cfn=(194)
+calls=1 0x2aaa0 47 
+* * 21
++5 +3 1
++4 * 1
++6 +2 1
+cfi=(62)
+cfn=(242) __is_decorate_maps_enabled
+calls=1 0x2abb0 33 
+* * 6
 +5 * 1
 +2 * 1
-jcnd=1/1 -49 -4 
+jcnd=1/1 0x98ed +30 
 * * 
+fi=(4)
+0xa948 -98 2
++7 * 2
++3 * 2
+jfi=(31)
+jcnd=1/2 0xa3da 1412 
+* * 
++6 * 1
++7 * 1
++4 +3 1
++2 * 1
++3 +1 1
++4 -1 1
++4 * 1
+jcnd=1/1 +5 +1 
+* * 
++5 +1 1
+fe=(31)
++3 1405 1
++3 * 1
++3 * 1
++6 * 1
++7 * 1
+cfi=(34)
+cfn=(98)
+calls=1 0x2cdc0 206 
+* * 42
++5 * 1
++2 * 1
++6 +1 1
++8 * 1
++5 * 1
+jump=1 0xa3da +6 
+* * 
+fi=(65)
+0xaa20 62 2
++6 * 2
++3 * 2
++4 * 2
++6 +2 2
++6 * 2
++3 * 2
++3 * 2
+jump=2 0x9dee +4 
+* * 
+fe=(31)
 
-fl=(8) ./elf/./elf/dl-setup_hash.c
-fn=(14) _dl_setup_hash
-0x15b00 25 4
+fn=(174) _dl_lookup_map
+0xaec0 1893 3
++4 * 3
++1 * 3
++3 * 3
++2 * 3
++1 * 3
++4 +1 3
++3 * 3
++6 +1 3
++7 * 3
++6 +3 3
++4 * 3
++7 * 3
++3 * 3
++4 * 3
++3 * 3
+jcnd=3/3 +83 +5 
+* * 
++70 * 6
++4 * 6
++3 * 6
+jcnd=2/6 0xafe8 +23 
+* * 
++6 +5 7
++7 * 7
++7 * 7
++3 * 7
++3 * 7
++2 * 7
++2 * 7
++2 +2 7
++3 * 7
++3 * 7
+cfi=(56)
+cfn=(176)
+calls=7 0xe550 68 
+* * 579
++5 * 7
++2 * 7
+jcnd=1/7 +90 +16 
+* * 
++2 +2 6
++7 * 6
+fi=(4)
++2 96 6
++7 * 6
++3 * 6
+jfi=(31)
+jcnd=4/6 -73 1898 
+* * 
++2 +4 2
++4 -1 2
++4 * 2
++4 * 2
++2 * 2
++7 * 2
++2 +1 2
+fe=(31)
++3 1907 2
++3 * 2
++2 +1 2
++3 * 2
++4 * 2
+cfi=(34)
+cfn=(98)
+calls=2 0x2cdc0 206 
+* * 51
++5 * 2
++2 * 2
+jcnd=2/2 0xaf40 -10 
+* * 
++22 +13 1
++4 * 1
++3 * 1
++1 * 1
++2 * 1
++1 * 1
++15 * 2
++4 -1 2
++2 +1 2
++3 * 2
++1 * 2
++2 * 2
++1 * 2
+
+fn=(172) _dl_map_object
+0xbc10 2189 3
++4 * 3
++1 * 3
++3 * 3
++2 * 3
++3 * 3
++2 * 3
++3 +1 3
++3 -1 3
++2 * 3
++3 * 3
++2 * 3
++3 * 3
++1 * 3
++3 * 3
++4 +1 3
++4 * 3
+cfn=(174)
+calls=3 0xaec0 1893 
+* * 858
++5 +1 3
++4 * 3
++3 * 3
+jcnd=2/3 +25 +3 
+* * 
++2 +3 1
++4 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
++9 * 2
++4 -1 2
++3 * 2
++3 * 2
++3 * 2
++3 * 2
++3 +1 2
++1 * 2
++2 * 2
++2 * 2
++2 * 2
++2 * 2
++1 -1 2
+cfn=(180)
+calls=2 0xb000 1928 
+* * 6623
+
+fn=(88)
+0x91e0 818 3
++4 +8 3
++5 * 3
++6 -6 3
++4 +12 3
++4 * 3
++6 -13 3
++3 +13 3
++5 -13 3
++4 * 3
++3 +13 3
++3 * 3
+jump=3 +85 +3 
+* * 
++85 +3 3
++2 * 3
++3 * 3
++2 +1 3
++4 * 3
++2 +1 3
++7 * 3
++2 +3 3
++3 * 3
++3 * 3
++6 +1 3
++2 * 3
++3 * 3
++6 +4 3
++4 +1 3
++4 * 3
+jump=3 +83 +4 
+* * 
++55 +22 3
++4 * 3
++4 * 3
++4 +2 3
++3 * 3
++3 * 3
++4 * 3
+jfi=(32)
+jcnd=1/3 0x93ce 260 
+* * 
++6 -20 5
++2 * 5
++2 +4 5
++2 * 5
++2 -3 5
++3 +6 5
++4 +1 5
++4 * 5
++3 * 5
+fi=(32)
++2 95 5
++3 * 5
++7 * 5
++7 * 5
++2 +7 5
++3 * 5
++2 +16 5
++3 -3 5
++6 * 5
+jcnd=3/5 0x938b 254 
+* * 
++2 252 2
++2 * 2
++2 +5 2
++7 -4 2
++6 +4 2
++3 * 2
++3 * 2
++6 +3 2
++71 -6 3
++2 * 3
+jcnd=3/3 +35 +1 
+* * 
++35 +1 3
++6 +2 3
++7 * 3
++3 * 3
++3 * 3
++6 +3 3
+jfi=(31)
+jump=3 0x92d0 868 
+* * 
++5 * 1
+fe=(31)
+
+fl=(7)
+fn=(480) lookup_malloc_symbol
+0x21b70 61 4
++1 * 4
++3 +3 4
++3 -3 4
++3 * 4
++1 * 4
++3 +3 4
++4 -3 4
 +4 +3 4
 +7 * 4
 +3 * 4
-+2 +3 4
-+4 * 4
-+7 * 4
-+2 +1 4
++3 * 4
 +2 * 4
-+6 +2 4
-+3 -1 4
-+3 +3 4
++2 -1 4
++8 +1 4
+cfi=(83)
+cfn=(296)
+calls=4 0xcdb0 767 
+* * 1915
++5 +4 4
++4 * 4
++1 * 4
++1 * 4
 +4 * 4
 +3 * 4
-+6 +1 4
-+7 +1 4
-+4 * 4
-+3 +2 4
-+7 -2 4
-+6 +3 4
 +3 * 4
-+4 +4 4
++6 * 4
++3 +1 4
++5 * 4
 +2 * 4
-+3 -2 4
-+7 +2 4
++3 * 4
++2 * 4
++3 * 4
++4 +2 4
+fi=(145) ./elf/./dl-sym-post.h
++4 -30 4
++3 * 4
++2 +12 4
++6 * 4
++2 * 4
+fe=(7)
++2 +19 4
 +4 * 4
-+7 +5 4
++1 * 4
 
-fl=(43) ./string/../sysdeps/x86_64/multiarch/../multiarch/strchr-avx2.S
-fn=(122) index
+fn=(136)
+0x21d40 239 2
++4 +3 2
++3 * 2
++6 * 2
++3 +2 2
++3 +1 2
++3 * 2
+jcnd=1/2 +65 +26 
+* * 
++2 +4 1
++3 * 1
++2 * 1
++2 -2 1
++3 * 1
++3 * 1
++11 +4 1
++3 * 1
+jump=1 +22 +3 
+* * 
+-3 * 13
++3 * 13
+jump=13 +22 +3 
+* * 
++13 +5 28
++4 * 28
++3 * 28
+jcnd=14/28 +25 -7 
+* * 
++2 -2 28
++2 * 28
+jcnd=28/28 -11 +2 
+* * 
++9 +13 1
++3 +4 1
++3 * 1
+-3 * 1
++3 * 1
++6 -22 14
++4 +15 14
++4 -15 14
++2 * 14
+jcnd=13/14 -58 +2 
+* * 
++2 * 1
++2 * 1
+jump=1 -26 +18 
+* * 
+
+fn=(478) __rtld_malloc_init_real
+0x21c40 76 1
++4 * 1
++1 +10 1
++7 +5 1
++7 -15 1
++3 * 1
++2 * 1
++2 +15 1
++4 -15 1
++2 * 1
++2 * 1
++1 * 1
++3 * 1
++4 +10 1
++4 +2 1
++8 +1 1
++8 +2 1
+cfn=(480)
+calls=1 0x21b70 -30 
+* * 509
++5 +1 1
++4 * 1
++3 * 1
++7 -1 1
++3 +1 1
+cfn=(480)
+calls=1 0x21b70 -31 
+* * 498
++5 +1 1
++4 * 1
++3 * 1
++7 -1 1
++3 +1 1
+cfn=(480)
+calls=1 0x21b70 -32 
+* * 542
++5 +1 1
++4 * 1
++3 * 1
++7 -1 1
++3 +1 1
+cfn=(480)
+calls=1 0x21b70 -33 
+* * 518
++5 +5 1
++7 +1 1
++7 +1 1
++7 +1 1
++7 +1 1
++4 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
+
+fn=(12) __rtld_malloc_init_stubs
+0x21a00 42 1
++4 +1 1
++7 * 1
++7 +1 1
++7 * 1
++7 +1 1
++7 * 1
++7 +1 1
++7 * 1
++7 +1 1
+
+fl=(43)
+fn=(122)
 0x2cb80 53 15
 +4 +2 15
 +4 +1 15
@@ -6158,237 +8040,6 @@ jcnd=1/1 0x2cbe0 -66
 * * 
 
 fl=(20) ./elf/../sysdeps/x86/dl-cacheinfo.h
-fn=(52) intel_check_word.constprop.0
-0x1b370 133 24
-+2 * 24
-+6 -4 24
-+1 * 24
-+3 +10 24
-+5 * 24
-+2 * 24
-+3 +87 24
-+7 -97 24
-+3 * 24
-+2 * 24
-+2 +90 24
-+6 -90 24
-+2 * 24
-+3 +10 24
-+6 * 24
-+4 -10 24
-+1 +10 24
-+4 +73 24
-+7 * 24
-+3 * 24
-+7 -73 24
-+4 +73 24
-+3 * 24
-+2 -69 24
-+3 +2 24
-+2 * 24
-jcnd=24/24 0x1b489 * 
-* * 
-+67 -10 12
-+2 257 12
-+1 * 12
-+2 * 12
-+2 * 12
-+2 * 12
-+1 * 12
--8 * 12
-+1 * 12
-+2 * 12
-+2 * 12
-+2 * 12
-+1 * 12
-+18 -31 48
-+3 * 48
-+3 * 48
-fi=(21) ./elf/../bits/stdlib-bsearch.h
-+5 28 48
-+3 * 48
-+3 * 48
-fe=(20)
-+4 +92 48
-+3 * 48
-fi=(21)
--13 -92 36
-+3 * 36
-+3 * 36
-fe=(20)
-+4 +92 36
-+3 * 36
-+2 +3 324
-jfi=(21)
-jcnd=60/324 0x1b4b8 -79 
-* * 
-fi=(21)
-+2 -97 264
-+3 * 264
-jfi=(20)
-jcnd=24/264 +44 141 
-* * 
-+2 * 240
-+3 +2 240
-+3 * 240
-+3 * 240
-fe=(20)
-+4 +92 240
-+3 * 240
-jcnd=240/240 -23 +3 
-* * 
-+26 +21 48
-+2 * 48
-+3 * 48
-jcnd=12/48 0x1b410 -6 
-* * 
-+2 +2 36
-+3 +2 36
-+2 * 36
-+6 * 60
-+2 +8 60
-+6 * 60
-jcnd=12/60 +71 +12 
-* * 
-+2 +51 48
-+3 * 48
-jcnd=48/48 0x1b42c +22 
-* * 
-fi=(21)
-+34 44 60
-+4 -18 60
-+3 * 60
-jfi=(20)
-jcnd=24/60 -72 141 
-* * 
-+2 +17 36
-+4 * 36
-jump=36 0x1b437 -15 
-* * 
-fe=(20)
-+19 165 12
-+5 * 12
-+2 * 12
-+2 +3 12
-+2 * 12
-+3 * 12
-+6 * 12
-+4 * 12
-jcnd=3/12 0x1b620 -6 
-* * 
-+6 +9 9
-+3 * 9
-+4 +1 9
-+4 * 9
-+4 +1 9
-+4 * 9
-+4 +1 9
-+4 * 9
-+4 -18 9
-+2 * 9
-jump=9 +37 +10 
-* * 
-+9 +12 9
-+3 * 9
-+2 +23 21
-+3 -32 21
-+5 * 21
-+2 * 21
-+2 +3 21
-+2 * 21
-+3 * 21
-jcnd=1/21 0x1b614 +32 
-* * 
-+6 +4 29
-+3 * 29
-+3 +2 29
-+3 * 29
-+4 * 29
-+3 * 29
-jcnd=9/29 -44 * 
-* * 
-+2 +3 20
-+3 * 20
-jcnd=11/20 +7 +1 
-* * 
-+2 * 9
-+3 * 9
-jcnd=2/9 +32 +5 
-* * 
-+2 +1 18
-+3 * 18
-jcnd=11/18 +7 +1 
-* * 
-+2 * 7
-+3 * 7
-jcnd=3/7 +22 +4 
-* * 
-+2 +1 15
-+3 * 15
-jcnd=11/15 +7 +1 
-* * 
-+2 * 4
-+3 * 4
-jcnd=3/4 +12 +3 
-* * 
-+2 +1 12
-+3 * 12
-jcnd=12/12 -74 +17 
-* * 
-+7 +2 11
-+7 +2 11
-+3 * 11
-jcnd=4/11 +90 +2 
-* * 
-+2 +6 7
-+4 * 7
-jcnd=3/7 +64 +1 
-* * 
-+2 +3 4
-+4 * 4
-+6 +1 4
-+6 * 4
-+4 * 4
-jump=4 0x1b412 +63 
-* * 
-+42 -3 3
-+3 * 3
-+3 * 3
-jump=3 0x1b412 +66 
-* * 
-+14 -5 4
-+2 +2 4
-+2 +1 4
-+3 -2 4
-+3 -1 4
-+3 +2 4
-+6 * 4
-+3 -2 4
-+3 +3 4
-+3 -2 4
-+2 * 4
-+6 * 4
-+3 +2 4
-+3 * 4
-+3 * 4
-jump=4 0x1b412 +68 
-* * 
-+13 +11 1
-+7 * 1
-jump=1 0x1b412 +57 
-* * 
-+5 -38 3
-+2 * 3
-jump=3 +21 +12 
-* * 
-+21 +12 3
-+5 * 3
-+3 * 3
-+2 * 3
-+3 * 3
-jcnd=3/3 0x1b576 +8 
-* * 
-
 fn=(56) get_common_cache_info.constprop.0
 0x1adc0 624 1
 +1 * 1
@@ -6626,7 +8277,7 @@ jcnd=12/12 +44 +5
 +4 * 12
 +4 -3 12
 +2 +3 12
-cfn=(52)
+cfn=(52) intel_check_word.constprop.0
 calls=12 0x1b370 133 
 * * 4008
 +5 +2 12
@@ -6644,128 +8295,259 @@ calls=12 0x1b370 133
 jcnd=12/12 -67 +19 
 * * 
 
-fl=(52) ./string/../sysdeps/x86_64/multiarch/../multiarch/strcspn-sse4.c
-fn=(160) strcspn
-0x2e000 87 1
-+4 +1 1
-+3 * 1
-+6 +8 1
-+2 * 1
-+3 * 1
-jcnd=1/1 0x2e100 +3 
+fn=(52)
+0x1b370 133 24
++2 * 24
++6 -4 24
++1 * 24
++3 +10 24
++5 * 24
++2 * 24
++3 +87 24
++7 -97 24
++3 * 24
++2 * 24
++2 +90 24
++6 -90 24
++2 * 24
++3 +10 24
++6 * 24
++4 -10 24
++1 +10 24
++4 +73 24
++7 * 24
++3 * 24
++7 -73 24
++4 +73 24
++3 * 24
++2 -69 24
++3 +2 24
++2 * 24
+jcnd=24/24 0x1b489 * 
 * * 
-+58 +40 1
-+3 +3 1
-+2 -3 1
-fi=(185) /usr/lib/gcc/x86_64-linux-gnu/15/include/tmmintrin.h
-+4 +2 1
-+4 * 1
-fi=(53) /usr/lib/gcc/x86_64-linux-gnu/15/include/smmintrin.h
-+6 687 1
-fe=(52)
-+6 144 1
-+6 +4 1
-fi=(53)
-+5 634 1
-fe=(52)
-+6 150 1
-+4 -2 1
-+2 * 1
-+2 * 1
-fi=(53)
-+6 634 1
-+4 +53 1
-fe=(52)
-+6 160 1
-fi=(53)
-+6 711 1
-+6 * 1
-+4 * 1
-+4 * 1
-jfi=(52)
-jump=1 +65 162 
++67 -10 12
++2 257 12
++1 * 12
++2 * 12
++2 * 12
++2 * 12
++1 * 12
+-8 * 12
++1 * 12
++2 * 12
++2 * 12
++2 * 12
++1 * 12
++18 -31 48
++3 * 48
++3 * 48
+fi=(21) ./elf/../bits/stdlib-bsearch.h
++5 28 48
++3 * 48
++3 * 48
+fe=(20)
++4 +92 48
++3 * 48
+fi=(21)
+-13 -92 36
++3 * 36
++3 * 36
+fe=(20)
++4 +92 36
++3 * 36
++2 +3 324
+jfi=(21)
+jcnd=60/324 0x1b4b8 -79 
 * * 
-+30 -77 2
-fe=(52)
-+5 166 2
-fi=(53)
-+4 687 2
-+5 * 2
-+6 +24 2
-+4 -24 2
-+3 +24 2
-fe=(52)
-+4 160 2
-+2 * 2
-+2 +2 3
+fi=(21)
++2 -97 264
++3 * 264
+jfi=(20)
+jcnd=24/264 +44 141 
+* * 
++2 * 240
++3 +2 240
++3 * 240
++3 * 240
+fe=(20)
++4 +92 240
++3 * 240
+jcnd=240/240 -23 +3 
+* * 
++26 +21 48
++2 * 48
++3 * 48
+jcnd=12/48 0x1b410 -6 
+* * 
++2 +2 36
++3 +2 36
++2 * 36
++6 * 60
++2 +8 60
++6 * 60
+jcnd=12/60 +71 +12 
+* * 
++2 +51 48
++3 * 48
+jcnd=48/48 0x1b42c +22 
+* * 
+fi=(21)
++34 44 60
++4 -18 60
++3 * 60
+jfi=(20)
+jcnd=24/60 -72 141 
+* * 
++2 +17 36
++4 * 36
+jump=36 0x1b437 -15 
+* * 
+fe=(20)
++19 165 12
++5 * 12
++2 * 12
++2 +3 12
++2 * 12
++3 * 12
++6 * 12
++4 * 12
+jcnd=3/12 0x1b620 -6 
+* * 
++6 +9 9
++3 * 9
++4 +1 9
++4 * 9
++4 +1 9
++4 * 9
++4 +1 9
++4 * 9
++4 -18 9
++2 * 9
+jump=9 +37 +10 
+* * 
++9 +12 9
++3 * 9
++2 +23 21
++3 -32 21
++5 * 21
++2 * 21
++2 +3 21
++2 * 21
++3 * 21
+jcnd=1/21 0x1b614 +32 
+* * 
++6 +4 29
++3 * 29
++3 +2 29
++3 * 29
++4 * 29
++3 * 29
+jcnd=9/29 -44 * 
+* * 
++2 +3 20
++3 * 20
+jcnd=11/20 +7 +1 
+* * 
++2 * 9
++3 * 9
+jcnd=2/9 +32 +5 
+* * 
++2 +1 18
++3 * 18
+jcnd=11/18 +7 +1 
+* * 
++2 * 7
++3 * 7
+jcnd=3/7 +22 +4 
+* * 
++2 +1 15
++3 * 15
+jcnd=11/15 +7 +1 
+* * 
++2 * 4
++3 * 4
+jcnd=3/4 +12 +3 
+* * 
++2 +1 12
++3 * 12
+jcnd=12/12 -74 +17 
+* * 
++7 +2 11
++7 +2 11
++3 * 11
+jcnd=4/11 +90 +2 
+* * 
++2 +6 7
++4 * 7
+jcnd=3/7 +64 +1 
+* * 
++2 +3 4
++4 * 4
++6 +1 4
++6 * 4
++4 * 4
+jump=4 0x1b412 +63 
+* * 
++42 -3 3
++3 * 3
++3 * 3
+jump=3 0x1b412 +66 
+* * 
++14 -5 4
++2 +2 4
++2 +1 4
++3 -2 4
++3 -1 4
++3 +2 4
++6 * 4
++3 -2 4
++3 +3 4
++3 -2 4
++2 * 4
++6 * 4
++3 +2 4
++3 * 4
++3 * 4
+jump=4 0x1b412 +68 
+* * 
++13 +11 1
++7 * 1
+jump=1 0x1b412 +57 
+* * 
++5 -38 3
 +2 * 3
-jfi=(53)
-jcnd=2/3 -37 634 
+jump=3 +21 +12 
 * * 
-fi=(53)
-+2 634 1
-fe=(52)
-+6 163 1
-+3 * 1
-+3 * 1
-+3 +5 1
-+10 -69 1
-fi=(186) /usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h
-+3 1342 1
-fe=(52)
-+4 99 1
-fi=(186)
-+4 1342 1
-+4 * 1
-+4 1462 1
-fe=(52)
-+4 104 1
-+5 +1 1
-+2 * 1
-+6 +2 1
-fi=(186)
-+2 707 1
-fe=(52)
-+7 109 1
-fi=(185)
-+2 +29 1
-fe=(52)
-+6 -29 1
-+3 * 1
-jcnd=1/1 0x2e04c +27 
++21 +12 3
++5 * 3
++3 * 3
++2 * 3
++3 * 3
+jcnd=3/3 0x1b576 +8 
 * * 
 
-fl=(74) ./malloc/./malloc/scratch_buffer_set_array_size.c
-fn=(246) __libc_scratch_buffer_set_array_size
-0x2a980 30 2
+fl=(69)
+fn=(228)
+0x2a730 28 3
++4 * 3
++3 +1 3
++2 * 3
++3 * 3
++5 * 3
+cfi=(70) ./io/../sysdeps/unix/sysv/linux/fstatat64.c
+cfn=(230) fstatat
+calls=3 0x2a650 146 
+* * 28
+
+fl=(73)
+fn=(240)
+0x2a8f0 25 2
 +4 * 2
-+1 * 2
-+3 * 2
-+3 * 2
-+3 * 2
-+2 * 2
-+2 * 2
-+1 * 2
-+3 * 2
-+4 * 2
-+3 * 2
-+3 * 2
-+3 +4 2
 +3 +1 2
-+4 * 2
-jcnd=2/2 +7 +10 
-* * 
-+7 +10 2
-+4 * 2
-jcnd=2/2 +41 +18 
-* * 
-+41 +18 2
-+4 -17 2
-+5 +17 2
-+1 * 2
++5 * 2
 +2 * 2
-+2 * 2
-+1 * 2
++6 * 2
++2 +1 2
 
 fl=(13)
 fn=(26)
@@ -6999,7 +8781,7 @@ calls=1 0x18960 435
 +1 * 1
 +6 * 1
 
-fn=(242) __is_decorate_maps_enabled
+fn=(242)
 0x2abb0 33 1
 +4 +1 1
 +6 * 1
@@ -7010,102 +8792,6 @@ jcnd=1/1 +92 +9
 +2 * 1
 
 fl=(2)
-fn=(158) handle_preload_list
-0x25030 852 1
-+4 * 1
-+1 * 1
-+3 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+7 * 1
-+5 * 1
-+4 +5 1
-+3 * 1
-+6 * 1
-+7 -58 1
-+7 * 1
-+3 +54 1
-+2 * 1
-+5 -54 1
-+7 * 1
-+7 -2 1
-+7 * 1
-+6 * 1
-+7 +2 1
-+7 * 1
-+8 * 1
-jump=1 +56 +61 
-* * 
-+12 +71 1
-+3 182 1
-+6 872 1
-+4 * 1
-+4 182 1
-+2 * 1
-+6 874 1
-+7 * 1
-jcnd=1/1 +73 -81 
-* * 
-+12 -14 1
-+7 * 1
-+3 * 1
-cfi=(52)
-cfn=(160)
-calls=1 0x2e000 87 
-* * 70
-+5 * 1
-+3 +1 1
-+4 * 1
-+6 * 1
-+2 +2 1
-+3 * 1
-+3 * 1
-+3 * 1
-cfi=(29)
-cfn=(80)
-calls=1 0x2c5b0 210 
-* * 12
-+5 +1 1
-+9 * 1
-jump=1 -97 +6 
-* * 
-+8 -71 1
-+8 +6 1
-+7 * 1
-+7 * 1
-+7 * 1
-+7 -2 1
-+4 +2 1
-+7 -10 1
-+11 +6 1
-+10 -2 1
-+8 +6 1
-cfi=(54) ./elf/./elf/dl-catch.c
-cfn=(164) _dl_catch_error
-calls=1 0x2630 258 
-* * 2595
-+5 +1 1
-+7 * 1
-+3 * 1
-+2 +8 1
-+2 * 1
-+4 * 1
-+3 +67 1
-+2 -18 1
-+4 * 1
-+6 +21 1
-+7 * 1
-+2 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-
 fn=(2) _dl_start
 0x24960 519 1
 +4 * 1
@@ -7454,8 +9140,8 @@ jump=1 0x24d86 565
 fe=(2)
 +69 567 1
 +7 454 1
-cfi=(7) ./elf/./elf/dl-minimal.c
-cfn=(12) __rtld_malloc_init_stubs
+cfi=(7)
+cfn=(12)
 calls=1 0x21a00 42 
 * * 10
 +5 +4 1
@@ -7484,7 +9170,7 @@ calls=1 0x15b00 25
 cfi=(9)
 cfn=(16)
 calls=1 0x237b0 102 
-* * 140327
+* * 140445
 +5 * 1
 +3 +2 1
 +7 * 1
@@ -7515,6 +9201,102 @@ jump=1 0x24af6 +7
 * * 
 fe=(2)
 
+fn=(158) handle_preload_list
+0x25030 852 1
++4 * 1
++1 * 1
++3 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
++7 * 1
++5 * 1
++4 +5 1
++3 * 1
++6 * 1
++7 -58 1
++7 * 1
++3 +54 1
++2 * 1
++5 -54 1
++7 * 1
++7 -2 1
++7 * 1
++6 * 1
++7 +2 1
++7 * 1
++8 * 1
+jump=1 +56 +61 
+* * 
++12 +71 1
++3 182 1
++6 872 1
++4 * 1
++4 182 1
++2 * 1
++6 874 1
++7 * 1
+jcnd=1/1 +73 -81 
+* * 
++12 -14 1
++7 * 1
++3 * 1
+cfi=(52)
+cfn=(160)
+calls=1 0x2e000 87 
+* * 81
++5 * 1
++3 +1 1
++4 * 1
++6 * 1
++2 +2 1
++3 * 1
++3 * 1
++3 * 1
+cfi=(29)
+cfn=(80)
+calls=1 0x2c5b0 210 
+* * 12
++5 +1 1
++9 * 1
+jump=1 -97 +6 
+* * 
++8 -71 1
++8 +6 1
++7 * 1
++7 * 1
++7 * 1
++7 -2 1
++4 +2 1
++7 -10 1
++11 +6 1
++10 -2 1
++8 +6 1
+cfi=(54) ./elf/./elf/dl-catch.c
+cfn=(164) _dl_catch_error
+calls=1 0x2630 258 
+* * 2595
++5 +1 1
++7 * 1
++3 * 1
++2 +8 1
++2 * 1
++4 * 1
++3 +67 1
++2 -18 1
++4 * 1
++6 +21 1
++7 * 1
++2 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
+
 fn=(64)
 0x25200 1356 1
 +4 * 1
@@ -7543,7 +9325,7 @@ fn=(64)
 +5 +4 1
 +5 1368 1
 +3 * 1
-cfi=(24)
+cfi=(24) ./elf/../sysdeps/nptl/dl-tls_init_tp.c
 cfn=(66) __tls_pre_init_tp
 calls=1 0x17c30 54 
 * * 18
@@ -7568,7 +9350,7 @@ calls=1 0x209a0 28
 cfi=(25)
 cfn=(68)
 calls=2 0x209a0 28 
-* * 655
+* * 649
 +5 * 3
 +3 * 3
 +3 * 3
@@ -7682,7 +9464,7 @@ calls=1 0xe820 31
 +7 -1 1
 +3 -25 1
 +3 +22 1
-fi=(30) ./elf/../include/stackinfo.h
+fi=(30)
 +2 62 1
 fe=(2)
 +6 1123 1
@@ -7771,8 +9553,8 @@ jcnd=10/11 +18 -1
 +3 * 1
 +5 * 1
 +3 * 1
-cfi=(31) ./elf/./elf/dl-load.c
-cfn=(88) _dl_process_pt_gnu_property
+cfi=(31)
+cfn=(88)
 calls=1 0x91e0 818 
 * * 87
 +5 -7 14
@@ -7785,7 +9567,7 @@ jcnd=1/14 0x26118 -87
 +3 * 14
 jcnd=11/14 -44 * 
 * * 
-fi=(32) ./elf/../sysdeps/x86/dl-prop.h
+fi=(32)
 +2 149 3
 +7 * 3
 jfi=(2)
@@ -8042,15 +9824,15 @@ fi=(38)
 +4 * 1
 +4 * 1
 cfi=(31)
-cfn=(110) _dl_init_paths
+cfn=(110)
 calls=1 0x8dc0 656 
 * * 2173
 fe=(2)
 +5 1742 1
 +7 * 1
 +2 * 1
-cfi=(47) ./elf/./elf/dl-debug.c
-cfn=(146) _dl_debug_initialize
+cfi=(47)
+cfn=(146)
 calls=1 0x38f0 120 
 * * 21
 +5 +7 1
@@ -8151,7 +9933,7 @@ jcnd=1/1 0x2717c +1
 +11 1776 1
 +8 * 1
 +6 +24 1
-cfi=(48) ./elf/../elf/dl-tls.c
+cfi=(48)
 cfn=(148) _dl_count_modids
 calls=1 0x16af0 228 
 * * 6
@@ -8167,7 +9949,7 @@ fe=(2)
 +5 * 1
 +3 * 1
 cfi=(47)
-cfn=(152) _dl_debug_change_state
+cfn=(152)
 calls=1 0x38b0 104 
 * * 11
 +5 +1 1
@@ -8224,7 +10006,7 @@ jcnd=1/1 +9 84
 cfi=(68) ./elf/./elf/dl-deps.c
 cfn=(220) _dl_map_object_deps
 calls=1 0x3a90 143 
-* * 6418
+* * 6791
 +5 91 1
 +2 1957 1
 +7 * 1
@@ -8349,12 +10131,12 @@ jcnd=1/1 0x28212 +1
 +6 +3 1
 +7 * 1
 +2 820 1
-fi=(187) ./elf/../sysdeps/unix/sysv/linux/dl-osinfo.h
+fi=(185) ./elf/../sysdeps/unix/sysv/linux/dl-osinfo.h
 +7 39 1
 +3 * 1
 fe=(2)
 +2 822 1
-fi=(187)
+fi=(185)
 +9 52 1
 fe=(2)
 +4 831 1
@@ -8573,13 +10355,13 @@ calls=1 0x21db0 30
 +5 +1 1
 +3 * 1
 cfi=(7)
-cfn=(478) __rtld_malloc_init_real
+cfn=(478)
 calls=1 0x21c40 76 
 * * 2111
 +5 +3 1
 +3 * 1
 cfi=(47)
-cfn=(484) _dl_debug_post_relocate
+cfn=(484)
 calls=1 0x37d0 46 
 * * 535
 +5 +4 1
@@ -8603,7 +10385,7 @@ calls=1 0x23870 147
 +5 +4 1
 +2 * 1
 cfi=(47)
-cfn=(214) _dl_debug_update
+cfn=(214)
 calls=1 0x3860 94 
 * * 7
 +5 +1 1
@@ -8623,7 +10405,7 @@ cfn=(510)
 calls=1 0x1dc30 41 
 * * 10
 +5 +4 1
-cfi=(71) ./elf/./elf/dl-cache.c
+cfi=(71)
 cfn=(512) _dl_unload_cache
 calls=1 0x19fa0 508 
 * * 19
@@ -8830,7 +10612,7 @@ jcnd=1/1 0x28b8e *
 +7 * 1
 cfn=(158)
 calls=1 0x25030 852 
-* * 2753
+* * 2764
 +5 * 1
 +2 91 1
 +2 * 1
@@ -8955,7 +10737,7 @@ fn=(170) map_doit
 +3 * 1
 +2 * 1
 cfi=(31)
-cfn=(172) _dl_map_object
+cfn=(172)
 calls=1 0xbc10 2189 
 * * 2481
 +5 * 1
@@ -9151,7 +10933,7 @@ calls=3 0x2ae40 31
 cfi=(68)
 cfn=(224) openaux
 calls=2 0x3a40 61 
-* * 4765
+* * 5138
 cfi=(2)
 cfn=(170)
 calls=1 0x23f00 641 
@@ -9204,7 +10986,7 @@ calls=1 0x24450 674
 +1 * 1
 
 fl=(24)
-fn=(84)
+fn=(84) rtld_mutex_dummy
 0x17c20 43 8
 +4 +2 8
 +2 * 8
@@ -9212,21 +10994,21 @@ fn=(84)
 fn=(280)
 0x17c90 69 1
 +4 * 1
-fi=(188) ./elf/../include/list.h
+fi=(186) ./elf/../include/list.h
 +1 -25 1
 fe=(24)
 +7 +25 1
 +3 * 1
-fi=(188)
+fi=(186)
 +4 -26 1
 fe=(24)
 +7 +27 1
 +9 +3 1
-fi=(188)
+fi=(186)
 +7 -30 1
 fe=(24)
 +7 +33 1
-fi=(188)
+fi=(186)
 +7 -32 1
 +7 +1 1
 +4 +2 1
@@ -9281,8 +11063,8 @@ fi=(80)
 +5 +4 1
 +4 * 1
 +5 * 1
-cfi=(45) ./string/../sysdeps/x86_64/multiarch/../multiarch/memset-vec-unaligned-erms.S
-cfn=(132) memset
+cfi=(45)
+cfn=(132)
 calls=1 0x2c800 +25 
 * * 12
 +5 +4 1
@@ -9345,8 +11127,8 @@ jcnd=1/1 +19 +2
 +7 * 1
 +2 * 1
 +6 * 1
-cfi=(59) ./io/../sysdeps/unix/sysv/linux/fstat64.c
-cfn=(190) fstat
+cfi=(59)
+cfn=(190)
 calls=1 0x2a620 -12 
 * * 6
 +5 * 1
@@ -10080,7 +11862,7 @@ jcnd=46/46 +11 471
 +4 * 46
 +4 +2 46
 cfi=(15)
-cfn=(472) __x86_cpu_features
+cfn=(472)
 calls=1 0x1d470 76 
 * * 6
 cob=(2)
@@ -10677,37 +12459,6 @@ calls=1 0x18960 435
 +3 * 1
 +2 +14 1
 +1 * 1
-
-fl=(15)
-fn=(34)
-0x1d4d0 37 1
-+4 +2 1
-+6 * 1
-+2 * 1
-jcnd=1/1 +4 -2 
-* * 
-+4 -2 1
-+1 * 1
-+3 +4 1
-cfi=(16) ./elf/../sysdeps/x86/cpu-features.c
-cfn=(36) init_cpu_features.constprop.0
-calls=1 0x1be30 728 
-* * 7115
-+5 +8 1
-+6 * 1
-+2 * 1
-+2 +6 1
-+2 * 1
-+2 +19 1
-+1 * 1
-
-fn=(472)
-0x1d470 76 1
-+4 -37 1
-+6 * 1
-+2 * 1
-+2 +37 1
-+2 * 1
 
 fl=(16)
 fn=(36)
@@ -11679,441 +13430,36 @@ calls=1 0xde50 +27
 +7 +1 1
 +1 * 1
 
-fl=(44)
-fn=(126)
-0x2c1a0 73 1
-+4 +7 1
-+4 +1 1
-jcnd=1/1 0x2c480 401 
-* * 
-0x2c280 +75 1
-+4 +10 1
-+4 +1 1
-+4 +1 1
-+2 +3 1
-+3 * 1
-0x2c480 401 1
-+3 +1 1
-+2 +5 1
-+2 +1 1
-+2 +1 1
-+5 +1 1
-+5 +1 1
-+2 +3 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+2 +3 1
-+5 +1 1
-jcnd=1/1 0x2c280 156 
-* * 
-
-fl=(31)
-fn=(180) _dl_map_new_object
-0xb000 1928 2
-+4 * 2
-+1 * 2
-+3 * 2
-+2 * 2
-+3 * 2
-+2 * 2
-+2 * 2
-+3 * 2
-+2 * 2
-+3 * 2
-+1 * 2
-+3 * 2
-+7 * 2
-+6 * 2
-+6 +10 2
-+7 * 2
-jcnd=2/2 +11 +12 
-* * 
-+11 +12 2
-+7 -5 2
-+7 -15 2
-+11 +20 2
-+3 * 2
-+6 +14 2
-+5 * 2
-+3 * 2
-cfi=(43)
-cfn=(122)
-calls=2 0x2cb80 53 
-* * 42
-+5 * 2
-+3 * 2
-jcnd=1/2 0xb1e0 +4 
-* * 
-+6 2116 1
-+3 * 1
-+6 -1 1
-+3 * 1
-+3 * 1
-cfn=(138) expand_dynamic_string_token
-calls=1 0x8410 351 
-* * 121
-+5 +6 1
-+3 -6 1
-+3 +2 1
-+3 * 1
-+6 +4 1
-+7 * 1
-+2 * 1
-+6 * 1
-+7 * 1
-+7 * 1
-+3 * 1
-cfn=(182) open_verify.constprop.0
-calls=1 0x6da0 1487 
-* * 105
-+5 +3 1
-+7 * 1
-+3 -3 1
-+2 +3 1
-+6 +12 2
-+2 * 2
-+7 * 2
-+4 +46 2
-+6 * 2
-+2 * 2
-+3 * 2
-+3 * 2
-+6 * 2
-+7 * 2
-+3 * 2
-+3 * 2
-+2 * 2
-+1 * 2
-cfn=(188) _dl_map_object_from_fd
-calls=2 0x93d0 924 
-* * 4102
-+5 * 2
-+4 +2 2
-+4 * 2
-+1 * 2
-+2 * 2
-+2 * 2
-+2 * 2
-+2 * 2
-+1 * 2
-0xb1e0 1968 1
-+3 * 1
-cfi=(22)
-cfn=(60)
-calls=1 0x2d320 52 
-* * 14
+fl=(68)
+fn=(220)
+0x3a90 143 1
++4 * 1
 +5 * 1
 +4 * 1
-+7 +2 1
-+7 * 1
-+6 +7 1
-+3 * 1
-+6 * 1
-+8 * 1
-jcnd=1/1 0xb2d8 +4 
-* * 
-+20 +51 1
-+4 * 1
-+3 * 1
-+3 * 1
-+7 * 1
-+7 * 1
-+7 * 1
-+1 * 1
-+3 * 1
-+7 * 1
-+7 * 1
-+2 * 1
-+1 * 1
-cfn=(226) open_path
-calls=1 0x7190 1736 
-* * 574
-+5 +6 1
-+4 -6 1
-+2 +6 1
-+3 * 1
-jcnd=1/1 0xb520 632 
-* * 
-0xb2d8 -53 1
-+7 +1 1
-+7 646 1
-+3 * 1
-+7 * 1
-+7 * 1
-+7 * 1
-jump=1 +97 -14 
-* * 
-+85 1986 1
-+7 * 1
-+3 * 1
-jcnd=1/1 0xb3cc * 
-* * 
-+2 632 1
-+7 * 1
-+4 * 1
-jcnd=1/1 -23 1986 
-* * 
-+98 1986 1
-+7 * 1
-+7 * 1
-+7 +15 1
-+7 * 1
-+6 +1 1
-+3 * 1
-+6 * 1
-+8 * 1
 +3 * 1
 +2 * 1
-+6 * 1
-+6 632 1
-+7 * 1
-+4 * 1
-jcnd=1/1 0xba96 2012 
-* * 
-0xb49a 2027 1
-+8 * 1
-+2 +1 1
-+3 * 1
-jcnd=1/1 0xb225 * 
-* * 
-0xb520 632 1
-+7 * 1
-+4 * 1
-jcnd=1/1 0xb903 2043 
-* * 
-0xb5a0 2049 1
-+3 * 1
-cfi=(71)
-cfn=(232) _dl_load_cache_lookup
-calls=1 0x194d0 386 
-* * 944
-+5 * 1
-+3 +2 1
-+3 * 1
-+6 +4 1
-+3 * 1
-+6 +31 1
-+3 -23 1
-+7 * 1
-+6 +23 1
-+7 * 1
-+3 * 1
-+7 * 1
-+5 * 1
-+3 * 1
-+7 * 1
-cfn=(182)
-calls=1 0x6da0 1487 
-* * 135
-+5 +4 1
-+7 * 1
-+3 -4 1
-+2 +4 1
-+6 +1 1
-+7 +17 1
-+7 * 1
-jcnd=1/1 0xb0d4 +28 
-* * 
-0xb903 -65 1
-+7 * 1
-+6 +2 1
-+6 * 1
-+2 * 1
-jcnd=1/1 0xb5a0 +4 
-* * 
-0xba96 -33 1
-+7 * 1
-jcnd=1/1 0xb49a +15 
-* * 
-
-fn=(182)
-0x6da0 1487 5
-+1 * 5
-+3 * 5
-+2 * 5
-+3 * 5
-+2 * 5
-+2 * 5
-+2 * 5
-+1 * 5
-+3 * 5
-+4 +32 5
-+6 -32 5
-+4 * 5
-+4 +32 5
-+2 * 5
-+6 +19 5
-+5 * 5
-+3 * 5
-+2 * 5
-cfi=(57)
-cfn=(184)
-calls=5 0x2a880 28 
-* * 114
-+5 * 5
-+3 +2 5
-+3 * 5
-jcnd=3/5 0x710f 1718 
-* * 
-+6 +8 2
-+10 +1 2
-+2 * 2
-+7 +6 2
-+5 -1 2
-+5 * 2
-+3 +1 2
-+3 -1 2
-cfi=(58) ./io/../sysdeps/unix/sysv/linux/read_nocancel.c
-cfn=(186) __read_nocancel
-calls=2 0x2a920 25 
-* * 12
-+5 * 2
-+3 +4 2
-+3 -2 2
-+3 * 2
-+2 +2 2
-+3 * 2
-+3 +2 2
-+4 * 2
-+2 +6 2
-+4 * 2
-+6 +15 2
-+10 * 2
-+4 * 2
-jcnd=1/2 0x7018 * 
-* * 
-+6 * 2
-+5 * 2
-+2 * 2
-+6 * 2
-+4 * 2
-+2 * 2
-+2 * 2
-+4 * 2
-+2 * 2
-jcnd=2/2 0x6ed8 * 
-* * 
-0x6ed8 * 2
-+3 +83 2
-+5 * 2
-+2 +5 2
-+6 * 2
-+6 +8 2
-+5 * 2
-+3 * 2
-+4 * 2
-+6 +6 2
-+6 * 2
-+6 +6 2
-+5 +1 2
-+4 -1 2
-+4 +1 2
-+4 * 2
-+3 * 2
-jcnd=1/2 +40 +4 
-* * 
-+2 +33 5
-+4 * 5
-+3 * 5
-+1 * 5
-+2 * 5
-+2 * 5
-+2 * 5
-+2 * 5
-+1 * 5
-+21 -29 1
-+5 * 1
-+3 * 1
-+3 * 1
-+6 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 +23 * 
-* * 
-+23 * 1
-+5 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 0x70a0 * 
-* * 
-+6 * 1
-+5 +1 1
-+3 * 1
++4 +1 1
 +3 -1 1
-+4 +1 1
-cfi=(73) ./io/../sysdeps/unix/sysv/linux/pread64_nocancel.c
-cfn=(240) __pread64_nocancel
-calls=1 0x2a8f0 25 
-* * 7
-+5 * 1
-+3 * 1
-jcnd=1/1 0x6f22 +28 
-* * 
-+66 1524 3
-+6 * 3
-jump=3 0x6f22 1723 
-* * 
-+50 +57 1
-+10 * 1
++1 +1 1
 +4 * 1
-jcnd=1/1 0x6e45 * 
-* * 
-0x70a0 1694 1
-+6 * 1
-jump=1 0x6f87 * 
-* * 
-0x710f +24 3
-+7 * 3
-jcnd=3/3 0x6fe0 1524 
-* * 
-
-fn=(222) _dl_dst_count
-0x7dd0 199 2
-+4 * 2
-+1 +3 2
-+5 -3 2
-+3 * 2
-+2 +7 2
-+3 -7 2
-+2 * 2
-+1 * 2
-+4 +3 2
-cfi=(43)
-cfn=(122)
-calls=2 0x2cb80 53 
-* * 42
-+5 +3 2
-+3 * 2
-+2 +20 2
-+4 * 2
-+3 * 2
-+1 * 2
-+2 * 2
-+2 * 2
-+1 * 2
-
-fn=(226)
-0x7190 1736 1
-+1 * 1
++8 * 1
++4 -1 1
 +3 * 1
++2 +1 1
++4 -1 1
 +2 * 1
 +2 * 1
 +2 * 1
 +2 * 1
 +1 * 1
++7 * 1
++6 +1 1
++3 * 1
++7 * 1
++3 -1 1
 +7 +1 1
-+3 * 1
-+7 +6 1
-+3 * 1
-+6 +5 1
-+7 * 1
-+7 * 1
-+3 * 1
-+5 * 1
-+3 * 1
-+7 * 1
-+3 * 1
++3 -1 1
++7 +1 1
 +3 * 1
 jcnd=1/1 +23 * 
 * * 
@@ -12121,2075 +13467,603 @@ jcnd=1/1 +23 *
 +5 * 1
 +3 * 1
 +3 * 1
-jcnd=1/1 0x7652 * 
+jcnd=1/1 0x48e8 * 
 * * 
-+6 +57 1
-+7 * 1
-+7 -57 1
++6 -15 1
++7 +15 1
 +5 * 1
-+6 * 1
-+4 * 1
-+7 * 1
-+7 * 1
-+7 -7 1
-+10 -1 1
-+11 +65 1
-+7 -20 1
-+7 * 1
-+7 -34 1
-+7 +8 1
 +4 -8 1
-+3 +8 1
-+4 * 1
-+6 +7 1
-+4 * 1
-+4 * 1
++7 -6 1
++4 -1 1
++4 +15 1
++3 -16 1
++6 +8 1
++6 * 1
 +3 * 1
-+7 * 1
-cfi=(29)
-cfn=(128)
-calls=1 0x2c5a0 197 
-* * 15
++3 -6 1
++4 +6 1
++6 +24 1
++2 * 1
++6 * 1
++3 * 1
++4 -28 1
 +5 * 1
 +7 * 1
-+7 * 1
-+3 +1 1
-+6 * 1
++5 +29 1
++3 -31 1
++3 -2 1
++6 +32 1
++4 -30 1
++3 * 1
++4 +30 1
++4 -30 1
++4 -1 1
 +5 * 1
 +6 * 1
-+2 * 1
-+7 * 1
-+3 * 1
-+3 * 1
-+10 * 1
-+6 * 1
-+4 * 1
-+11 +3 1
-+6 * 1
--6 * 2
-+6 * 2
-+6 +5 3
-+3 * 3
-+3 * 3
-+4 * 3
-+7 * 3
-+4 * 3
-+3 * 3
-cfi=(29)
-cfn=(128)
-calls=3 0x2c5a0 197 
-* * 41
-+5 * 3
-+7 * 3
-+7 * 3
-+3 * 3
-cfi=(29)
-cfn=(128)
-calls=3 0x2c5a0 197 
-* * 45
-+5 +3 3
-+3 * 3
-+7 +6 3
-+5 * 3
-+6 +3 3
-+4 * 3
-+3 * 3
-+3 * 3
-+3 * 3
-+4 * 3
-+7 * 3
-cfn=(182)
-calls=3 0x6da0 1487 
-* * 177
-+5 * 3
-+3 +2 3
-+5 * 3
-+2 * 3
-+6 +2 3
-+4 * 3
-jcnd=3/3 0x74a0 +6 
-* * 
-+92 +98 1
-+4 * 1
-+3 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+25 1767 3
-+7 * 3
-jcnd=2/3 0x72e0 +3 
-* * 
-+6 * 1
-+7 +99 1
-+3 * 1
-+2 * 1
-+6 * 1
-+3 * 1
-+2 * 1
-+5 * 1
-+4 * 1
-+2 +6 1
++5 +7 1
 +8 * 1
-+7 -2 1
-+7 +2 1
-+4 * 1
-+6 +3 1
-+7 * 1
-+7 * 1
-jcnd=1/1 +50 1746 
-* * 
-+50 1746 1
-+6 * 1
-jump=1 0x73c1 1889 
-* * 
-+32 +51 3
-+4 * 3
-+7 * 3
-+5 * 3
-+4 * 3
-+7 * 3
-jcnd=3/3 +53 +6 
-* * 
-+53 +6 3
-+7 * 3
-+7 +2 3
-+3 -2 3
-+5 +2 3
-+7 * 3
-cfi=(69) ./io/../sysdeps/unix/sysv/linux/stat64.c
-cfn=(228) stat
-calls=3 0x2a730 28 
-* * 46
-+5 * 3
-+2 +3 3
-+5 -3 3
-jcnd=2/3 +43 +5 
-* * 
-+2 +1 1
-+6 +4 1
-+6 -4 1
-+6 * 1
-+6 +4 1
-+5 * 1
 +3 * 1
 +3 * 1
-+6 * 1
-+5 -43 1
-+4 * 1
-jump=1 0x73eb * 
-* * 
--9 +43 2
-+5 -43 2
-+4 * 2
-jump=2 0x73eb * 
-* * 
-0x7652 -19 1
-+6 * 1
-jump=1 0x7205 +57 
-* * 
-
-fn=(110)
-0x8dc0 656 1
-+4 * 1
-+1 * 1
++7 +24 1
 +3 * 1
 +2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
++4 +28 1
 +4 * 1
 +4 * 1
-+3 +14 1
-+7 -14 1
-+4 * 1
-+3 +14 1
+fi=(75) ./elf/../include/scratch_buffer.h
++7 77 1
+fe=(68)
++7 182 1
++7 -18 1
+fi=(75)
++8 -87 1
++7 +1 1
+fe=(68)
++11 184 1
++10 +48 1
 +7 * 1
-cfi=(39)
-cfn=(112)
-calls=1 0x20ac0 171 
-* * 1172
++7 * 1
++7 * 1
++3 -35 1
++7 -4 1
++7 +4 1
++3 * 1
+jcnd=1/1 0x46f0 +1 
+* * 
+-17 * 3
++7 -4 3
++7 +4 3
++3 * 3
+jcnd=3/3 0x46f0 +1 
+* * 
++8 +11 4
++5 * 4
+jcnd=2/4 0x3d20 +2 
+* * 
++6 * 2
++8 * 2
++6 -18 2
++2 +18 2
++8 * 2
++6 417 4
++3 * 4
+jcnd=2/4 0x3cdb +22 
+* * 
++2 +2 2
++2 +3 2
++4 -3 2
++7 * 2
++8 +3 2
 fi=(28)
-+5 56 1
-fe=(31)
-+5 670 1
-fi=(28)
-+7 56 1
++4 56 2
 cfi=(27)
 cfn=(76)
-calls=1 0xe230 -20 
-* * 18
-fe=(31)
-+6 675 1
-+7 +2 1
+calls=2 0xe230 -20 
+* * 36
+fe=(68)
++6 423 2
++7 * 2
+fi=(28)
++3 56 2
+fe=(68)
++3 423 2
++6 +6 2
++3 +1 2
++3 * 2
++5 * 2
++8 * 2
++3 * 2
+cfi=(29)
+cfn=(80)
+calls=2 0x2c5b0 210 
+* * 24
++5 +1 2
++3 * 2
++3 * 2
++3 * 2
++4 * 2
+cfi=(29)
+cfn=(80)
+calls=2 0x2c5b0 210 
+* * 24
++5 +3 2
++7 +1 2
++8 +4 2
++3 * 2
++3 * 2
+jcnd=2/2 +22 +2 
+* * 
+-6 * 2
++3 * 2
++3 * 2
+jcnd=2/2 +22 +2 
+* * 
++2 188 3
++4 * 3
+jump=3 0x3c26 +9 
+* * 
++9 442 3
++3 * 3
++2 * 3
+jcnd=3/3 -18 188 
+* * 
++2 -1 4
++4 +1 4
++3 * 4
+jcnd=3/4 -14 * 
+* * 
++2 183 1
++7 * 1
++7 * 1
 +3 * 1
-+6 +7 1
-+10 * 1
-+3 +1 1
-+7 -1 1
-+8 * 1
++7 * 1
+jfi=(75)
+jump=1 0x416a -98 
+* * 
++8 +27 2
++4 * 2
++4 * 2
++8 * 2
+jcnd=2/2 +6 +7 
+* * 
++6 +7 2
++6 +4 2
++4 -6 2
++7 +1 2
++7 +1 2
++6 +4 2
++4 -3 2
++6 * 2
++6 +3 2
++3 * 2
++6 +7 2
++7 -38 2
++7 * 2
++7 +38 2
++3 -9 2
++7 -29 2
++7 +38 2
++7 -38 2
++3 * 2
++3 +32 2
++4 * 2
+-4 * 54
++4 * 54
+jcnd=54/54 0x4000 +44 
+* * 
++6 +6 2
++7 * 2
++5 * 2
++3 * 2
+cfi=(31)
+cfn=(222)
+calls=2 0x7dd0 -29 
+* * 80
++5 * 2
++3 * 2
++3 * 2
+jcnd=2/2 0x3f80 * 
+* * 
+0x3e90 +4 2
++7 * 2
++7 -2 2
++7 +2 2
++7 * 2
+cfi=(54)
+cfn=(166)
+calls=2 0x2470 -24 
+* * 5272
++5 +1 2
++8 * 2
++6 +9 2
++7 +2 2
++7 * 2
++2 +5 2
++3 * 2
++3 * 2
+jcnd=2/2 +23 * 
+* * 
++23 * 2
++4 * 2
++6 +6 2
++7 +2 2
++7 -8 2
++5 * 2
++4 +3 2
++4 +1 2
++6 +1 2
++8 +1 2
++4 +4 2
++7 -3 2
++7 +3 2
++3 * 2
++3 * 2
++6 +4 2
++7 * 2
++3 * 2
+jcnd=1/2 +13 -42 
+* * 
++2 +1 1
 +3 * 1
-+4 +5 1
++4 * 1
++4 -43 1
++5 * 1
 +4 * 1
 +3 * 1
+jcnd=1/1 0x3da0 +1 
+* * 
+-12 * 55
++5 * 55
++4 * 55
++3 * 55
+jcnd=53/55 0x3da0 +1 
+* * 
++6 * 2
++3 * 2
++7 * 2
++7 * 2
+jump=2 0x3c68 417 
+* * 
++9 +7 2
++3 * 2
+jump=2 0x3e90 +4 
+* * 
+0x4000 +38 54
++4 * 54
++7 * 54
+jcnd=54/54 0x3f54 -45 
+* * 
+fi=(75)
+0x416a 85 1
++7 * 1
++3 * 1
+jfi=(68)
+jcnd=1/1 +22 448 
+* * 
+fe=(68)
++22 448 1
++6 * 1
++2 * 1
++2 * 1
++3 * 1
++2 +1 1
++7 +3 1
++7 * 1
++7 * 1
++7 * 1
++3 * 1
+jcnd=1/1 +37 +11 
+* * 
++37 +11 1
++6 * 1
++7 * 1
++4 * 1
 fi=(28)
 +4 56 1
 cfi=(27)
 cfn=(76)
 calls=1 0xe230 -20 
 * * 18
-fe=(31)
-+6 689 1
-+4 +2 1
+fe=(68)
++6 465 1
 +7 * 1
-+3 * 1
-+3 * 1
+fi=(28)
++3 56 1
+fe=(68)
++3 465 1
++6 +5 1
 +6 * 1
-+7 +7 1
-+7 +8 1
-+5 * 1
-+5 +5 1
-+7 -14 1
-+10 +16 1
-+7 -7 1
-+4 +11 1
-+7 -6 1
-+4 +9 1
-+8 * 1
 +7 * 1
-+4 -2 1
-+8 +2 1
-+3 -8 1
-+8 +6 1
-+4 +2 1
++6 * 1
++3 +1 1
++6 -1 1
 +4 * 1
-+5 -12 1
-+6 +9 1
-+3 * 1
-+2 +1 4
-+4 * 4
-+4 * 4
-+2 * 4
-cfi=(45)
-cfn=(132)
-calls=4 0x2c800 137 
-* * 52
-+5 +2 4
-+7 * 4
-+3 * 4
-jcnd=1/4 +87 +12 
++7 +4 1
++2 * 1
++6 * 1
++2 -2 1
++6 * 1
+jump=1 +64 +6 
 * * 
-+2 * 3
-+4 * 3
-+4 -14 3
-+4 +10 3
-+4 -8 3
-+5 +12 3
-+4 -8 3
-+3 -6 3
-+4 +5 3
-+4 +1 3
-+4 -4 3
-+6 +8 3
++62 +13 3
++2 -7 3
++5 +7 3
++3 -1 3
++3 +1 3
++4 -1 3
++4 +6 3
++7 -16 3
 +5 * 3
-+6 * 3
-+5 +1 3
 +3 * 3
-jcnd=3/3 -92 +1 
+jcnd=2/3 -36 +11 
 * * 
-+20 +15 1
-+7 +3 1
-+7 -15 1
-+7 +7 1
+-34 +4 1
++5 +7 1
++3 -1 1
++3 +1 1
++4 -1 1
++4 +6 1
++7 -16 1
++5 * 1
++3 * 1
+jcnd=1/1 -36 +11 
+* * 
++2 +21 1
++7 * 1
++7 * 1
++3 * 1
+jcnd=1/1 0x48c0 -1 
+* * 
+0x4493 +37 1
++3 * 1
++6 +15 1
++3 +1 1
++8 -15 1
++3 * 1
+jcnd=1/1 0x4890 +14 
+* * 
+0x4634 +20 1
++3 -1 1
++7 * 1
++2 * 1
++3 * 1
++7 +1 1
++5 * 1
 +7 -1 1
-+11 +9 1
-+3 * 1
-+4 +2 1
-+7 * 1
-+3 * 1
-+2 * 1
-+6 +2 1
-+7 * 1
-+3 * 1
-jcnd=1/1 0x9049 +19 
-* * 
-+75 +36 1
-+4 * 1
-+3 * 1
-+2 * 1
-+3 * 1
-jcnd=1/1 +33 +2 
-* * 
-+33 +2 1
-+3 * 1
-cfi=(22)
-cfn=(60)
-calls=1 0x2d320 52 
-* * 14
 +5 * 1
 +3 * 1
-+4 * 1
-+4 * 1
++2 * 1
 +3 * 1
-+7 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 0x90a6 * 
-* * 
-+20 -19 1
+cfi=(13)
+cfn=(250)
+calls=1 0x15d00 298 
+* * 252
++5 +5 1
++8 +2 1
++7 +1 1
++7 +1 1
 +7 -2 1
-+11 +2 1
++7 +2 1
++7 * 1
 +3 * 1
-jcnd=1/1 0x9171 +14 
+jcnd=1/1 +28 +7 
 * * 
-+72 +19 1
-+5 * 1
++28 +7 1
++7 * 1
 +3 * 1
-+3 * 1
-jcnd=1/1 0x9194 * 
+jcnd=1/1 +21 +3 
 * * 
-+6 * 1
++21 +3 1
 +3 * 1
-+5 * 1
++6 +3 1
 +4 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
 +4 * 1
++2 198 4
++8 * 4
++6 * 4
++7 * 4
+jcnd=1/4 0x3c3f +10 
+* * 
++6 * 3
++8 * 3
++3 * 3
+jcnd=1/3 0x3c3f +10 
+* * 
++6 +3 2
+fi=(75)
++3 -70 2
++7 * 2
++5 * 2
+cfi=(74)
+cfn=(246)
+calls=2 0x2a980 30 
+* * 50
+fe=(68)
++5 +70 2
++2 * 2
++6 +4 2
++7 * 2
+jump=2 0x3c3f +3 
+* * 
+0x4890 547 1
++3 * 1
++3 * 1
++7 * 1
++7 * 1
 cfi=(29)
 cfn=(80)
 calls=1 0x2c5b0 210 
-* * 13
+* * 12
 +5 * 1
-+3 +5 1
-+3 * 1
-+2 * 1
-+6 * 1
-+3 -1 1
-+5 * 1
-+8 * 1
-+11 * 1
-+11 +2 1
-+3 +1 1
-+2 * 1
-+4 -2 1
-+4 * 1
-+4 * 1
-+2 * 1
-jcnd=1/1 -19 +1 
-* * 
--19 +1 13
-+3 +1 13
-+2 * 13
-+4 -2 13
-+4 * 13
-+4 * 13
-+2 * 13
-jcnd=12/13 -19 +1 
-* * 
-+2 +5 1
-fi=(28)
-+8 56 1
-cfi=(27)
-cfn=(76)
-calls=1 0xe230 -20 
-* * 18
-fe=(31)
-+6 786 1
-+7 +2 1
-+3 * 1
-+2 +6 1
-+4 * 1
-+3 * 1
-+3 * 1
-+3 * 1
 +7 * 1
-+3 * 1
-cfn=(134) fillin_rpath.isra.0
-calls=1 0x8580 418 
-* * 556
-+5 +3 1
 +7 * 1
-+4 * 1
-+2 +6 1
-+10 +4 1
-+4 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+1 -35 1
-+11 * 1
-jump=1 0x8fe5 +3 
+jump=1 0x4634 +6 
 * * 
-+24 +5 1
++9 -53 1
++3 * 1
+jump=1 0x4493 +38 
+* * 
++37 144 1
 +6 * 1
-jump=1 0x90b7 * 
+jump=1 0x3b22 -15 
 * * 
 
-fn=(138)
-0x8410 351 2
-+1 * 2
-+3 * 2
-+2 * 2
-+3 * 2
-+2 * 2
-+2 * 2
-+3 202 2
-+5 351 2
-+1 202 2
-+3 * 2
-cfi=(43)
-cfn=(122)
-calls=2 0x2cb80 53 
-* * 51
-+5 +3 2
-+3 * 2
-+2 376 2
-+1 -11 2
-+3 +11 2
-+2 * 2
-+2 * 2
-+2 * 2
-+1 -11 2
-cfi=(46)
-cfn=(140)
-calls=2 0x2b490 40 
-* * 135
-
-fn=(212) _dl_notify_new_object
-0x6d00 884 2
-+1 * 2
-+3 * 2
-+2 * 2
-+3 +2 2
-+3 -2 2
-+2 * 2
-+3 * 2
-+2 * 2
-+3 * 2
-+1 +2 2
-cfi=(47)
-cfn=(214)
-calls=2 0x3860 94 
-* * 14
-+5 * 2
-+3 +1 2
-+3 * 2
-+2 * 2
-jcnd=2/2 +60 +17 
-* * 
-+25 +21 2
-+5 * 2
-+7 * 2
-+4 * 2
-+7 * 2
-jcnd=2/2 +28 +3 
-* * 
-+12 -4 2
-+3 * 2
-jcnd=2/2 -38 +4 
-* * 
-+13 +7 2
-+1 -2 2
-+3 * 2
-+3 +2 2
-+2 * 2
-+2 * 2
-+2 * 2
-+1 -2 2
-cfi=(51)
-cfn=(216) _dl_audit_objopen
-calls=2 0x1de50 77 
-* * 10
-
-fn=(134)
-0x8580 418 1
-+1 * 1
-+3 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+3 * 1
-+1 +4 1
-+2 -4 1
-+4 * 1
-+4 * 1
-+5 * 1
-+5 * 1
-+5 * 1
-+4 * 1
-+5 * 1
-+5 * 1
-+5 * 1
-+4 +6 1
-+5 * 1
-+5 * 1
-cfi=(7)
-cfn=(136) strsep
-calls=1 0x21d40 239 
-* * 242
--10 * 1
-+5 * 1
-+5 * 1
-cfi=(7)
-cfn=(136)
-calls=1 0x21d40 239 
-* * 9
-+5 * 2
-+3 * 2
-+3 * 2
-jcnd=1/2 0x8b4e +97 
-* * 
-+6 +7 1
-+4 * 1
-+2 +2 1
-+5 * 1
-+3 * 1
-cfn=(138)
-calls=1 0x8410 -82 
-* * 105
-+5 * 1
-+3 +4 1
-+3 * 1
-+2 +5 1
-+3 * 1
-cfi=(22)
-cfn=(60)
-calls=1 0x2d320 52 
-* * 14
-+5 * 1
-+3 +1 1
-+3 * 1
-jcnd=1/1 0x89d0 +72 
-* * 
-+32 +16 1
-+7 * 1
-+3 * 1
-jcnd=1/1 +31 +1 
-* * 
-+18 * 4
-+4 * 4
-+3 * 4
-jcnd=1/4 0x8830 +19 
-* * 
-+6 +1 4
-+4 * 4
-jcnd=4/4 -17 -1 
-* * 
-fi=(28)
-0x881c 50 1
-+5 * 1
-cfi=(27)
-cfn=(144)
-calls=1 0xe3c0 +47 
-* * 5
-+6 +1 1
-jfi=(31)
-jump=1 0x85c0 424 
-* * 
-fe=(31)
-+9 478 1
-+9 * 1
-+5 * 1
-+3 * 1
-jcnd=1/1 +19 +4 
-* * 
-+19 +4 1
-+7 * 1
-+5 * 1
-fi=(28)
-+5 56 1
-cfi=(27)
-cfn=(76)
-calls=1 0xe230 -20 
-* * 18
-+6 * 1
-fe=(31)
-+3 484 1
-+3 * 1
-+6 +5 1
-+7 +1 1
-+3 * 1
-+3 -1 1
-+5 -1 1
-+4 +2 1
-cfi=(29)
-cfn=(128)
-calls=1 0x2c5a0 197 
-* * 15
-+5 +3 1
-+7 -3 1
-+3 +1 1
-+4 +2 1
-jcnd=1/1 +9 +7 
-* * 
-+9 +7 1
-+7 * 1
-+3 * 1
-+6 -1 1
-+3 * 1
-+4 * 1
-+4 * 1
-+4 * 1
-+3 * 1
-+4 * 1
-jcnd=1/1 0x8b92 +1 
-* * 
-+92 +2 1
-+5 -1 1
-+4 +1 1
-+4 -1 1
-+3 * 1
-+2 * 1
-+4 +1 1
-+4 -1 1
-+3 * 1
-+2 * 1
-+4 +1 1
-+4 -1 1
-+3 * 1
-jcnd=1/1 +45 +3 
-* * 
-+45 +3 1
-+4 * 1
-+4 +1 1
-+2 * 1
-+6 * 1
-jcnd=1/1 +25 +1 
-* * 
-+25 +1 1
-+4 +6 1
-+7 * 1
-+4 +1 1
-+7 +3 1
-+4 * 1
-+4 * 1
-jfi=(28)
-jump=1 0x881c 50 
-* * 
-+7 * 1
-+4 * 1
-+4 * 1
-jcnd=1/1 0x8aec -65 
-* * 
-0x8ab3 -60 1
-+5 * 1
-+4 -22 1
-+5 * 1
-jump=1 0x8624 +26 
-* * 
-+31 +17 1
-+6 * 1
-jcnd=1/1 -51 +5 
-* * 
-+6 * 1
-+4 * 1
-jcnd=1/1 -16 * 
-* * 
-+94 +71 1
-+8 +3 1
-+4 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+46 -24 1
-+2 * 1
-jump=1 0x892b +1 
-* * 
-
-fn=(188)
-0x93d0 924 2
-+5 * 2
-+4 * 2
+fn=(224)
+0x3a40 61 2
 +4 * 2
 +1 * 2
 +3 * 2
-+2 * 2
-+2 * 2
-+3 * 2
-+2 * 2
-+2 * 2
-+3 * 2
-+2 * 2
 +1 * 2
-+7 * 2
++3 * 2
++4 +7 2
++3 -4 2
++3 * 2
 +4 * 2
-+7 * 2
-+4 * 2
-+3 * 2
-+7 * 2
-+6 +15 2
-+5 -15 2
-+7 * 2
-+4 * 2
-+7 * 2
-+6 * 2
-+7 +15 2
-+6 * 2
-jcnd=2/2 0x9988 +3 
-* * 
-+81 +85 2
-+6 * 2
-+3 * 2
-+6 * 2
-+6 +10 2
-+7 * 2
-+6 +7 2
-+7 * 2
-+3 * 2
-+3 * 2
-+7 * 2
-+7 * 2
-+7 * 2
-cfi=(26)
-cfn=(70)
-calls=2 0xe8c0 59 
-* * 765
-+5 * 2
-+3 +1 2
-+3 * 2
-+6 +11 2
-+7 * 2
 +4 +1 2
-+5 -1 2
-+7 +2 2
-+4 +3 2
-+4 -1 2
-+4 -2 2
-+7 +3 2
-+4 * 2
-+3 * 2
-jcnd=1/2 0x9ba0 +4 
-* * 
-+6 +1 1
-+5 * 1
-+7 +19 1
-+7 * 1
-+3 -2 1
-+7 +2 1
-+4 * 1
-+4 * 1
-+3 * 1
-+6 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 +23 * 
-* * 
--40 * 1
-+7 * 1
-+3 -2 1
-+7 +2 1
-+4 * 1
-+4 * 1
-+3 * 1
-+6 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 +23 * 
-* * 
-+23 * 2
-+5 * 2
-+3 * 2
-+3 * 2
-+2 * 2
-+6 * 2
-+5 * 2
-+7 * 2
-+5 * 2
-+7 +10 2
-+7 * 2
-+3 * 2
-+3 * 2
-+6 +27 2
-+7 -33 2
-+2 -3 2
-+2 +2 2
 +7 -1 2
-+7 +44 2
-fi=(30)
-+3 62 2
-fe=(31)
-+8 1115 2
-+4 -41 2
-+10 +50 2
-fi=(30)
-+3 62 2
-+7 * 2
-jfi=(31)
-jump=2 0x96c9 1089 
-* * 
-fe=(31)
-+12 1089 18
-+3 * 18
-jcnd=2/18 0x9a80 +6 
-* * 
-+6 * 16
-+3 * 16
-jcnd=1/16 0x9a68 +20 
-* * 
-+6 * 15
-+3 * 15
-jcnd=7/15 0x96c0 -1 
-* * 
-+6 +26 8
-+4 * 8
-+4 * 8
-+3 * 8
-+3 * 8
-+3 * 8
-+6 +10 8
-+4 * 8
-+4 -1 8
-+3 -1 8
-+4 +1 8
-+7 * 8
-+3 +1 8
-+3 +2 8
-+4 -3 8
-+3 +3 8
-+4 -2 8
-+4 +4 8
-+4 -4 8
-+3 +1 8
-+4 +3 8
-+3 -4 8
-+4 +4 8
-+3 * 8
-+4 * 8
-+5 * 8
-+4 +2 8
-+3 * 8
-+4 +13 8
-+4 * 8
-jfi=(30)
-jcnd=2/8 +17 62 
-* * 
-+2 * 6
-+4 * 6
-+4 * 6
-fi=(30)
-+7 62 6
-fe=(31)
-+3 1149 6
-fi=(30)
-+4 62 6
-+7 * 6
-+6 * 6
-+3 * 6
-+3 * 6
-+5 * 6
-+3 * 6
-fe=(31)
-+5 1123 6
-+3 * 6
-+11 -35 6
-+4 * 6
-+3 * 6
-fi=(30)
--60 62 2
-fe=(31)
-+3 1149 2
-fi=(30)
-+4 62 2
-+7 * 2
-+6 * 2
-+3 * 2
-+3 * 2
-+5 * 2
-+3 * 2
-fe=(31)
-+5 1123 2
-+3 * 2
-+11 -35 2
 +4 * 2
-+3 * 2
--7 * 17
-+4 * 17
-+3 * 17
-+2 +1 27
-+2 * 27
-+3 * 27
-jcnd=1/27 0x9af8 +64 
-* * 
-+6 * 26
-jcnd=18/26 0x95f0 * 
-* * 
-+6 * 8
-+6 * 8
-jfi=(30)
-jcnd=2/8 0x9ad0 62 
-* * 
-+6 * 6
-+6 * 6
-jcnd=4/6 -44 -1 
-* * 
-+2 1190 2
-+5 1088 2
-+4 1190 2
-+7 * 2
-+8 1088 2
++2 * 2
 +3 * 2
 +2 * 2
-+5 1195 2
-+7 * 2
-+3 * 2
-+6 1054 2
-+7 1205 2
-+3 1054 2
-+6 * 2
-+7 * 2
-+4 * 2
-+5 1206 2
-+3 -1 2
-+4 +1 2
-+3 -1 2
-+4 * 2
-+3 * 2
-jcnd=2/2 -17 +1 
-* * 
--17 +1 6
-+3 -1 6
-+4 +1 6
-+3 -1 6
-+4 * 6
-+3 * 6
-jcnd=4/6 -17 +1 
-* * 
-+2 +7 2
-+7 * 2
-+6 +10 2
-+5 * 2
-+6 * 2
-+7 * 2
-+6 +7 2
-+4 * 2
-+7 * 2
-+7 * 2
-fi=(63) ./elf/./dl-map-segments.h
-+8 29 2
-fe=(31)
-+8 1229 2
 +5 * 2
 +3 * 2
-fi=(63)
-+7 29 2
-+3 * 2
-+6 * 2
-+3 +1 2
-+7 * 2
+cfi=(31)
+cfn=(172)
+calls=2 0xbc10 2189 
+* * 5094
 +5 * 2
-+3 * 2
-+7 * 2
-+8 * 2
-+7 * 2
-cfi=(61)
-cfn=(194)
-calls=2 0x2aaa0 +17 
-* * 56
-+5 +72 2
-+7 -72 2
-+3 +73 2
-+4 * 2
-+6 +3 2
-+7 +1 2
-+3 * 2
-+3 -1 2
-+3 +1 2
-+3 -1 2
-+7 +3 2
-+7 * 2
-jcnd=2/2 +63 +17 
-* * 
-+63 +17 2
-+7 -44 2
-fi=(64) ./elf/./dl-load.h
-+7 +9 2
-+8 * 2
-jcnd=1/2 0x9e33 +1 
-* * 
--8 * 6
-+8 * 6
-fi=(63)
-+6 +59 8
-+4 * 8
-+4 * 8
-+3 * 8
-jcnd=6/8 0x98ed +74 
-* * 
-+2 +6 2
-+3 +2 2
-+7 -2 2
-+4 +3 2
-+3 -2 2
-+3 +2 2
-+3 -1 2
-+5 * 2
-+3 +3 2
-+3 * 2
-+3 * 2
 +4 +5 2
-+3 * 2
-+2 +3 2
 +4 * 2
-+4 * 2
-+6 +8 2
-+3 * 2
-+2 * 2
-+3 * 2
-+7 * 2
-+3 * 2
-+7 * 2
-cfi=(45)
-cfn=(132)
-calls=2 0x2c800 -40 
-* * 160
-+5 * 2
-+7 * 2
-+7 +6 2
-+3 * 2
-jcnd=1/2 0xa52e +6 
-* * 
-+6 +41 8
-+4 -88 8
-+4 * 8
-+7 * 8
-+3 * 8
-jfi=(31)
-jcnd=2/8 0x9da8 1245 
-* * 
-+6 +2 6
-+4 * 6
-+4 * 6
-+3 * 6
-+6 +2 6
-+3 * 6
-+4 +1 6
-+3 -1 6
-+5 * 6
-+4 * 6
-+7 * 6
-+3 * 6
-cfi=(61)
-cfn=(194)
-calls=6 0x2aaa0 -93 
-* * 126
-+5 * 6
-+4 * 6
-jfi=(64)
-jcnd=6/6 0x9861 -49 
-* * 
-fe=(31)
-+76 942 2
-fi=(60) ./elf/../sysdeps/posix/dl-fileid.h
-+2 37 2
-+7 * 2
-cfi=(59)
-cfn=(190)
-calls=2 0x2a620 -7 
-* * 12
-+5 * 2
-+2 * 2
-+6 +3 2
-fe=(31)
-+7 975 2
-fi=(60)
-+7 40 2
-+7 +1 2
-+7 * 2
-fe=(31)
-+7 975 2
-+8 * 2
-+4 * 2
-+7 * 2
-+7 * 2
-+3 * 2
-jcnd=2/2 +47 +1 
-* * 
-+34 * 5
-+4 * 5
-+3 * 5
-jcnd=2/5 0x9c18 +19 
-* * 
-+6 +1 5
-+7 * 5
-fi=(60)
-+2 49 5
-+7 * 5
-jfi=(31)
-jcnd=4/5 -29 975 
-* * 
-+2 * 1
-+7 * 1
-jfi=(31)
-jcnd=1/1 -38 975 
-* * 
-fe=(31)
-+38 1434 2
-+4 * 2
-+3 * 2
 +1 * 2
-+2 * 2
-+2 * 2
-+2 * 2
-+2 * 2
-+2 * 2
-+1 * 2
-+4 * 2
-+5 1109 1
-+4 * 1
-+7 +1 1
-jump=1 0x96c0 -22 
-* * 
-+13 -15 2
-+5 * 2
-+6 +7 2
-+4 +2 2
-+8 -2 2
-+4 +1 2
-+5 * 2
-+6 +1 2
-+4 -1 2
-+7 +1 2
-+4 * 2
-+3 * 2
-+3 * 2
-+3 * 2
-+3 * 2
-+3 * 2
-+7 * 2
-jump=2 0x96c0 -16 
-* * 
-fi=(30)
-+5 62 2
-+3 * 2
-+6 * 2
-+3 * 2
-+3 * 2
-+5 * 2
-+3 * 2
-fe=(31)
-+6 1187 2
-jump=2 0x96c0 -99 
-* * 
-+11 -34 1
-+4 * 1
-+3 * 1
-+6 +5 1
-+4 -1 1
-+5 * 1
-+6 +5 1
-+4 -5 1
-+8 -55 1
-+4 +60 1
-+3 * 1
-+3 * 1
-+4 * 1
-+7 +1 1
-+4 +3 1
-+7 -3 1
-+7 +8 1
-+7 * 1
-+3 * 1
-+4 * 1
-jcnd=1/1 0x96c0 -83 
-* * 
-+75 1062 1
-+4 * 1
-+3 * 1
-+3 * 1
-+6 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 +23 * 
-* * 
-+23 * 1
-+5 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 0xa301 * 
-* * 
-+6 * 1
-+5 +1 1
-+6 * 1
-+3 -1 1
-+4 +1 1
-+3 -1 1
-+7 +1 1
-cfi=(73)
-cfn=(240)
-calls=1 0x2a8f0 25 
-* * 7
-+5 * 1
-+3 * 1
-jcnd=1/1 0x952b +15 
-* * 
-+22 -69 2
-+8 * 2
-jcnd=2/2 0xa2e8 -34 
-* * 
-0x9da8 1245 2
-+4 * 2
-+7 * 2
-+3 * 2
-+6 +1 2
-+3 * 2
-+4 * 2
-fi=(65) ./elf/./elf/get-dynamic-info.h
-+4 39 2
-+3 * 2
-+6 +6 2
-+3 -2 2
-+4 +2 2
-+3 * 2
-jcnd=2/2 +41 +4 
-* * 
-+14 +8 3
-+6 +15 3
-+4 -23 3
-+4 * 3
-+4 * 3
-+3 * 3
--15 +23 44
-+4 -23 44
-+4 * 44
-+4 * 44
-+3 * 44
-jcnd=2/44 0x9eb3 +27 
-* * 
-+6 +4 47
-+4 * 47
-jcnd=34/47 -25 +19 
-* * 
-+2 +3 13
-+7 -1 13
-+4 * 13
-jcnd=3/13 -44 +2 
-* * 
-+2 +3 10
-+6 * 10
-+3 * 10
-+4 * 10
-jcnd=2/10 +88 +2 
-* * 
-+2 +1 8
-+6 * 8
-+3 * 8
-+3 * 8
-jump=8 -67 +13 
-* * 
-fi=(64)
-+2 +37 1
-+7 * 1
-+4 * 1
-+4 * 1
-+3 * 1
-+6 +2 1
-+4 -1 1
-+4 +1 1
-+4 -1 1
-+3 * 1
-+3 +1 1
-+3 -1 1
-+3 * 1
-+6 +3 1
-+3 * 1
-+3 * 1
-+7 * 1
-jfi=(63)
-jump=1 0x986f +54 
-* * 
-fi=(65)
-+5 -40 2
-+4 * 2
-+3 * 2
-+3 * 2
-+4 * 2
-+6 +3 2
-+6 * 2
-+3 * 2
-+4 * 2
-jcnd=2/2 0xaa20 +3 
-* * 
-+23 +13 2
-+3 * 2
-+6 * 2
-+7 * 2
-+6 +12 2
-+4 * 2
-+3 * 2
-jcnd=1/2 +6 +1 
-* * 
-+2 * 1
-+4 +1 1
-+4 * 1
-+3 * 1
--7 * 1
-+4 * 1
-+3 * 1
-+2 * 2
-+4 +1 2
-+4 * 2
-+3 * 2
-+2 * 2
-+4 +1 2
-+4 * 2
-+3 * 2
-+2 * 2
-+4 +1 2
-+7 * 2
-+3 * 2
-jcnd=1/2 +6 +1 
-* * 
-+2 * 1
-+4 +1 1
-+7 * 1
-+3 * 1
--10 * 1
-+7 * 1
-+3 * 1
-jcnd=1/1 +6 +1 
-* * 
-+2 * 1
-+4 +1 1
-+7 * 1
-+3 * 1
--10 * 1
-+7 * 1
-+3 * 1
-jcnd=1/1 +6 +1 
-* * 
-+2 * 1
-+4 +1 1
-+7 * 1
-+3 * 1
--10 * 1
-+7 * 1
-+3 * 1
-+2 * 2
-+4 +12 2
-+4 +7 2
-+7 -7 2
-+3 * 2
-+6 * 2
-+4 * 2
-+3 * 2
-+2 * 2
-+3 * 2
-+4 +7 2
-+3 * 2
-jcnd=1/2 +20 +13 
-* * 
-+2 +5 1
-+5 * 1
-+6 +7 1
-+5 * 1
-+2 +1 2
-+7 * 2
-+5 * 2
-+6 +6 2
-+7 * 2
-+3 * 2
-jcnd=1/2 +20 +18 
-* * 
-+2 +1 1
-+7 * 1
-+5 * 1
-+6 +17 2
-+7 * 2
-+3 * 2
-jcnd=1/2 +48 +15 
-* * 
-+2 +5 1
-+4 * 1
-+6 +2 1
-+3 * 1
-jcnd=1/1 +9 +2 
-* * 
-+9 +2 1
-+3 * 1
-jcnd=1/1 +9 +2 
-* * 
-+9 +2 1
-+3 * 1
-+2 +1 1
-+7 +3 1
-+7 * 1
-+3 * 1
--10 * 1
-+7 * 1
-+3 * 1
-+6 +2 2
-+4 * 2
-+6 * 2
-+2 +1 2
-+3 * 2
-jcnd=2/2 +9 +9 
-* * 
-+9 +9 2
-+7 * 2
-+6 +6 2
-+2 * 2
-jcnd=1/2 +16 +4 
-* * 
-+2 +1 1
-+7 * 1
-+7 +3 1
-+8 * 1
-jfi=(31)
-jcnd=1/1 +13 1252 
-* * 
--8 * 1
-+8 * 1
-jfi=(31)
-jcnd=1/1 +13 1252 
-* * 
-fe=(31)
-+13 1252 2
-+2 * 2
-+6 +1 2
-+2 * 2
-jcnd=2/2 +16 +2 
-* * 
-+16 +2 2
-+2 * 2
-jcnd=2/2 +16 +10 
-* * 
-+16 +10 2
-+7 * 2
-+3 * 2
-+6 +19 2
-+3 * 2
-+7 * 2
-+3 +2 2
-+6 * 2
-+9 * 2
-+2 * 2
-+6 +20 2
-+7 * 2
-+3 * 2
-jcnd=1/2 +12 +7 
-* * 
-+2 +1 1
-+3 * 1
-+7 +6 1
-+7 * 1
-+7 * 1
-+4 * 1
-+4 * 1
-+3 * 1
-jcnd=1/1 +48 +1 
-* * 
--25 * 1
-+7 * 1
-+7 * 1
-+4 * 1
-+4 * 1
-+3 * 1
-jcnd=1/1 +48 +1 
-* * 
-+11 +1 21
-+5 * 21
-jcnd=19/21 +23 -1 
-* * 
-+2 +6 2
-+3 * 2
-+3 * 2
-+3 * 2
-cfn=(88)
-calls=2 0x91e0 818 
-* * 149
-+5 -7 2
-+7 * 2
-+3 * 2
--3 * 25
-+3 * 25
-jcnd=2/25 0xa317 +12 
-* * 
-+6 +1 27
-+5 +6 27
-+4 -6 27
-+3 * 27
-jcnd=21/27 -49 * 
-* * 
-fi=(32)
-+2 149 6
-+7 * 6
-jfi=(31)
-jcnd=6/6 -30 1313 
-* * 
-fe=(31)
-0xa2e8 960 2
-+7 * 2
-jump=2 0x9493 +64 
-* * 
-+18 1062 1
-+6 * 1
-jump=1 0x9bde * 
-* * 
-+16 1325 2
-+6 * 2
-cfi=(66)
-cfn=(208)
-calls=2 0x2a750 25 
-* * 12
-+5 * 2
-+2 * 2
-+6 +13 2
-+7 * 2
-+6 +2 2
-+7 * 2
-+3 * 2
-+3 * 2
-+7 +2 2
-+7 * 2
-+6 +16 2
-+3 * 2
-cfi=(8)
-cfn=(14)
-calls=2 0x15b00 25 
-* * 54
-+5 +4 2
-+7 * 2
-+2 +1 2
-+8 * 2
-+6 +17 2
-+7 * 2
-jcnd=1/2 +9 +4 
-* * 
-+2 +1 1
-+7 +3 1
-+7 * 1
-+7 * 1
-+7 * 1
-+7 +5 1
-+8 * 1
--36 -5 1
-+7 * 1
-+7 * 1
-+7 * 1
-+7 +5 1
-+8 * 1
-+6 +5 2
-+8 * 2
-+6 +10 2
-+8 * 2
-+7 * 2
-+6 * 2
-jfi=(4)
-jcnd=2/2 0xa948 96 
-* * 
-+6 +8 2
-+8 * 2
-jcnd=1/2 +28 +13 
-* * 
-+2 +1 1
-+7 * 1
-+3 * 1
-+2 * 1
-+6 +5 1
-+3 * 1
-cfi=(48)
-cfn=(244) _dl_assign_tls_modid
-calls=1 0x16a10 161 
-* * 12
-+5 +7 2
-+7 * 2
-+3 * 2
-+3 * 2
-cfi=(26)
-cfn=(82)
-calls=2 0xe820 31 
-* * 90
-+5 +3 2
-+6 * 2
-+6 * 2
-+6 +3 2
-+3 * 2
-+3 * 2
-cfn=(212)
-calls=2 0x6d00 884 
-* * 84
-+5 +2 2
-jump=2 0x9a4c +1 
-* * 
-fi=(63)
-0xa52e 189 1
-+7 * 1
-+3 * 1
-+3 * 1
-+3 -3 1
-+8 +3 1
-+4 * 1
-+5 * 1
-+3 * 1
-+6 -3 1
-+8 * 1
-+4 * 1
-+8 * 1
-+4 * 1
-+5 +3 1
-+3 * 1
-cfi=(61)
-cfn=(194)
-calls=1 0x2aaa0 47 
-* * 21
-+5 +3 1
-+4 * 1
-+6 +2 1
-cfi=(62)
-cfn=(242)
-calls=1 0x2abb0 33 
-* * 6
-+5 * 1
-+2 * 1
-jcnd=1/1 0x98ed +30 
-* * 
-fi=(4)
-0xa948 -98 2
-+7 * 2
-+3 * 2
-jfi=(31)
-jcnd=1/2 0xa3da 1412 
-* * 
-+6 * 1
-+7 * 1
-+4 +3 1
-+2 * 1
-+3 +1 1
-+4 -1 1
-+4 * 1
-jcnd=1/1 +5 +1 
-* * 
-+5 +1 1
-fe=(31)
-+3 1405 1
-+3 * 1
-+3 * 1
-+6 * 1
-+7 * 1
-cfi=(34)
-cfn=(98)
-calls=1 0x2cdc0 206 
-* * 42
-+5 * 1
-+2 * 1
-+6 +1 1
-+8 * 1
-+5 * 1
-jump=1 0xa3da +6 
-* * 
-fi=(65)
-0xaa20 62 2
-+6 * 2
-+3 * 2
-+4 * 2
-+6 +2 2
-+6 * 2
-+3 * 2
-+3 * 2
-jump=2 0x9dee +4 
-* * 
-fe=(31)
-
-fn=(172)
-0xbc10 2189 3
-+4 * 3
-+1 * 3
-+3 * 3
-+2 * 3
-+3 * 3
-+2 * 3
-+3 +1 3
-+3 -1 3
-+2 * 3
-+3 * 3
-+2 * 3
-+3 * 3
-+1 * 3
-+3 * 3
-+4 +1 3
-+4 * 3
-cfn=(174) _dl_lookup_map
-calls=3 0xaec0 1893 
-* * 858
-+5 +1 3
-+4 * 3
-+3 * 3
-jcnd=2/3 +25 +3 
-* * 
-+2 +3 1
-+4 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+9 * 2
-+4 -1 2
-+3 * 2
-+3 * 2
-+3 * 2
-+3 * 2
-+3 +1 2
-+1 * 2
-+2 * 2
-+2 * 2
-+2 * 2
-+2 * 2
-+1 -1 2
-cfn=(180)
-calls=2 0xb000 1928 
-* * 6250
-
-fn=(174)
-0xaec0 1893 3
-+4 * 3
-+1 * 3
-+3 * 3
-+2 * 3
-+1 * 3
-+4 +1 3
-+3 * 3
-+6 +1 3
-+7 * 3
-+6 +3 3
-+4 * 3
-+7 * 3
-+3 * 3
-+4 * 3
-+3 * 3
-jcnd=3/3 +83 +5 
-* * 
-+70 * 6
-+4 * 6
-+3 * 6
-jcnd=2/6 0xafe8 +23 
-* * 
-+6 +5 7
-+7 * 7
-+7 * 7
-+3 * 7
-+3 * 7
-+2 * 7
-+2 * 7
-+2 +2 7
-+3 * 7
-+3 * 7
-cfi=(56)
-cfn=(176)
-calls=7 0xe550 68 
-* * 579
-+5 * 7
-+2 * 7
-jcnd=1/7 +90 +16 
-* * 
-+2 +2 6
-+7 * 6
-fi=(4)
-+2 96 6
-+7 * 6
-+3 * 6
-jfi=(31)
-jcnd=4/6 -73 1898 
-* * 
-+2 +4 2
-+4 -1 2
-+4 * 2
-+4 * 2
-+2 * 2
-+7 * 2
-+2 +1 2
-fe=(31)
-+3 1907 2
-+3 * 2
-+2 +1 2
-+3 * 2
-+4 * 2
-cfi=(34)
-cfn=(98)
-calls=2 0x2cdc0 206 
-* * 51
-+5 * 2
-+2 * 2
-jcnd=2/2 0xaf40 -10 
-* * 
-+22 +13 1
-+4 * 1
-+3 * 1
-+1 * 1
-+2 * 1
-+1 * 1
-+15 * 2
-+4 -1 2
-+2 +1 2
-+3 * 2
-+1 * 2
-+2 * 2
-+1 * 2
-
-fn=(88)
-0x91e0 818 3
-+4 +8 3
-+5 * 3
-+6 -6 3
-+4 +12 3
-+4 * 3
-+6 -13 3
-+3 +13 3
-+5 -13 3
-+4 * 3
-+3 +13 3
-+3 * 3
-jump=3 +85 +3 
-* * 
-+85 +3 3
-+2 * 3
-+3 * 3
-+2 +1 3
-+4 * 3
-+2 +1 3
-+7 * 3
-+2 +3 3
-+3 * 3
-+3 * 3
-+6 +1 3
-+2 * 3
-+3 * 3
-+6 +4 3
-+4 +1 3
-+4 * 3
-jump=3 +83 +4 
-* * 
-+55 +22 3
-+4 * 3
-+4 * 3
-+4 +2 3
-+3 * 3
-+3 * 3
-+4 * 3
-jfi=(32)
-jcnd=1/3 0x93ce 260 
-* * 
-+6 -20 5
-+2 * 5
-+2 +4 5
-+2 * 5
-+2 -3 5
-+3 +6 5
-+4 +1 5
-+4 * 5
-+3 * 5
-fi=(32)
-+2 95 5
-+3 * 5
-+7 * 5
-+7 * 5
-+2 +7 5
-+3 * 5
-+2 +16 5
-+3 -3 5
-+6 * 5
-jcnd=3/5 0x938b 254 
-* * 
-+2 252 2
-+2 * 2
-+2 +5 2
-+7 -4 2
-+6 +4 2
-+3 * 2
-+3 * 2
-+6 +3 2
-+71 -6 3
-+2 * 3
-jcnd=3/3 +35 +1 
-* * 
-+35 +1 3
-+6 +2 3
-+7 * 3
-+3 * 3
-+3 * 3
-+6 +3 3
-jfi=(31)
-jump=3 0x92d0 868 
-* * 
-+5 * 1
-fe=(31)
-
-fl=(7)
-fn=(480) lookup_malloc_symbol
-0x21b70 61 4
-+1 * 4
-+3 +3 4
-+3 -3 4
-+3 * 4
-+1 * 4
-+3 +3 4
-+4 -3 4
-+4 +3 4
-+7 * 4
-+3 * 4
-+3 * 4
-+2 * 4
-+2 -1 4
-+8 +1 4
-cfi=(83)
-cfn=(296)
-calls=4 0xcdb0 767 
-* * 1915
-+5 +4 4
-+4 * 4
-+1 * 4
-+1 * 4
-+4 * 4
-+3 * 4
-+3 * 4
-+6 * 4
-+3 +1 4
-+5 * 4
-+2 * 4
-+3 * 4
-+2 * 4
-+3 * 4
-+4 +2 4
-fi=(145) ./elf/./dl-sym-post.h
-+4 -30 4
-+3 * 4
-+2 +12 4
-+6 * 4
-+2 * 4
-fe=(7)
-+2 +19 4
-+4 * 4
-+1 * 4
-
-fn=(136)
-0x21d40 239 2
-+4 +3 2
-+3 * 2
-+6 * 2
-+3 +2 2
-+3 +1 2
-+3 * 2
-jcnd=1/2 +65 +26 
-* * 
-+2 +4 1
-+3 * 1
-+2 * 1
-+2 -2 1
-+3 * 1
-+3 * 1
-+11 +4 1
-+3 * 1
-jump=1 +22 +3 
-* * 
--3 * 13
-+3 * 13
-jump=13 +22 +3 
-* * 
-+13 +5 28
-+4 * 28
-+3 * 28
-jcnd=14/28 +25 -7 
-* * 
-+2 -2 28
-+2 * 28
-jcnd=28/28 -11 +2 
-* * 
-+9 +13 1
-+3 +4 1
-+3 * 1
--3 * 1
-+3 * 1
-+6 -22 14
-+4 +15 14
-+4 -15 14
-+2 * 14
-jcnd=13/14 -58 +2 
-* * 
-+2 * 1
-+2 * 1
-jump=1 -26 +18 
-* * 
-
-fn=(478)
-0x21c40 76 1
-+4 * 1
-+1 +10 1
-+7 +5 1
-+7 -15 1
-+3 * 1
-+2 * 1
-+2 +15 1
-+4 -15 1
-+2 * 1
-+2 * 1
-+1 * 1
-+3 * 1
-+4 +10 1
-+4 +2 1
-+8 +1 1
-+8 +2 1
-cfn=(480)
-calls=1 0x21b70 -30 
-* * 509
-+5 +1 1
-+4 * 1
-+3 * 1
-+7 -1 1
-+3 +1 1
-cfn=(480)
-calls=1 0x21b70 -31 
-* * 498
-+5 +1 1
-+4 * 1
-+3 * 1
-+7 -1 1
-+3 +1 1
-cfn=(480)
-calls=1 0x21b70 -32 
-* * 542
-+5 +1 1
-+4 * 1
-+3 * 1
-+7 -1 1
-+3 +1 1
-cfn=(480)
-calls=1 0x21b70 -33 
-* * 518
-+5 +5 1
-+7 +1 1
-+7 +1 1
-+7 +1 1
-+7 +1 1
-+4 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-
-fn=(12)
-0x21a00 42 1
-+4 +1 1
-+7 * 1
-+7 +1 1
-+7 * 1
-+7 +1 1
-+7 * 1
-+7 +1 1
-+7 * 1
-+7 +1 1
 
 fl=(48)
+fn=(460)
+0x178f0 1138 1
++4 +1 1
++7 +3 1
++5 * 1
++3 * 1
++4 * 1
+jcnd=1/1 +27 +2 
+* * 
++9 +6 1
++7 * 1
++2 -6 1
++4 * 1
++3 * 1
++2 +2 2
++3 * 2
++4 * 2
++5 +1 2
++3 * 2
+jcnd=1/2 -33 +3 
+* * 
++2 +6 1
++7 +1 1
+
+fn=(458)
+0x17940 1177 1
++4 +1 1
++8 * 1
++2 * 1
++3 * 1
++7 * 1
++2 -1 1
++1 * 1
++3 * 1
++3 * 1
++4 +9 1
++7 +3 1
++7 +1 1
+jump=1 +28 +4 
+* * 
++28 +4 1
++3 * 1
++3 * 1
++2 +36 1
++3 * 1
+jcnd=1/1 +22 +3 
+* * 
++22 +3 1
++4 * 1
++5 +1 1
++7 * 1
++4 * 1
++5 +5 1
++5 -3 1
++8 +4 1
++1 * 1
+
+fn=(268)
+0x16970 133 1
++4 * 1
++1 +3 1
++2 -3 1
++3 * 1
++2 * 1
++2 +3 1
++4 -3 1
++3 +3 1
++5 -3 1
++1 * 1
++4 +3 1
+cfi=(11)
+cfn=(28)
+calls=1 0x18960 435 
+* * 17
++5 * 1
++4 +1 1
++2 * 1
++4 * 1
++5 * 1
+cfi=(11)
+cfn=(28)
+calls=1 0x18960 435 
+* * 17
++5 +1 1
++5 +2 1
++5 -3 1
++4 +1 1
++3 * 1
++4 +2 1
++3 * 1
++3 * 1
++2 +3 1
++3 +2 1
++7 -26 1
++4 * 1
++3 * 1
++3 +28 1
++7 * 1
++2 * 1
++7 +1 1
++4 * 1
++1 * 1
++2 * 1
++2 * 1
++1 * 1
+
+fn=(244)
+0x16a10 161 1
++4 +16 1
++7 -13 1
++7 -3 1
++1 * 1
++4 * 1
++3 +3 1
++2 +55 1
++7 -2 1
++3 +5 1
++7 +1 1
++1 * 1
+
 fn=(270)
 0x16c70 251 1
 +4 * 1
@@ -14549,127 +14423,21 @@ fe=(48)
 +2 * 1
 +1 * 1
 
-fn=(460)
-0x178f0 1138 1
-+4 +1 1
-+7 +3 1
-+5 * 1
-+3 * 1
-+4 * 1
-jcnd=1/1 +27 +2 
-* * 
-+9 +6 1
-+7 * 1
-+2 -6 1
-+4 * 1
-+3 * 1
-+2 +2 2
-+3 * 2
-+4 * 2
-+5 +1 2
-+3 * 2
-jcnd=1/2 -33 +3 
-* * 
-+2 +6 1
-+7 +1 1
-
-fn=(458)
-0x17940 1177 1
-+4 +1 1
-+8 * 1
-+2 * 1
-+3 * 1
-+7 * 1
-+2 -1 1
-+1 * 1
-+3 * 1
-+3 * 1
-+4 +9 1
-+7 +3 1
-+7 +1 1
-jump=1 +28 +4 
-* * 
-+28 +4 1
-+3 * 1
-+3 * 1
-+2 +36 1
-+3 * 1
-jcnd=1/1 +22 +3 
-* * 
-+22 +3 1
-+4 * 1
-+5 +1 1
-+7 * 1
-+4 * 1
-+5 +5 1
-+5 -3 1
-+8 +4 1
-+1 * 1
-
-fn=(244)
-0x16a10 161 1
-+4 +16 1
-+7 -13 1
-+7 -3 1
-+1 * 1
-+4 * 1
-+3 +3 1
-+2 +55 1
-+7 -2 1
-+3 +5 1
-+7 +1 1
-+1 * 1
-
-fn=(268)
-0x16970 133 1
-+4 * 1
-+1 +3 1
-+2 -3 1
-+3 * 1
-+2 * 1
-+2 +3 1
-+4 -3 1
-+3 +3 1
-+5 -3 1
-+1 * 1
-+4 +3 1
-cfi=(11)
-cfn=(28)
-calls=1 0x18960 435 
-* * 17
-+5 * 1
-+4 +1 1
-+2 * 1
-+4 * 1
-+5 * 1
-cfi=(11)
-cfn=(28)
-calls=1 0x18960 435 
-* * 17
-+5 +1 1
-+5 +2 1
-+5 -3 1
-+4 +1 1
-+3 * 1
-+4 +2 1
-+3 * 1
-+3 * 1
-+2 +3 1
-+3 +2 1
-+7 -26 1
-+4 * 1
-+3 * 1
-+3 +28 1
-+7 * 1
-+2 * 1
-+7 +1 1
-+4 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-
 fl=(51)
+fn=(812)
+0x1e0e0 118 1
++4 +1 1
++6 * 1
++2 * 1
++2 * 1
+
+fn=(862)
+0x1dfd0 97 4
++4 +1 4
++6 * 4
++2 * 4
++2 * 4
+
 fn=(156)
 0x1db60 29 1
 +4 +2 1
@@ -14697,20 +14465,6 @@ fn=(216)
 +6 * 2
 +2 * 2
 +2 * 2
-
-fn=(812)
-0x1e0e0 118 1
-+4 +1 1
-+6 * 1
-+2 * 1
-+2 * 1
-
-fn=(862)
-0x1dfd0 97 4
-+4 +1 4
-+6 * 4
-+2 * 4
-+2 * 4
 
 fl=(146)
 fn=(488)
@@ -14750,6 +14504,345 @@ cfn=(490) __libc_early_init
 calls=1 0x19f4e0 -6 
 * * 1039
 
+fl=(71)
+fn=(232)
+0x194d0 386 1
++4 * 1
++1 * 1
++3 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
++7 * 1
++4 +2 1
++7 * 1
++6 +3 1
++7 * 1
++3 * 1
+jcnd=1/1 0x19860 +3 
+* * 
++19 +74 1
++7 * 1
++4 * 1
++6 206 1
++5 * 1
++4 * 1
++2 468 1
++3 * 1
++3 199 1
++3 * 1
+jump=1 +12 +9 
+* * 
++3 332 2
++4 206 2
++3 * 2
++2 +2 9
++4 * 9
++3 * 9
++4 * 9
++3 * 9
++3 +1 9
++3 -23 9
++4 +23 9
++5 +4 9
++3 * 9
++2 +4 9
++4 * 9
++3 * 9
+cfn=(238) _dl_cache_libcmp
+calls=9 0x193c0 340 
+* * 718
++5 +1 9
++2 * 9
+jcnd=1/9 +39 462 
+* * 
++2 329 8
+jcnd=2/8 -59 +3 
+* * 
++2 +1 6
++4 206 6
++3 * 6
+jcnd=6/6 -59 +2 
+* * 
++28 462 1
++5 * 1
++4 * 1
++4 * 1
++3 * 1
++3 * 1
++4 * 1
+jump=1 +39 226 
+* * 
++9 228 1
++2 +3 1
++3 * 1
++2 +2 1
++3 * 1
++3 * 1
++4 * 1
+cfn=(238)
+calls=1 0x193c0 340 
+* * 78
++5 * 1
++2 * 1
+jcnd=1/1 +11 -7 
+* * 
++6 -7 1
++3 * 1
+jcnd=1/1 -33 +2 
+* * 
++2 * 1
++3 +9 1
++8 * 1
++4 * 1
++10 * 1
++3 * 1
++4 * 1
+fi=(187) ./elf/../sysdeps/x86/dl-isa-level.h
++5 28 1
++3 * 1
++3 * 1
++4 * 1
++3 * 1
++4 * 1
+jfi=(71)
+jump=1 +28 245 
+* * 
+fe=(71)
++28 245 1
++4 * 1
+jcnd=1/1 +36 +10 
+* * 
++36 +10 1
++4 * 1
++6 * 1
++2 +1 1
++3 * 1
++3 * 1
++2 * 1
++2 +16 1
+fi=(72) ./elf/../sysdeps/generic/dl-cache.h
++10 125 1
+fe=(71)
++4 272 1
++10 * 1
++3 * 1
++3 * 1
++6 +9 1
++5 * 1
++6 +5 1
++3 * 1
++6 +27 1
++3 * 1
++4 483 1
++7 * 1
++6 * 1
++3 +12 1
++4 * 1
+cfi=(22)
+cfn=(60)
+calls=1 0x2d320 52 
+* * 22
++5 +1 1
++3 -1 1
++4 +1 1
++4 * 1
++3 * 1
++7 * 1
++3 * 1
++3 * 1
+jcnd=1/1 +23 * 
+* * 
++23 * 1
++5 * 1
++3 * 1
++3 * 1
+jcnd=1/1 0x19850 * 
+* * 
++6 +1 1
++3 -1 1
++5 +1 1
++4 -1 1
++4 +1 1
+cfi=(29)
+cfn=(80)
+calls=1 0x2c5b0 210 
+* * 12
++5 * 1
++3 +1 1
+cfi=(46)
+cfn=(140)
+calls=1 0x2b490 40 
+* * 71
++5 +1 1
++4 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
+0x19850 -3 1
++6 * 1
+jump=1 0x1970e +1 
+* * 
++10 394 1
++5 * 1
++7 * 1
++7 * 1
+cfi=(56)
+cfn=(234)
+calls=1 0xe480 36 
+* * 103
++5 * 1
++3 +8 1
++4 * 1
++6 * 1
++7 * 1
++4 * 1
++2 +1 1
++8 * 1
++4 * 1
++5 * 1
++2 * 1
++7 * 1
++2 +3 1
++10 * 1
++3 * 1
++3 +1 1
++4 -1 1
++4 * 1
++4 * 1
++3 * 1
+fi=(72)
++2 194 1
++5 +1 1
++2 * 1
++6 * 1
++3 * 1
++2 * 1
+jfi=(71)
+jcnd=1/1 0x19df9 414 
+* * 
+fe=(71)
+0x19df9 414 1
++7 +1 1
++7 * 1
+jump=1 0x19518 +50 
+* * 
+
+fn=(238)
+0x193c0 340 10
++4 +1 10
++3 -1 10
++3 +1 10
++2 * 10
+jcnd=10/10 +50 +4 
+* * 
++12 +22 49
++2 * 49
++6 +2 49
++3 * 49
+jcnd=9/49 0x194c2 +1 
+* * 
++6 -12 40
++5 +16 40
++4 +1 40
++4 -29 40
++2 * 40
++6 +4 50
++4 -2 50
++3 * 50
++3 +2 50
++3 -2 50
++3 * 50
+jcnd=49/50 -54 +20 
+* * 
++2 +2 1
++2 * 1
++6 +6 1
++3 +2 1
++4 -2 1
++4 +1 1
++4 -1 1
++3 +1 1
++3 +1 1
++3 * 1
++3 * 1
+jcnd=1/1 +36 +2 
+* * 
++36 +2 1
++5 * 1
++3 * 1
++4 * 1
+jcnd=1/1 +53 +2 
+* * 
++53 +2 1
++2 * 1
++2 -16 1
++2 * 1
+jcnd=1/1 +26 * 
+* * 
++26 * 1
++3 +32 1
++4 * 1
++2 * 1
++1 -7 9
++3 * 9
++2 * 9
+
+fn=(512)
+0x19fa0 508 1
++4 +1 1
++7 * 1
++4 * 1
++4 * 1
+jcnd=1/1 +13 -1 
+* * 
++13 -1 1
++1 +3 1
++7 -3 1
++3 +3 1
+cfi=(140)
+cfn=(514)
+calls=1 0x2ab80 117 
+* * 6
++5 +7 1
++1 -6 1
++11 +4 1
++10 +2 1
+
+fl=(55)
+fn=(168)
+0x2ae40 31 3
++4 +2 3
++3 +9 3
++3 +1 3
++7 * 3
++4 +1 3
++4 +4 3
++4 +1 3
++4 +1 3
++4 +1 3
++4 +1 3
++5 +2 3
++7 * 3
++4 +2 3
++4 +1 3
++4 +1 3
++1 +2 3
++7 * 3
++4 +2 3
++4 +8 3
++2 +3 3
++5 +1 3
++4 +7 3
++2 +1 3
+
 fl=(1) ???
 fn=(0) 0x0000000000023dc0
 0x23dc0 0 1
@@ -14757,7 +14850,7 @@ fn=(0) 0x0000000000023dc0
 cfi=(2)
 cfn=(2)
 calls=1 0x24960 519 
-* 0 140942
+* 0 141060
 +5 0 1
 +3 0 1
 +3 0 1
@@ -14794,29 +14887,6 @@ cfi=(163)
 cfn=(552)
 calls=1 0x1080 0 
 * 0 4299
-
-fl=(69)
-fn=(228)
-0x2a730 28 3
-+4 * 3
-+3 +1 3
-+2 * 3
-+3 * 3
-+5 * 3
-cfi=(70)
-cfn=(230)
-calls=3 0x2a650 146 
-* * 28
-
-fl=(73)
-fn=(240)
-0x2a8f0 25 2
-+4 * 2
-+3 +1 2
-+5 * 2
-+2 * 2
-+6 * 2
-+2 +1 2
 
 fl=(144)
 fn=(476)
@@ -14929,13 +14999,364 @@ calls=3 0x2cdc0 206
 jcnd=2/2 0xdec0 -9 
 * * 
 
-fl=(50) ./elf/./elf/dl-debug_state.c
-fn=(154) _dl_debug_state
+fl=(26)
+fn=(70)
+0xe8c0 59 3
++4 * 3
++1 * 3
++3 * 3
++2 * 3
++3 * 3
++2 * 3
++2 * 3
++3 * 3
++2 * 3
++1 * 3
++4 * 3
++4 * 3
++3 * 3
++4 * 3
++4 +3 3
++7 * 3
+jcnd=1/3 0xec70 +2 
+* * 
++6 +18 2
++6 +3 2
++3 * 2
+cfi=(22)
+cfn=(60)
+calls=2 0x2d320 -31 
+* * 36
++5 +4 2
++2 -4 2
++3 +4 2
++4 +5 2
++8 -9 2
++4 * 2
++4 * 2
+fi=(28)
++4 -39 2
++5 * 2
+cfi=(27)
+cfn=(72)
+calls=2 0xe380 +36 
+* * 164
+fe=(26)
+-9 +39 1
+fi=(28)
++4 -39 1
++5 * 1
+cfi=(27)
+cfn=(72)
+calls=1 0xe380 +36 
+* * 35
++6 * 3
+fe=(26)
++3 +51 3
++3 * 3
++6 +4 3
++4 -1 3
++4 +6 3
++3 -5 3
++8 +5 3
++4 -5 3
++7 +4 3
++4 +1 3
++4 -1 3
++4 +1 3
++4 * 3
+cfi=(29)
+cfn=(80)
+calls=3 0x2c5b0 210 
+* * 41
++5 * 3
++4 +15 3
++4 -15 3
++4 +2 3
++8 +13 3
++3 * 3
+jcnd=2/3 0xeb90 +4 
+* * 
++6 +6 1
++4 +2 1
++8 * 1
++4 * 1
++4 * 1
++3 * 1
++3 * 1
++2 * 1
++7 +3 1
++7 * 1
+jcnd=1/1 0xeb80 +1 
+* * 
+-38 -3 2
++8 * 2
++4 * 2
++4 * 2
++3 * 2
++3 * 2
++2 * 2
++7 +3 2
++7 * 2
+jcnd=2/2 0xeb80 +1 
+* * 
++6 +6 3
++4 -4 3
++7 +4 3
++4 +3 3
++2 * 3
+jcnd=2/3 +77 +16 
+* * 
++2 * 1
++7 * 1
++3 * 1
++6 * 1
++4 +2 1
++3 * 1
++4 * 1
++3 * 1
+jcnd=1/1 +22 * 
+* * 
++22 * 8
++7 -2 8
++4 +2 8
++7 -2 8
++3 * 8
+jcnd=7/8 -21 +2 
+* * 
++2 +16 3
++5 * 3
++7 -5 3
++11 -1 3
++7 * 3
++7 +6 3
++4 * 3
++3 * 3
+jcnd=1/3 0xeba8 -2 
+* * 
++6 +2 2
++7 * 2
++7 +3 2
++3 * 2
++6 -3 2
++5 * 2
++11 +7 2
++3 * 2
++7 * 2
++3 * 2
++2 +4 2
++7 * 2
++2 * 2
+jcnd=2/2 0xebc0 * 
+* * 
++6 +8 1
++3 +13 1
++4 -10 1
++7 * 1
++7 +10 1
++4 * 1
++3 * 1
+jcnd=1/1 0xeb6d +74 
+* * 
+-25 * 2
++4 -10 2
++7 * 2
++7 +10 2
++4 * 2
++3 * 2
++6 +2 2
+cfi=(22)
+cfn=(60)
+calls=2 0x2d320 52 
+* * 44
++5 +21 2
++3 -21 2
++3 * 2
++4 * 2
++4 +17 2
++3 -13 2
++4 * 2
++2 * 2
+jfi=(28)
+jump=2 0xec50 56 
+* * 
+0xeb39 +50 2
++4 * 2
++4 * 2
+cfi=(29)
+cfn=(128)
+calls=2 0x2c5a0 -48 
+* * 28
++5 * 2
++10 +5 2
++3 * 2
++4 +1 2
++3 * 2
+jcnd=2/2 -10 -1 
+* * 
+-10 -1 40
++3 * 40
++4 +1 40
++3 * 40
+jcnd=38/40 -10 -1 
+* * 
++2 +4 2
++3 * 2
++4 +1 2
++3 +3 2
++7 +4 2
++4 * 2
++3 * 2
++1 * 2
++2 * 2
++2 * 2
++2 * 2
++2 * 2
++1 * 2
+-17 * 1
++4 * 1
++3 * 1
++1 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
++2 131 3
++11 * 3
+jump=3 0xe9b9 +5 
+* * 
++5 -8 2
++3 -4 2
++4 * 2
+jcnd=2/2 0xe98d +8 
+* * 
++17 +34 1
++2 +7 1
++3 * 1
++6 * 1
++7 * 1
+jump=1 0xea8e +16 
+* * 
++6 +8 2
++7 * 2
++7 * 2
++3 * 2
+jcnd=2/2 0xea91 +21 
+* * 
+fi=(28)
+0xec50 56 2
++3 * 2
+cfi=(27)
+cfn=(76)
+calls=2 0xe230 -20 
+* * 36
++6 * 2
+fe=(26)
++3 200 2
++3 * 2
++2 -1 2
++3 * 2
+jump=2 0xeb39 +46 
+* * 
++12 64 1
++7 * 1
+jcnd=1/1 +73 +2 
+* * 
++73 +2 1
++3 * 1
++2 * 1
++6 +1 1
++5 * 1
++6 * 1
++8 * 1
++5 * 1
++5 * 1
++3 +10 1
++5 -6 1
++7 * 1
+jump=1 0xe91e +12 
+* * 
+
+fn=(82)
+0xe820 31 3
++4 * 3
++1 * 3
++3 * 3
++2 * 3
++3 +2 3
++7 -2 3
++1 * 3
++3 +2 3
+cfi=(24)
+cfn=(84)
+calls=3 0x17c20 +10 
+* * 9
++6 +2 3
++4 * 3
++7 * 3
++4 * 3
++3 * 3
+jcnd=1/3 +96 +10 
+* * 
++2 * 2
++3 * 2
++11 +3 2
++3 * 2
++4 * 2
++3 * 2
+jcnd=2/2 -10 * 
+* * 
+-10 * 3
++3 * 3
++4 * 3
++3 * 3
+jcnd=1/3 -10 * 
+* * 
++2 +2 2
++5 +2 2
++4 +4 2
++4 +1 2
++7 +3 2
++7 -4 2
++5 +1 2
++8 +1 2
++4 +3 2
++1 -3 2
++7 +3 2
++2 * 2
++1 -1 2
+cfi=(24)
+cfn=(84)
+calls=2 0x17c20 -7 
+* * 6
+-46 -4 1
++4 +1 1
++7 +3 1
++7 -4 1
++5 +1 1
++8 +1 1
++4 +3 1
++1 -3 1
++7 +3 1
++2 * 1
++1 -1 1
+cfi=(24)
+cfn=(84)
+calls=1 0x17c20 -7 
+* * 3
++13 -5 1
++4 * 1
+jump=1 -63 +1 
+* * 
+
+fl=(50)
+fn=(154)
 0x3a00 28 2
 +4 +1 2
 
-fl=(42)
-fn=(124)
+fl=(42) ./elf/./elf/dl-hwcaps_split.c
+fn=(124) _dl_hwcaps_split
 0x20fc0 25 1
 +4 * 1
 +3 +1 1
@@ -14946,7 +15367,7 @@ jcnd=1/1 0x21050 +1
 0x21050 +1 1
 +2 +20 1
 
-fn=(120)
+fn=(120) _dl_hwcaps_split_masked
 0x21070 51 11
 +4 * 11
 +1 * 11
@@ -15120,6 +15541,210 @@ calls=1 0x4002df4 -49
 +2 * 2
 +2 * 2
 +1 * 2
+
+fl=(34)
+fn=(262)
+0x2d4a0 206 1
++4 +24 1
++4 +5 1
++2 +14 1
++5 +25 1
++2 +1 1
++2 +1 1
++3 +2 1
++5 +1 1
++6 +4 1
++4 +4 1
++4 +2 1
++4 +2 1
++4 +3 1
++4 +2 1
++4 +1 1
+jcnd=1/1 +25 +34 
+* * 
++7 +11 1
++4 +10 1
++4 +1 1
++4 +3 1
++2 +4 1
++3 * 1
++1 +5 1
++2 +1 1
++5 +1 1
+jcnd=1/1 -25 -25 
+* * 
+
+fn=(98)
+0x2cdc0 206 168
++4 +43 168
++5 +25 168
++2 +1 168
++2 +1 168
++3 +2 168
++5 +1 168
+jcnd=9/168 0x2d100 953 
+* * 
++6 +4 165
++4 +4 165
++4 +2 165
++4 +2 165
++4 +3 165
++4 +9 165
++2 +1 165
++2 +4 165
++4 +10 165
++4 +1 165
++4 +3 165
++2 +4 165
++3 * 165
+0x2d100 953 9
++5 +1 9
++6 +3 9
++2 +1 9
++2 +1 9
++5 +1 9
++6 +2 9
++2 +3 9
++2 +1 9
+jcnd=8/9 0x2d1a0 1076 
+* * 
++6 +4 1
++5 +1 1
+jcnd=1/1 0x2cddb 283 
+* * 
++23 +22 2
++5 +1 2
++5 +1 2
++4 +1 2
++4 +1 2
++4 +1 2
++2 +2 2
+jcnd=2/2 +42 +35 
+* * 
++42 +35 3
++4 +1 3
++2 +11 3
++4 +1 3
++4 +3 3
++2 +1 3
++3 +1 3
++3 +3 3
++3 * 3
++5 +20 8
++6 +1 8
+jcnd=5/8 0x2cddb 283 
+* * 
++6 +3 3
++2 +1 3
++3 +1 3
++3 +1 3
++3 +6 3
++6 +2 3
++2 +3 3
++3 +1 3
+jcnd=2/3 0x2d140 993 
+* * 
++6 +5 1
++3 +1 1
++2 +2 1
++4 +1 1
++4 +1 1
++4 +1 1
++4 +1 1
++4 +1 1
++3 +1 1
+jcnd=1/1 -98 -74 
+* * 
+
+fl=(29)
+fn=(80)
+0x2c5b0 210 16
++4 +1 16
++3 +6 16
++4 +1 16
+jcnd=8/16 +37 +87 
+* * 
++2 +2 8
++4 +1 8
++4 +1 8
++6 +2 8
++6 +1 8
++4 +1 8
++6 +2 8
++3 * 8
++2 +77 8
++3 +1 8
+jcnd=2/8 +47 +36 
+* * 
++2 +2 6
++3 +1 6
+jcnd=5/6 +72 +55 
+* * 
++2 +2 1
++3 +4 1
++2 +1 1
++3 +1 1
++2 +1 1
++2 +1 1
+jcnd=1/1 +12 +4 
+* * 
++12 +4 1
++2 +2 1
++14 +17 2
++4 +1 2
++6 +1 2
++4 +1 2
++6 +2 2
++10 +17 5
++5 +1 5
++3 +1 5
++3 +1 5
++5 +1 5
+
+fn=(128)
+0x2c5a0 197 13
++4 +1 13
++3 +1 13
++3 +1 13
+jump=13 +13 +17 
+* * 
++13 +17 13
++4 +1 13
+jcnd=10/13 +37 +87 
+* * 
++2 +2 3
++4 +1 3
++4 +1 3
++6 +2 3
++6 +1 3
++4 +1 3
++6 +2 3
++3 * 3
++2 +77 10
++3 +1 10
+jcnd=2/10 +47 +36 
+* * 
++2 +2 8
++3 +1 8
+jcnd=7/8 +72 +55 
+* * 
++2 +2 1
++3 +4 1
++2 +1 1
++3 +1 1
+jcnd=1/1 +18 +8 
+* * 
++18 +8 1
++14 +17 2
++4 +1 2
++6 +1 2
++4 +1 2
++6 +2 2
++10 +17 7
++5 +1 7
++3 +1 7
++3 +1 7
++5 +1 7
 
 fl=(156)
 fn=(526) call_init.part.0
@@ -15323,6 +15948,450 @@ calls=1 0x6980 -11
 jump=1 -64 +52 
 * * 
 
+fl=(39)
+fn=(112)
+0x20ac0 171 1
++4 * 1
++1 * 1
++3 * 1
++2 * 1
++3 * 1
++2 +3 1
++3 -3 1
++2 * 1
++4 * 1
++2 +3 1
++3 -3 1
++1 * 1
++3 * 1
++7 * 1
++4 * 1
++4 * 1
++7 +2 1
+cfi=(40) ./elf/../sysdeps/x86_64/dl-hwcaps-subdirs.c
+cfn=(114) _dl_hwcaps_subdirs_active
+calls=1 0x20f20 29 
+* * 36
+fi=(41) ./elf/./dl-hwcaps.h
++5 43 1
+fe=(39)
++4 173 1
+fi=(41)
++3 45 1
++8 +32 1
++7 +1 1
++8 +1 1
+jfi=(39)
+jump=1 +24 -28 
+* * 
+fe=(39)
++24 -28 1
++3 * 1
+cfi=(42)
+cfn=(120)
+calls=1 0x21070 * 
+* * 22
++5 * 1
++2 * 1
+fi=(41)
++2 -8 1
++7 +2 1
++8 -2 1
++4 +34 1
++3 * 1
++3 +1 1
++4 * 1
++4 +1 1
+jfi=(39)
+jump=1 +27 -28 
+* * 
+fe=(39)
++9 -25 2
++4 -1 2
++4 +1 2
++3 +2 2
++3 * 2
++4 -5 2
++3 * 2
+cfi=(42)
+cfn=(120)
+calls=2 0x21070 * 
+* * 122
+-3 * 1
++3 * 1
+cfi=(42)
+cfn=(120)
+calls=1 0x21070 * 
+* * 119
++5 * 3
++2 * 3
+jcnd=2/3 -28 +3 
+* * 
++2 +48 1
++3 * 1
++4 * 1
++4 * 1
+fi=(28)
++7 -43 1
++3 * 1
+cfi=(27)
+cfn=(76)
+calls=1 0xe230 -20 
+* * 18
+fe=(39)
++6 +45 1
++4 * 1
++3 -2 1
++7 +2 1
+fi=(41)
++6 -58 1
++4 * 1
++3 * 1
+fe=(39)
++2 +61 1
+fi=(41)
++7 -59 1
+fe=(39)
++8 +66 1
+fi=(41)
++4 -65 1
+jfi=(39)
+jump=1 +45 +65 
+* * 
+fe=(39)
++45 +65 1
++3 * 1
+cfi=(42)
+cfn=(124)
+calls=1 0x20fc0 -86 
+* * 7
++5 * 1
++2 * 1
+fi=(41)
++2 -68 1
++3 * 1
++3 +2 1
++8 -2 1
++3 * 1
++7 * 1
++4 +34 1
++3 * 1
++3 +1 1
++4 * 1
+fe=(39)
++4 +46 1
++3 * 1
++3 * 1
+fi=(41)
++3 -45 1
+jfi=(39)
+jump=1 +41 +45 
+* * 
+fe=(39)
++3 +47 2
++4 * 2
++3 * 2
++4 * 2
++7 * 2
++3 +1 2
++4 * 2
++3 +1 2
++3 +1 2
++4 -1 2
++3 -4 2
++3 * 2
+cfi=(42)
+cfn=(120)
+calls=2 0x21070 -73 
+* * 122
+-3 * 1
++3 * 1
+cfi=(42)
+cfn=(120)
+calls=1 0x21070 -73 
+* * 119
++5 * 3
++2 * 3
+jcnd=2/3 -48 +2 
+* * 
++2 +8 1
++3 * 1
++4 * 1
++3 * 1
++6 +9 1
++6 * 1
++3 * 1
++6 +3 1
++7 -3 1
++4 * 1
++5 * 1
++7 * 1
++4 * 1
++7 * 1
++7 * 1
++7 * 1
++7 * 1
++8 +1 1
++4 * 1
++3 * 1
++4 * 1
++3 * 1
++4 * 1
++4 * 1
++10 +8 1
++4 * 1
++4 +4 1
++4 * 1
++3 -4 1
++3 * 1
++3 +4 1
++4 * 1
++3 * 1
+cfi=(44)
+cfn=(126)
+calls=1 0x2c1a0 -81 
+* * 22
++5 +1 1
++2 * 1
++2 +1 1
+jcnd=1/1 +7 +5 
+* * 
++7 +5 1
++4 * 1
++5 +1 1
++3 -20 1
++4 * 1
++7 +19 1
++4 +1 1
++5 -20 1
++4 * 1
++2 * 1
++4 -1 1
++4 * 1
++4 * 1
++2 * 1
++7 * 1
++7 * 1
++7 * 1
++7 * 1
++7 +47 1
++4 * 1
++5 * 1
++4 * 1
++3 -3 1
++4 +7 1
++7 -7 1
++3 +7 1
+fi=(28)
++5 56 1
+cfi=(27)
+cfn=(76)
+calls=1 0xe230 -20 
+* * 18
+fe=(39)
++6 193 1
++4 * 1
+fi=(28)
++3 56 1
+fe=(39)
++3 193 1
++6 -9 1
+fi=(41)
++4 43 1
+fe=(39)
++4 +36 1
++10 200 1
++3 -16 1
++4 +17 1
++4 79 1
+fi=(41)
++10 -34 1
+fe=(39)
++8 201 1
+fi=(41)
++3 77 1
++7 +1 1
+fe=(39)
++8 201 1
++4 * 1
++4 * 1
+fi=(41)
++4 79 1
+jfi=(39)
+jump=1 +60 -3 
+* * 
+fe=(39)
++60 -3 1
++3 * 1
+cfi=(42)
+cfn=(120)
+calls=1 0x21070 -25 
+* * 22
++5 * 1
++2 * 1
+fi=(41)
++2 -33 1
++7 +2 1
+fe=(39)
++8 +34 1
++10 * 1
+fi=(41)
++10 -36 1
++4 +34 1
++3 * 1
++3 +1 1
++4 * 1
++4 +1 1
+jfi=(39)
+jump=1 +63 -3 
+* * 
+fe=(39)
++10 -1 2
++3 +1 2
++4 * 2
++5 +7 2
++4 -7 2
++4 * 2
++4 * 2
++5 * 2
+cfi=(29)
+cfn=(128)
+calls=2 0x2c5a0 197 
+* * 30
++5 +4 2
++3 +2 2
++4 +2 2
++4 -2 2
++4 * 2
++4 -9 2
++3 * 2
+cfi=(42)
+cfn=(120)
+calls=2 0x21070 -25 
+* * 122
+-3 * 1
++3 * 1
+cfi=(42)
+cfn=(120)
+calls=1 0x21070 -25 
+* * 119
++5 * 3
++2 * 3
+jcnd=2/3 -63 +2 
+* * 
++2 212 1
++7 * 1
++4 -5 1
++3 * 1
++4 +1 1
++8 +4 1
++3 +3 1
++7 * 1
++1 * 1
++3 * 1
++2 * 1
++2 * 1
++2 * 1
++2 * 1
++1 * 1
+
+fl=(70)
+fn=(230)
+0x2a650 146 3
++4 * 3
++3 -55 3
++5 * 3
++2 +70 3
++5 * 3
+jcnd=2/3 +13 -1 
+* * 
++2 * 1
++2 +1 1
++9 -2 2
++2 * 2
++6 +1 2
++5 * 2
+
+fl=(14)
+fn=(30)
+0x29630 36 1
+fi=(188) ./elf/../sysdeps/unix/sysv/linux/brk_call.h
++4 -12 1
++5 * 1
+fe=(14)
++2 +13 1
++7 +1 1
++3 * 1
++2 +6 1
++2 +1 1
+
+fl=(46)
+fn=(140)
+0x2b490 40 3
++4 * 3
++1 * 3
++3 * 3
++2 * 3
++3 * 3
++1 +1 3
+cfi=(22)
+cfn=(60)
+calls=3 0x2d320 +11 
+* * 58
++5 * 3
+fi=(189) ./string/../include/rtld-malloc.h
++4 +15 3
++3 * 3
+cfi=(27)
+cfn=(76)
+calls=3 0xe230 -20 
+* * 54
+fe=(46)
++6 -12 3
++3 * 3
++2 +3 3
++3 * 3
++3 +1 3
++1 -1 3
++3 +1 3
++2 * 3
++1 -1 3
+cfi=(29)
+cfn=(80)
+calls=3 0x2c5b0 210 
+* * 37
+
+fl=(57)
+fn=(184)
+0x2a880 28 6
++4 * 6
++1 +3 6
++3 -3 6
++3 * 6
++3 * 6
++4 +3 6
++4 * 6
++2 * 6
++2 * 6
++2 * 6
++6 * 6
++2 +8 6
++2 * 6
++5 * 6
++3 * 6
++5 * 6
++2 * 6
++6 * 6
+jcnd=3/6 +37 * 
+* * 
++2 +2 3
++1 * 3
++34 -2 3
++2 * 3
++6 * 3
++5 +2 3
++1 * 3
+
 fl=(40)
 fn=(114)
 0x20f20 29 1
@@ -15376,1278 +16445,7 @@ fe=(40)
 jump=1 0x20f35 +1 
 * * 
 
-fl=(68)
-fn=(220)
-0x3a90 143 1
-+4 * 1
-+5 * 1
-+4 * 1
-+3 * 1
-+2 * 1
-+4 +1 1
-+3 -1 1
-+1 +1 1
-+4 * 1
-+8 * 1
-+4 -1 1
-+3 * 1
-+2 +1 1
-+4 -1 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+7 * 1
-+6 +1 1
-+3 * 1
-+7 * 1
-+3 -1 1
-+7 +1 1
-+3 -1 1
-+7 +1 1
-+3 * 1
-jcnd=1/1 +23 * 
-* * 
-+23 * 1
-+5 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 0x48e8 * 
-* * 
-+6 -15 1
-+7 +15 1
-+5 * 1
-+4 -8 1
-+7 -6 1
-+4 -1 1
-+4 +15 1
-+3 -16 1
-+6 +8 1
-+6 * 1
-+3 * 1
-+3 -6 1
-+4 +6 1
-+6 +24 1
-+2 * 1
-+6 * 1
-+3 * 1
-+4 -28 1
-+5 * 1
-+7 * 1
-+5 +29 1
-+3 -31 1
-+3 -2 1
-+6 +32 1
-+4 -30 1
-+3 * 1
-+4 +30 1
-+4 -30 1
-+4 -1 1
-+5 * 1
-+6 * 1
-+5 +7 1
-+8 * 1
-+3 * 1
-+3 * 1
-+7 +24 1
-+3 * 1
-+2 * 1
-+4 +28 1
-+4 * 1
-+4 * 1
-fi=(75) ./elf/../include/scratch_buffer.h
-+7 77 1
-fe=(68)
-+7 182 1
-+7 -18 1
-fi=(75)
-+8 -87 1
-+7 +1 1
-fe=(68)
-+11 184 1
-+10 +48 1
-+7 * 1
-+7 * 1
-+7 * 1
-+3 -35 1
-+7 -4 1
-+7 +4 1
-+3 * 1
-jcnd=1/1 0x46f0 +1 
-* * 
--17 * 3
-+7 -4 3
-+7 +4 3
-+3 * 3
-jcnd=3/3 0x46f0 +1 
-* * 
-+8 +11 4
-+5 * 4
-jcnd=2/4 0x3d20 +2 
-* * 
-+6 * 2
-+8 * 2
-+6 -18 2
-+2 +18 2
-+8 * 2
-+6 417 4
-+3 * 4
-jcnd=2/4 0x3cdb +22 
-* * 
-+2 +2 2
-+2 +3 2
-+4 -3 2
-+7 * 2
-+8 +3 2
-fi=(28)
-+4 56 2
-cfi=(27)
-cfn=(76)
-calls=2 0xe230 -20 
-* * 36
-fe=(68)
-+6 423 2
-+7 * 2
-fi=(28)
-+3 56 2
-fe=(68)
-+3 423 2
-+6 +6 2
-+3 +1 2
-+3 * 2
-+5 * 2
-+8 * 2
-+3 * 2
-cfi=(29)
-cfn=(80)
-calls=2 0x2c5b0 210 
-* * 24
-+5 +1 2
-+3 * 2
-+3 * 2
-+3 * 2
-+4 * 2
-cfi=(29)
-cfn=(80)
-calls=2 0x2c5b0 210 
-* * 24
-+5 +3 2
-+7 +1 2
-+8 +4 2
-+3 * 2
-+3 * 2
-jcnd=2/2 +22 +2 
-* * 
--6 * 2
-+3 * 2
-+3 * 2
-jcnd=2/2 +22 +2 
-* * 
-+2 188 3
-+4 * 3
-jump=3 0x3c26 +9 
-* * 
-+9 442 3
-+3 * 3
-+2 * 3
-jcnd=3/3 -18 188 
-* * 
-+2 -1 4
-+4 +1 4
-+3 * 4
-jcnd=3/4 -14 * 
-* * 
-+2 183 1
-+7 * 1
-+7 * 1
-+3 * 1
-+7 * 1
-jfi=(75)
-jump=1 0x416a -98 
-* * 
-+8 +27 2
-+4 * 2
-+4 * 2
-+8 * 2
-jcnd=2/2 +6 +7 
-* * 
-+6 +7 2
-+6 +4 2
-+4 -6 2
-+7 +1 2
-+7 +1 2
-+6 +4 2
-+4 -3 2
-+6 * 2
-+6 +3 2
-+3 * 2
-+6 +7 2
-+7 -38 2
-+7 * 2
-+7 +38 2
-+3 -9 2
-+7 -29 2
-+7 +38 2
-+7 -38 2
-+3 * 2
-+3 +32 2
-+4 * 2
--4 * 54
-+4 * 54
-jcnd=54/54 0x4000 +44 
-* * 
-+6 +6 2
-+7 * 2
-+5 * 2
-+3 * 2
-cfi=(31)
-cfn=(222)
-calls=2 0x7dd0 -29 
-* * 80
-+5 * 2
-+3 * 2
-+3 * 2
-jcnd=2/2 0x3f80 * 
-* * 
-0x3e90 +4 2
-+7 * 2
-+7 -2 2
-+7 +2 2
-+7 * 2
-cfi=(54)
-cfn=(166)
-calls=2 0x2470 -24 
-* * 4899
-+5 +1 2
-+8 * 2
-+6 +9 2
-+7 +2 2
-+7 * 2
-+2 +5 2
-+3 * 2
-+3 * 2
-jcnd=2/2 +23 * 
-* * 
-+23 * 2
-+4 * 2
-+6 +6 2
-+7 +2 2
-+7 -8 2
-+5 * 2
-+4 +3 2
-+4 +1 2
-+6 +1 2
-+8 +1 2
-+4 +4 2
-+7 -3 2
-+7 +3 2
-+3 * 2
-+3 * 2
-+6 +4 2
-+7 * 2
-+3 * 2
-jcnd=1/2 +13 -42 
-* * 
-+2 +1 1
-+3 * 1
-+4 * 1
-+4 -43 1
-+5 * 1
-+4 * 1
-+3 * 1
-jcnd=1/1 0x3da0 +1 
-* * 
--12 * 55
-+5 * 55
-+4 * 55
-+3 * 55
-jcnd=53/55 0x3da0 +1 
-* * 
-+6 * 2
-+3 * 2
-+7 * 2
-+7 * 2
-jump=2 0x3c68 417 
-* * 
-+9 +7 2
-+3 * 2
-jump=2 0x3e90 +4 
-* * 
-0x4000 +38 54
-+4 * 54
-+7 * 54
-jcnd=54/54 0x3f54 -45 
-* * 
-fi=(75)
-0x416a 85 1
-+7 * 1
-+3 * 1
-jfi=(68)
-jcnd=1/1 +22 448 
-* * 
-fe=(68)
-+22 448 1
-+6 * 1
-+2 * 1
-+2 * 1
-+3 * 1
-+2 +1 1
-+7 +3 1
-+7 * 1
-+7 * 1
-+7 * 1
-+3 * 1
-jcnd=1/1 +37 +11 
-* * 
-+37 +11 1
-+6 * 1
-+7 * 1
-+4 * 1
-fi=(28)
-+4 56 1
-cfi=(27)
-cfn=(76)
-calls=1 0xe230 -20 
-* * 18
-fe=(68)
-+6 465 1
-+7 * 1
-fi=(28)
-+3 56 1
-fe=(68)
-+3 465 1
-+6 +5 1
-+6 * 1
-+7 * 1
-+6 * 1
-+3 +1 1
-+6 -1 1
-+4 * 1
-+7 +4 1
-+2 * 1
-+6 * 1
-+2 -2 1
-+6 * 1
-jump=1 +64 +6 
-* * 
-+62 +13 3
-+2 -7 3
-+5 +7 3
-+3 -1 3
-+3 +1 3
-+4 -1 3
-+4 +6 3
-+7 -16 3
-+5 * 3
-+3 * 3
-jcnd=2/3 -36 +11 
-* * 
--34 +4 1
-+5 +7 1
-+3 -1 1
-+3 +1 1
-+4 -1 1
-+4 +6 1
-+7 -16 1
-+5 * 1
-+3 * 1
-jcnd=1/1 -36 +11 
-* * 
-+2 +21 1
-+7 * 1
-+7 * 1
-+3 * 1
-jcnd=1/1 0x48c0 -1 
-* * 
-0x4493 +37 1
-+3 * 1
-+6 +15 1
-+3 +1 1
-+8 -15 1
-+3 * 1
-jcnd=1/1 0x4890 +14 
-* * 
-0x4634 +20 1
-+3 -1 1
-+7 * 1
-+2 * 1
-+3 * 1
-+7 +1 1
-+5 * 1
-+7 -1 1
-+5 * 1
-+3 * 1
-+2 * 1
-+3 * 1
-cfi=(13)
-cfn=(250)
-calls=1 0x15d00 298 
-* * 252
-+5 +5 1
-+8 +2 1
-+7 +1 1
-+7 +1 1
-+7 -2 1
-+7 +2 1
-+7 * 1
-+3 * 1
-jcnd=1/1 +28 +7 
-* * 
-+28 +7 1
-+7 * 1
-+3 * 1
-jcnd=1/1 +21 +3 
-* * 
-+21 +3 1
-+3 * 1
-+6 +3 1
-+4 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+4 * 1
-+2 198 4
-+8 * 4
-+6 * 4
-+7 * 4
-jcnd=1/4 0x3c3f +10 
-* * 
-+6 * 3
-+8 * 3
-+3 * 3
-jcnd=1/3 0x3c3f +10 
-* * 
-+6 +3 2
-fi=(75)
-+3 -70 2
-+7 * 2
-+5 * 2
-cfi=(74)
-cfn=(246)
-calls=2 0x2a980 30 
-* * 50
-fe=(68)
-+5 +70 2
-+2 * 2
-+6 +4 2
-+7 * 2
-jump=2 0x3c3f +3 
-* * 
-0x4890 547 1
-+3 * 1
-+3 * 1
-+7 * 1
-+7 * 1
-cfi=(29)
-cfn=(80)
-calls=1 0x2c5b0 210 
-* * 12
-+5 * 1
-+7 * 1
-+7 * 1
-jump=1 0x4634 +6 
-* * 
-+9 -53 1
-+3 * 1
-jump=1 0x4493 +38 
-* * 
-+37 144 1
-+6 * 1
-jump=1 0x3b22 -15 
-* * 
-
-fn=(224)
-0x3a40 61 2
-+4 * 2
-+1 * 2
-+3 * 2
-+1 * 2
-+3 * 2
-+4 +7 2
-+3 -4 2
-+3 * 2
-+4 * 2
-+4 +1 2
-+7 -1 2
-+4 * 2
-+2 * 2
-+3 * 2
-+2 * 2
-+5 * 2
-+3 * 2
-cfi=(31)
-cfn=(172)
-calls=2 0xbc10 2189 
-* * 4721
-+5 * 2
-+4 +5 2
-+4 * 2
-+1 * 2
-
-fl=(71)
-fn=(512)
-0x19fa0 508 1
-+4 +1 1
-+7 * 1
-+4 * 1
-+4 * 1
-jcnd=1/1 +13 -1 
-* * 
-+13 -1 1
-+1 +3 1
-+7 -3 1
-+3 +3 1
-cfi=(140)
-cfn=(514)
-calls=1 0x2ab80 117 
-* * 6
-+5 +7 1
-+1 -6 1
-+11 +4 1
-+10 +2 1
-
-fn=(232)
-0x194d0 386 1
-+4 * 1
-+1 * 1
-+3 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-+7 * 1
-+4 +2 1
-+7 * 1
-+6 +3 1
-+7 * 1
-+3 * 1
-jcnd=1/1 0x19860 +3 
-* * 
-+19 +74 1
-+7 * 1
-+4 * 1
-+6 206 1
-+5 * 1
-+4 * 1
-+2 468 1
-+3 * 1
-+3 199 1
-+3 * 1
-jump=1 +12 +9 
-* * 
-+3 332 1
-+4 206 1
-+3 * 1
-+2 +2 5
-+4 * 5
-+3 * 5
-+4 * 5
-+3 * 5
-+3 +1 5
-+3 -23 5
-+4 +23 5
-+5 +4 5
-+3 * 5
-+2 +4 5
-+4 * 5
-+3 * 5
-cfn=(238) _dl_cache_libcmp
-calls=5 0x193c0 340 
-* * 421
-+5 +1 5
-+2 * 5
-jcnd=1/5 +39 462 
-* * 
-+2 329 4
-jcnd=1/4 -59 +3 
-* * 
-+2 +1 3
-+4 206 3
-+3 * 3
-jcnd=3/3 -59 +2 
-* * 
-+28 462 1
-+5 * 1
-+4 * 1
-+4 * 1
-+3 * 1
-+3 * 1
-+4 * 1
-jump=1 +39 226 
-* * 
-+9 228 1
-+2 +3 1
-+3 * 1
-+2 +2 1
-+3 * 1
-+3 * 1
-+4 * 1
-cfn=(238)
-calls=1 0x193c0 340 
-* * 78
-+5 * 1
-+2 * 1
-jcnd=1/1 +11 -7 
-* * 
-+6 -7 1
-+3 * 1
-jcnd=1/1 -33 +2 
-* * 
-+2 * 1
-+3 +9 1
-+8 * 1
-+4 * 1
-+10 * 1
-+3 * 1
-+4 * 1
-fi=(189) ./elf/../sysdeps/x86/dl-isa-level.h
-+5 28 1
-+3 * 1
-+3 * 1
-+4 * 1
-+3 * 1
-+4 * 1
-jfi=(71)
-jump=1 +28 245 
-* * 
-fe=(71)
-+28 245 1
-+4 * 1
-jcnd=1/1 +36 +10 
-* * 
-+36 +10 1
-+4 * 1
-+6 * 1
-+2 +1 1
-+3 * 1
-+3 * 1
-+2 * 1
-+2 +16 1
-fi=(72) ./elf/../sysdeps/generic/dl-cache.h
-+10 125 1
-fe=(71)
-+4 272 1
-+10 * 1
-+3 * 1
-+3 * 1
-+6 +9 1
-+5 * 1
-+6 +5 1
-+3 * 1
-+6 +27 1
-+3 * 1
-+4 483 1
-+7 * 1
-+6 * 1
-+3 +12 1
-+4 * 1
-cfi=(22)
-cfn=(60)
-calls=1 0x2d320 52 
-* * 22
-+5 +1 1
-+3 -1 1
-+4 +1 1
-+4 * 1
-+3 * 1
-+7 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 +23 * 
-* * 
-+23 * 1
-+5 * 1
-+3 * 1
-+3 * 1
-jcnd=1/1 0x19850 * 
-* * 
-+6 +1 1
-+3 -1 1
-+5 +1 1
-+4 -1 1
-+4 +1 1
-cfi=(29)
-cfn=(80)
-calls=1 0x2c5b0 210 
-* * 12
-+5 * 1
-+3 +1 1
-cfi=(46)
-cfn=(140)
-calls=1 0x2b490 40 
-* * 71
-+5 +1 1
-+4 * 1
-+1 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+2 * 1
-+1 * 1
-0x19850 -3 1
-+6 * 1
-jump=1 0x1970e +1 
-* * 
-+10 394 1
-+5 * 1
-+7 * 1
-+7 * 1
-cfi=(56)
-cfn=(234)
-calls=1 0xe480 36 
-* * 103
-+5 * 1
-+3 +8 1
-+4 * 1
-+6 * 1
-+7 * 1
-+4 * 1
-+2 +1 1
-+8 * 1
-+4 * 1
-+5 * 1
-+2 * 1
-+7 * 1
-+2 +3 1
-+10 * 1
-+3 * 1
-+3 +1 1
-+4 -1 1
-+4 * 1
-+4 * 1
-+3 * 1
-fi=(72)
-+2 194 1
-+5 +1 1
-+2 * 1
-+6 * 1
-+3 * 1
-+2 * 1
-jfi=(71)
-jcnd=1/1 0x19df9 414 
-* * 
-fe=(71)
-0x19df9 414 1
-+7 +1 1
-+7 * 1
-jump=1 0x19518 +50 
-* * 
-
-fn=(238)
-0x193c0 340 6
-+4 +1 6
-+3 -1 6
-+3 +1 6
-+2 * 6
-jcnd=6/6 +50 +4 
-* * 
-+12 +22 30
-+2 * 30
-+6 +2 30
-+3 * 30
-jcnd=5/30 0x194c2 +1 
-* * 
-+6 -12 25
-+5 +16 25
-+4 +1 25
-+4 -29 25
-+2 * 25
-+6 +4 31
-+4 -2 31
-+3 * 31
-+3 +2 31
-+3 -2 31
-+3 * 31
-jcnd=30/31 -54 +20 
-* * 
-+2 +2 1
-+2 * 1
-+6 +6 1
-+3 +2 1
-+4 -2 1
-+4 +1 1
-+4 -1 1
-+3 +1 1
-+3 +1 1
-+3 * 1
-+3 * 1
-jcnd=1/1 +36 +2 
-* * 
-+36 +2 1
-+5 * 1
-+3 * 1
-+4 * 1
-jcnd=1/1 +53 +2 
-* * 
-+53 +2 1
-+2 * 1
-+2 -16 1
-+2 * 1
-jcnd=1/1 +26 * 
-* * 
-+26 * 1
-+3 +32 1
-+4 * 1
-+2 * 1
-+1 -7 5
-+3 * 5
-+2 * 5
-
-fl=(45)
-fn=(132)
-0x2c800 137 8
-+4 +1 8
-+4 * 8
-+3 +5 8
-+4 +1 8
-jcnd=5/8 0x2c8c0 341 
-* * 
-+6 +1 3
-+5 +2 3
-+4 +1 3
-jcnd=2/3 +32 +88 
-* * 
-+2 +2 1
-+6 +1 1
-+4 +1 1
-+3 * 1
-+3 +69 1
-+5 +1 1
-+5 +2 1
-+3 * 1
-+1 +12 2
-+4 +1 2
-+5 +12 2
-+3 +3 2
-+7 +1 2
-jcnd=1/2 -33 -32 
-* * 
-+2 +12 1
-+5 +1 1
-+5 +13 1
-+4 +1 1
-+7 +2 1
-+2 +3 1
-+7 +3 1
-+4 * 1
-+11 +3 1
-+4 +1 1
-+5 +1 1
-+5 +1 1
-+5 +1 1
-+4 +1 1
-+3 +1 1
-jcnd=1/1 -26 -6 
-* * 
--26 -6 16
-+4 +1 16
-+5 +1 16
-+5 +1 16
-+5 +1 16
-+4 +1 16
-+3 +1 16
-jcnd=15/16 -26 -6 
-* * 
-+2 * 1
-+4 +3 1
-+4 +1 1
-+5 +1 1
-+5 +1 1
-+5 +3 1
-+3 * 1
-+10 +35 5
-+5 +9 5
-+3 +1 5
-+2 +5 5
-+3 +1 5
-jcnd=5/5 +35 +36 
-* * 
-+35 +36 5
-+4 +1 5
-+6 +5 5
-
-fl=(55)
-fn=(168)
-0x2ae40 31 3
-+4 +2 3
-+3 +9 3
-+3 +1 3
-+7 * 3
-+4 +1 3
-+4 +4 3
-+4 +1 3
-+4 +1 3
-+4 +1 3
-+4 +1 3
-+5 +2 3
-+7 * 3
-+4 +2 3
-+4 +1 3
-+4 +1 3
-+1 +2 3
-+7 * 3
-+4 +2 3
-+4 +8 3
-+2 +3 3
-+5 +1 3
-+4 +7 3
-+2 +1 3
-
-fl=(58)
-fn=(186)
-0x2a920 25 2
-+4 +1 2
-+2 * 2
-+2 * 2
-+6 * 2
-+2 +1 2
-
-fl=(61)
-fn=(194)
-0x2aaa0 47 12
-+4 +3 12
-+7 * 12
-+2 -3 12
-+1 * 12
-+3 * 12
-+2 * 12
-+3 * 12
-+1 * 12
-+3 +6 12
-+3 * 12
-jcnd=5/12 +59 * 
-* * 
-+2 +5 12
-+3 * 12
-+3 * 12
-+5 * 12
-+2 * 12
-+6 * 12
-+2 +2 12
-+1 * 12
-+2 * 12
-+1 * 12
-+32 -7 5
-+2 * 5
-+6 * 5
-+3 * 5
-+2 * 5
-jcnd=3/5 -70 +5 
-* * 
-+2 * 2
-+7 * 2
-jcnd=2/2 -79 +5 
-* * 
-
-fl=(47)
-fn=(152)
-0x38b0 104 2
-+4 +3 2
-+7 -2 2
-+3 +2 2
-+3 * 2
-jcnd=2/2 +15 * 
-* * 
-+2 +4 2
-cfi=(50)
-cfn=(154)
-calls=2 0x3a00 -83 
-* * 4
-+13 -4 2
-+7 * 2
-+3 * 2
-jcnd=2/2 -23 +4 
-* * 
-
-fn=(214)
-0x3860 94 3
-+4 -17 3
-+7 -1 3
-+3 * 3
-jcnd=3/3 +18 +20 
-* * 
-+18 +20 3
-+5 * 3
-+2 +4 3
-
-fn=(146)
-0x38f0 120 1
-+4 -44 1
-+3 * 1
-+2 +46 1
-+8 * 1
-+2 +5 1
-+3 * 1
-+2 * 1
-+7 +1 1
-+7 +26 1
-+10 -26 1
-+7 +29 1
-+8 * 1
-jcnd=1/1 0x39b8 +3 
-* * 
-+6 -37 1
-+7 +49 1
-+3 * 1
-0x39b8 -9 1
-+7 * 1
-+7 +2 1
-+7 * 1
-+3 * 1
-jcnd=1/1 0x3935 -42 
-* * 
-
-fn=(484)
-0x37d0 46 1
-+4 * 1
-+1 +6 1
-+3 * 1
-+3 * 1
-+3 -6 1
-+3 * 1
-+4 +6 1
-+7 * 1
-+7 * 1
-+2 * 1
-+4 * 1
-+2 -1 1
-+8 +1 1
-cfi=(83)
-cfn=(296)
-calls=1 0xcdb0 767 
-* * 503
-+5 +2 1
-+1 * 1
-+1 -2 1
-+3 +2 1
-+4 * 1
-+5 * 1
-+2 +2 1
-+5 * 1
-+2 * 1
-+3 * 1
-+2 * 1
-+3 * 1
-+4 * 1
-+3 +1 1
-+7 * 1
-+3 * 1
-jcnd=1/1 +15 +13 
-* * 
-+15 +13 1
-+1 * 1
-
 ob=(2)
-fl=(92)
-fn=(320)
-0xd1f70 30 1
-fi=(93) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-wcslen.h
-+4 +15 1
-+7 * 1
-+6 +1 1
-+2 * 1
-+2 * 1
-+5 * 1
-+2 +3 1
-+3 * 1
-+7 * 1
-+7 * 1
-+4 * 1
-fe=(92)
-
-fl=(118)
-fn=(386)
-0xc3050 29 1
-fi=(119) ./string/../sysdeps/x86_64/multiarch/ifunc-strcpy.h
-+4 +13 1
-+7 * 1
-+6 +1 1
-+2 * 1
-+2 * 1
-+5 * 1
-+2 +3 1
-+3 * 1
-+7 * 1
-+7 * 1
-+4 * 1
-fe=(118)
-
-fl=(158)
-fn=(538)
-0x2a560 46 1
-+4 * 1
-+1 * 1
-+2 * 1
-+3 * 1
-+4 +5 1
-+7 * 1
-+2 +4 1
-+7 * 1
-+3 * 1
-+7 * 1
-+4 * 1
-+2 +8 1
-+7 -2 1
-+6 +10 1
-+2 -9 1
-+7 +1 1
-+3 +9 1
-+1 -1 1
-cfi=(159) ./misc/./misc/init-misc.c
-cfn=(540) __init_misc
-calls=1 0x13f190 -41 
-* * 113
-
-fl=(106)
-fn=(356)
-0xc3090 65 1
-+4 -18 1
-+7 * 1
-+6 +1 1
-+2 * 1
-+2 * 1
-+5 * 1
-+2 +3 1
-+3 * 1
-+7 * 1
-+7 * 1
-+4 * 1
-
-fl=(129)
-fn=(420)
-0xc5a00 29 1
-fi=(112) ./string/../sysdeps/x86_64/multiarch/ifunc-strncpy.h
-+4 +10 1
-+7 * 1
-+6 +1 1
-+2 * 1
-+2 * 1
-+5 * 1
-+2 +3 1
-+3 * 1
-+7 * 1
-+7 * 1
-+4 * 1
-fe=(129)
-
-fl=(160)
-fn=(544)
-0x1a7db0 53 1
-+4 +1 1
-+4 +1 1
-+2 +2 1
-+5 +1 1
-+4 +4 1
-+3 +1 1
-+5 +1 1
-+6 +3 1
-+4 +2 1
-+4 +1 1
-+4 +1 1
-+2 +1 1
-jcnd=1/1 0x1a7e70 +84 
-* * 
-0x1a7e70 +84 1
-+3 +3 1
-+4 +1 1
-+5 +1 1
-+4 +1 1
-+4 +1 1
-+2 +1 1
-+6 +2 1
-+5 +1 1
-+4 +1 1
-+4 +1 1
-+2 +1 1
-+2 +3 1
-+3 +1 1
-+4 +1 1
-+4 * 1
-+8 +5 1
-+4 +1 1
-+5 +2 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+5 +1 1
-+4 +2 1
-+5 +1 1
-+4 +2 1
-+2 +1 1
-+2 +4 1
-+5 +1 1
-+2 +1 1
-jcnd=1/1 0x1a7f60 +57 
-* * 
-0x1a7f60 +57 1
-+3 +1 1
-+4 +1 1
-+4 * 1
-+5 +5 1
-+4 +1 1
-+5 +2 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+4 +2 1
-+5 +1 1
-+4 +1 1
-+2 +1 1
-+2 +1 1
-+4 +1 1
-+2 +1 1
-+2 +1 1
-+4 +1 1
-+2 +1 1
-jcnd=1/1 +36 +19 
-* * 
-+4 +6 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+3 +1 1
-+4 +3 1
-+5 +1 1
-+3 * 1
-+5 +5 1
-+4 +1 1
-+4 +1 1
-+4 +1 1
-+3 +2 1
-+5 +1 1
-+4 +1 1
-+4 +1 1
-+3 +1 1
-+5 +1 1
-+3 +1 1
-jcnd=1/1 -71 -24 
-* * 
-
-fl=(127)
-fn=(414)
-0xcf780 31 1
-fi=(190) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-wcs.h
-+4 +13 1
-+7 * 1
-+6 * 1
-+7 +1 1
-+2 * 1
-+6 * 1
-+7 * 1
-fe=(127)
-+4 -14 1
-
 fl=(90)
 fn=(316)
 0xc5ae0 29 1
@@ -16732,7 +16530,7 @@ fl=(154) ./malloc/./malloc/arena.c
 fn=(504) __ptmalloc_init
 0xbcd60 251 1
 +4 * 1
-fi=(191) ./malloc/../sysdeps/unix/sysv/linux/not-cancel.h
+fi=(190) ./malloc/../sysdeps/unix/sysv/linux/not-cancel.h
 +1 96 1
 +5 * 1
 +5 * 1
@@ -16751,7 +16549,7 @@ fe=(154)
 +4 * 1
 +4 * 1
 +4 * 1
-fi=(191)
+fi=(190)
 +5 96 1
 +5 * 1
 +6 * 1
@@ -17060,7 +16858,7 @@ fe=(86)
 fl=(111)
 fn=(370)
 0xc25b0 31 1
-fi=(112)
+fi=(112) ./string/../sysdeps/x86_64/multiarch/ifunc-strncpy.h
 +4 +8 1
 +7 * 1
 +6 +1 1
@@ -17101,7 +16899,7 @@ jump=1 +6 +3
 fl=(138)
 fn=(446)
 0xcf260 31 1
-fi=(190)
+fi=(191) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-wcs.h
 +4 +13 1
 +7 * 1
 +6 * 1
@@ -17140,7 +16938,7 @@ jcnd=2/2 0x121df0 +38
 fl=(101)
 fn=(346)
 0xd1f40 31 1
-fi=(190)
+fi=(191)
 +4 +13 1
 +7 * 1
 +6 * 1
@@ -17192,7 +16990,7 @@ fn=(384)
 
 fn=(406)
 0xc4de0 29 1
-fi=(119)
+fi=(119) ./string/../sysdeps/x86_64/multiarch/ifunc-strcpy.h
 +4 +13 1
 +7 * 1
 +6 +1 1
@@ -17781,7 +17579,7 @@ fe=(121)
 fl=(97)
 fn=(330)
 0xd1740 29 1
-fi=(93)
+fi=(93) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-wcslen.h
 +4 +16 1
 +7 * 1
 +6 +1 1
@@ -18305,8 +18103,8 @@ jcnd=1/1 +65 +11
 fe=(134)
 +4 -67 1
 
-fl=(159)
-fn=(540)
+fl=(159) ./misc/./misc/init-misc.c
+fn=(540) __init_misc
 0x13f190 30 1
 +4 +1 1
 +3 * 1
@@ -18744,4 +18542,206 @@ fi=(89)
 +4 * 1
 fe=(94)
 
-totals: 145751
+fl=(92)
+fn=(320)
+0xd1f70 30 1
+fi=(93)
++4 +15 1
++7 * 1
++6 +1 1
++2 * 1
++2 * 1
++5 * 1
++2 +3 1
++3 * 1
++7 * 1
++7 * 1
++4 * 1
+fe=(92)
+
+fl=(118)
+fn=(386)
+0xc3050 29 1
+fi=(119)
++4 +13 1
++7 * 1
++6 +1 1
++2 * 1
++2 * 1
++5 * 1
++2 +3 1
++3 * 1
++7 * 1
++7 * 1
++4 * 1
+fe=(118)
+
+fl=(158)
+fn=(538)
+0x2a560 46 1
++4 * 1
++1 * 1
++2 * 1
++3 * 1
++4 +5 1
++7 * 1
++2 +4 1
++7 * 1
++3 * 1
++7 * 1
++4 * 1
++2 +8 1
++7 -2 1
++6 +10 1
++2 -9 1
++7 +1 1
++3 +9 1
++1 -1 1
+cfi=(159)
+cfn=(540)
+calls=1 0x13f190 -41 
+* * 113
+
+fl=(106)
+fn=(356)
+0xc3090 65 1
++4 -18 1
++7 * 1
++6 +1 1
++2 * 1
++2 * 1
++5 * 1
++2 +3 1
++3 * 1
++7 * 1
++7 * 1
++4 * 1
+
+fl=(129)
+fn=(420)
+0xc5a00 29 1
+fi=(112)
++4 +10 1
++7 * 1
++6 +1 1
++2 * 1
++2 * 1
++5 * 1
++2 +3 1
++3 * 1
++7 * 1
++7 * 1
++4 * 1
+fe=(129)
+
+fl=(160)
+fn=(544)
+0x1a7db0 53 1
++4 +1 1
++4 +1 1
++2 +2 1
++5 +1 1
++4 +4 1
++3 +1 1
++5 +1 1
++6 +3 1
++4 +2 1
++4 +1 1
++4 +1 1
++2 +1 1
+jcnd=1/1 0x1a7e70 +84 
+* * 
+0x1a7e70 +84 1
++3 +3 1
++4 +1 1
++5 +1 1
++4 +1 1
++4 +1 1
++2 +1 1
++6 +2 1
++5 +1 1
++4 +1 1
++4 +1 1
++2 +1 1
++2 +3 1
++3 +1 1
++4 +1 1
++4 * 1
++8 +5 1
++4 +1 1
++5 +2 1
++4 +1 1
++4 +1 1
++4 +1 1
++4 +1 1
++5 +1 1
++4 +2 1
++5 +1 1
++4 +2 1
++2 +1 1
++2 +4 1
++5 +1 1
++2 +1 1
+jcnd=1/1 0x1a7f60 +57 
+* * 
+0x1a7f60 +57 1
++3 +1 1
++4 +1 1
++4 * 1
++5 +5 1
++4 +1 1
++5 +2 1
++4 +1 1
++4 +1 1
++4 +1 1
++4 +1 1
++4 +1 1
++4 +2 1
++5 +1 1
++4 +1 1
++2 +1 1
++2 +1 1
++4 +1 1
++2 +1 1
++2 +1 1
++4 +1 1
++2 +1 1
+jcnd=1/1 +36 +19 
+* * 
++4 +6 1
++4 +1 1
++4 +1 1
++4 +1 1
++3 +1 1
++4 +3 1
++5 +1 1
++3 * 1
++5 +5 1
++4 +1 1
++4 +1 1
++4 +1 1
++3 +2 1
++5 +1 1
++4 +1 1
++4 +1 1
++3 +1 1
++5 +1 1
++3 +1 1
+jcnd=1/1 -71 -24 
+* * 
+
+fl=(127)
+fn=(414)
+0xcf780 31 1
+fi=(191)
++4 +13 1
++7 * 1
++6 * 1
++7 +1 1
++2 * 1
++6 * 1
++7 * 1
+fe=(127)
++4 -14 1
+
+totals: 145869
