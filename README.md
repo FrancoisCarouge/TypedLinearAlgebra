@@ -345,28 +345,39 @@ The library is used in projects:
 
 The library is designed, developed, and tested with the help of third-party tools and services acknowledged and thanked here:
 
+- [actionlint](https://github.com/rhysd/actionlint) for GitHub Actions workflow linting.
 - [actions-gh-pages](https://github.com/peaceiris/actions-gh-pages) to upload the documentation to GitHub pages.
+- [Arm GNU Toolchain](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) for bare-metal Arm cross-compilation.
 - [Armadillo](https://arma.sourceforge.net/) for linear algebra.
 - [Au](https://github.com/aurora-opensource/au) the physical units library for C++, by Aurora Innovation.
 - [Boost.Multi](https://gitlab.com/correaa/boost-multi) for multidimensional arrays.
+- [check-jsonschema](https://github.com/python-jsonschema/check-jsonschema) for workflow, Dependabot, and citation file schema validation.
 - [Clang](https://clang.llvm.org) for compilation and code sanitizers.
 - [clang-format](https://clang.llvm.org/docs/ClangFormat.html) for code formatting.
 - [clang-tidy](https://clang.llvm.org/extra/clang-tidy/) for static analysis.
 - [CMake](https://cmake.org) for build automation.
 - [cmakefmt](https://cmakefmt.dev) for pretty CMake list files.
+- [CodeQL](https://codeql.github.com) for code scanning.
+- [codespell](https://github.com/codespell-project/codespell) for spell checking.
 - [Coverity Scan](https://scan.coverity.com/projects/francoiscarouge-typedlinearalgebra) for static analysis.
 - [cppcheck](https://cppcheck.sourceforge.io) for static analysis.
 - [Doxygen](https://doxygen.nl) for documentation generation.
 - [Doxygen Awesome](https://github.com/jothepro/doxygen-awesome-css) for pretty documentation.
 - [Eigen](https://eigen.tuxfamily.org/) for linear algebra.
+- [FOSSA](https://fossa.com) for license scanning.
 - [GCC](https://gcc.gnu.org) for compilation and code sanitizers.
+- [gitleaks](https://github.com/gitleaks/gitleaks) for secret scanning.
 - [gsl-lite](https://github.com/gsl-lite/gsl-lite) for guidelines support library.
 - [Kokkos](https://github.com/kokkos/kokkos) for performance-portable parallel programming.
 - [lcov](http://ltp.sourceforge.net/coverage/lcov.php) to process coverage information.
+- [Matplot++](https://github.com/alandefreitas/matplotplusplus) for plotting.
 - [mdspan](https://github.com/kokkos/mdspan) for multidimensional array views.
 - [mp-units](https://github.com/mpusz/mp-units) the quantities and units library for C++.
 - [MSVC](https://docs.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist) for compilation and code sanitizers.
+- [nanobench](https://github.com/martinus/nanobench) for benchmarking.
 - [nholthaus/units](https://github.com/nholthaus/units) the compile-time dimensional analysis and unit conversion library for C++.
+- [OpenSSF Scorecard](https://github.com/ossf/scorecard) for supply-chain security assessment.
+- [pre-commit](https://pre-commit.com) for repository hygiene hooks.
 - [Sparse Linear Algebra](https://github.com/FrancoisCarouge/SparseLinearAlgebra) for compile-time sparsity pattern linear algebra.
 - [stdBLAS](https://github.com/kokkos/stdBLAS) for standard BLAS interface.
 - [Valgrind](https://valgrind.org) to check for correct memory management.
