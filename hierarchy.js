@@ -9,6 +9,7 @@ var hierarchy =
       [ "fcarouge::test::anonymous_namespace{1x2_ambiguous_fail.cpp}::first", "structfcarouge_1_1test_1_1anonymous__namespace_021x2__ambiguous__fail_8cpp_03_1_1first.xhtml", null ],
       [ "fcarouge::test::anonymous_namespace{1x2_ambiguous_fail.cpp}::second", "structfcarouge_1_1test_1_1anonymous__namespace_021x2__ambiguous__fail_8cpp_03_1_1second.xhtml", null ]
     ] ],
+    [ "std::common_type&lt; fcarouge::typed_matrix&lt; Lhs, RowIndexes, ColumnIndexes &gt;, fcarouge::typed_matrix&lt; Rhs, RowIndexes, ColumnIndexes &gt; &gt;", "structstd_1_1common__type_3_01fcarouge_1_1typed__matrix_3_01_lhs_00_01_row_indexes_00_01_column_ccacb55bf48feab07d96e32446be20aa.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{underlying_count.cpp}::counted_storage", "classfcarouge_1_1test_1_1anonymous__namespace_02underlying__count_8cpp_03_1_1counted__storage.xhtml", null ],
     [ "fcarouge::element_caster&lt; To, From &gt;", "structfcarouge_1_1element__caster.xhtml", null ],
     [ "fcarouge::element_caster&lt; To &amp;, From &amp; &gt;", "structfcarouge_1_1element__caster_3_01_to_01_6_00_01_from_01_6_01_4.xhtml", null ],
@@ -18,9 +19,11 @@ var hierarchy =
     [ "std::formatter&lt; fcarouge::eigen::matrix&lt; Type, Row, Column &gt;, Char &gt;", "structstd_1_1formatter_3_01fcarouge_1_1eigen_1_1matrix_3_01_type_00_01_row_00_01_column_01_4_00_01_char_01_4.xhtml", null ],
     [ "std::formatter&lt; Type, Char &gt;", "structstd_1_1formatter_3_01_type_00_01_char_01_4.xhtml", null ],
     [ "std::integral_constant", null, [
+      [ "std::tuple_size< Eigen::Matrix< Scalar, Row, Column, Option, MaximumRow, MaximumColumn > >", "structstd_1_1tuple__size_3_01_eigen_1_1_matrix_3_01_scalar_00_01_row_00_01_column_00_01_option_00aa6fee0a7339c323684e7cfb755c9b5.xhtml", null ],
       [ "std::tuple_size< Type >", "structstd_1_1tuple__size_3_01_type_01_4.xhtml", null ],
-      [ "std::tuple_size< Type >", "structstd_1_1tuple__size_3_01_type_01_4.xhtml", null ],
-      [ "std::tuple_size< fcarouge::test::self_sized< Types... > >", "structstd_1_1tuple__size_3_01fcarouge_1_1test_1_1self__sized_3_01_types_8_8_8_01_4_01_4.xhtml", null ]
+      [ "std::tuple_size< fcarouge::test::self_sized< Types... > >", "structstd_1_1tuple__size_3_01fcarouge_1_1test_1_1self__sized_3_01_types_8_8_8_01_4_01_4.xhtml", null ],
+      [ "std::tuple_size< fcarouge::typed_matrix< Matrix, RowIndexes, ColumnIndexes > >", "structstd_1_1tuple__size_3_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indexes_00_01_column_indexes_01_4_01_4.xhtml", null ],
+      [ "std::tuple_size< fcarouge::typed_matrix< Matrix, RowIndexes, ColumnIndexes > >", "structstd_1_1tuple__size_3_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indexes_00_01_column_indexes_01_4_01_4.xhtml", null ]
     ] ],
     [ "fcarouge::benchmark::anonymous_namespace{mdspan_tuple_product.cpp}::lookup&lt; Tuple, Indices &gt;", "structfcarouge_1_1benchmark_1_1anonymous__namespace_02mdspan__tuple__product_8cpp_03_1_1lookup.xhtml", null ],
     [ "fcarouge::benchmark::anonymous_namespace{typed_mdspan_tupled_product.cpp}::lookup&lt; Tuple, Indices &gt;", "structfcarouge_1_1benchmark_1_1anonymous__namespace_02typed__mdspan__tupled__product_8cpp_03_1_1lookup.xhtml", null ],
@@ -51,6 +54,8 @@ var hierarchy =
     [ "std::tuple_element", null, [
       [ "std::tuple_element< Index, fcarouge::test::self_sized< Types... > >", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1test_1_1self__sized_3_01_types_8_8_8_01_4_01_4.xhtml", null ]
     ] ],
+    [ "std::tuple_element&lt; Index, Eigen::Matrix&lt; Scalar, Row, Column, Option, MaximumRow, MaximumColumn &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01_eigen_1_1_matrix_3_01_scalar_00_01_row_00_01_columna1605874ca23c43df09855e9df575708.xhtml", null ],
+    [ "std::tuple_element&lt; Index, fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indeb33418e526c435dc804d06276edd5598.xhtml", null ],
     [ "std::tuple_element&lt; Index, Type &gt;", "structstd_1_1tuple__element_3_01_index_00_01_type_01_4.xhtml", null ],
     [ "fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;", "classfcarouge_1_1typed__matrix.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{scalar_constraint.cpp}::unrelated", "structfcarouge_1_1test_1_1anonymous__namespace_02scalar__constraint_8cpp_03_1_1unrelated.xhtml", null ],

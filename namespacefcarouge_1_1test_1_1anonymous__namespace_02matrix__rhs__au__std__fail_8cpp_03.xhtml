@@ -135,6 +135,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{[] -&gt; <span class="keywordtype">int</span> {</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1test.xhtml#a7194bc200104fad679ef56587aaec86f">length</a> = au::QuantityD&lt;au::Meters&gt;;</div>
+<div class="line">  <span class="keyword">using </span>volume = au::QuantityD&lt;au::UnitPowerT&lt;au::Meters, 3&gt;&gt;;</div>
 <div class="line">  <span class="keyword">using </span>indexes = std::tuple&lt;length, length&gt;;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordtype">double</span> storage_a[4]{};</div>
@@ -149,10 +150,10 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  </div>
 <div class="line">  </div>
-<div class="line"> </div>
+<div class="line">  </div>
 <div class="line">  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, indexes, indexes&gt;</a> b{span_b};</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, length, length&gt;</a> y{span_y};</div>
+<div class="line">  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, volume, volume&gt;</a> y{span_y};</div>
 <div class="line"> </div>
 <div class="line">  matrix_vector_product(a, b, y);</div>
 <div class="line"> </div>

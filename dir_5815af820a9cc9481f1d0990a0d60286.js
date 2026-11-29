@@ -1,6 +1,5 @@
 var dir_5815af820a9cc9481f1d0990a0d60286 =
 [
-    [ "amalgamate", "dir_687a5dc1a55b1eee6e7200452ecf2706.xhtml", null ],
     [ "armadillo", "dir_7efcc8dc0e8e73ed94b7be8d2215fd1f.xhtml", "dir_7efcc8dc0e8e73ed94b7be8d2215fd1f" ],
     [ "armadilloxed", "dir_cc84f3c0e8fcb85f2378f21d25519e8b.xhtml", "dir_cc84f3c0e8fcb85f2378f21d25519e8b" ],
     [ "au", "dir_17b3718e5bf94d24e4a35ea3aef6214c.xhtml", "dir_17b3718e5bf94d24e4a35ea3aef6214c" ],
@@ -8,7 +7,6 @@ var dir_5815af820a9cc9481f1d0990a0d60286 =
     [ "au_eigen", "dir_86703845652ab42de5588adc91d141d5.xhtml", "dir_86703845652ab42de5588adc91d141d5" ],
     [ "au_sparse", "dir_3100c62dfa850d66d16d4971e50f5686.xhtml", "dir_3100c62dfa850d66d16d4971e50f5686" ],
     [ "au_std", "dir_e107d306c15e1a5005d56c500e4f5374.xhtml", "dir_e107d306c15e1a5005d56c500e4f5374" ],
-    [ "boost_multi", "dir_25eeb16eef02473790d0f282fb5b6f16.xhtml", null ],
     [ "chrono_armadillo", "dir_601454b08d707e8a75e734249537f813.xhtml", "dir_601454b08d707e8a75e734249537f813" ],
     [ "chrono_eigen", "dir_7a3cf7ae7f125d2f20ef1f0e28de6407.xhtml", "dir_7a3cf7ae7f125d2f20ef1f0e28de6407" ],
     [ "chrono_sparse", "dir_b300cb278252ab23f800a38cf4fa79cb.xhtml", "dir_b300cb278252ab23f800a38cf4fa79cb" ],
@@ -16,7 +14,6 @@ var dir_5815af820a9cc9481f1d0990a0d60286 =
     [ "eigen", "dir_b2f5a9b0c45dbeb1baf4e9d55733efbc.xhtml", "dir_b2f5a9b0c45dbeb1baf4e9d55733efbc" ],
     [ "eigexed", "dir_9465ff112e2182c1b8baafa22795bcd6.xhtml", "dir_9465ff112e2182c1b8baafa22795bcd6" ],
     [ "freestanding", "dir_1ca3401b0cb65328dcd05b3a7b831d37.xhtml", "dir_1ca3401b0cb65328dcd05b3a7b831d37" ],
-    [ "kokkos", "dir_aa1a2190773d2a2a6c1da8ab14a8d2c8.xhtml", null ],
     [ "main", "dir_77010ae1c659866f3d80deb588daf66a.xhtml", "dir_77010ae1c659866f3d80deb588daf66a" ],
     [ "mp_units", "dir_ad3aec80637e09f6ac03fe9cf2951131.xhtml", "dir_ad3aec80637e09f6ac03fe9cf2951131" ],
     [ "mp_units_armadillo", "dir_3e041c62dd6abd5c0a6fb37e64c5fa00.xhtml", "dir_3e041c62dd6abd5c0a6fb37e64c5fa00" ],

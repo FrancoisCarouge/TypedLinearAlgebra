@@ -5,11 +5,12 @@ var indexSectionsWithContent =
   2: "aefm",
   3: "12345acdefilmnoprstuv",
   4: "abcdefgiklmnoprstw~",
-  5: "!abcdefhiklmnoprstuv",
+  5: "!acdefilmnoprstv",
   6: "abcdefghilmnopqrstuvz",
   7: "o",
-  8: "01234abcdefhilmnopqrstuvw",
-  9: "acdfilmnoqrsu"
+  8: "f",
+  9: "01234abcdefhilmnopqrstuvw",
+  10: "acfilmnoqrsu"
 };
 
 var indexSectionNames =
@@ -22,8 +23,9 @@ var indexSectionNames =
   5: "variables",
   6: "typedefs",
   7: "related",
-  8: "pages",
-  9: "concepts"
+  8: "defines",
+  9: "pages",
+  10: "concepts"
 };
 
 var indexSectionLabels =
@@ -36,7 +38,8 @@ var indexSectionLabels =
   5: "Variables",
   6: "Typedefs",
   7: "Friends",
-  8: "Pages",
-  9: "Concepts"
+  8: "Macros",
+  9: "Pages",
+  10: "Concepts"
 };
 

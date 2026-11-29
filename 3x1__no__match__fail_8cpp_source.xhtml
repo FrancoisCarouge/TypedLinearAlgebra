@@ -170,14 +170,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('3x1__no__match
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, position, velocity, acceleration&gt;</a> x{</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>      3. * m, 2. * m / s, 1. * m / s2};</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  [[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> value{x.at&lt;<span class="keywordtype">double</span> *&gt;()};</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}()};</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="comment">// Intended:</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="comment">// [[maybe_unused]] const auto value{x.at&lt;position&gt;()};</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  [[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> value{x.at&lt;<span class="keywordtype">double</span> *&gt;()};</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}()};</div>
 </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>} <span class="comment">// namespace</span></div>
 </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>} <span class="comment">// namespace fcarouge::test</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>} <span class="comment">// namespace fcarouge::test</span></div>
 <div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_ab95c9e8d65ece459f17360e871fb7490"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">fcarouge::armadillo::column_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, 1 &gt; column_vector</div><div class="ttdoc">Compile-time sized Armadillo column vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00099">armadillo.hpp:99</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_023x1__no__match__fail_8cpp_03_xhtml_a375301363674d1d7b0ceab343eeaaa57"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x1__no__match__fail_8cpp_03.xhtml#a375301363674d1d7b0ceab343eeaaa57">fcarouge::test::anonymous_namespace{3x1_no_match_fail.cpp}::representation</a></div><div class="ttdeci">double representation</div><div class="ttdef"><b>Definition</b> <a href="#l00036">3x1_no_match_fail.cpp:36</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_023x1__no__match__fail_8cpp_03_xhtml_a3f0c5262b8adff9d27b6337dfd49afaf"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x1__no__match__fail_8cpp_03.xhtml#a3f0c5262b8adff9d27b6337dfd49afaf">fcarouge::test::anonymous_namespace{3x1_no_match_fail.cpp}::acceleration</a></div><div class="ttdeci">quantity&lt; mp_units::isq::acceleration[m/s2]&gt; acceleration</div><div class="ttdef"><b>Definition</b> <a href="#l00047">3x1_no_match_fail.cpp:47</a></div></div>

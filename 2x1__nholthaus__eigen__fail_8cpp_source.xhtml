@@ -163,24 +163,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('2x1__nholthaus
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
 <div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1test_1_1anonymous__namespace_022x1__nholthaus__eigen__fail_8cpp_03.xhtml#a3ab5c53e61c8a78c0ee18596b5da454b">   46</a></span>[[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_022x1__nholthaus__eigen__fail_8cpp_03.xhtml#a3ab5c53e61c8a78c0ee18596b5da454b">test</a>{[] {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keyword">const</span> <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;double, std::tuple&lt;position, velocity&gt;</a>,</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>               std::tuple&lt;std::identity&gt;&gt;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>      v{};</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  [[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> value{<a class="code hl_function" href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">magnitude</a>(v)};</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}()};</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="comment">// Intended:</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="comment">// const matrix&lt;double, std::tuple&lt;position, position&gt;,</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="comment">// std::tuple&lt;std::identity&gt;&gt; v{};</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">const</span> <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;double, std::tuple&lt;position, velocity&gt;</a>,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>               std::tuple&lt;std::identity&gt;&gt;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>      v{};</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  [[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> value{<a class="code hl_function" href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">magnitude</a>(v)};</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}()};</div>
 </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>} <span class="comment">// namespace</span></div>
 </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>} <span class="comment">// namespace fcarouge::test</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>} <span class="comment">// namespace fcarouge::test</span></div>
 <div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a0fa52776262afae30db82d7c0a9339ac"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">fcarouge::armadillo::matrix</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, Column &gt; matrix</div><div class="ttdoc">Compile-time sized Armadillo matrix.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00091">armadillo.hpp:91</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_022x1__nholthaus__eigen__fail_8cpp_03_xhtml_a078d6ea06643dd3cf2bb972dc2fca302"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_022x1__nholthaus__eigen__fail_8cpp_03.xhtml#a078d6ea06643dd3cf2bb972dc2fca302">fcarouge::test::anonymous_namespace{2x1_nholthaus_eigen_fail.cpp}::position</a></div><div class="ttdeci">units::length::meters&lt; double &gt; position</div><div class="ttdef"><b>Definition</b> <a href="#l00042">2x1_nholthaus_eigen_fail.cpp:42</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_022x1__nholthaus__eigen__fail_8cpp_03_xhtml_a3ab5c53e61c8a78c0ee18596b5da454b"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_022x1__nholthaus__eigen__fail_8cpp_03.xhtml#a3ab5c53e61c8a78c0ee18596b5da454b">fcarouge::test::anonymous_namespace{2x1_nholthaus_eigen_fail.cpp}::test</a></div><div class="ttdeci">const auto test</div><div class="ttdef"><b>Definition</b> <a href="#l00046">2x1_nholthaus_eigen_fail.cpp:46</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_022x1__nholthaus__eigen__fail_8cpp_03_xhtml_aa8cf807ba3a12763feaa749ff9eba2ad"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_022x1__nholthaus__eigen__fail_8cpp_03.xhtml#aa8cf807ba3a12763feaa749ff9eba2ad">fcarouge::test::anonymous_namespace{2x1_nholthaus_eigen_fail.cpp}::velocity</a></div><div class="ttdeci">units::velocity::meters_per_second&lt; double &gt; velocity</div><div class="ttdef"><b>Definition</b> <a href="#l00043">2x1_nholthaus_eigen_fail.cpp:43</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml">fcarouge::test</a></div><div class="ttdoc">Unit, integration, regression, and usage tests.</div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_a3b31459df9951d183e7e7f065a28bc32"><div class="ttname"><a href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">fcarouge::magnitude</a></div><div class="ttdeci">constexpr auto magnitude(const uniform_typed_matrix auto &amp;value)</div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_a3b31459df9951d183e7e7f065a28bc32"><div class="ttname"><a href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">fcarouge::magnitude</a></div><div class="ttdeci">constexpr auto magnitude(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">Euclidean L2 norm of a row or column vector.</div><div class="ttdef"><b>Definition</b> <a href="magnitude_8tpp_source.xhtml#l00043">magnitude.tpp:43</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

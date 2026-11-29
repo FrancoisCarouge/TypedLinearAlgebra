@@ -7,7 +7,6 @@ var concepts =
       ] ],
       [ "eigen", "namespacefcarouge_1_1eigen.xhtml", [
         [ "is_eigen", "conceptfcarouge_1_1eigen_1_1is__eigen.xhtml", null ],
-        [ "derived_from_eigen_base", "conceptfcarouge_1_1eigen_1_1derived__from__eigen__base.xhtml", null ],
         [ "statically_sized", "conceptfcarouge_1_1eigen_1_1statically__sized.xhtml", null ]
       ] ],
       [ "test", "namespacefcarouge_1_1test.xhtml", [
@@ -39,6 +38,10 @@ var concepts =
       [ "column_typed_matrix", "conceptfcarouge_1_1column__typed__matrix.xhtml", null ],
       [ "convertible_typed_matrix", "conceptfcarouge_1_1convertible__typed__matrix.xhtml", null ],
       [ "index", "conceptfcarouge_1_1index.xhtml", null ],
+      [ "matrix_scalable_by", "conceptfcarouge_1_1matrix__scalable__by.xhtml", null ],
+      [ "multipliable", "conceptfcarouge_1_1multipliable.xhtml", null ],
+      [ "multipliable_elements", "conceptfcarouge_1_1multipliable__elements.xhtml", null ],
+      [ "multipliable_shape", "conceptfcarouge_1_1multipliable__shape.xhtml", null ],
       [ "nholthaus_quantity", "conceptfcarouge_1_1nholthaus__quantity.xhtml", null ],
       [ "other", "conceptfcarouge_1_1other.xhtml", null ],
       [ "other_tuple_like_vector", "conceptfcarouge_1_1other__tuple__like__vector.xhtml", null ],
@@ -46,7 +49,9 @@ var concepts =
       [ "rank_typed_matrix", "conceptfcarouge_1_1rank__typed__matrix.xhtml", null ],
       [ "row_typed_matrix", "conceptfcarouge_1_1row__typed__matrix.xhtml", null ],
       [ "same_as_typed_matrix", "conceptfcarouge_1_1same__as__typed__matrix.xhtml", null ],
+      [ "same_scale_terms", "conceptfcarouge_1_1same__scale__terms.xhtml", null ],
       [ "same_shape", "conceptfcarouge_1_1same__shape.xhtml", null ],
+      [ "scalable_by", "conceptfcarouge_1_1scalable__by.xhtml", null ],
       [ "uniform_typed_matrix", "conceptfcarouge_1_1uniform__typed__matrix.xhtml", null ]
     ] ]
 ];

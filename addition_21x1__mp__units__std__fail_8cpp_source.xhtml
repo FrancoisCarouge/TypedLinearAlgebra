@@ -168,38 +168,37 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('addition_21x1_
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1test_1_1anonymous__namespace_021x1__mp__units__std__fail_8cpp_03.xhtml#a0a848b2e2cf19e89f2746967b26a7441">   50</a></span>[[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_021x1__mp__units__std__fail_8cpp_03.xhtml#a0a848b2e2cf19e89f2746967b26a7441">test</a>{[] {</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1test.xhtml#a7194bc200104fad679ef56587aaec86f">length</a> = <a class="code hl_typedef" href="namespacefcarouge_1_1test.xhtml#a9770b8c17efb82bfa80edbfb9a1de8a7">quantity&lt;mp_units::isq::length[m]&gt;</a>;</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="comment">// Intended:</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="comment">// row_vector&lt;representation, length&gt; a{span_a};</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keyword">using </span>area = <a class="code hl_typedef" href="namespacefcarouge_1_1test.xhtml#a9770b8c17efb82bfa80edbfb9a1de8a7">quantity&lt;mp_units::isq::area[m2]&gt;</a>;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keywordtype">double</span> storage_a{0.};</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="keywordtype">double</span> storage_b{0.};</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keywordtype">double</span> storage_r{0.};</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  std::mdspan span_a{&amp;storage_a, std::extents&lt;std::size_t, 1, 1&gt;{}};</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  std::mdspan span_b{&amp;storage_b, std::extents&lt;std::size_t, 1, 1&gt;{}};</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  std::mdspan span_r{&amp;storage_r, std::extents&lt;std::size_t, 1, 1&gt;{}};</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, area&gt;</a> a{span_a};</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, length&gt;</a> b{span_b};</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, length&gt;</a> r{span_r};</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  a = 3. * m2;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  b = 2. * m;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  r = a + b;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  assert(5. * m == r.at());</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  assert(5. * m == r[]);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  assert(5. * m == r());</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  assert(5. * m == r);</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>}()};</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keyword">using </span>area = <a class="code hl_typedef" href="namespacefcarouge_1_1test.xhtml#a9770b8c17efb82bfa80edbfb9a1de8a7">quantity&lt;mp_units::isq::area[m2]&gt;</a>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="keywordtype">double</span> storage_a{0.};</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keywordtype">double</span> storage_b{0.};</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="keywordtype">double</span> storage_r{0.};</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  std::mdspan span_a{&amp;storage_a, std::extents&lt;std::size_t, 1, 1&gt;{}};</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  std::mdspan span_b{&amp;storage_b, std::extents&lt;std::size_t, 1, 1&gt;{}};</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  std::mdspan span_r{&amp;storage_r, std::extents&lt;std::size_t, 1, 1&gt;{}};</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, area&gt;</a> a{span_a};</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, length&gt;</a> b{span_b};</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, length&gt;</a> r{span_r};</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  a = 3. * m2;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  b = 2. * m;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="comment">// Intended:</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  <span class="comment">// r = b + b;</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  r = a + b;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  assert(5. * m == r.at());</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  assert(5. * m == r[]);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  assert(5. * m == r());</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  assert(5. * m == r);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}()};</div>
 </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>} <span class="comment">// namespace</span></div>
 </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>} <span class="comment">// namespace fcarouge::test</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>} <span class="comment">// namespace fcarouge::test</span></div>
 <div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a78babe39d09cdcd708529e3a99518e95"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">fcarouge::armadillo::row_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; 1, Column &gt; row_vector</div><div class="ttdoc">Compile-time sized Armadillo row vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00095">armadillo.hpp:95</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_021x1__mp__units__std__fail_8cpp_03_xhtml_a0a848b2e2cf19e89f2746967b26a7441"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_021x1__mp__units__std__fail_8cpp_03.xhtml#a0a848b2e2cf19e89f2746967b26a7441">fcarouge::test::anonymous_namespace{1x1_mp_units_std_fail.cpp}::test</a></div><div class="ttdeci">const auto test</div><div class="ttdef"><b>Definition</b> <a href="#l00050">1x1_mp_units_std_fail.cpp:50</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml">fcarouge::test</a></div><div class="ttdoc">Unit, integration, regression, and usage tests.</div></div>

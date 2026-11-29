@@ -188,6 +188,14 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ac58e77b8d4db8cf5eea3af7dcaae5ca0" id="r_ac58e77b8d4db8cf5eea3af7dcaae5ca0"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac58e77b8d4db8cf5eea3af7dcaae5ca0">dot</a> (const rank_typed_matrix&lt; 1 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 1 &gt; auto &amp;rhs)</td></tr>
+<tr class="memitem:a00ee3b27832a74db5ef816bbb6dfbbe0" id="r_a00ee3b27832a74db5ef816bbb6dfbbe0"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a00ee3b27832a74db5ef816bbb6dfbbe0">matrix_frob_norm</a> (const uniform_typed_matrix auto &amp;value)</td></tr>
+<tr class="memdesc:a00ee3b27832a74db5ef816bbb6dfbbe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frobenius norm of the backend storage, in the underlying type.  <br /></td></tr>
+<tr class="memitem:ad53026785426317e442fe4405f376a4b" id="r_ad53026785426317e442fe4405f376a4b"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad53026785426317e442fe4405f376a4b">matrix_inf_norm</a> (const uniform_typed_matrix auto &amp;value)</td></tr>
+<tr class="memdesc:ad53026785426317e442fe4405f376a4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Infinity norm of the backend storage, in the underlying type.  <br /></td></tr>
+<tr class="memitem:ad3198f186ca334e1bde53b5f7b98c323" id="r_ad3198f186ca334e1bde53b5f7b98c323"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad3198f186ca334e1bde53b5f7b98c323">matrix_one_norm</a> (const uniform_typed_matrix auto &amp;value)</td></tr>
+<tr class="memdesc:ad3198f186ca334e1bde53b5f7b98c323"><td class="mdescLeft">&#160;</td><td class="mdescRight">One norm of the backend storage, in the underlying type.  <br /></td></tr>
+<tr class="memitem:a1318fcc0fc9ff3262dd1baa7f6441313" id="r_a1318fcc0fc9ff3262dd1baa7f6441313"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#a1318fcc0fc9ff3262dd1baa7f6441313">transposed</a> (const auto &amp;storage<a class="el" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>)</td></tr>
 <tr class="memitem:a7ddbf3e8193c90dc7ae78735063b0a0e" id="r_a7ddbf3e8193c90dc7ae78735063b0a0e"><td class="memTemplParams" colspan="2">template&lt;std::size_t... Is, typename F&gt; </td></tr>
 <tr class="memitem:a7ddbf3e8193c90dc7ae78735063b0a0e template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a7ddbf3e8193c90dc7ae78735063b0a0e">for_constexpr_detail</a> (std::index_sequence&lt; Is... &gt; indexes, F &amp;f)</td></tr>
 <tr class="memitem:ae001291878746fdd7db287616a067664" id="r_ae001291878746fdd7db287616a067664"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size, typename Function&gt; </td></tr>
@@ -1228,6 +1236,79 @@ template&lt;std::size_t Size, typename... Indexes, std::size_t... Is&gt; </div>
 
 </div>
 </div>
+<a id="ac58e77b8d4db8cf5eea3af7dcaae5ca0" name="ac58e77b8d4db8cf5eea3af7dcaae5ca0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac58e77b8d4db8cf5eea3af7dcaae5ca0">&#9670;&#160;</a></span>dot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::typed_linear_algebra::internal::dot </td>
+          <td>(</td>
+          <td class="paramtype">const rank_typed_matrix&lt; 1 &gt; auto &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const rank_typed_matrix&lt; 1 &gt; auto &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00048">48</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   49</span>                                                                       {</div>
+<div class="line"><span class="lineno">   50</span><span class="preprocessor">#if __STDC_HOSTED__ &amp;&amp; __has_include(&lt;linalg&gt;)</span></div>
+<div class="line"><span class="lineno">   51</span>  <span class="keyword">using </span>std::linalg::dot;</div>
+<div class="line"><span class="lineno">   52</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   53</span> </div>
+<div class="line"><span class="lineno">   54</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { lhs.data().dot(rhs.data()); }) {</div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">return</span> lhs.data().dot(rhs.data());</div>
+<div class="line"><span class="lineno">   56</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <a class="code hl_function" href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">fcarouge::dot</a>(lhs.data(), rhs.data()); }) {</div>
+<div class="line"><span class="lineno">   57</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">fcarouge::dot</a>(lhs.data(), rhs.data());</div>
+<div class="line"><span class="lineno">   58</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <a class="code hl_function" href="#ac58e77b8d4db8cf5eea3af7dcaae5ca0">dot</a>(lhs.data(), rhs.data()); }) {</div>
+<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ac58e77b8d4db8cf5eea3af7dcaae5ca0">dot</a>(lhs.data(), rhs.data());</div>
+<div class="line"><span class="lineno">   60</span>  }</div>
+<div class="line"><span class="lineno">   61</span><span class="preprocessor">#if __STDC_HOSTED__ &amp;&amp; __has_include(&lt;linalg&gt;)</span></div>
+<div class="line"><span class="lineno">   62</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> {</div>
+<div class="line"><span class="lineno">   63</span>                       <a class="code hl_function" href="#ac58e77b8d4db8cf5eea3af7dcaae5ca0">dot</a>(tla::as_vector_span(lhs), tla::as_vector_span(rhs));</div>
+<div class="line"><span class="lineno">   64</span>                     }) {</div>
+<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ac58e77b8d4db8cf5eea3af7dcaae5ca0">dot</a>(tla::as_vector_span(lhs), tla::as_vector_span(rhs));</div>
+<div class="line"><span class="lineno">   66</span>  }</div>
+<div class="line"><span class="lineno">   67</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   68</span>  <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   69</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(lhs) == 0,</div>
+<div class="line"><span class="lineno">   70</span>                  <span class="stringliteral">&quot;Dot is not supported for this linear algebra backend.&quot;</span>);</div>
+<div class="line"><span class="lineno">   71</span>  }</div>
+<div class="line"><span class="lineno">   72</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ac58e77b8d4db8cf5eea3af7dcaae5ca0"><div class="ttname"><a href="#ac58e77b8d4db8cf5eea3af7dcaae5ca0">fcarouge::typed_linear_algebra::internal::dot</a></div><div class="ttdeci">constexpr auto dot(const rank_typed_matrix&lt; 1 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 1 &gt; auto &amp;rhs)</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00048">dot.tpp:48</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_abd59a3fd717517a0bf8904bb70974aab"><div class="ttname"><a href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">fcarouge::dot</a></div><div class="ttdeci">constexpr auto dot(const rank_typed_matrix&lt; 1 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 1 &gt; auto &amp;rhs)</div><div class="ttdoc">Sum of the products of the corresponding elements of two vectors.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00085">dot.tpp:85</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00085">fcarouge::dot()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00048">dot()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00048">dot()</a>.</p>
+<div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-24-summary" class="dynsummary">
+</div>
+<div id="dynsection-24-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ac58e77b8d4db8cf5eea3af7dcaae5ca0_cgraph.svg" width="334" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-25-summary" class="dynsummary">
+</div>
+<div id="dynsection-25-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ac58e77b8d4db8cf5eea3af7dcaae5ca0_icgraph.svg" width="179" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a28d8419fc35e153a8b037928ac0dcdf6" name="a28d8419fc35e153a8b037928ac0dcdf6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a28d8419fc35e153a8b037928ac0dcdf6">&#9670;&#160;</a></span>find_first_convertible_index()</h2>
 
@@ -1278,16 +1359,16 @@ template&lt;typename To, typename Tuple&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00757">find_first_convertible_index()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00757">find_first_convertible_index()</a>.</p>
-<div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-24-summary" class="dynsummary">
+<div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-26-summary" class="dynsummary">
 </div>
-<div id="dynsection-24-content" class="dyncontent hidden">
+<div id="dynsection-26-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a28d8419fc35e153a8b037928ac0dcdf6_cgraph.svg" width="187" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-25-summary" class="dynsummary">
+<div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-27-summary" class="dynsummary">
 </div>
-<div id="dynsection-25-content" class="dyncontent hidden">
+<div id="dynsection-27-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a28d8419fc35e153a8b037928ac0dcdf6_icgraph.svg" width="187" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1317,7 +1398,7 @@ template&lt;std::size_t Size, typename Function&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000002">Todo</a></b></dt><dd>Remove for C++26 P1789 Library Support for Expansion Statements. </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000024">Todo</a></b></dt><dd>Remove for C++26 P1789 Library Support for Expansion Statements. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00188">188</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  188</span>                                                {</div>
@@ -1328,16 +1409,16 @@ template&lt;std::size_t Size, typename Function&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00188">for_constexpr()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00181">for_constexpr_detail()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01023">converted_storage()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00188">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00870">is_convertible_typed_matrix()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00923">is_same_scale_typed_matrix()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00806">is_uniform_typed_matrix()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00959">keeps_fixed_elements()</a>.</p>
-<div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-26-summary" class="dynsummary">
+<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-28-summary" class="dynsummary">
 </div>
-<div id="dynsection-26-content" class="dyncontent hidden">
+<div id="dynsection-28-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ae001291878746fdd7db287616a067664_cgraph.svg" width="394" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-27-summary" class="dynsummary">
+<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-29-summary" class="dynsummary">
 </div>
-<div id="dynsection-27-content" class="dyncontent hidden">
+<div id="dynsection-29-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ae001291878746fdd7db287616a067664_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1380,16 +1461,16 @@ template&lt;std::size_t... Is, typename F&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00181">for_constexpr_detail()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00188">for_constexpr()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00181">for_constexpr_detail()</a>.</p>
-<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-28-summary" class="dynsummary">
+<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-30-summary" class="dynsummary">
 </div>
-<div id="dynsection-28-content" class="dyncontent hidden">
+<div id="dynsection-30-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a7ddbf3e8193c90dc7ae78735063b0a0e_cgraph.svg" width="179" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-29-summary" class="dynsummary">
+<div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-31-summary" class="dynsummary">
 </div>
-<div id="dynsection-29-content" class="dyncontent hidden">
+<div id="dynsection-31-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a7ddbf3e8193c90dc7ae78735063b0a0e_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1442,16 +1523,16 @@ template&lt;typename Value, typename TypedMatrix&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01152">is_constructible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01123">is_constructible_tuple_like_v</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01152">is_constructible_tuple_like()</a>.</p>
-<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-30-summary" class="dynsummary">
+<div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-32-summary" class="dynsummary">
 </div>
-<div id="dynsection-30-content" class="dyncontent hidden">
+<div id="dynsection-32-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a57e2eefcce5d89a6ed6b703e1f651096_cgraph.svg" width="194" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-31-summary" class="dynsummary">
+<div id="dynsection-33" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-33-summary" class="dynsummary">
 </div>
-<div id="dynsection-31-content" class="dyncontent hidden">
+<div id="dynsection-33-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a57e2eefcce5d89a6ed6b703e1f651096_icgraph.svg" width="194" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1503,16 +1584,16 @@ template&lt;typename Value, typename TypedMatrix&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01139">is_convertible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01113">is_convertible_tuple_like_v</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01139">is_convertible_tuple_like()</a>.</p>
-<div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-32-summary" class="dynsummary">
+<div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-34-summary" class="dynsummary">
 </div>
-<div id="dynsection-32-content" class="dyncontent hidden">
+<div id="dynsection-34-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ac9dee384412cd40e94627a95061691a9_cgraph.svg" width="183" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-33" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-33-summary" class="dynsummary">
+<div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-35-summary" class="dynsummary">
 </div>
-<div id="dynsection-33-content" class="dyncontent hidden">
+<div id="dynsection-35-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ac9dee384412cd40e94627a95061691a9_icgraph.svg" width="183" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1572,16 +1653,16 @@ template&lt;typename From, typename To&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00188">for_constexpr()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00870">is_convertible_typed_matrix()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00870">is_convertible_typed_matrix()</a>.</p>
-<div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-34-summary" class="dynsummary">
+<div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-36-summary" class="dynsummary">
 </div>
-<div id="dynsection-34-content" class="dyncontent hidden">
+<div id="dynsection-36-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a19891acc4dc45bd42753c68d70251411_cgraph.svg" width="638" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-35-summary" class="dynsummary">
+<div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-37-summary" class="dynsummary">
 </div>
-<div id="dynsection-35-content" class="dyncontent hidden">
+<div id="dynsection-37-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a19891acc4dc45bd42753c68d70251411_icgraph.svg" width="207" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1643,16 +1724,16 @@ template&lt;typename Lhs, typename Rhs, typename LhsUnderlying, typename RhsUnde
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00903">is_same_scale()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00903">is_same_scale()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00923">is_same_scale_typed_matrix()</a>.</p>
-<div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-36-summary" class="dynsummary">
+<div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-38-summary" class="dynsummary">
 </div>
-<div id="dynsection-36-content" class="dyncontent hidden">
+<div id="dynsection-38-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a2473932eaa72753d9b4a44a75b715bc2_cgraph.svg" width="179" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-37-summary" class="dynsummary">
+<div id="dynsection-39" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-39-summary" class="dynsummary">
 </div>
-<div id="dynsection-37-content" class="dyncontent hidden">
+<div id="dynsection-39-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a2473932eaa72753d9b4a44a75b715bc2_icgraph.svg" width="100%" height="372"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1713,16 +1794,16 @@ template&lt;typename From, typename To&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00188">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00903">is_same_scale()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00923">is_same_scale_typed_matrix()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01023">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00923">is_same_scale_typed_matrix()</a>.</p>
-<div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-38-summary" class="dynsummary">
+<div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-40-summary" class="dynsummary">
 </div>
-<div id="dynsection-38-content" class="dyncontent hidden">
+<div id="dynsection-40-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a96df1bb0530f2d566558ee2f626386f3_cgraph.svg" width="642" height="206"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-39" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-39-summary" class="dynsummary">
+<div id="dynsection-41" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-41-summary" class="dynsummary">
 </div>
-<div id="dynsection-39-content" class="dyncontent hidden">
+<div id="dynsection-41-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a96df1bb0530f2d566558ee2f626386f3_icgraph.svg" width="467" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1771,16 +1852,16 @@ template&lt;typename Type&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00188">for_constexpr()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00806">is_uniform_typed_matrix()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00806">is_uniform_typed_matrix()</a>.</p>
-<div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-40-summary" class="dynsummary">
+<div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-42-summary" class="dynsummary">
 </div>
-<div id="dynsection-40-content" class="dyncontent hidden">
+<div id="dynsection-42-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a2238a99ab35d65098efb485ef3e05611_cgraph.svg" width="615" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-41" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-41-summary" class="dynsummary">
+<div id="dynsection-43" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-43-summary" class="dynsummary">
 </div>
-<div id="dynsection-41-content" class="dyncontent hidden">
+<div id="dynsection-43-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a2238a99ab35d65098efb485ef3e05611_icgraph.svg" width="184" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1857,17 +1938,222 @@ template&lt;typename From, typename To&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00188">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00959">keeps_fixed_elements()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00509">read_element()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00959">keeps_fixed_elements()</a>.</p>
-<div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-42-summary" class="dynsummary">
+<div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-44-summary" class="dynsummary">
 </div>
-<div id="dynsection-42-content" class="dyncontent hidden">
+<div id="dynsection-44-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a36aead92c9cac0ad7ecfa33526d09141_cgraph.svg" width="654" height="315"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-43" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-43-summary" class="dynsummary">
+<div id="dynsection-45" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-45-summary" class="dynsummary">
 </div>
-<div id="dynsection-43-content" class="dyncontent hidden">
+<div id="dynsection-45-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a36aead92c9cac0ad7ecfa33526d09141_icgraph.svg" width="192" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a00ee3b27832a74db5ef816bbb6dfbbe0" name="a00ee3b27832a74db5ef816bbb6dfbbe0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00ee3b27832a74db5ef816bbb6dfbbe0">&#9670;&#160;</a></span>matrix_frob_norm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::typed_linear_algebra::internal::matrix_frob_norm </td>
+          <td>(</td>
+          <td class="paramtype">const uniform_typed_matrix auto &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Frobenius norm of the backend storage, in the underlying type. </p>
+<p>Tries each backend's own spelling, most to least specific: an <a class="el" href="namespace_eigen.xhtml">Eigen</a> <span class="tt">.norm()</span> member, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">norm(X, "fro")</span>, then <span class="tt">std::linalg::matrix_frob_norm</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00056">56</a> of file <a class="el" href="matrix__frob__norm_8tpp_source.xhtml">matrix_frob_norm.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   56</span>                                                         {</div>
+<div class="line"><span class="lineno">   57</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { value.data().norm(); }) {</div>
+<div class="line"><span class="lineno">   58</span>    <span class="keywordflow">return</span> value.data().norm();</div>
+<div class="line"><span class="lineno">   59</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <a class="code hl_function" href="namespacefcarouge.xhtml#aa315b3e178e104f9914d9c34f4caa464">fcarouge::matrix_frob_norm</a>(value.data()); }) {</div>
+<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge.xhtml#aa315b3e178e104f9914d9c34f4caa464">fcarouge::matrix_frob_norm</a>(value.data());</div>
+<div class="line"><span class="lineno">   61</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { norm(value.data(), <span class="stringliteral">&quot;fro&quot;</span>); }) {</div>
+<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">return</span> norm(value.data(), <span class="stringliteral">&quot;fro&quot;</span>);</div>
+<div class="line"><span class="lineno">   63</span>  }</div>
+<div class="line"><span class="lineno">   64</span><span class="preprocessor">#if __STDC_HOSTED__ &amp;&amp; __has_include(&lt;linalg&gt;)</span></div>
+<div class="line"><span class="lineno">   65</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> {</div>
+<div class="line"><span class="lineno">   66</span>                       std::linalg::matrix_frob_norm(value.data());</div>
+<div class="line"><span class="lineno">   67</span>                     }) {</div>
+<div class="line"><span class="lineno">   68</span>    <span class="keywordflow">return</span> std::linalg::matrix_frob_norm(value.data());</div>
+<div class="line"><span class="lineno">   69</span>  }</div>
+<div class="line"><span class="lineno">   70</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   71</span>  <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   72</span>    <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">   73</span>        <span class="keyword">sizeof</span>(value) == 0,</div>
+<div class="line"><span class="lineno">   74</span>        <span class="stringliteral">&quot;Frobenius norm is not supported for this linear algebra backend.&quot;</span>);</div>
+<div class="line"><span class="lineno">   75</span>  }</div>
+<div class="line"><span class="lineno">   76</span>}</div>
+<div class="ttc" id="anamespacefcarouge_xhtml_aa315b3e178e104f9914d9c34f4caa464"><div class="ttname"><a href="namespacefcarouge.xhtml#aa315b3e178e104f9914d9c34f4caa464">fcarouge::matrix_frob_norm</a></div><div class="ttdeci">constexpr auto matrix_frob_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">Frobenius norm of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix__frob__norm_8tpp_source.xhtml#l00094">matrix_frob_norm.tpp:94</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00094">fcarouge::matrix_frob_norm()</a>, and <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00056">matrix_frob_norm()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00056">matrix_frob_norm()</a>.</p>
+<div id="dynsection-46" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-46-summary" class="dynsummary">
+</div>
+<div id="dynsection-46-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a00ee3b27832a74db5ef816bbb6dfbbe0_cgraph.svg" width="448" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-47" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-47-summary" class="dynsummary">
+</div>
+<div id="dynsection-47-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a00ee3b27832a74db5ef816bbb6dfbbe0_icgraph.svg" width="198" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad53026785426317e442fe4405f376a4b" name="ad53026785426317e442fe4405f376a4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad53026785426317e442fe4405f376a4b">&#9670;&#160;</a></span>matrix_inf_norm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::typed_linear_algebra::internal::matrix_inf_norm </td>
+          <td>(</td>
+          <td class="paramtype">const uniform_typed_matrix auto &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Infinity norm of the backend storage, in the underlying type. </p>
+<p>Tries each backend's own spelling, most to least specific: an <a class="el" href="namespace_eigen.xhtml">Eigen</a> <span class="tt">.cwiseAbs()</span> row sum maximum, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">sum(abs(X), 1)</span> maximum, then <span class="tt">std::linalg::matrix_inf_norm</span>.</p>
+<dl class="section note"><dt>Note</dt><dd>Neither <a class="el" href="namespace_eigen.xhtml">Eigen</a>'s <span class="tt">lpNorm&lt;Eigen::Infinity&gt;()</span> nor Armadillo's <span class="tt">norm(X, "inf")</span> is the matrix infinity norm: the former is the largest absolute element, and the latter turns into it for any one-row or one-column input, for example a row vector, whose matrix infinity norm is the sum of its absolute elements instead. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00062">62</a> of file <a class="el" href="matrix__inf__norm_8tpp_source.xhtml">matrix_inf_norm.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   62</span>                                                        {</div>
+<div class="line"><span class="lineno">   63</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> {</div>
+<div class="line"><span class="lineno">   64</span>                  value.data().cwiseAbs().rowwise().sum().maxCoeff();</div>
+<div class="line"><span class="lineno">   65</span>                }) {</div>
+<div class="line"><span class="lineno">   66</span>    <span class="keywordflow">return</span> value.data().cwiseAbs().rowwise().sum().maxCoeff();</div>
+<div class="line"><span class="lineno">   67</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <a class="code hl_function" href="namespacefcarouge.xhtml#a913f5d0fe3d1db7677e3d1462b57829c">fcarouge::matrix_inf_norm</a>(value.data()); }) {</div>
+<div class="line"><span class="lineno">   68</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a913f5d0fe3d1db7677e3d1462b57829c">fcarouge::matrix_inf_norm</a>(value.data());</div>
+<div class="line"><span class="lineno">   69</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { sum(abs(value.data()), 1).max(); }) {</div>
+<div class="line"><span class="lineno">   70</span>    <span class="keywordflow">return</span> sum(abs(value.data()), 1).max();</div>
+<div class="line"><span class="lineno">   71</span>  }</div>
+<div class="line"><span class="lineno">   72</span><span class="preprocessor">#if __STDC_HOSTED__ &amp;&amp; __has_include(&lt;linalg&gt;)</span></div>
+<div class="line"><span class="lineno">   73</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { std::linalg::matrix_inf_norm(value.data()); }) {</div>
+<div class="line"><span class="lineno">   74</span>    <span class="keywordflow">return</span> std::linalg::matrix_inf_norm(value.data());</div>
+<div class="line"><span class="lineno">   75</span>  }</div>
+<div class="line"><span class="lineno">   76</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   77</span>  <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   78</span>    <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">   79</span>        <span class="keyword">sizeof</span>(value) == 0,</div>
+<div class="line"><span class="lineno">   80</span>        <span class="stringliteral">&quot;Infinity norm is not supported for this linear algebra backend.&quot;</span>);</div>
+<div class="line"><span class="lineno">   81</span>  }</div>
+<div class="line"><span class="lineno">   82</span>}</div>
+<div class="ttc" id="anamespacefcarouge_xhtml_a913f5d0fe3d1db7677e3d1462b57829c"><div class="ttname"><a href="namespacefcarouge.xhtml#a913f5d0fe3d1db7677e3d1462b57829c">fcarouge::matrix_inf_norm</a></div><div class="ttdeci">constexpr auto matrix_inf_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">Infinity norm of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix__inf__norm_8tpp_source.xhtml#l00101">matrix_inf_norm.tpp:101</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00101">fcarouge::matrix_inf_norm()</a>, and <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00062">matrix_inf_norm()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00062">matrix_inf_norm()</a>.</p>
+<div id="dynsection-48" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-48-summary" class="dynsummary">
+</div>
+<div id="dynsection-48-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ad53026785426317e442fe4405f376a4b_cgraph.svg" width="440" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-49" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-49-summary" class="dynsummary">
+</div>
+<div id="dynsection-49-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ad53026785426317e442fe4405f376a4b_icgraph.svg" width="198" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad3198f186ca334e1bde53b5f7b98c323" name="ad3198f186ca334e1bde53b5f7b98c323"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3198f186ca334e1bde53b5f7b98c323">&#9670;&#160;</a></span>matrix_one_norm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::typed_linear_algebra::internal::matrix_one_norm </td>
+          <td>(</td>
+          <td class="paramtype">const uniform_typed_matrix auto &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>One norm of the backend storage, in the underlying type. </p>
+<p>Tries each backend's own spelling, most to least specific: an <a class="el" href="namespace_eigen.xhtml">Eigen</a> <span class="tt">.cwiseAbs()</span> column sum maximum, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">sum(abs(X), 0)</span> maximum, then <span class="tt">std::linalg::matrix_one_norm</span>.</p>
+<dl class="section note"><dt>Note</dt><dd>Neither <a class="el" href="namespace_eigen.xhtml">Eigen</a>'s <span class="tt">lpNorm&lt;1&gt;()</span> nor Armadillo's <span class="tt">norm(X, 1)</span> is the matrix one norm: the former is the sum of all absolute elements, and the latter turns into it for any one-row or one-column input, for example a row vector, whose matrix one norm is its largest absolute element instead. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00061">61</a> of file <a class="el" href="matrix__one__norm_8tpp_source.xhtml">matrix_one_norm.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   61</span>                                                        {</div>
+<div class="line"><span class="lineno">   62</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> {</div>
+<div class="line"><span class="lineno">   63</span>                  value.data().cwiseAbs().colwise().sum().maxCoeff();</div>
+<div class="line"><span class="lineno">   64</span>                }) {</div>
+<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">return</span> value.data().cwiseAbs().colwise().sum().maxCoeff();</div>
+<div class="line"><span class="lineno">   66</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <a class="code hl_function" href="namespacefcarouge.xhtml#a7d5d3b12f0d7e033c68631bccf60765f">fcarouge::matrix_one_norm</a>(value.data()); }) {</div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7d5d3b12f0d7e033c68631bccf60765f">fcarouge::matrix_one_norm</a>(value.data());</div>
+<div class="line"><span class="lineno">   68</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { sum(abs(value.data()), 0).max(); }) {</div>
+<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">return</span> sum(abs(value.data()), 0).max();</div>
+<div class="line"><span class="lineno">   70</span>  }</div>
+<div class="line"><span class="lineno">   71</span><span class="preprocessor">#if __STDC_HOSTED__ &amp;&amp; __has_include(&lt;linalg&gt;)</span></div>
+<div class="line"><span class="lineno">   72</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { std::linalg::matrix_one_norm(value.data()); }) {</div>
+<div class="line"><span class="lineno">   73</span>    <span class="keywordflow">return</span> std::linalg::matrix_one_norm(value.data());</div>
+<div class="line"><span class="lineno">   74</span>  }</div>
+<div class="line"><span class="lineno">   75</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   76</span>  <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   77</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(value) == 0,</div>
+<div class="line"><span class="lineno">   78</span>                  <span class="stringliteral">&quot;One norm is not supported for this linear algebra backend.&quot;</span>);</div>
+<div class="line"><span class="lineno">   79</span>  }</div>
+<div class="line"><span class="lineno">   80</span>}</div>
+<div class="ttc" id="anamespacefcarouge_xhtml_a7d5d3b12f0d7e033c68631bccf60765f"><div class="ttname"><a href="namespacefcarouge.xhtml#a7d5d3b12f0d7e033c68631bccf60765f">fcarouge::matrix_one_norm</a></div><div class="ttdeci">constexpr auto matrix_one_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">One norm of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix__one__norm_8tpp_source.xhtml#l00099">matrix_one_norm.tpp:99</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00099">fcarouge::matrix_one_norm()</a>, and <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00061">matrix_one_norm()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00061">matrix_one_norm()</a>.</p>
+<div id="dynsection-50" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-50-summary" class="dynsummary">
+</div>
+<div id="dynsection-50-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ad3198f186ca334e1bde53b5f7b98c323_cgraph.svg" width="447" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-51" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-51-summary" class="dynsummary">
+</div>
+<div id="dynsection-51-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ad3198f186ca334e1bde53b5f7b98c323_icgraph.svg" width="198" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1911,16 +2197,16 @@ template&lt;char... Digits&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01180">parse_digits()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01180">parse_digits()</a>.</p>
-<div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-44-summary" class="dynsummary">
+<div id="dynsection-52" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-52-summary" class="dynsummary">
 </div>
-<div id="dynsection-44-content" class="dyncontent hidden">
+<div id="dynsection-52-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a00297c357886f0244dee013a5ea4a183_cgraph.svg" width="191" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-45" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-45-summary" class="dynsummary">
+<div id="dynsection-53" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-53-summary" class="dynsummary">
 </div>
-<div id="dynsection-45-content" class="dyncontent hidden">
+<div id="dynsection-53-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a00297c357886f0244dee013a5ea4a183_icgraph.svg" width="191" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -2001,16 +2287,16 @@ template&lt;std::size_t Columns, typename Storage&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00397">access_element()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00509">read_element()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00483">storage_position()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00959">keeps_fixed_elements()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00509">read_element()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00547">read_element_at()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00569">write_element()</a>.</p>
-<div id="dynsection-46" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-46-summary" class="dynsummary">
+<div id="dynsection-54" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-54-summary" class="dynsummary">
 </div>
-<div id="dynsection-46-content" class="dyncontent hidden">
+<div id="dynsection-54-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_aeaac2b3147a168c0a834b924fb008364_cgraph.svg" width="424" height="206"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-47" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-47-summary" class="dynsummary">
+<div id="dynsection-55" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-55-summary" class="dynsummary">
 </div>
-<div id="dynsection-47-content" class="dyncontent hidden">
+<div id="dynsection-55-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_aeaac2b3147a168c0a834b924fb008364_icgraph.svg" width="100%" height="501"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2079,16 +2365,16 @@ template&lt;std::size_t Columns, auto... Indexes, typename Storage&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00509">read_element()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00547">read_element_at()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00483">storage_position()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01023">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00547">read_element_at()</a>.</p>
-<div id="dynsection-48" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-48-summary" class="dynsummary">
+<div id="dynsection-56" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-56-summary" class="dynsummary">
 </div>
-<div id="dynsection-48-content" class="dyncontent hidden">
+<div id="dynsection-56-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a1af4442a372f6ed7487f3d0c6458db07_cgraph.svg" width="644" height="206"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-49" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-49-summary" class="dynsummary">
+<div id="dynsection-57" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-57-summary" class="dynsummary">
 </div>
-<div id="dynsection-49-content" class="dyncontent hidden">
+<div id="dynsection-57-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a1af4442a372f6ed7487f3d0c6458db07_icgraph.svg" width="440" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -2150,17 +2436,78 @@ template&lt;std::size_t Columns&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00483">storage_position()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00509">read_element()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00547">read_element_at()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00483">storage_position()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00609">write_element_at()</a>.</p>
-<div id="dynsection-50" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-50-summary" class="dynsummary">
+<div id="dynsection-58" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-58-summary" class="dynsummary">
 </div>
-<div id="dynsection-50-content" class="dyncontent hidden">
+<div id="dynsection-58-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a93decdb5b3f44cad3e8d3bba807852dd_cgraph.svg" width="203" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-51" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-51-summary" class="dynsummary">
+<div id="dynsection-59" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-59-summary" class="dynsummary">
 </div>
-<div id="dynsection-51-content" class="dyncontent hidden">
+<div id="dynsection-59-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a93decdb5b3f44cad3e8d3bba807852dd_icgraph.svg" width="100%" height="553"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a1318fcc0fc9ff3262dd1baa7f6441313" name="a1318fcc0fc9ff3262dd1baa7f6441313"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1318fcc0fc9ff3262dd1baa7f6441313">&#9670;&#160;</a></span>transposed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">decltype(auto) fcarouge::typed_linear_algebra::internal::transposed </td>
+          <td>(</td>
+          <td class="paramtype">const auto &amp;</td>          <td class="paramname"><span class="paramname"><em>storage</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="transposed_8tpp_source.xhtml#l00047">47</a> of file <a class="el" href="transposed_8tpp_source.xhtml">transposed.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   47</span>                                                                       {</div>
+<div class="line"><span class="lineno">   48</span><span class="preprocessor">#if __STDC_HOSTED__ &amp;&amp; __has_include(&lt;linalg&gt;)</span></div>
+<div class="line"><span class="lineno">   49</span>  <span class="keyword">using </span>std::linalg::transposed;</div>
+<div class="line"><span class="lineno">   50</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   51</span> </div>
+<div class="line"><span class="lineno">   52</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>.transpose(); }) {</div>
+<div class="line"><span class="lineno">   53</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>.transpose();</div>
+<div class="line"><span class="lineno">   54</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>.t(); }) {</div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>.t();</div>
+<div class="line"><span class="lineno">   56</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <a class="code hl_function" href="#a1318fcc0fc9ff3262dd1baa7f6441313">transposed</a>(<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>); }) {</div>
+<div class="line"><span class="lineno">   57</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a1318fcc0fc9ff3262dd1baa7f6441313">transposed</a>(<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>);</div>
+<div class="line"><span class="lineno">   58</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   59</span>    <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">   60</span>        <span class="keyword">sizeof</span>(<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>) == 0,</div>
+<div class="line"><span class="lineno">   61</span>        <span class="stringliteral">&quot;Transposed is not supported for this linear algebra backend.&quot;</span>);</div>
+<div class="line"><span class="lineno">   62</span>  }</div>
+<div class="line"><span class="lineno">   63</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a1318fcc0fc9ff3262dd1baa7f6441313"><div class="ttname"><a href="#a1318fcc0fc9ff3262dd1baa7f6441313">fcarouge::typed_linear_algebra::internal::transposed</a></div><div class="ttdeci">constexpr decltype(auto) transposed(const auto &amp;storage)</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00047">transposed.tpp:47</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="transposed_8tpp_source.xhtml#l00047">transposed()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00047">transposed()</a>.</p>
+<div id="dynsection-60" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-60-summary" class="dynsummary">
+</div>
+<div id="dynsection-60-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a1318fcc0fc9ff3262dd1baa7f6441313_cgraph.svg" width="227" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-61" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-61-summary" class="dynsummary">
+</div>
+<div id="dynsection-61-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_a1318fcc0fc9ff3262dd1baa7f6441313_icgraph.svg" width="227" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -2215,16 +2562,16 @@ template&lt;std::size_t Columns, typename Storage, typename Value&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00509">read_element()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00569">write_element()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00569">write_element()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00609">write_element_at()</a>.</p>
-<div id="dynsection-52" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-52-summary" class="dynsummary">
+<div id="dynsection-62" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-62-summary" class="dynsummary">
 </div>
-<div id="dynsection-52-content" class="dyncontent hidden">
+<div id="dynsection-62-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ad8b49524f3f1b03ddf34a0c5d6c10293_cgraph.svg" width="648" height="206"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-53" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-53-summary" class="dynsummary">
+<div id="dynsection-63" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-63-summary" class="dynsummary">
 </div>
-<div id="dynsection-53-content" class="dyncontent hidden">
+<div id="dynsection-63-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_ad8b49524f3f1b03ddf34a0c5d6c10293_icgraph.svg" width="100%" height="372"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2291,16 +2638,16 @@ template&lt;std::size_t Columns, auto... Indexes, typename Storage, typename Val
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00483">storage_position()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00569">write_element()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00609">write_element_at()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01023">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00609">write_element_at()</a>.</p>
-<div id="dynsection-54" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-54-summary" class="dynsummary">
+<div id="dynsection-64" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-64-summary" class="dynsummary">
 </div>
-<div id="dynsection-54-content" class="dyncontent hidden">
+<div id="dynsection-64-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_af57c49d9548374b07edffc09ebed17ed_cgraph.svg" width="100%" height="454"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-55" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-55-summary" class="dynsummary">
+<div id="dynsection-65" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-65-summary" class="dynsummary">
 </div>
-<div id="dynsection-55-content" class="dyncontent hidden">
+<div id="dynsection-65-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1typed__linear__algebra_1_1internal_af57c49d9548374b07edffc09ebed17ed_icgraph.svg" width="444" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -2447,7 +2794,7 @@ template&lt;typename Value, typename Matrix, std::size_t... Indexes&gt; </div>
 <div class="line">                             <span class="keyword">decltype</span>(<a class="code hl_function" href="namespacefcarouge.xhtml#a0756c9c3868ee00a5fbc858c522a048b">get&lt;Indexes&gt;</a>(</div>
 <div class="line">                                 std::declval&lt;const Value &amp;&gt;()))&gt; &amp;&amp;</div>
 <div class="line">     ...)}</div>
-<div class="ttc" id="anamespacefcarouge_xhtml_a0756c9c3868ee00a5fbc858c522a048b"><div class="ttname"><a href="namespacefcarouge.xhtml#a0756c9c3868ee00a5fbc858c522a048b">fcarouge::get</a></div><div class="ttdeci">auto get(rank_typed_matrix&lt; 1 &gt; auto &amp;&amp;value) -&gt; decltype(auto)</div><div class="ttdoc">Get function argument-dependent lookup overload.</div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_a0756c9c3868ee00a5fbc858c522a048b"><div class="ttname"><a href="namespacefcarouge.xhtml#a0756c9c3868ee00a5fbc858c522a048b">fcarouge::get</a></div><div class="ttdeci">auto get(rank_typed_matrix&lt; 1 &gt; auto &amp;&amp;value) -&gt; decltype(auto)</div><div class="ttdoc">Get function argument-dependent lookup overload.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00360">typed_linear_algebra.tpp:360</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01126">1126</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
