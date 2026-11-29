@@ -180,7 +180,8 @@ FILE_PATTERNS          = *.c \
 RECURSIVE              = YES
 EXCLUDE                = ../AGENTS.md
 EXCLUDE_SYMLINKS       = NO
-EXCLUDE_PATTERNS       = */documentation/html/*
+EXCLUDE_PATTERNS       = */documentation/html/* \
+                         */support/*
 EXCLUDE_SYMBOLS        = *::typed_linear_algebra::internal::*
 EXAMPLE_PATH           = ../test
 EXAMPLE_PATTERNS       = *
