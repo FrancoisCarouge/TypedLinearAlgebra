@@ -7,6 +7,9 @@ var NAVTREEINDEX1 =
 "au__sparse_2fcarouge_2linalg_8hpp_source.xhtml":[16,0,5,6,0,0],
 "au__std_2fcarouge_2linalg_8hpp.xhtml":[16,0,5,7,0,0],
 "au__std_2fcarouge_2linalg_8hpp_source.xhtml":[16,0,5,7,0,0],
+"au_armadillo_8cpp-example.xhtml":[17,0],
+"au_eigen_8cpp-example.xhtml":[17,1],
+"au_std_8cpp-example.xhtml":[17,2],
 "boost__multi_2add__1x2__chrono__std_8cpp.xhtml":[16,0,6,5,0],
 "boost__multi_2add__1x2__chrono__std_8cpp_source.xhtml":[16,0,6,5,0],
 "boost__multi_2dot__1x2__nholthaus__std_8cpp.xhtml":[16,0,6,5,1],
@@ -48,6 +51,9 @@ var NAVTREEINDEX1 =
 "chrono__sparse_2fcarouge_2linalg_8hpp_source.xhtml":[16,0,5,11,0,0],
 "chrono__std_2fcarouge_2linalg_8hpp.xhtml":[16,0,5,12,0,0],
 "chrono__std_2fcarouge_2linalg_8hpp_source.xhtml":[16,0,5,12,0,0],
+"chrono_armadillo_8cpp-example.xhtml":[17,3],
+"chrono_eigen_8cpp-example.xhtml":[17,4],
+"chrono_std_8cpp-example.xhtml":[17,5],
 "classbase.xhtml":[15,0,3],
 "classes.xhtml":[15,1],
 "classfcarouge_1_1not__realtime.xhtml":[13,0,3,14],
@@ -243,11 +249,5 @@ var NAVTREEINDEX1 =
 "conceptfcarouge_1_1same__shape.xhtml":[13,0,3,27],
 "conceptfcarouge_1_1same__shape.xhtml":[14,0,14],
 "conceptfcarouge_1_1test_1_1anonymous__namespace_022x3__repeated__au__eigen_8cpp_03_1_1locatable.xhtml":[13,0,3,7,86,0],
-"conceptfcarouge_1_1test_1_1anonymous__namespace_022x3__repeated__au__eigen_8cpp_03_1_1locatable.xhtml":[14,0,2,0,0],
-"conceptfcarouge_1_1test_1_1anonymous__namespace_022x3__repeated__mp__units__eigen_8cpp_03_1_1locatable.xhtml":[13,0,3,7,87,0],
-"conceptfcarouge_1_1test_1_1anonymous__namespace_022x3__repeated__mp__units__eigen_8cpp_03_1_1locatable.xhtml":[14,0,2,1,0],
-"conceptfcarouge_1_1test_1_1anonymous__namespace_024x1__au__eigen_8cpp_03_1_1locatable.xhtml":[13,0,3,7,108,0],
-"conceptfcarouge_1_1test_1_1anonymous__namespace_024x1__au__eigen_8cpp_03_1_1locatable.xhtml":[14,0,2,2,0],
-"conceptfcarouge_1_1test_1_1anonymous__namespace_024x1__mp__units__eigen_8cpp_03_1_1locatable.xhtml":[13,0,3,7,109,0],
-"conceptfcarouge_1_1test_1_1anonymous__namespace_024x1__mp__units__eigen_8cpp_03_1_1locatable.xhtml":[14,0,2,3,0]
+"conceptfcarouge_1_1test_1_1anonymous__namespace_022x3__repeated__au__eigen_8cpp_03_1_1locatable.xhtml":[14,0,2,0,0]
 };

@@ -1,5 +1,12 @@
 var NAVTREEINDEX4 =
 {
+"matrix__frob__norm_21x1__eigen_8cpp_source.xhtml":[16,0,6,18,0],
+"matrix__frob__norm_21x1__mp__units__std_8cpp.xhtml":[16,0,6,18,1],
+"matrix__frob__norm_21x1__mp__units__std_8cpp_source.xhtml":[16,0,6,18,1],
+"matrix__frob__norm_21x2__eigen_8cpp.xhtml":[16,0,6,18,2],
+"matrix__frob__norm_21x2__eigen_8cpp_source.xhtml":[16,0,6,18,2],
+"matrix__frob__norm_22x1__au__std__fail_8cpp.xhtml":[16,0,6,18,3],
+"matrix__frob__norm_22x1__au__std__fail_8cpp_source.xhtml":[16,0,6,18,3],
 "matrix__frob__norm_22x1__mp__units__eigen__fail_8cpp.xhtml":[16,0,6,18,4],
 "matrix__frob__norm_22x1__mp__units__eigen__fail_8cpp_source.xhtml":[16,0,6,18,4],
 "matrix__frob__norm_22x2__au__eigen_8cpp.xhtml":[16,0,6,18,5],
@@ -242,12 +249,5 @@ var NAVTREEINDEX4 =
 "minus_21x2__eigen_8cpp_source.xhtml":[16,0,6,24,5],
 "minus_21x2__nholthaus__eigen_8cpp.xhtml":[16,0,6,24,6],
 "minus_21x2__nholthaus__eigen_8cpp_source.xhtml":[16,0,6,24,6],
-"minus_22x3__eigen_8cpp.xhtml":[16,0,6,24,7],
-"minus_22x3__eigen_8cpp_source.xhtml":[16,0,6,24,7],
-"minus_23x1__eigen_8cpp.xhtml":[16,0,6,24,8],
-"minus_23x1__eigen_8cpp_source.xhtml":[16,0,6,24,8],
-"minus__2x2_8cpp.xhtml":[16,0,6,15,4],
-"minus__2x2_8cpp_source.xhtml":[16,0,6,15,4],
-"mixed__mp__units__std_8cpp.xhtml":[16,0,6,22,8],
-"mixed__mp__units__std_8cpp_source.xhtml":[16,0,6,22,8]
+"minus_22x3__eigen_8cpp.xhtml":[16,0,6,24,7]
 };

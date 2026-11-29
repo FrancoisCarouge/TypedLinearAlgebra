@@ -124,7 +124,8 @@ var NAVTREE =
         [ "Variables", "globals_vars.xhtml", "globals_vars" ],
         [ "Typedefs", "globals_type.xhtml", null ]
       ] ]
-    ] ]
+    ] ],
+    [ "Examples", "examples.xhtml", "examples" ]
   ] ]
 ];
 
@@ -132,16 +133,16 @@ var NAVTREEINDEX =
 [
 "1x1__array_8cpp.xhtml",
 "au__armadillo_8cpp_source.xhtml",
-"conceptfcarouge_1_1test_1_1anonymous__namespace_02scalar__constraint_8cpp_03_1_1multipliable__by.xhtml",
-"dot__nholthaus__fail_8cpp.xhtml",
-"matrix__frob__norm_22x1__mp__units__eigen__fail_8cpp.xhtml",
-"mp__units_8hpp.xhtml",
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02mp__units__std_8cpp_03.xhtml#abd406f490d56f485399dbc56ea600d92",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_022x2__mp__units__eigen_8cpp_03.xhtml#a6683f33973f3890f945af3e48d7733ba",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02division__chrono_8cpp_03.xhtml#a4ceeb80e75867c11af4a32c2c5376629",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction__mp__units__fail_8cpp_03.xhtml",
-"row__typed__matrix_8cpp_source.xhtml",
-"structured__bindings_21x1__const_8cpp.xhtml"
+"conceptfcarouge_1_1test_1_1anonymous__namespace_022x3__repeated__mp__units__eigen_8cpp_03_1_1locatable.xhtml",
+"dot__chrono__std__fail_8cpp.xhtml",
+"matrix__frob__norm_21x1__eigen_8cpp_source.xhtml",
+"minus_22x3__eigen_8cpp_source.xhtml",
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02mp__units__sparse_8cpp_03.xhtml#ac2b065796ac0d777eae5608bf655addc",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_022x2__au__eigen__fail_8cpp_03.xhtml#a681d1a074bcd5b3cf06788360a4ec8ca",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02conversion__nholthaus__std_8cpp_03.xhtml",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction__2x2_8cpp_03.xhtml",
+"round__trip_8cpp.xhtml#a8e1906e61a5fd41acc661e91a08a9f94",
+"structstd_1_1formatter_3_01_type_00_01_char_01_4.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -177,4 +177,5 @@ var menudata={children:[
 {text:"s",url:"globals_vars_s.xhtml#index_s"},
 {text:"u",url:"globals_vars_u.xhtml#index_u"},
 {text:"v",url:"globals_vars_v.xhtml#index_v"}]},
-{text:"Typedefs",url:"globals_type.xhtml"}]}]}]}
+{text:"Typedefs",url:"globals_type.xhtml"}]}]},
+{text:"Examples",url:"examples.xhtml"}]}

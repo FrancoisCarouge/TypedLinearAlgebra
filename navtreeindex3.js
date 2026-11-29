@@ -1,5 +1,11 @@
 var NAVTREEINDEX3 =
 {
+"dot__chrono__std__fail_8cpp.xhtml":[16,0,6,40,37],
+"dot__chrono__std__fail_8cpp_source.xhtml":[16,0,6,40,37],
+"dot__mp__units__fail_8cpp.xhtml":[16,0,6,40,38],
+"dot__mp__units__fail_8cpp_source.xhtml":[16,0,6,40,38],
+"dot__mp__units__std__fail_8cpp.xhtml":[16,0,6,40,39],
+"dot__mp__units__std__fail_8cpp_source.xhtml":[16,0,6,40,39],
 "dot__nholthaus__fail_8cpp.xhtml":[16,0,6,40,40],
 "dot__nholthaus__fail_8cpp_source.xhtml":[16,0,6,40,40],
 "dot__nholthaus__std__fail_8cpp.xhtml":[16,0,6,40,41],
@@ -103,6 +109,7 @@ var NAVTREEINDEX3 =
 "equal__to__2x2_8cpp_source.xhtml":[16,0,6,15,2],
 "equality_8cpp.xhtml":[16,0,6,28,8],
 "equality_8cpp_source.xhtml":[16,0,6,28,8],
+"examples.xhtml":[17],
 "explicit__conversion__au_8cpp.xhtml":[16,0,6,40,42],
 "explicit__conversion__au_8cpp_source.xhtml":[16,0,6,40,42],
 "explicit__conversion__chrono_8cpp.xhtml":[16,0,6,40,43],
@@ -242,12 +249,5 @@ var NAVTREEINDEX3 =
 "main_8cpp.xhtml":[16,0,5,17,1],
 "main_8cpp.xhtml#a8216c1645620cdb2f629cde3ac02ffef":[16,0,5,17,1,0],
 "main_8cpp_source.xhtml":[16,0,5,17,1],
-"matrix__frob__norm_21x1__eigen_8cpp.xhtml":[16,0,6,18,0],
-"matrix__frob__norm_21x1__eigen_8cpp_source.xhtml":[16,0,6,18,0],
-"matrix__frob__norm_21x1__mp__units__std_8cpp.xhtml":[16,0,6,18,1],
-"matrix__frob__norm_21x1__mp__units__std_8cpp_source.xhtml":[16,0,6,18,1],
-"matrix__frob__norm_21x2__eigen_8cpp.xhtml":[16,0,6,18,2],
-"matrix__frob__norm_21x2__eigen_8cpp_source.xhtml":[16,0,6,18,2],
-"matrix__frob__norm_22x1__au__std__fail_8cpp.xhtml":[16,0,6,18,3],
-"matrix__frob__norm_22x1__au__std__fail_8cpp_source.xhtml":[16,0,6,18,3]
+"matrix__frob__norm_21x1__eigen_8cpp.xhtml":[16,0,6,18,0]
 };
