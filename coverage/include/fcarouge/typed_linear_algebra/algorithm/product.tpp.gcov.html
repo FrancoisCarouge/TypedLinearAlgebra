@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 04:00:04</td>
+            <td class="headerValue">2026-11-29 17:38:15</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -227,7 +227,7 @@
 <span id="L149"><span class="lineNum">     149</span>                 :             :   std::declval&lt;const Scaled &amp;&gt;() * std::declval&lt;const Scale &amp;&gt;();</span>
 <span id="L150"><span class="lineNum">     150</span>                 :             : };</span>
 <span id="L151"><span class="lineNum">     151</span>                 :             : </span>
-<span id="L152"><span class="lineNum">     152</span>                 :<span class="tlaGNC">         498 : [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &amp;lhs,</span></span>
+<span id="L152"><span class="lineNum">     152</span>                 :<span class="tlaGNC">         427 : [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &amp;lhs,</span></span>
 <span id="L153"><span class="lineNum">     153</span>                 :             :                                        const same_as_typed_matrix auto &amp;rhs)</span>
 <span id="L154"><span class="lineNum">     154</span>                 :             :   requires multipliable&lt;decltype(lhs), decltype(rhs)&gt;</span>
 <span id="L155"><span class="lineNum">     155</span>                 :             : {</span>
@@ -240,8 +240,8 @@
 <span id="L162"><span class="lineNum">     162</span>                 :             :   using column_indexes = tla::product&lt;typename rhs_matrix::column_indexes,</span>
 <span id="L163"><span class="lineNum">     163</span>                 :             :                                       std::tuple_element_t&lt;0, rhs_row_indexes&gt;&gt;;</span>
 <span id="L164"><span class="lineNum">     164</span>                 :             : </span>
-<span id="L165"><span class="lineNum">     165</span>   [<span class="tlaGBC" title="Branch 0 was taken 453 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 453 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         996 :   return make_typed_matrix&lt;row_indexes, column_indexes&gt;(lhs.data() *</span></span>
-<span id="L166"><span class="lineNum">     166</span>         [<span class="tlaGBC" title="Branch 0 was taken 45 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        1445 :                                                         rhs.data());</span></span>
+<span id="L165"><span class="lineNum">     165</span>   [<span class="tlaGBC" title="Branch 0 was taken 382 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 382 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         854 :   return make_typed_matrix&lt;row_indexes, column_indexes&gt;(lhs.data() *</span></span>
+<span id="L166"><span class="lineNum">     166</span>         [<span class="tlaGBC" title="Branch 0 was taken 45 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        1232 :                                                         rhs.data());</span></span>
 <span id="L167"><span class="lineNum">     167</span>                 :             : }</span>
 <span id="L168"><span class="lineNum">     168</span>                 :             : </span>
 <span id="L169"><span class="lineNum">     169</span>                 :             : //! @brief Concept of a typed matrix scalable by a type.</span>
@@ -314,9 +314,9 @@
 <span id="L235"><span class="lineNum">     235</span>                 :             : </span>
 <span id="L236"><span class="lineNum">     236</span>                 :<span class="tlaGNC">           6 : [[nodiscard]] constexpr auto operator*(const rank_typed_matrix&lt;0&gt; auto &amp;lhs,</span></span>
 <span id="L237"><span class="lineNum">     237</span>                 :             :                                        const rank_typed_matrix&lt;0&gt; auto &amp;rhs) {</span>
-<span id="L238"><span class="lineNum">     238</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           6 :   return lhs.template at&lt;&gt;() * rhs.template at&lt;&gt;();</span></span>
+<span id="L238"><span class="lineNum">     238</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           6 :   return lhs.template at&lt;&gt;() * rhs.template at&lt;&gt;();</span></span>
+<span class="lineNum">        </span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> 
 <span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span class="lineNum">        </span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]
 <span id="L239"><span class="lineNum">     239</span>                 :             : }</span>
 <span id="L240"><span class="lineNum">     240</span>                 :             : } // namespace fcarouge</span>
 <span id="L241"><span class="lineNum">     241</span>                 :             : </span>

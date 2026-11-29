@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 04:00:04</td>
+            <td class="headerValue">2026-11-29 17:38:15</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -138,10 +138,10 @@
 <span id="L59"><span class="lineNum">      59</span>                 :             : </span>
 <span id="L60"><span class="lineNum">      60</span>                 :             : //! @todo Verify storage (?) compatibility.</span>
 <span id="L61"><span class="lineNum">      61</span>                 :             : template &lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt;</span>
-<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">         675 : constexpr typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;::typed_matrix(</span></span>
+<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">         604 : constexpr typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;::typed_matrix(</span></span>
 <span id="L63"><span class="lineNum">      63</span>                 :             :     convertible_typed_matrix&lt;typed_matrix&gt; auto &amp;&amp;other)</span>
-<span id="L64"><span class="lineNum">      64</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        1260 :     : storage{tla::converted_storage&lt;typed_matrix&gt;(</span></span>
-<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">         675 :           std::forward&lt;decltype(other)&gt;(other))} {}</span></span>
+<span id="L64"><span class="lineNum">      64</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        1118 :     : storage{tla::converted_storage&lt;typed_matrix&gt;(</span></span>
+<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">         604 :           std::forward&lt;decltype(other)&gt;(other))} {}</span></span>
 <span id="L66"><span class="lineNum">      66</span>                 :             : </span>
 <span id="L67"><span class="lineNum">      67</span>                 :             : //! @todo Verify storage (?) compatibility.</span>
 <span id="L68"><span class="lineNum">      68</span>                 :             : template &lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt;</span>
@@ -155,9 +155,9 @@
 <span id="L75"><span class="lineNum">      75</span>                 :             : }</span>
 <span id="L76"><span class="lineNum">      76</span>                 :             : </span>
 <span id="L77"><span class="lineNum">      77</span>                 :             : template &lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt;</span>
-<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         908 : constexpr typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;::typed_matrix(</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         837 : constexpr typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;::typed_matrix(</span></span>
 <span id="L79"><span class="lineNum">      79</span>                 :             :     const Matrix &amp;other)</span>
-<span id="L80"><span class="lineNum">      80</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         908 :     : storage{other} {}</span></span>
+<span id="L80"><span class="lineNum">      80</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         837 :     : storage{other} {}</span></span>
 <span id="L81"><span class="lineNum">      81</span>                 :             : </span>
 <span id="L82"><span class="lineNum">      82</span>                 :             : template &lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt;</span>
 <span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">          70 : constexpr typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;::typed_matrix(</span></span>
@@ -262,8 +262,8 @@
 <span id="L179"><span class="lineNum">     179</span>                 :             :     const element&lt;&gt; &amp;value) -&gt; typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt; &amp;</span>
 <span id="L180"><span class="lineNum">     180</span>                 :             :   requires rank_typed_matrix&lt;typed_matrix, 0&gt;</span>
 <span id="L181"><span class="lineNum">     181</span>                 :             : {</span>
-<span id="L182"><span class="lineNum">     182</span>         [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          17 :   tla::write_element&lt;columns&gt;(storage, cast&lt;underlying, element&lt;&gt;&gt;(value));</span></span>
-<span class="lineNum">        </span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]
+<span id="L182"><span class="lineNum">     182</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          17 :   tla::write_element&lt;columns&gt;(storage, cast&lt;underlying, element&lt;&gt;&gt;(value));</span></span>
+<span class="lineNum">        </span>         [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]
 <span id="L183"><span class="lineNum">     183</span>                 :             : </span>
 <span id="L184"><span class="lineNum">     184</span>                 :<span class="tlaGNC">          17 :   return *this;</span></span>
 <span id="L185"><span class="lineNum">     185</span>                 :             : }</span>
@@ -422,24 +422,24 @@
 <span id="L337"><span class="lineNum">     337</span>                 :             :   // backend's available API. The value is converted to the storage underlying</span>
 <span id="L338"><span class="lineNum">     338</span>                 :             :   // type here, where both the element and underlying types are known.</span>
 <span id="L339"><span class="lineNum">     339</span>                 :<span class="tlaGNC">         906 :   tla::write_element_at&lt;columns, Indexes...&gt;(</span></span>
-<span id="L340"><span class="lineNum">     340</span>   [<span class="tlaGBC" title="Branch 0 was taken 218 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 196 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         906 :       self.storage, cast&lt;underlying, element&lt;Indexes...&gt;&gt;(value));</span></span>
-<span class="lineNum">        </span>         [<span class="tlaGBC" title="Branch 0 was taken 517 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]
+<span id="L340"><span class="lineNum">     340</span>         [<span class="tlaGBC" title="Branch 0 was taken 517 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         906 :       self.storage, cast&lt;underlying, element&lt;Indexes...&gt;&gt;(value));</span></span>
+<span class="lineNum">        </span>   [<span class="tlaGBC" title="Branch 0 was taken 218 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 196 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]
 <span id="L341"><span class="lineNum">     341</span>                 :<span class="tlaGNC">         906 : }</span></span>
 <span id="L342"><span class="lineNum">     342</span>                 :             : </span>
 <span id="L343"><span class="lineNum">     343</span>                 :             : template &lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt;</span>
 <span id="L344"><span class="lineNum">     344</span>                 :             : [[nodiscard]] constexpr auto</span>
-<span id="L345"><span class="lineNum">     345</span>                 :<span class="tlaGNC">        4815 : typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;::data(this auto &amp;&amp;self)</span></span>
+<span id="L345"><span class="lineNum">     345</span>                 :<span class="tlaGNC">        4602 : typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;::data(this auto &amp;&amp;self)</span></span>
 <span id="L346"><span class="lineNum">     346</span>                 :             :     -&gt; decltype(auto) {</span>
-<span id="L347"><span class="lineNum">     347</span>                 :<span class="tlaGNC">        9630 :   return std::forward_like&lt;decltype(self)&gt;(self.storage);</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 :<span class="tlaGNC">        9204 :   return std::forward_like&lt;decltype(self)&gt;(self.storage);</span></span>
 <span id="L348"><span class="lineNum">     348</span>                 :             : }</span>
 <span id="L349"><span class="lineNum">     349</span>                 :             : </span>
 <span id="L350"><span class="lineNum">     350</span>                 :             : template &lt;typename RowIndexes, typename ColumnIndexes&gt;</span>
-<span id="L351"><span class="lineNum">     351</span>                 :<span class="tlaGNC">         731 : [[nodiscard]] constexpr auto make_typed_matrix(auto &amp;&amp;value) {</span></span>
+<span id="L351"><span class="lineNum">     351</span>                 :<span class="tlaGNC">         660 : [[nodiscard]] constexpr auto make_typed_matrix(auto &amp;&amp;value) {</span></span>
 <span id="L352"><span class="lineNum">     352</span>                 :             :   using type = decltype(value);</span>
 <span id="L353"><span class="lineNum">     353</span>                 :             :   using matrix = std::remove_cvref_t&lt;type&gt;;</span>
 <span id="L354"><span class="lineNum">     354</span>                 :             : </span>
 <span id="L355"><span class="lineNum">     355</span>                 :             :   return typed_matrix&lt;matrix, RowIndexes, ColumnIndexes&gt;{</span>
-<span id="L356"><span class="lineNum">     356</span>                 :<span class="tlaGNC">         731 :       std::forward&lt;type&gt;(value)};</span></span>
+<span id="L356"><span class="lineNum">     356</span>                 :<span class="tlaGNC">         660 :       std::forward&lt;type&gt;(value)};</span></span>
 <span id="L357"><span class="lineNum">     357</span>                 :             : }</span>
 <span id="L358"><span class="lineNum">     358</span>                 :             : </span>
 <span id="L359"><span class="lineNum">     359</span>                 :             : template &lt;int Index&gt;</span>
