@@ -96,6 +96,8 @@ using storage = boost::multi::inplace_array<representation, 2>;
 //!
 //! @details A variety of activities of strongly typed linear algebra with
 //! Boost.Multi, std::mdspan, std::linalg, and mp-units.
+//!
+//! @example mp_units_std_boost_multi.cpp
 [[maybe_unused]] const auto sample{[] -> int {
   // The application owns the memory, here initialized in its representation.
   storage a0({3, 1}, 0.);

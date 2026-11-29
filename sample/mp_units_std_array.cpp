@@ -87,6 +87,8 @@ using matrix_extents = std::extents<std::size_t, 3, 3>;
 //!
 //! @details A variety of activities of strongly typed linear algebra with
 //! std::array, std::mdspan, std::linalg, and mp-units.
+//!
+//! @example mp_units_std_array.cpp
 [[maybe_unused]] const auto sample{[] -> int {
   // The application owns the memory, here initialized in its representation.
   std::array a0{3., 2., 1.};

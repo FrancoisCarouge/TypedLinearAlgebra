@@ -72,6 +72,8 @@ using row_vector = row_vector<representation, Types...>;
 //!
 //! @details A variety of activities of strongly typed linear algebra with
 //! Armadillo and Au.
+//!
+//! @example au_armadillo.cpp
 [[maybe_unused]] const auto sample{[] -> int {
   const not_realtime opt_out;
   using au::symbols::m;

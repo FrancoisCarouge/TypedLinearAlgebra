@@ -95,6 +95,8 @@ constexpr std::size_t extents_size{[] -> auto {
 //!
 //! @details A variety of activities of strongly typed linear algebra with
 //! std::mdspan, std::linalg, and mp-units.
+//!
+//! @example mp_units_std.cpp
 [[maybe_unused]] const auto sample{[] -> int {
   const not_realtime opt_out;
   // Set up a heterogeneous column vector type for the sample.
