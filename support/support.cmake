@@ -118,6 +118,9 @@ endfunction(build)
 
 # Add a given compile-fail test.
 #
+# The test passes when its file fails to compile. No executable is linked nor
+# run, so only a compilation error makes it pass.
+#
 # * NAME The name of the test file without extension.
 # * BACKENDS Optional list of backends to use against the test.
 function(fail NAME)
@@ -128,17 +131,16 @@ function(fail NAME)
   get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
 
   foreach(BACKEND IN ITEMS ${TEST_BACKENDS})
-    add_executable(typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_driver
-                   "${NAME}.cpp")
+    add_library(
+      typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_driver
+      OBJECT "${NAME}.cpp")
     target_link_libraries(
       typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_driver
       PRIVATE
-        tlinalg typed_linear_algebra_options typed_linear_algebra_main
-        typed_linear_algebra_${BACKEND})
+        tlinalg typed_linear_algebra_options typed_linear_algebra_${BACKEND})
     set_target_properties(
       typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_driver
       PROPERTIES EXCLUDE_FROM_ALL TRUE)
-    separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
     add_test(
       NAME typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}
       COMMAND
