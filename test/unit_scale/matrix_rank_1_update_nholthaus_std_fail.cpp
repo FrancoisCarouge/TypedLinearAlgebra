@@ -59,11 +59,12 @@ namespace {
 
   column_vector<representation, small_unit, large_unit> lhs{span_lhs};
   column_vector<representation, representation, representation> rhs{span_rhs};
+  // Intended:
+  // matrix<representation, std::tuple<small_unit, large_unit>, scalars> result{
+  // span_result};
   matrix<representation, std::tuple<small_unit, small_unit>, scalars> result{
       span_result};
 
-  // Intended, on a result of the same units: matrix_rank_1_update(lhs, rhs,
-  // mixed);
   matrix_rank_1_update(lhs, rhs, result);
 
   return 0;

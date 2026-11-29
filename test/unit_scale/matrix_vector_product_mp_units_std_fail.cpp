@@ -65,11 +65,11 @@ namespace {
                           std::extents<std::size_t, 2, 1>{}};
 
   gain weights{span_gain};
+  // Intended:
+  // column_vector<representation, small_unit, small_unit> column{span_column};
   column_vector<representation, small_unit, large_unit> column{span_column};
   column_vector<representation, small_unit, small_unit> result{span_result};
 
-  // Intended, on a uniform vector: matrix_vector_product(weights, uniform,
-  // result);
   matrix_vector_product(weights, column, result);
 
   return 0;

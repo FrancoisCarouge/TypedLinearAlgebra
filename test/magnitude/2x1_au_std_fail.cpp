@@ -53,6 +53,9 @@ namespace {
 
   std::mdspan span{&storage[0], std::extents<std::size_t, 2, 1>{}};
 
+  // Intended:
+  // const matrix<representation, std::tuple<position, position>,
+  // std::tuple<std::identity>> v{span};
   const matrix<representation, std::tuple<position, velocity>,
                std::tuple<std::identity>>
       v{span};

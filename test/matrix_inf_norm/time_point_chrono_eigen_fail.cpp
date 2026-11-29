@@ -43,7 +43,9 @@ namespace {
   using seconds = std::chrono::duration<representation>;
   using time_point = std::chrono::sys_time<seconds>;
 
-  // Intended: const column_vector<representation, seconds, seconds> value{
+  // Intended:
+  // const column_vector<representation, seconds, seconds> value{seconds{3.},
+  // seconds{4.}};
   const column_vector<representation, time_point, time_point> value{
       time_point{seconds{3.}}, time_point{seconds{4.}}};
 

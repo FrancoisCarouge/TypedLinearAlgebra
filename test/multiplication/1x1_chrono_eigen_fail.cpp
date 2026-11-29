@@ -45,10 +45,10 @@ namespace {
 
   const row_vector<representation, seconds> a{seconds{2.}};
 
-  // Intended: a scalar factor.
-  // const row_vector<representation, seconds> b{a * 3.};
   const row_vector<representation, seconds> b{seconds{3.}};
 
+  // Intended:
+  // const row_vector<representation, seconds> r{a * 3.};
   const row_vector<representation, seconds> r{a * b};
 
   assert(seconds{6.} == r.at());

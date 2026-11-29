@@ -55,6 +55,8 @@ namespace {
   const row_vector<representation, length, length> a{1. * m, 2. * m};
   const row_vector<representation, area, area> b{1. * m2, 2. * m2};
 
+  // Intended:
+  // [[maybe_unused]] const auto equal{a == a};
   [[maybe_unused]] const auto equal{a == b};
 
   return 0;

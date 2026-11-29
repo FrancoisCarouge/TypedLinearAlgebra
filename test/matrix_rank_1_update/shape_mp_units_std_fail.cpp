@@ -65,14 +65,13 @@ namespace {
   column_vector<representation, length, length> lhs{span_lhs};
   column_vector<representation, length, length> rhs{span_rhs};
 
-  // Intended:
-  // matrix<representation, indexes, indexes> addend{...};
-
   matrix<representation, indexes, std::tuple<length, length, length>> addend{
       span_addend};
 
   matrix<representation, indexes, indexes> result{span_result};
 
+  // Intended:
+  // matrix_rank_1_update(lhs, rhs, result, result);
   matrix_rank_1_update(lhs, rhs, addend, result);
 
   return 0;

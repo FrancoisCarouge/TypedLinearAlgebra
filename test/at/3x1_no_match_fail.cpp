@@ -52,6 +52,8 @@ using acceleration = quantity<mp_units::isq::acceleration[m / s2]>;
   column_vector<representation, position, velocity, acceleration> x{
       3. * m, 2. * m / s, 1. * m / s2};
 
+  // Intended:
+  // [[maybe_unused]] const auto value{x.at<position>()};
   [[maybe_unused]] const auto value{x.at<double *>()};
 
   return 0;

@@ -52,6 +52,8 @@ namespace {
   matrix<representation, std::tuple<time, time>, std::tuple<time, time, time>>
       b;
 
+  // Intended:
+  // [[maybe_unused]] const auto equal{a == a};
   [[maybe_unused]] const auto equal{a == b};
 
   return 0;

@@ -50,9 +50,6 @@ namespace {
 [[maybe_unused]] const auto test{[] {
   using length = quantity<mp_units::isq::length[m]>;
 
-  // Intended:
-  // row_vector<representation, length> a{span_a};
-
   using area = quantity<mp_units::isq::area[m2]>;
 
   double storage_a{0.};
@@ -69,6 +66,8 @@ namespace {
 
   a = 3. * m2;
   b = 2. * m;
+  // Intended:
+  // r = b - b;
   r = a - b;
 
   assert(1. * m == r.at());

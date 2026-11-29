@@ -65,8 +65,7 @@ namespace {
   column_vector<representation, length, length> lhs{span_lhs};
 
   // Intended:
-  // column_vector<representation, length, length> rhs{...};
-
+  // column_vector<representation, length, length> rhs{span_rhs};
   column_vector<representation, time, time> rhs{span_rhs};
 
   matrix<representation, indexes, indexes> result{span_result};

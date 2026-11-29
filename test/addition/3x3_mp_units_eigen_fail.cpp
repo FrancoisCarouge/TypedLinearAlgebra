@@ -58,8 +58,6 @@ namespace {
   using column_indexes = std::tuple<dimensionless, rate, dimensionless>;
 
   matrix<representation, row_indexes, column_indexes> lhs;
-  // Intended:
-  // matrix<representation, row_indexes, column_indexes> rhs;
   using rhs_row_indexes = std::tuple<position, velocity, velocity>;
 
   matrix<representation, rhs_row_indexes, column_indexes> rhs;
@@ -84,6 +82,8 @@ namespace {
   rhs.at<2, 1>(80. * m / s2);
   rhs.at<2, 2>(90. * m / s);
 
+  // Intended:
+  // const matrix<representation, row_indexes, column_indexes> sum{lhs + lhs};
   const matrix<representation, row_indexes, column_indexes> sum{lhs + rhs};
 
   assert((11. * m == sum.at<0, 0>()));

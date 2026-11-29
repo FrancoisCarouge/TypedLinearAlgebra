@@ -46,7 +46,9 @@ using velocity = quantity<mp_units::isq::velocity[m / s]>;
 //! @test Verifies the infinity norm rejects a non-uniform vector: the norm
 //! of a position and a velocity has no meaningful type.
 [[maybe_unused]] const auto test{[] {
-  // Intended: const matrix<double, std::tuple<position, position>,
+  // Intended:
+  // const matrix<double, std::tuple<position, position>,
+  // std::tuple<std::identity>> value{};
   const matrix<double, std::tuple<position, velocity>,
                std::tuple<std::identity>>
       value{};

@@ -36,6 +36,8 @@ namespace {
 //! @test Verifies the magnitude operation rejects a rank two matrix: only
 //! vector types, rank one, are supported at this time.
 [[maybe_unused]] const auto test{[] {
+  // Intended:
+  // const matrix<double, 1, 2> m{1., 2.};
   const matrix<double, 2, 2> m{{1., 2.}, {3., 4.}};
 
   [[maybe_unused]] const auto value{magnitude(m)};

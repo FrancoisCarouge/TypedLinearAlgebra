@@ -39,6 +39,8 @@ namespace {
 [[maybe_unused]] const auto test{[] -> int {
   matrix<double, 2, 2> m{{1., 2.}, {3., 4.}};
 
+  // Intended:
+  // [[maybe_unused]] const auto value{m.at<0, 0>()};
   [[maybe_unused]] const auto value{m.at<double>()};
 
   return 0;

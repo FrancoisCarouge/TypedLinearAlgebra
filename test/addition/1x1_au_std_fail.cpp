@@ -50,9 +50,6 @@ namespace {
 
   using length = au::QuantityD<au::Meters>;
 
-  // Intended:
-  // row_vector<representation, length> a{span_a};
-
   using area = au::QuantityD<au::UnitPowerT<au::Meters, 2>>;
 
   double storage_a{0.};
@@ -69,6 +66,8 @@ namespace {
 
   a = 3. * m2;
   b = 2. * m;
+  // Intended:
+  // r = b + b;
   r = a + b;
 
   assert(5. * m == r.at());

@@ -57,8 +57,6 @@ namespace {
   using row_indexes = std::tuple<position, velocity, position>;
   using column_indexes = std::tuple<dimensionless, rate, dimensionless>;
 
-  // Intended:
-  // matrix<representation, row_indexes, column_indexes> lhs;
   using lhs_column_indexes = std::tuple<dimensionless, rate, rate>;
 
   matrix<representation, row_indexes, lhs_column_indexes> lhs;
@@ -84,6 +82,8 @@ namespace {
   rhs.at<2, 1>(80. * m / s);
   rhs.at<2, 2>(90. * m);
 
+  // Intended:
+  // const auto difference{lhs - lhs};
   const auto difference{lhs - rhs};
 
   assert((-9. * m == difference.at<0, 0>()));

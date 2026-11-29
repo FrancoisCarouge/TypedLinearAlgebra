@@ -39,6 +39,8 @@ namespace {
   const matrix<double, 1, 2> a{1., 2.};
   const matrix<double, 2, 2> b{{1., 2.}, {3., 4.}};
 
+  // Intended:
+  // [[maybe_unused]] const auto equal{a == a};
   [[maybe_unused]] const auto equal{a == b};
 
   return 0;

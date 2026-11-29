@@ -55,6 +55,8 @@ namespace {
   std::mdspan span_b{&storage_b[0], std::extents<std::size_t, 1, 2>{}};
 
   row_vector<representation, position, velocity> a{span_a};
+  // Intended:
+  // row_vector<representation, velocity, position> b{span_b};
   row_vector<representation, position, velocity> b{span_b};
 
   [[maybe_unused]] const auto value{dot(a, b)};

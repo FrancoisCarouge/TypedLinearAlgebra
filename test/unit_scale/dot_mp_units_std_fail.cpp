@@ -56,10 +56,11 @@ namespace {
                           std::extents<std::size_t, 2, 1>{}};
   std::mdspan span_ones{&storage_ones[0], std::extents<std::size_t, 2, 1>{}};
 
+  // Intended:
+  // column_vector<representation, small_unit, small_unit> values{span_values};
   column_vector<representation, small_unit, large_unit> values{span_values};
   column_vector<representation, representation, representation> ones{span_ones};
 
-  // Intended, on a uniform vector: dot(uniform_values, ones);
   [[maybe_unused]] const auto result{dot(values, ones)};
 
   return 0;

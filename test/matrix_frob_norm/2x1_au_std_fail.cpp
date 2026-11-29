@@ -49,7 +49,8 @@ namespace {
 
   double storage[]{0., 0.};
   std::mdspan span{&storage[0], std::extents<std::size_t, 2, 1>{}};
-  // Intended: const column_vector<representation, position, position> value{
+  // Intended:
+  // const column_vector<representation, position, position> value{span};
   const column_vector<representation, position, velocity> value{span};
 
   [[maybe_unused]] const auto norm{matrix_frob_norm(value)};

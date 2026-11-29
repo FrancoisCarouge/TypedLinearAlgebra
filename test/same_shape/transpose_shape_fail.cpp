@@ -36,6 +36,8 @@ namespace {
 //! @test Verifies the same_shape concept rejects a matrix paired with its
 //! transpose shape, diagnosed here as a failed static assertion.
 
+// Intended:
+// static_assert(same_shape<matrix<double, 2, 3>, matrix<double, 2, 3>>);
 static_assert(same_shape<matrix<double, 2, 3>, matrix<double, 3, 2>>);
 } // namespace
 } // namespace fcarouge::test

@@ -59,14 +59,13 @@ namespace {
   std::mdspan span_result{&storage_result[0],
                           std::extents<std::size_t, 2, 2>{}};
 
-  // Intended:
-  // column_vector<representation, length, length> lhs{...};
-
   matrix<representation, indexes, indexes> lhs{span_lhs};
 
   column_vector<representation, length, length> rhs{span_rhs};
   matrix<representation, indexes, indexes> result{span_result};
 
+  // Intended:
+  // matrix_rank_1_update(rhs, rhs, result);
   matrix_rank_1_update(lhs, rhs, result);
 
   return 0;
