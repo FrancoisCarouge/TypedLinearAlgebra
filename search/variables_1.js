@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['are_5fgiven_0',['are_given',['../namespacefcarouge_1_1sparse.xhtml#a1ddd01a122a1ef4a2c82c2fdd26190fe',1,'fcarouge::sparse']]],
-  ['are_5fgiven_5fat_1',['are_given_at',['../namespacefcarouge_1_1sparse.xhtml#abd22abe45ce31aa0e1a83245f9ac71b2',1,'fcarouge::sparse']]],
-  ['are_5fgiven_5fat_3c_20typedmatrix_2c_20std_3a_3aindex_5fsequence_3c_20positions_2e_2e_2e_20_3e_2c_20values_2e_2e_2e_20_3e_2',['are_given_at&lt; TypedMatrix, std::index_sequence&lt; Positions... &gt;, Values... &gt;',['../namespacefcarouge_1_1sparse.xhtml#a4a9012bb0ac93a074a1831e846d07051',1,'fcarouge::sparse']]]
+  ['cast_0',['cast',['../namespacefcarouge.xhtml#aa6f7f6a8d1b65520e70b3e1330e880d2',1,'fcarouge']]],
+  ['columns_1',['columns',['../classfcarouge_1_1typed__matrix.xhtml#ac58c4338ccd368b56b8dcf8d5c189769',1,'fcarouge::typed_matrix::columns'],['../namespacefcarouge_1_1benchmark.xhtml#ad98bba5ac4a99247f59c8e619a680870',1,'fcarouge::benchmark::columns']]],
+  ['copy_5fcount_2',['copy_count',['../classfcarouge_1_1test_1_1anonymous__namespace_02underlying__count_8cpp_03_1_1counted__storage.xhtml#aaae1731568bf65012fd78044e8e69d3b',1,'fcarouge::test::anonymous_namespace{underlying_count.cpp}::counted_storage']]]
 ];

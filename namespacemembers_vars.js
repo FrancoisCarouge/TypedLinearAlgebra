@@ -1,7 +1,6 @@
 var namespacemembers_vars =
 [
     [ "!", "namespacemembers_vars.xhtml", null ],
-    [ "a", "namespacemembers_vars_a.xhtml", null ],
     [ "c", "namespacemembers_vars_c.xhtml", null ],
     [ "d", "namespacemembers_vars_d.xhtml", null ],
     [ "e", "namespacemembers_vars_e.xhtml", null ],

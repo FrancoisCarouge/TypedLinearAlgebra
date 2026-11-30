@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('3x1__au__eigen
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">For more information, please refer to &lt;https://unlicense.org&gt; */</span></div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &quot;fcarouge/linalg.hpp&quot;</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &quot;<a class="code" href="realtime_8hpp.xhtml">fcarouge/realtime.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &quot;fcarouge/realtime.hpp&quot;</span></div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &lt;au/std_format.hh&gt;</span></div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &lt;au/units/newtons.hh&gt;</span></div>
@@ -163,12 +163,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('3x1__au__eigen
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x1__au__eigen_8cpp_03.xhtml">   44</a></span><span class="keyword">namespace </span>{</div>
 <div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x1__au__eigen_8cpp_03.xhtml#a31ba2476328772ffeac6b8bfc0ecd4ac">   47</a></span>[[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x1__au__eigen_8cpp_03.xhtml#a31ba2476328772ffeac6b8bfc0ecd4ac">test</a>{[] -&gt; <span class="keywordtype">int</span> {</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keyword">const</span> <a class="code hl_class" href="classfcarouge_1_1not__realtime.xhtml">not_realtime</a> opt_out;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keyword">const</span> not_realtime opt_out;</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="keyword">using </span>au::symbols::N;</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keyword">using </span>force = au::QuantityD&lt;au::Newtons&gt;;</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keyword">const</span> <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, force, force, force&gt;</a> v3{2. * N, 3. * N,</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keyword">const</span> column_vector&lt;representation, force, force, force&gt; v3{2. * N, 3. * N,</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                                                              6. * N};</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  assert(std::format(<span class="stringliteral">&quot;{}&quot;</span>, <a class="code hl_function" href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">magnitude</a>(v3)) == <span class="stringliteral">&quot;7 N&quot;</span>);</div>
@@ -179,13 +179,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('3x1__au__eigen
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>} <span class="comment">// namespace</span></div>
 </div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>} <span class="comment">// namespace fcarouge::test</span></div>
-<div class="ttc" id="aclassfcarouge_1_1not__realtime_xhtml"><div class="ttname"><a href="classfcarouge_1_1not__realtime.xhtml">fcarouge::not_realtime</a></div><div class="ttdoc">Opt-out token of the real-time verification.</div><div class="ttdef"><b>Definition</b> <a href="realtime_8hpp_source.xhtml#l00056">realtime.hpp:56</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_ab95c9e8d65ece459f17360e871fb7490"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">fcarouge::armadillo::column_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, 1 &gt; column_vector</div><div class="ttdoc">Compile-time sized Armadillo column vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00099">armadillo.hpp:99</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_023x1__au__eigen_8cpp_03_xhtml_a31ba2476328772ffeac6b8bfc0ecd4ac"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x1__au__eigen_8cpp_03.xhtml#a31ba2476328772ffeac6b8bfc0ecd4ac">fcarouge::test::anonymous_namespace{3x1_au_eigen.cpp}::test</a></div><div class="ttdeci">const auto test</div><div class="ttdef"><b>Definition</b> <a href="#l00047">3x1_au_eigen.cpp:47</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml">fcarouge::test</a></div><div class="ttdoc">Unit, integration, regression, and usage tests.</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml_a2432f8e826f350bcb86ffd5778dbb41b"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml#a2432f8e826f350bcb86ffd5778dbb41b">fcarouge::test::representation</a></div><div class="ttdeci">double representation</div><div class="ttdef"><b>Definition</b> <a href="add_21x1__au__std_8cpp_source.xhtml#l00041">1x1_au_std.cpp:41</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a3b31459df9951d183e7e7f065a28bc32"><div class="ttname"><a href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">fcarouge::magnitude</a></div><div class="ttdeci">constexpr auto magnitude(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">Euclidean L2 norm of a row or column vector.</div><div class="ttdef"><b>Definition</b> <a href="magnitude_8tpp_source.xhtml#l00043">magnitude.tpp:43</a></div></div>
-<div class="ttc" id="arealtime_8hpp_xhtml"><div class="ttname"><a href="realtime_8hpp.xhtml">realtime.hpp</a></div><div class="ttdoc">Opt-out of the real-time verification.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -112,8 +112,7 @@ var NAVTREE =
         [ "All", "functions.xhtml", null ],
         [ "Functions", "functions_func.xhtml", null ],
         [ "Variables", "functions_vars.xhtml", null ],
-        [ "Typedefs", "functions_type.xhtml", null ],
-        [ "Related Symbols", "functions_rela.xhtml", null ]
+        [ "Typedefs", "functions_type.xhtml", null ]
       ] ]
     ] ],
     [ "Files", "files.xhtml", [
@@ -133,18 +132,17 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "1x1__array_8cpp.xhtml",
-"au__armadillo_2fcarouge_2linalg_8hpp.xhtml",
-"conceptfcarouge_1_1multipliable.xhtml",
-"dot_21x2__au__eigen_8cpp_source.xhtml",
-"magnitude_23x1__chrono__std_8cpp.xhtml",
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_i_n_s_t_a_l_l.xhtml#linux",
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02chrono__eigen_8cpp_03.xhtml#a6c06dc45af3d74388df7a26cc6e51e59",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_022x1__au__eigen__fail_8cpp_03.xhtml",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02chrono__std_8cpp_03.xhtml",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02scalar__constraint_8cpp_03.xhtml",
-"nholthaus__armadillo_8cpp_source.xhtml",
-"structfcarouge_1_1multiplies_3_01_type_00_01_magnitude_01_4.xhtml",
-"typed__linear__algebra__forward_8hpp.xhtml"
+"boost__multi_2dot__1x2__nholthaus__std_8cpp_source.xhtml",
+"configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569",
+"equal__to_21x2__mp__units__eigen__fail_8cpp.xhtml",
+"matrix__one__norm_8tpp.xhtml#a33ed25de5f4c425a4b71036926d1f1c0",
+"namespacefcarouge_1_1benchmark.xhtml",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_021x1__no__match__fail_8cpp_03.xhtml#a457e099edbc7bfcfcb0475a66f1ae62c",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_024x1__mp__units__eigen_8cpp_03.xhtml#a0c264031ce87ed8a685ef4186c535f48",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02nholthaus__eigen_8cpp_03.xhtml#abfa9a9061fdcfe9b515b207d09ba19f4",
+"namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#afda6200599ba2c58e5656ebc21edf1d8",
+"structfcarouge_1_1test_1_1anonymous__namespace_021x2__ambiguous__fail_8cpp_03_1_1base.xhtml",
+"update__chrono__std_8cpp_source.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

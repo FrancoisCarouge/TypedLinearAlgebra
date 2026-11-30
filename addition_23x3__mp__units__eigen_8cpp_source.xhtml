@@ -174,8 +174,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('addition_23x3_
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="keyword">using </span>row_indexes = std::tuple&lt;position, velocity, position&gt;;</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keyword">using </span>column_indexes = std::tuple&lt;dimensionless, rate, dimensionless&gt;;</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, row_indexes, column_indexes&gt;</a> lhs;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, row_indexes, column_indexes&gt;</a> rhs;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  matrix&lt;representation, row_indexes, column_indexes&gt; lhs;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  matrix&lt;representation, row_indexes, column_indexes&gt; rhs;</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  lhs.at&lt;0, 0&gt;(1. * m);</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  lhs.at&lt;0, 1&gt;(2. * m / s);</div>
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('addition_23x3_
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  rhs.at&lt;2, 1&gt;(80. * m / s);</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  rhs.at&lt;2, 2&gt;(90. * m);</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keyword">const</span> <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, row_indexes, column_indexes&gt;</a> sum{lhs + rhs};</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keyword">const</span> matrix&lt;representation, row_indexes, column_indexes&gt; sum{lhs + rhs};</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  assert((11. * m == sum.at&lt;0, 0&gt;()));</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  assert((22. * m / s == sum.at&lt;0, 1&gt;()));</div>
@@ -215,7 +215,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('addition_23x3_
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>} <span class="comment">// namespace</span></div>
 </div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>} <span class="comment">// namespace fcarouge::test</span></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a0fa52776262afae30db82d7c0a9339ac"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">fcarouge::armadillo::matrix</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, Column &gt; matrix</div><div class="ttdoc">Compile-time sized Armadillo matrix.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00091">armadillo.hpp:91</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_023x3__mp__units__eigen_8cpp_03_xhtml_aa29809ee4c54a45950322e66b8d781af"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3__mp__units__eigen_8cpp_03.xhtml#aa29809ee4c54a45950322e66b8d781af">fcarouge::test::anonymous_namespace{3x3_mp_units_eigen.cpp}::test</a></div><div class="ttdeci">const auto test</div><div class="ttdef"><b>Definition</b> <a href="#l00052">3x3_mp_units_eigen.cpp:52</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml">fcarouge::test</a></div><div class="ttdoc">Unit, integration, regression, and usage tests.</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml_a2432f8e826f350bcb86ffd5778dbb41b"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml#a2432f8e826f350bcb86ffd5778dbb41b">fcarouge::test::representation</a></div><div class="ttdeci">double representation</div><div class="ttdef"><b>Definition</b> <a href="add_21x1__au__std_8cpp_source.xhtml#l00041">1x1_au_std.cpp:41</a></div></div>

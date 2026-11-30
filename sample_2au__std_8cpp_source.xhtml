@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sample_2au__st
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#include &quot;fcarouge/linalg.hpp&quot;</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#include &quot;<a class="code" href="realtime_8hpp.xhtml">fcarouge/realtime.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#include &quot;fcarouge/realtime.hpp&quot;</span></div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#include &lt;au/std_format.hh&gt;</span></div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="preprocessor">#include &lt;au/units/meters.hh&gt;</span></div>
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sample_2au__st
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
 <div class="foldopen" id="foldopen00097" data-start="{" data-end="};">
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#aa0226b036fe565490e69914b559b0157">   97</a></span>[[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#aa0226b036fe565490e69914b559b0157">sample</a>{[] -&gt; <span class="keywordtype">int</span> {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="keyword">const</span> <a class="code hl_class" href="classfcarouge_1_1not__realtime.xhtml">not_realtime</a> opt_out;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="keyword">const</span> not_realtime opt_out;</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keyword">using </span>au::symbols::m;</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  <span class="keyword">using </span>au::symbols::s;</div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
@@ -271,7 +271,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sample_2au__st
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>} <span class="comment">// namespace</span></div>
 </div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>} <span class="comment">// namespace fcarouge::sample</span></div>
-<div class="ttc" id="aclassfcarouge_1_1not__realtime_xhtml"><div class="ttname"><a href="classfcarouge_1_1not__realtime.xhtml">fcarouge::not_realtime</a></div><div class="ttdoc">Opt-out token of the real-time verification.</div><div class="ttdef"><b>Definition</b> <a href="realtime_8hpp_source.xhtml#l00056">realtime.hpp:56</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03_xhtml_a029a815cdafeb9c0ff113a78e4ca31bc"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a029a815cdafeb9c0ff113a78e4ca31bc">fcarouge::sample::anonymous_namespace{au_std.cpp}::extents_size</a></div><div class="ttdeci">constexpr std::size_t extents_size</div><div class="ttdef"><b>Definition</b> <a href="#l00082">au_std.cpp:82</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03_xhtml_a3749d51a2df28cb736bfc57fb1519a60"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a3749d51a2df28cb736bfc57fb1519a60">fcarouge::sample::anonymous_namespace{au_std.cpp}::acceleration</a></div><div class="ttdeci">au::QuantityD&lt; au::UnitQuotientT&lt; au::Meters, au::UnitPowerT&lt; au::Seconds, 2 &gt; &gt; &gt; acceleration</div><div class="ttdef"><b>Definition</b> <a href="#l00063">au_std.cpp:63</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03_xhtml_a45b9ae231b1a3072c4bb41b4b73ae8ee"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a45b9ae231b1a3072c4bb41b4b73ae8ee">fcarouge::sample::anonymous_namespace{au_std.cpp}::column_extents</a></div><div class="ttdeci">std::extents&lt; std::size_t, Rows, 1 &gt; column_extents</div><div class="ttdef"><b>Definition</b> <a href="#l00076">au_std.cpp:76</a></div></div>
@@ -284,7 +283,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sample_2au__st
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03_xhtml_af50595f090c2f50401b203597ceaecec"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#af50595f090c2f50401b203597ceaecec">fcarouge::sample::anonymous_namespace{au_std.cpp}::representation</a></div><div class="ttdeci">double representation</div><div class="ttdef"><b>Definition</b> <a href="#l00060">au_std.cpp:60</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03_xhtml_af8a2a4a241788a178ce6f4e6424634d5"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#af8a2a4a241788a178ce6f4e6424634d5">fcarouge::sample::anonymous_namespace{au_std.cpp}::column_vector</a></div><div class="ttdeci">column_vector&lt; representation, Types... &gt; column_vector</div><div class="ttdef"><b>Definition</b> <a href="#l00070">au_std.cpp:70</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sample.xhtml">fcarouge::sample</a></div><div class="ttdoc">Examples, tutorials, demonstrators of the library.</div></div>
-<div class="ttc" id="arealtime_8hpp_xhtml"><div class="ttname"><a href="realtime_8hpp.xhtml">realtime.hpp</a></div><div class="ttdoc">Opt-out of the real-time verification.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

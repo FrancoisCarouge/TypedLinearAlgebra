@@ -124,7 +124,7 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a548c7fc243e42f6a637a3d078d0e727c" id="r_a548c7fc243e42f6a637a3d078d0e727c"><td class="memItemLeft">const <a class="el" href="classfcarouge_1_1not__realtime.xhtml">not_realtime</a>&#160;</td><td class="memItemRight"><a class="el" href="#a548c7fc243e42f6a637a3d078d0e727c">opt_out</a></td></tr>
+<tr class="memitem:a548c7fc243e42f6a637a3d078d0e727c" id="r_a548c7fc243e42f6a637a3d078d0e727c"><td class="memItemLeft">const not_realtime&#160;</td><td class="memItemRight"><a class="el" href="#a548c7fc243e42f6a637a3d078d0e727c">opt_out</a></td></tr>
 <tr class="memdesc:a548c7fc243e42f6a637a3d078d0e727c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The benchmark measures, prints, and tears down its counters past its entry point: it opts out of the real-time verification for its lifetime.  <br /></td></tr>
 <tr class="memitem:afe63e7f1baaf91920a3da9ba8fb864c0" id="r_afe63e7f1baaf91920a3da9ba8fb864c0"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#afe63e7f1baaf91920a3da9ba8fb864c0">nanoseconds_per_second</a> {1e9}</td></tr>
 <tr class="memdesc:afe63e7f1baaf91920a3da9ba8fb864c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nanoseconds in a second, nanobench measuring elapsed time in seconds.  <br /></td></tr>
@@ -155,7 +155,7 @@ template&lt;auto Size&gt; </div>
 <div class="line"><span class="lineno">   61</span>  <span class="keyword">using </span>mdspan =</div>
 <div class="line"><span class="lineno">   62</span>      std::mdspan&lt;double, std::extents&lt;std::size_t, Size, Size&gt;,</div>
 <div class="line"><span class="lineno">   63</span>                  Kokkos::layout_right, Kokkos::default_accessor&lt;double&gt;&gt;;</div>
-<div class="line"><span class="lineno">   64</span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a> = <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix&lt;mdspan, tla::tuple_n_type&lt;double, Size&gt;</a>,</div>
+<div class="line"><span class="lineno">   64</span>  <span class="keyword">using </span>matrix = <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix&lt;mdspan, tla::tuple_n_type&lt;double, Size&gt;</a>,</div>
 <div class="line"><span class="lineno">   65</span>                              tla::tuple_n_type&lt;double, Size&gt;&gt;;</div>
 <div class="line"><span class="lineno">   66</span> </div>
 <div class="line"><span class="lineno">   67</span>  std::vector&lt;double&gt; storage_a(Size * Size);</div>
@@ -167,9 +167,9 @@ template&lt;auto Size&gt; </div>
 <div class="line"><span class="lineno">   73</span>                       std::extents&lt;std::size_t, Size, Size&gt;{}};</div>
 <div class="line"><span class="lineno">   74</span>  std::mdspan mdspan_r{storage_r.data(),</div>
 <div class="line"><span class="lineno">   75</span>                       std::extents&lt;std::size_t, Size, Size&gt;{}};</div>
-<div class="line"><span class="lineno">   76</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a> a{mdspan_a};</div>
-<div class="line"><span class="lineno">   77</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a> b{mdspan_b};</div>
-<div class="line"><span class="lineno">   78</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a> r{mdspan_r};</div>
+<div class="line"><span class="lineno">   76</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#ab2c1576384ba08f93784395ea8071fd9">matrix</a> a{mdspan_a};</div>
+<div class="line"><span class="lineno">   77</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#ab2c1576384ba08f93784395ea8071fd9">matrix</a> b{mdspan_b};</div>
+<div class="line"><span class="lineno">   78</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#ab2c1576384ba08f93784395ea8071fd9">matrix</a> r{mdspan_r};</div>
 <div class="line"><span class="lineno">   79</span>  std::random_device device;</div>
 <div class="line"><span class="lineno">   80</span>  std::mt19937 generator{device()};</div>
 <div class="line"><span class="lineno">   81</span>  std::uniform_real_distribution&lt;&gt; distribution{0., 1.};</div>
@@ -198,9 +198,9 @@ template&lt;auto Size&gt; </div>
 <div class="line"><span class="lineno">  104</span>          <a class="code hl_variable" href="#a59d39065b6fc3257ad28924b246519a7">percent_per_ratio</a>);</div>
 <div class="line"><span class="lineno">  105</span>}</div>
 <div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1typed__matrix.xhtml">fcarouge::typed_matrix</a></div><div class="ttdoc">Strongly typed matrix.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00165">typed_linear_algebra.hpp:165</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a0fa52776262afae30db82d7c0a9339ac"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">fcarouge::armadillo::matrix</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, Column &gt; matrix</div><div class="ttdoc">Compile-time sized Armadillo matrix.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00091">armadillo.hpp:91</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02typed__mdspan__product_8cpp_03_xhtml_a59d39065b6fc3257ad28924b246519a7"><div class="ttname"><a href="#a59d39065b6fc3257ad28924b246519a7">fcarouge::benchmark::anonymous_namespace{typed_mdspan_product.cpp}::percent_per_ratio</a></div><div class="ttdeci">constexpr double percent_per_ratio</div><div class="ttdoc">Percent in a ratio, nanobench reporting its median absolute percentage error as a ratio.</div><div class="ttdef"><b>Definition</b> <a href="typed__mdspan__product_8cpp_source.xhtml#l00057">typed_mdspan_product.cpp:57</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02typed__mdspan__product_8cpp_03_xhtml_afe63e7f1baaf91920a3da9ba8fb864c0"><div class="ttname"><a href="#afe63e7f1baaf91920a3da9ba8fb864c0">fcarouge::benchmark::anonymous_namespace{typed_mdspan_product.cpp}::nanoseconds_per_second</a></div><div class="ttdeci">constexpr double nanoseconds_per_second</div><div class="ttdoc">Nanoseconds in a second, nanobench measuring elapsed time in seconds.</div><div class="ttdef"><b>Definition</b> <a href="typed__mdspan__product_8cpp_source.xhtml#l00053">typed_mdspan_product.cpp:53</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03_xhtml_ab2c1576384ba08f93784395ea8071fd9"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#ab2c1576384ba08f93784395ea8071fd9">fcarouge::sample::anonymous_namespace{au_armadillo.cpp}::matrix</a></div><div class="ttdeci">matrix&lt; representation, RowIndexes, ColumnIndexes &gt; matrix</div><div class="ttdef"><b>Definition</b> <a href="au__armadillo_8cpp_source.xhtml#l00063">au_armadillo.cpp:63</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="typed__mdspan__product_8cpp_source.xhtml#l00060">bench()</a>, <a class="el" href="typed__mdspan__product_8cpp_source.xhtml#l00053">nanoseconds_per_second</a>, and <a class="el" href="typed__mdspan__product_8cpp_source.xhtml#l00057">percent_per_ratio</a>.</p>
 
@@ -256,7 +256,7 @@ template&lt;auto Size&gt; </div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classfcarouge_1_1not__realtime.xhtml">not_realtime</a> fcarouge::benchmark::anonymous_namespace{typed_mdspan_product.cpp}::opt_out</td>
+          <td class="memname">const not_realtime fcarouge::benchmark::anonymous_namespace{typed_mdspan_product.cpp}::opt_out</td>
         </tr>
       </table>
 </div><div class="memdoc">

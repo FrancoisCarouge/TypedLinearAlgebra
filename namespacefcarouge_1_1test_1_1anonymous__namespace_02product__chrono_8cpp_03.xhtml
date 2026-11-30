@@ -137,17 +137,17 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span>small_unit = std::chrono::duration&lt;representation&gt;;</div>
 <div class="line">  <span class="keyword">using </span>large_unit = std::chrono::duration&lt;representation, std::ratio&lt;60&gt;&gt;;</div>
 <div class="line">  <span class="keyword">using </span>gain =</div>
-<div class="line">      <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, std::tuple&lt;representation, representation&gt;</a>,</div>
+<div class="line">      matrix&lt;representation, std::tuple&lt;representation, representation&gt;,</div>
 <div class="line">             std::tuple&lt;std::identity, std::identity&gt;&gt;;</div>
-<div class="line">  <span class="keyword">using </span>small_column = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, small_unit, small_unit&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>large_column = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, large_unit, large_unit&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>mixed_column = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, small_unit, large_unit&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>mixed_row = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, small_unit, large_unit&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>scalar_row = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, representation, representation&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>small_column = column_vector&lt;representation, small_unit, small_unit&gt;;</div>
+<div class="line">  <span class="keyword">using </span>large_column = column_vector&lt;representation, large_unit, large_unit&gt;;</div>
+<div class="line">  <span class="keyword">using </span>mixed_column = column_vector&lt;representation, small_unit, large_unit&gt;;</div>
+<div class="line">  <span class="keyword">using </span>mixed_row = row_vector&lt;representation, small_unit, large_unit&gt;;</div>
+<div class="line">  <span class="keyword">using </span>scalar_row = row_vector&lt;representation, representation, representation&gt;;</div>
 <div class="line">  <span class="keyword">using </span>scalar_column =</div>
-<div class="line">      <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, representation, representation&gt;</a>;</div>
+<div class="line">      column_vector&lt;representation, representation, representation&gt;;</div>
 <div class="line">  <span class="keyword">using </span>mixed_columns =</div>
-<div class="line">      <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, std::tuple&lt;representation, representation&gt;</a>,</div>
+<div class="line">      matrix&lt;representation, std::tuple&lt;representation, representation&gt;,</div>
 <div class="line">             std::tuple&lt;small_unit, large_unit&gt;&gt;;</div>
 <div class="line"> </div>
 <div class="line">  </div>
@@ -164,10 +164,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}()}</div>
 <div class="ttc" id="aconceptfcarouge_1_1multipliable_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1multipliable.xhtml">fcarouge::multipliable</a></div><div class="ttdoc">Concept of typed matrices that can be multiplied together.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00134">product.tpp:134</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a0fa52776262afae30db82d7c0a9339ac"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">fcarouge::armadillo::matrix</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, Column &gt; matrix</div><div class="ttdoc">Compile-time sized Armadillo matrix.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00091">armadillo.hpp:91</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a78babe39d09cdcd708529e3a99518e95"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">fcarouge::armadillo::row_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; 1, Column &gt; row_vector</div><div class="ttdoc">Compile-time sized Armadillo row vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00095">armadillo.hpp:95</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_ab95c9e8d65ece459f17360e871fb7490"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">fcarouge::armadillo::column_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, 1 &gt; column_vector</div><div class="ttdoc">Compile-time sized Armadillo column vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00099">armadillo.hpp:99</a></div></div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000520">Test</a></b></dt><dd>Verifies the matrix product is only available for terms of one scale, with seconds and minutes. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000518">Test</a></b></dt><dd>Verifies the matrix product is only available for terms of one scale, with seconds and minutes. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="product__chrono_8cpp_source.xhtml#l00045">45</a> of file <a class="el" href="product__chrono_8cpp_source.xhtml">product_chrono.cpp</a>.</p>
 

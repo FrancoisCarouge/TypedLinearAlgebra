@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('au_eigen_8cpp-
 </div><!--header-->
 <div class="contents">
 <p>Strongly typed linear algebra samples.</p>
-<p>Strongly typed linear algebra samples. A variety of activities of strongly typed linear algebra with <a class="el" href="namespace_eigen.xhtml">Eigen</a> and Au.</p>
+<p>Strongly typed linear algebra samples. A variety of activities of strongly typed linear algebra with Eigen and Au.</p>
 <div class="fragment"><div class="line"><span class="comment">/* Typed Linear Algebra</span></div>
 <div class="line"><span class="comment">Version 0.5.0</span></div>
 <div class="line"><span class="comment">https://github.com/FrancoisCarouge/TypedLinearAlgebra</span></div>
@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('au_eigen_8cpp-
 <div class="line"></div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#include &quot;fcarouge/linalg.hpp&quot;</span></div>
-<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="realtime_8hpp.xhtml">fcarouge/realtime.hpp</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;fcarouge/realtime.hpp&quot;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#include &lt;au/std_format.hh&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;au/units/meters.hh&gt;</span></div>
@@ -171,13 +171,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('au_eigen_8cpp-
 <div class="line">    au::UnitQuotientT&lt;au::Meters, au::UnitPowerT&lt;au::Seconds, 2&gt;&gt;&gt;;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> RowIndexes, <span class="keyword">typename</span> ColumnIndexes&gt;</div>
-<div class="line"><span class="keyword">using </span><a id="a0" name="a0"></a><a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a> = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, RowIndexes, ColumnIndexes&gt;</a>;</div>
+<div class="line"><span class="keyword">using </span>matrix = matrix&lt;representation, RowIndexes, ColumnIndexes&gt;;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Types&gt;</div>
-<div class="line"><span class="keyword">using </span><a id="a1" name="a1"></a><a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector</a> = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector</a>&lt;representation, Types...&gt;;</div>
+<div class="line"><span class="keyword">using </span>column_vector = column_vector&lt;representation, Types...&gt;;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Types&gt;</div>
-<div class="line"><span class="keyword">using </span><a id="a2" name="a2"></a><a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector</a> = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector</a>&lt;representation, Types...&gt;;</div>
+<div class="line"><span class="keyword">using </span>row_vector = row_vector&lt;representation, Types...&gt;;</div>
 <div class="line"></div>
 <div class="line">[[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> sample{[] -&gt; <span class="keywordtype">int</span> {</div>
 <div class="line">  <span class="keyword">const</span> not_realtime opt_out;</div>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('au_eigen_8cpp-
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> s2{au::squared(s)};</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Set up a heterogeneous column vector type for the sample.</span></div>
-<div class="line">  <span class="keyword">using </span>state = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;position, velocity, acceleration&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>state = column_vector&lt;position, velocity, acceleration&gt;;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// A vector of quantities:</span></div>
 <div class="line">  state x0{3. * m, 2. * m / s, 1. * m / s2};</div>
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('au_eigen_8cpp-
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Matrix and uniform typed access.</span></div>
 <div class="line">  <span class="keyword">using </span>position_2d_uncertainty =</div>
-<div class="line">      <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;std::tuple&lt;position, position&gt;</a>, std::tuple&lt;position, position&gt;&gt;;</div>
+<div class="line">      matrix&lt;std::tuple&lt;position, position&gt;, std::tuple&lt;position, position&gt;&gt;;</div>
 <div class="line">  position_2d_uncertainty p0;</div>
 <div class="line"> </div>
 <div class="line">  p0.at&lt;0, 1&gt;(9. * m2);</div>
@@ -232,9 +232,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('au_eigen_8cpp-
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Matrix multiplication: column vector by row vector outer product,</span></div>
 <div class="line">  <span class="comment">// producing an area typed matrix.</span></div>
-<div class="line">  <span class="keyword">const</span> <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;position, position&gt;</a> c{1. * m, 2. * m};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;position, position&gt;</a> r{3. * m, 4. * m};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;std::tuple&lt;position, position&gt;</a>, std::tuple&lt;position, position&gt;&gt;</div>
+<div class="line">  <span class="keyword">const</span> column_vector&lt;position, position&gt; c{1. * m, 2. * m};</div>
+<div class="line">  <span class="keyword">const</span> row_vector&lt;position, position&gt; r{3. * m, 4. * m};</div>
+<div class="line">  <span class="keyword">const</span> matrix&lt;std::tuple&lt;position, position&gt;, std::tuple&lt;position, position&gt;&gt;</div>
 <div class="line">      cr{c * r};</div>
 <div class="line"> </div>
 <div class="line">  assert((cr.at&lt;0, 0&gt;() == 3. * m2));</div>
@@ -246,11 +246,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('au_eigen_8cpp-
 <div class="line">}()};</div>
 <div class="line">} <span class="comment">// namespace</span></div>
 <div class="line">} <span class="comment">// namespace fcarouge::sample</span></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a0fa52776262afae30db82d7c0a9339ac"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">fcarouge::armadillo::matrix</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, Column &gt; matrix</div><div class="ttdoc">Compile-time sized Armadillo matrix.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00091">armadillo.hpp:91</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a78babe39d09cdcd708529e3a99518e95"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">fcarouge::armadillo::row_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; 1, Column &gt; row_vector</div><div class="ttdoc">Compile-time sized Armadillo row vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00095">armadillo.hpp:95</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_ab95c9e8d65ece459f17360e871fb7490"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">fcarouge::armadillo::column_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, 1 &gt; column_vector</div><div class="ttdoc">Compile-time sized Armadillo column vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00099">armadillo.hpp:99</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sample.xhtml">fcarouge::sample</a></div><div class="ttdoc">Examples, tutorials, demonstrators of the library.</div></div>
-<div class="ttc" id="arealtime_8hpp_xhtml"><div class="ttname"><a href="realtime_8hpp.xhtml">realtime.hpp</a></div><div class="ttdoc">Opt-out of the real-time verification.</div></div>
 </div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

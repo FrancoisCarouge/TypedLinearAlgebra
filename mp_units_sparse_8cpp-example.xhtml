@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mp_units_spars
 <div class="line">  <span class="comment">// state&#39;s. The pattern is part of the type: the bottom left element is a</span></div>
 <div class="line">  <span class="comment">// structural zero, without storage.</span></div>
 <div class="line">  <span class="keyword">using </span>transition =</div>
-<div class="line">      <a id="a0" name="a0"></a><a class="code hl_typedef" href="namespacefcarouge.xhtml#aa3c7b5f0960739ee516816c3f11e5070">typed_sparse_matrix&lt;representation, sparse::upper_triangular&lt;2&gt;</a>,</div>
+<div class="line">      typed_sparse_matrix&lt;representation, sparse::upper_triangular&lt;2&gt;,</div>
 <div class="line">                          std::tuple&lt;position, velocity&gt;,</div>
 <div class="line">                          std::tuple&lt;inverse_position, inverse_velocity&gt;&gt;;</div>
 <div class="line"> </div>
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mp_units_spars
 <div class="line">  <span class="comment">// Each stored element is written with its own type: a ratio, a duration.</span></div>
 <div class="line">  transition model;</div>
 <div class="line"> </div>
-<div class="line">  model.<a id="a1" name="a1"></a><a class="code hl_function" href="classfcarouge_1_1typed__matrix.xhtml#ae9c0730004e254685aecc47c2e095007">at</a>&lt;0, 0&gt;(1. * one);</div>
+<div class="line">  model.at&lt;0, 0&gt;(1. * one);</div>
 <div class="line">  model.at&lt;0, 1&gt;(2. * s);</div>
 <div class="line">  model.at&lt;1, 1&gt;(1. * one);</div>
 <div class="line"> </div>
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mp_units_spars
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The product only computes the terms the patterns admit: three of the four</span></div>
 <div class="line">  <span class="comment">// of a dense product of these shapes.</span></div>
-<div class="line">  <span class="keyword">using </span>state = <a id="a2" name="a2"></a><a class="code hl_typedef" href="namespacefcarouge.xhtml#af7bc66861f2dc43d65c488677380f162">typed_sparse_column_vector&lt;representation, sparse::dense&lt;2, 1&gt;</a>,</div>
+<div class="line">  <span class="keyword">using </span>state = typed_sparse_column_vector&lt;representation, sparse::dense&lt;2, 1&gt;,</div>
 <div class="line">                                           position, velocity&gt;;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> state initial{1. * m, 3. * m / s};</div>
@@ -208,14 +208,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mp_units_spars
 <div class="line">  <span class="comment">// A pattern of any shape is a list of positions.</span></div>
 <div class="line">  <span class="keyword">constexpr</span> sparse::pattern ends{sparse::shape&lt;3, 1&gt;, {{0, 0}, {2, 0}}};</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>sparse_state = <a class="code hl_typedef" href="namespacefcarouge.xhtml#af7bc66861f2dc43d65c488677380f162">typed_sparse_column_vector</a>&lt;representation, ends,</div>
+<div class="line">  <span class="keyword">using </span>sparse_state = typed_sparse_column_vector&lt;representation, ends,</div>
 <div class="line">                                                  position, velocity, position&gt;;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(sparse_state) == 2 * <span class="keyword">sizeof</span>(representation));</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Each operation computes the pattern of its result at compile time.</span></div>
 <div class="line">  <span class="keyword">const</span> sparse_state first{</div>
-<div class="line">      <a id="a3" name="a3"></a><a class="code hl_function" href="namespacefcarouge_1_1sparse.xhtml#a43bad47b3473e403eaac4dbe5025dcf9">sparse::make_matrix&lt;sparse_state&gt;</a>(1. * m, 0_o, 2. * m)};</div>
+<div class="line">      sparse::make_matrix&lt;sparse_state&gt;(1. * m, 0_o, 2. * m)};</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> sum{first + first};</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">static_assert</span>(<span class="keyword">decltype</span>(sum)::matrix::structure == ends);</div>
@@ -225,11 +225,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mp_units_spars
 <div class="line">}()};</div>
 <div class="line">} <span class="comment">// namespace</span></div>
 <div class="line">} <span class="comment">// namespace fcarouge::sample</span></div>
-<div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml_ae9c0730004e254685aecc47c2e095007"><div class="ttname"><a href="classfcarouge_1_1typed__matrix.xhtml#ae9c0730004e254685aecc47c2e095007">fcarouge::typed_matrix::at</a></div><div class="ttdeci">constexpr auto at(this auto &amp;&amp;self) -&gt; decltype(auto) requires(sizeof...(Indexes)==rank)</div><div class="ttdoc">Read the specified element.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00276">typed_linear_algebra.tpp:276</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sample.xhtml">fcarouge::sample</a></div><div class="ttdoc">Examples, tutorials, demonstrators of the library.</div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a43bad47b3473e403eaac4dbe5025dcf9"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a43bad47b3473e403eaac4dbe5025dcf9">fcarouge::sparse::make_matrix</a></div><div class="ttdeci">constexpr auto make_matrix(const Values &amp;...values) -&gt; TypedMatrix</div><div class="ttdoc">A typed matrix from a value at every position, in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="sparse_8hpp_source.xhtml#l00139">sparse.hpp:139</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_aa3c7b5f0960739ee516816c3f11e5070"><div class="ttname"><a href="namespacefcarouge.xhtml#aa3c7b5f0960739ee516816c3f11e5070">fcarouge::typed_sparse_matrix</a></div><div class="ttdeci">typed_matrix&lt; sparse_matrix&lt; Representation, Pattern &gt;, RowIndexes, ColumnIndexes &gt; typed_sparse_matrix</div><div class="ttdoc">Typed matrix of a compile-time sparsity pattern.</div><div class="ttdef"><b>Definition</b> <a href="sparse_8hpp_source.xhtml#l00072">sparse.hpp:72</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_af7bc66861f2dc43d65c488677380f162"><div class="ttname"><a href="namespacefcarouge.xhtml#af7bc66861f2dc43d65c488677380f162">fcarouge::typed_sparse_column_vector</a></div><div class="ttdeci">typed_column_vector&lt; sparse_matrix&lt; Representation, Pattern &gt;, Types... &gt; typed_sparse_column_vector</div><div class="ttdoc">Typed column vector of a compile-time sparsity pattern.</div><div class="ttdef"><b>Definition</b> <a href="sparse_8hpp_source.xhtml#l00079">sparse.hpp:79</a></div></div>
 </div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

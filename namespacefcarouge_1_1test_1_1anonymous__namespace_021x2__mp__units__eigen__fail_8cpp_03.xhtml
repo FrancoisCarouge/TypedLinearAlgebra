@@ -137,13 +137,13 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span>position = <a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_021x1__mp__units__eigen_8cpp_03.xhtml#a16e3bd6ba1f46e17c599b71a1956c0b3">quantity&lt;mp_units::isq::length[m]&gt;</a>;</div>
 <div class="line">  <span class="keyword">using </span>velocity = <a class="code hl_typedef" href="namespacefcarouge_1_1test.xhtml#a9770b8c17efb82bfa80edbfb9a1de8a7">quantity</a>&lt;mp_units::isq::velocity[m / s]&gt;;</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, position, velocity&gt;</a> a{1. * m, 2. * m / s};</div>
+<div class="line">  row_vector&lt;representation, position, velocity&gt; a{1. * m, 2. * m / s};</div>
 <div class="line"> </div>
 <div class="line">  </div>
 <div class="line">  </div>
-<div class="line">  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, velocity, position&gt;</a> b{3. * m / s, 4. * m};</div>
+<div class="line">  row_vector&lt;representation, velocity, position&gt; b{3. * m / s, 4. * m};</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">row_vector&lt;representation, position, velocity&gt;</a> r{a + b};</div>
+<div class="line">  row_vector&lt;representation, position, velocity&gt; r{a + b};</div>
 <div class="line"> </div>
 <div class="line">  assert(4. * m == r.at&lt;0_i&gt;());</div>
 <div class="line">  assert(4. * m == r.at&lt;0&gt;());</div>
@@ -157,7 +157,6 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}()}</div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a78babe39d09cdcd708529e3a99518e95"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a78babe39d09cdcd708529e3a99518e95">fcarouge::armadillo::row_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; 1, Column &gt; row_vector</div><div class="ttdoc">Compile-time sized Armadillo row vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00095">armadillo.hpp:95</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_021x1__mp__units__eigen_8cpp_03_xhtml_a16e3bd6ba1f46e17c599b71a1956c0b3"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_021x1__mp__units__eigen_8cpp_03.xhtml#a16e3bd6ba1f46e17c599b71a1956c0b3">fcarouge::test::anonymous_namespace{1x1_mp_units_eigen.cpp}::quantity</a></div><div class="ttdeci">decltype(1. *m2) quantity</div><div class="ttdef"><b>Definition</b> <a href="element_21x1__mp__units__eigen_8cpp_source.xhtml#l00048">1x1_mp_units_eigen.cpp:48</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml_a9770b8c17efb82bfa80edbfb9a1de8a7"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml#a9770b8c17efb82bfa80edbfb9a1de8a7">fcarouge::test::quantity</a></div><div class="ttdeci">mp_units::quantity&lt; QuantityReference, representation &gt; quantity</div><div class="ttdef"><b>Definition</b> <a href="add_21x1__mp__units__std_8cpp_source.xhtml#l00043">1x1_mp_units_std.cpp:43</a></div></div>
 </div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000029">Test</a></b></dt><dd>Verifies the addition operator with non-trivial types. </dd></dl>

@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('chrono_armadil
 <div class="line"></div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#include &quot;fcarouge/linalg.hpp&quot;</span></div>
-<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="realtime_8hpp.xhtml">fcarouge/realtime.hpp</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;fcarouge/realtime.hpp&quot;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#include &lt;cassert&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;chrono&gt;</span></div>
@@ -167,12 +167,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('chrono_armadil
 <div class="line"><span class="keyword">using </span>hours = std::chrono::duration&lt;representation, std::ratio&lt;3600&gt;&gt;;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Types&gt;</div>
-<div class="line"><span class="keyword">using </span><a id="a0" name="a0"></a><a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector</a> = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector</a>&lt;representation, Types...&gt;;</div>
+<div class="line"><span class="keyword">using </span>column_vector = column_vector&lt;representation, Types...&gt;;</div>
 <div class="line"></div>
 <div class="line">[[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> sample{[] -&gt; <span class="keywordtype">int</span> {</div>
 <div class="line">  <span class="keyword">const</span> not_realtime opt_out;</div>
 <div class="line">  <span class="comment">// A heterogeneous vector: each element keeps its own period.</span></div>
-<div class="line">  <span class="keyword">using </span>durations = <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;seconds, minutes, hours&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>durations = column_vector&lt;seconds, minutes, hours&gt;;</div>
 <div class="line">  durations x0{seconds{30.}, minutes{2.}, hours{1.}};</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Printable.</span></div>
@@ -200,30 +200,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('chrono_armadil
 <div class="line">  assert(x4.at&lt;1&gt;() == minutes{2.});</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Euclidean L2 norm of a uniform duration vector.</span></div>
-<div class="line">  <span class="keyword">const</span> <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;seconds, seconds, seconds&gt;</a> v{seconds{2.}, seconds{3.},</div>
+<div class="line">  <span class="keyword">const</span> column_vector&lt;seconds, seconds, seconds&gt; v{seconds{2.}, seconds{3.},</div>
 <div class="line">                                                   seconds{6.}};</div>
-<div class="line">  assert(std::format(<span class="stringliteral">&quot;{}&quot;</span>, <a id="a1" name="a1"></a><a class="code hl_function" href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">magnitude</a>(v)) == <span class="stringliteral">&quot;7s&quot;</span>);</div>
+<div class="line">  assert(std::format(<span class="stringliteral">&quot;{}&quot;</span>, <a id="a0" name="a0"></a><a class="code hl_function" href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">magnitude</a>(v)) == <span class="stringliteral">&quot;7s&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Frobenius norm, the same as the Euclidean L2 norm for a vector.</span></div>
-<div class="line">  assert(<a id="a2" name="a2"></a><a class="code hl_function" href="namespacefcarouge.xhtml#aa315b3e178e104f9914d9c34f4caa464">matrix_frob_norm</a>(v) == seconds{7.});</div>
+<div class="line">  assert(<a id="a1" name="a1"></a><a class="code hl_function" href="namespacefcarouge.xhtml#aa315b3e178e104f9914d9c34f4caa464">matrix_frob_norm</a>(v) == seconds{7.});</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// One norm, the sum of the absolute elements for a column vector.</span></div>
-<div class="line">  assert(<a id="a3" name="a3"></a><a class="code hl_function" href="namespacefcarouge.xhtml#a7d5d3b12f0d7e033c68631bccf60765f">matrix_one_norm</a>(v) == seconds{11.});</div>
+<div class="line">  assert(<a id="a2" name="a2"></a><a class="code hl_function" href="namespacefcarouge.xhtml#a7d5d3b12f0d7e033c68631bccf60765f">matrix_one_norm</a>(v) == seconds{11.});</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Infinity norm, the largest absolute element for a column vector.</span></div>
-<div class="line">  assert(<a id="a4" name="a4"></a><a class="code hl_function" href="namespacefcarouge.xhtml#a913f5d0fe3d1db7677e3d1462b57829c">matrix_inf_norm</a>(v) == seconds{6.});</div>
+<div class="line">  assert(<a id="a3" name="a3"></a><a class="code hl_function" href="namespacefcarouge.xhtml#a913f5d0fe3d1db7677e3d1462b57829c">matrix_inf_norm</a>(v) == seconds{6.});</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}()};</div>
 <div class="line">} <span class="comment">// namespace</span></div>
 <div class="line">} <span class="comment">// namespace fcarouge::sample</span></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_ab95c9e8d65ece459f17360e871fb7490"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">fcarouge::armadillo::column_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, 1 &gt; column_vector</div><div class="ttdoc">Compile-time sized Armadillo column vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00099">armadillo.hpp:99</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sample.xhtml">fcarouge::sample</a></div><div class="ttdoc">Examples, tutorials, demonstrators of the library.</div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a3b31459df9951d183e7e7f065a28bc32"><div class="ttname"><a href="namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32">fcarouge::magnitude</a></div><div class="ttdeci">constexpr auto magnitude(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">Euclidean L2 norm of a row or column vector.</div><div class="ttdef"><b>Definition</b> <a href="magnitude_8tpp_source.xhtml#l00043">magnitude.tpp:43</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a7d5d3b12f0d7e033c68631bccf60765f"><div class="ttname"><a href="namespacefcarouge.xhtml#a7d5d3b12f0d7e033c68631bccf60765f">fcarouge::matrix_one_norm</a></div><div class="ttdeci">constexpr auto matrix_one_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">One norm of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix__one__norm_8tpp_source.xhtml#l00099">matrix_one_norm.tpp:99</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a913f5d0fe3d1db7677e3d1462b57829c"><div class="ttname"><a href="namespacefcarouge.xhtml#a913f5d0fe3d1db7677e3d1462b57829c">fcarouge::matrix_inf_norm</a></div><div class="ttdeci">constexpr auto matrix_inf_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">Infinity norm of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix__inf__norm_8tpp_source.xhtml#l00101">matrix_inf_norm.tpp:101</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_aa315b3e178e104f9914d9c34f4caa464"><div class="ttname"><a href="namespacefcarouge.xhtml#aa315b3e178e104f9914d9c34f4caa464">fcarouge::matrix_frob_norm</a></div><div class="ttdeci">constexpr auto matrix_frob_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">Frobenius norm of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix__frob__norm_8tpp_source.xhtml#l00094">matrix_frob_norm.tpp:94</a></div></div>
-<div class="ttc" id="arealtime_8hpp_xhtml"><div class="ttname"><a href="realtime_8hpp.xhtml">realtime.hpp</a></div><div class="ttdoc">Opt-out of the real-time verification.</div></div>
 </div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

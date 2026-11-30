@@ -121,22 +121,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structfcarouge
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>&gt;</code></p>
-<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Inheritance diagram for fcarouge::element_caster&lt; To, From &gt;:</div>
+<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Collaboration diagram for fcarouge::element_caster&lt; To, From &gt;:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
 <div id="dynsection-0-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structfcarouge_1_1element__caster__inherit__graph.svg" width="522" height="330"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Collaboration diagram for fcarouge::element_caster&lt; To, From &gt;:</div>
-<div id="dynsection-1-summary" class="dynsummary">
-</div>
-<div id="dynsection-1-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structfcarouge_1_1element__caster__coll__graph.svg" width="188" height="100"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:af56923b5cacc6eb1ec7529eb821b8f65" id="r_af56923b5cacc6eb1ec7529eb821b8f65"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af56923b5cacc6eb1ec7529eb821b8f65">operator()</a> (From value) -&gt; To</td></tr>
+<tr class="memitem:a69d91271d98ba8bf7588aeb811f8bea5" id="r_a69d91271d98ba8bf7588aeb811f8bea5"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a69d91271d98ba8bf7588aeb811f8bea5">operator()</a> (From value) -&gt; To</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename To, typename From&gt;<br />
@@ -145,8 +139,8 @@ struct fcarouge::element_caster&lt; To, From &gt;</div><p>Typed matrix element c
 
 <p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00557">557</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="af56923b5cacc6eb1ec7529eb821b8f65" name="af56923b5cacc6eb1ec7529eb821b8f65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af56923b5cacc6eb1ec7529eb821b8f65">&#9670;&#160;</a></span>operator()()</h2>
+<a id="a69d91271d98ba8bf7588aeb811f8bea5" name="a69d91271d98ba8bf7588aeb811f8bea5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69d91271d98ba8bf7588aeb811f8bea5">&#9670;&#160;</a></span>operator()()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -157,10 +151,10 @@ template&lt;typename To, typename From&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr auto <a class="el" href="structfcarouge_1_1element__caster.xhtml">fcarouge::element_caster</a>&lt; To, From &gt;::operator() </td>
+          <td class="memname">auto <a class="el" href="structfcarouge_1_1element__caster.xhtml">fcarouge::element_caster</a>&lt; To, From &gt;::operator() </td>
           <td>(</td>
           <td class="paramtype">From</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
-          <td> -&gt;  To</td>
+          <td> -&gt; To</td>
         </tr>
       </table>
   </td>
@@ -170,10 +164,17 @@ template&lt;typename To, typename From&gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cast_8tpp_source.xhtml#l00037">37</a> of file <a class="el" href="cast_8tpp_source.xhtml">cast.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   38</span>          {</div>
+<div class="line"><span class="lineno">   39</span>  <span class="keywordflow">return</span> <a class="code hl_struct" href="structfcarouge_1_1element__caster.xhtml">value</a>;</div>
+<div class="line"><span class="lineno">   40</span>}</div>
+<div class="ttc" id="astructfcarouge_1_1element__caster_xhtml"><div class="ttname"><a href="structfcarouge_1_1element__caster.xhtml">fcarouge::element_caster</a></div><div class="ttdoc">Typed matrix element conversions customization point.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00557">typed_linear_algebra.hpp:557</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<hr/>The documentation for this struct was generated from the following files:<ul>
 <li>/home/runner/work/TypedLinearAlgebra/TypedLinearAlgebra/include/fcarouge/<a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a></li>
+<li>/home/runner/work/TypedLinearAlgebra/TypedLinearAlgebra/include/fcarouge/typed_linear_algebra/<a class="el" href="cast_8tpp_source.xhtml">cast.tpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

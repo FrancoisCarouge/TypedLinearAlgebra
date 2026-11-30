@@ -11,7 +11,6 @@ var namespacemembers_type =
     [ "i", "namespacemembers_type_i.xhtml", null ],
     [ "l", "namespacemembers_type_l.xhtml", null ],
     [ "m", "namespacemembers_type_m.xhtml", null ],
-    [ "n", "namespacemembers_type_n.xhtml", null ],
     [ "o", "namespacemembers_type_o.xhtml", null ],
     [ "p", "namespacemembers_type_p.xhtml", null ],
     [ "q", "namespacemembers_type_q.xhtml", null ],

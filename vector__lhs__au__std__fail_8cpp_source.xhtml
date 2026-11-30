@@ -175,10 +175,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vector__lhs__a
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="comment">// Intended:</span></div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="comment">// matrix&lt;representation, std::tuple&lt;length, length&gt;, std::tuple&lt;length,</span></div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="comment">// length&gt;&gt; a{std::mdspan{&amp;storage_a[0], std::extents&lt;std::size_t, 2, 2&gt;{}}};</span></div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, length, length&gt;</a> a{span_a};</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  column_vector&lt;representation, length, length&gt; a{span_a};</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, length, length&gt;</a> x{span_x};</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, volume, volume&gt;</a> y{span_y};</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  column_vector&lt;representation, length, length&gt; x{span_x};</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  column_vector&lt;representation, volume, volume&gt; y{span_y};</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  matrix_vector_product(a, x, y);</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
@@ -188,7 +188,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vector__lhs__a
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>} <span class="comment">// namespace</span></div>
 </div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>} <span class="comment">// namespace fcarouge::test</span></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_ab95c9e8d65ece459f17360e871fb7490"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">fcarouge::armadillo::column_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, 1 &gt; column_vector</div><div class="ttdoc">Compile-time sized Armadillo column vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00099">armadillo.hpp:99</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02vector__lhs__au__std__fail_8cpp_03_xhtml_aa54529297159d0c31fbe51d6fbb9ecbf"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02vector__lhs__au__std__fail_8cpp_03.xhtml#aa54529297159d0c31fbe51d6fbb9ecbf">fcarouge::test::anonymous_namespace{vector_lhs_au_std_fail.cpp}::test</a></div><div class="ttdeci">const auto test</div><div class="ttdef"><b>Definition</b> <a href="#l00046">vector_lhs_au_std_fail.cpp:46</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml">fcarouge::test</a></div><div class="ttdoc">Unit, integration, regression, and usage tests.</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml_a2432f8e826f350bcb86ffd5778dbb41b"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml#a2432f8e826f350bcb86ffd5778dbb41b">fcarouge::test::representation</a></div><div class="ttdeci">double representation</div><div class="ttdef"><b>Definition</b> <a href="add_21x1__au__std_8cpp_source.xhtml#l00041">1x1_au_std.cpp:41</a></div></div>

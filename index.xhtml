@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.xhtml','
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_r_e_a_d_m_e"></a></p>
-<p>Physical unit mismatches in matrix and vector computations have crashed projects and cost billions, because ordinary linear algebra treats a mismatched unit, an out-of-order axis, or a mixed-up reference frame as just another number and lets it compile, run, and fail silently. This library is a C++ strongly-typed facade to a matrix linear algebra backend [<a class="el" href="namespace_eigen.xhtml">Eigen</a>, std::linalg/mdspan, Kokkos, Armadillo, Sparse Linear Algebra] adapting strong types [Au, mp-units, nholthaus/units, std::chrono] that brings type safety to matrix operations. It turns mismatches into compile errors and preventing common errors in scientific and engineering computations.</p>
+<p>Physical unit mismatches in matrix and vector computations have crashed projects and cost billions, because ordinary linear algebra treats a mismatched unit, an out-of-order axis, or a mixed-up reference frame as just another number and lets it compile, run, and fail silently. This library is a C++ strongly-typed facade to a matrix linear algebra backend [Eigen, std::linalg/mdspan, Kokkos, Armadillo, Sparse Linear Algebra] adapting strong types [Au, mp-units, nholthaus/units, std::chrono] that brings type safety to matrix operations. It turns mismatches into compile errors and preventing common errors in scientific and engineering computations.</p>
 <div class="fragment"><div class="line">state x{3. * m,</div>
 <div class="line">        2. * m / s,</div>
 <div class="line">        1. * m / s2};</div>
@@ -140,13 +140,13 @@ Samples</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Au + Armadillo  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/au_armadillo.cpp">Usage example: <span class="tt">sample/au_armadillo.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Au + <a class="el" href="namespace_eigen.xhtml">Eigen</a>  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/au_eigen.cpp">Usage example: <span class="tt">sample/au_eigen.cpp</span></a>.  </td></tr>
+<td class="markdownTableBodyNone">Au + Eigen  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/au_eigen.cpp">Usage example: <span class="tt">sample/au_eigen.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Au + std::linalg  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/au_std.cpp">Usage example: <span class="tt">sample/au_std.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">mp-units + Armadillo  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/mp_units_armadillo.cpp">Usage example: <span class="tt">sample/mp_units_armadillo.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">mp-units + <a class="el" href="namespace_eigen.xhtml">Eigen</a>  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/mp_units_eigen.cpp">Usage example: <span class="tt">sample/mp_units_eigen.cpp</span></a>.  </td></tr>
+<td class="markdownTableBodyNone">mp-units + Eigen  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/mp_units_eigen.cpp">Usage example: <span class="tt">sample/mp_units_eigen.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">mp-units + Sparse  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/mp_units_sparse.cpp">Usage example: <span class="tt">sample/mp_units_sparse.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -158,13 +158,13 @@ Samples</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">nholthaus/units + Armadillo  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/nholthaus_armadillo.cpp">Usage example: <span class="tt">sample/nholthaus_armadillo.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">nholthaus/units + <a class="el" href="namespace_eigen.xhtml">Eigen</a>  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/nholthaus_eigen.cpp">Usage example: <span class="tt">sample/nholthaus_eigen.cpp</span></a>.  </td></tr>
+<td class="markdownTableBodyNone">nholthaus/units + Eigen  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/nholthaus_eigen.cpp">Usage example: <span class="tt">sample/nholthaus_eigen.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">nholthaus/units + std::linalg  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/nholthaus_std.cpp">Usage example: <span class="tt">sample/nholthaus_std.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">std::chrono + Armadillo  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/chrono_armadillo.cpp">Usage example: <span class="tt">sample/chrono_armadillo.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">std::chrono + <a class="el" href="namespace_eigen.xhtml">Eigen</a>  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/chrono_eigen.cpp">Usage example: <span class="tt">sample/chrono_eigen.cpp</span></a>.  </td></tr>
+<td class="markdownTableBodyNone">std::chrono + Eigen  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/chrono_eigen.cpp">Usage example: <span class="tt">sample/chrono_eigen.cpp</span></a>.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">std::chrono + std::linalg  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/sample/chrono_std.cpp">Usage example: <span class="tt">sample/chrono_std.cpp</span></a>.  </td></tr>
 </table>
@@ -185,7 +185,8 @@ Include</h2>
 </div><!-- fragment --><p>For forward declarations only, include instead:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="typed__linear__algebra__forward_8hpp.xhtml">fcarouge/typed_linear_algebra_forward.hpp</a>&quot;</span></div>
 <div class="ttc" id="atyped__linear__algebra__forward_8hpp_xhtml"><div class="ttname"><a href="typed__linear__algebra__forward_8hpp.xhtml">typed_linear_algebra_forward.hpp</a></div><div class="ttdoc">Authoritative forward declaration header.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="public-api"></a>
+</div><!-- fragment --><p>The library is header-only. Two single-header amalgamations are also published: <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/amalgamate/fcarouge/typed_linear_algebra.h"><span class="tt">typed_linear_algebra.h</span></a>, the library alone, and <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/amalgamate/fcarouge/typed_linear_algebra_mp_units_eigen.h"><span class="tt">typed_linear_algebra_mp_units_eigen.h</span></a>, the library with its mp-units and Eigen plug-in, for use with those libraries.</p>
+<h2 class="doxsection"><a class="anchor" id="public-api"></a>
 Public API</h2>
 <p><img src="https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/api.svg" alt="The public API of Typed Linear Algebra: the typed_matrix class template, its member types, construction, and element access, the concepts and customization points around it, its operations, aliases, literal, and standard library specializations, and the plug-in a user supplies." style="pointer-events: none;" class="inline"/></p>
 <p>Every public class, function, type, constant, and customization point of the library at a glance, detailed in the reference below.</p>
@@ -205,7 +206,7 @@ Plug-ins</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Built-in Types  </td><td class="markdownTableBodyNone">No plug-in needed.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="namespace_eigen.xhtml">Eigen</a>  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/support">Example plug-in: <span class="tt">support/eigen</span></a>.  </td></tr>
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/support">Example plug-in: <span class="tt">support/eigen</span></a>.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Freestanding  </td><td class="markdownTableBodyNone"><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/support">Example plug-in: <span class="tt">support/freestanding</span></a>.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -433,7 +434,7 @@ Use Cases</h2>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="as-seen-at-cppnow-2026"></a>
 As seen at CppNow 2026</h2>
-<p>This library was <a href="https://schedule.cppnow.org/session/2026/typed-linear-algebra/">presented</a> at CppNow 2026 as a first, free, and open-source implementation that integrates dimensional analysis in linear algebra computations through the type system while preserving the performance of established numerical backends. The talk motivated the safety proposition. And worked through the typed matrix definition and examples. We evaluated ergonomics and compatibility with std::linalg, std::mdspan, <a class="el" href="namespace_eigen.xhtml">Eigen</a>, mp-units. We noted lessons learned, tradeoffs, frictions. We looked to other additional safeties, open problems, and opportunities for better linear algebra in C++ applications. The discussions identified improvements for the library. The <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/index.html">slides</a> and the <a href="https://www.youtube.com/watch?v=xZO7X8LH6Dg">video</a>.</p>
+<p>This library was <a href="https://schedule.cppnow.org/session/2026/typed-linear-algebra/">presented</a> at CppNow 2026 as a first, free, and open-source implementation that integrates dimensional analysis in linear algebra computations through the type system while preserving the performance of established numerical backends. The talk motivated the safety proposition. And worked through the typed matrix definition and examples. We evaluated ergonomics and compatibility with std::linalg, std::mdspan, Eigen, mp-units. We noted lessons learned, tradeoffs, frictions. We looked to other additional safeties, open problems, and opportunities for better linear algebra in C++ applications. The discussions identified improvements for the library. The <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/index.html">slides</a> and the <a href="https://www.youtube.com/watch?v=xZO7X8LH6Dg">video</a>.</p>
 <p><a href="https://www.youtube.com/watch?v=xZO7X8LH6Dg"><img src="https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/youtube.png" alt="Typed Linear Algebra - How to Not Crash on Mars - François Carouge - C++Now 2026" class="inline"/></a></p>
 <h2 class="doxsection"><a class="anchor" id="roadmap--vision"></a>
 Roadmap &amp; Vision</h2>
@@ -459,6 +460,7 @@ Lessons Learned</h2>
 <p><b>The matrix cell unit convention</b> admits two valid choices when combining a row type and a column type into the type of cell <span class="tt">(i, j)</span>: the product, <span class="tt">row[i] * column[j]</span>, or the quotient, <span class="tt">row[i] / column[j]</span>. Mathematically, this encodes whether the matrix is interpreted as a bilinear form or as a linear map. A bilinear form combines two vectors into a scalar, <span class="tt">sum(i, j, v[i] * w[j] * G(i, j))</span>; both indices play the same, covector role, so the product convention is natural. A linear map transforms a vector into a vector, <span class="tt">y[i] = sum(j, A[i][j] * x[j])</span>; the column index cancels against the input unit, so the quotient convention is natural instead. In tensor index notation, the quotient corresponds to mixed variance, <span class="tt">M^i_j</span>, and the product to same variance, <span class="tt">G_ij</span>. In C++, <span class="tt">RowIndexes</span> and <span class="tt">ColumnIndexes</span> are tuples of types, and <span class="tt">element&lt;i, j&gt;</span> is computed through a <span class="tt">product&lt;&gt;</span> or a symmetric <span class="tt">quotient&lt;&gt;</span> type metafunction. Neither convention is more correct, only suited to a different use. The library keeps the product convention, favoring bilinear forms and quadratic, energy-like expressions over vectors. Consumers relying on linear map semantics, such as state-transition matrices, must declare column types as the reciprocal of the corresponding input type, not the input type itself.</p>
 <h2 class="doxsection"><a class="anchor" id="performance"></a>
 Performance</h2>
+<p>The speed of the typed matrix product is compared to that of its backends in the <a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/benchmark/README.md">benchmarks</a>.</p>
 <p>The <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/footprint.xhtml">embedded footprint</a> reports the flash, RAM, and worst-case stack sizes of the operations of the freestanding backend on a bare-metal Arm Cortex-M4 target, for the typed matrix and for its untyped storage. The typing costs zero bytes for the addition, the subtraction, the negation, and the scaling, verified by the continuous integration. The typed product copies its result once more than its storage.</p>
 <h2 class="doxsection"><a class="anchor" id="projects"></a>
 Projects</h2>
@@ -483,28 +485,39 @@ Resources</h2>
 Third Party Acknowledgement</h2>
 <p>The library is designed, developed, and tested with the help of third-party tools and services acknowledged and thanked here:</p>
 <ul>
+<li><a href="https://github.com/rhysd/actionlint">actionlint</a> for GitHub Actions workflow linting.</li>
 <li><a href="https://github.com/peaceiris/actions-gh-pages">actions-gh-pages</a> to upload the documentation to GitHub pages.</li>
+<li><a href="https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain">Arm GNU Toolchain</a> for bare-metal Arm cross-compilation.</li>
 <li><a href="https://arma.sourceforge.net/">Armadillo</a> for linear algebra.</li>
 <li><a href="https://github.com/aurora-opensource/au">Au</a> the physical units library for C++, by Aurora Innovation.</li>
 <li><a href="https://gitlab.com/correaa/boost-multi">Boost.Multi</a> for multidimensional arrays.</li>
+<li><a href="https://github.com/python-jsonschema/check-jsonschema">check-jsonschema</a> for workflow, Dependabot, and citation file schema validation.</li>
 <li><a href="https://clang.llvm.org">Clang</a> for compilation and code sanitizers.</li>
 <li><a href="https://clang.llvm.org/docs/ClangFormat.html">clang-format</a> for code formatting.</li>
 <li><a href="https://clang.llvm.org/extra/clang-tidy/">clang-tidy</a> for static analysis.</li>
 <li><a href="https://cmake.org">CMake</a> for build automation.</li>
 <li><a href="https://cmakefmt.dev">cmakefmt</a> for pretty CMake list files.</li>
+<li><a href="https://codeql.github.com">CodeQL</a> for code scanning.</li>
+<li><a href="https://github.com/codespell-project/codespell">codespell</a> for spell checking.</li>
 <li><a href="https://scan.coverity.com/projects/francoiscarouge-typedlinearalgebra">Coverity Scan</a> for static analysis.</li>
 <li><a href="https://cppcheck.sourceforge.io">cppcheck</a> for static analysis.</li>
 <li><a href="https://doxygen.nl">Doxygen</a> for documentation generation.</li>
 <li><a href="https://github.com/jothepro/doxygen-awesome-css">Doxygen Awesome</a> for pretty documentation.</li>
 <li><a href="https://eigen.tuxfamily.org/">Eigen</a> for linear algebra.</li>
+<li><a href="https://fossa.com">FOSSA</a> for license scanning.</li>
 <li><a href="https://gcc.gnu.org">GCC</a> for compilation and code sanitizers.</li>
+<li><a href="https://github.com/gitleaks/gitleaks">gitleaks</a> for secret scanning.</li>
 <li><a href="https://github.com/gsl-lite/gsl-lite">gsl-lite</a> for guidelines support library.</li>
 <li><a href="https://github.com/kokkos/kokkos">Kokkos</a> for performance-portable parallel programming.</li>
 <li><a href="http://ltp.sourceforge.net/coverage/lcov.php">lcov</a> to process coverage information.</li>
+<li><a href="https://github.com/alandefreitas/matplotplusplus">Matplot++</a> for plotting.</li>
 <li><a href="https://github.com/kokkos/mdspan">mdspan</a> for multidimensional array views.</li>
 <li><a href="https://github.com/mpusz/mp-units">mp-units</a> the quantities and units library for C++.</li>
 <li><a href="https://docs.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist">MSVC</a> for compilation and code sanitizers.</li>
+<li><a href="https://github.com/martinus/nanobench">nanobench</a> for benchmarking.</li>
 <li><a href="https://github.com/nholthaus/units">nholthaus/units</a> the compile-time dimensional analysis and unit conversion library for C++.</li>
+<li><a href="https://github.com/ossf/scorecard">OpenSSF Scorecard</a> for supply-chain security assessment.</li>
+<li><a href="https://pre-commit.com">pre-commit</a> for repository hygiene hooks.</li>
 <li><a href="https://github.com/FrancoisCarouge/SparseLinearAlgebra">Sparse Linear Algebra</a> for compile-time sparsity pattern linear algebra.</li>
 <li><a href="https://github.com/kokkos/stdBLAS">stdBLAS</a> for standard BLAS interface.</li>
 <li><a href="https://valgrind.org">Valgrind</a> to check for correct memory management.</li>

@@ -175,14 +175,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('duration__chro
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  std::mdspan span_result{&amp;storage_result[0],</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                          std::extents&lt;std::size_t, 2, 2&gt;{}};</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, seconds, seconds&gt;</a> lhs{span_lhs};</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  column_vector&lt;representation, seconds, seconds&gt; lhs{span_lhs};</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="comment">// Intended:</span></div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="comment">// column_vector&lt;representation, representation, representation&gt;</span></div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="comment">// rhs{span_rhs};</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">column_vector&lt;representation, seconds, seconds&gt;</a> rhs{span_rhs};</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  column_vector&lt;representation, seconds, seconds&gt; rhs{span_rhs};</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, row_indexes, column_indexes&gt;</a> result{span_result};</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  matrix&lt;representation, row_indexes, column_indexes&gt; result{span_result};</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  matrix_rank_1_update(lhs, rhs, result);</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
@@ -192,8 +192,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('duration__chro
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>} <span class="comment">// namespace</span></div>
 </div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>} <span class="comment">// namespace fcarouge::test</span></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a0fa52776262afae30db82d7c0a9339ac"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">fcarouge::armadillo::matrix</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, Column &gt; matrix</div><div class="ttdoc">Compile-time sized Armadillo matrix.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00091">armadillo.hpp:91</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_ab95c9e8d65ece459f17360e871fb7490"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#ab95c9e8d65ece459f17360e871fb7490">fcarouge::armadillo::column_vector</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, 1 &gt; column_vector</div><div class="ttdoc">Compile-time sized Armadillo column vector.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00099">armadillo.hpp:99</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02duration__chrono__std__fail_8cpp_03_xhtml_a0d3d89dd923f7c08c5e91c898bdde857"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duration__chrono__std__fail_8cpp_03.xhtml#a0d3d89dd923f7c08c5e91c898bdde857">fcarouge::test::anonymous_namespace{duration_chrono_std_fail.cpp}::test</a></div><div class="ttdeci">const auto test</div><div class="ttdef"><b>Definition</b> <a href="#l00045">duration_chrono_std_fail.cpp:45</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml">fcarouge::test</a></div><div class="ttdoc">Unit, integration, regression, and usage tests.</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_xhtml_a2432f8e826f350bcb86ffd5778dbb41b"><div class="ttname"><a href="namespacefcarouge_1_1test.xhtml#a2432f8e826f350bcb86ffd5778dbb41b">fcarouge::test::representation</a></div><div class="ttdeci">double representation</div><div class="ttdef"><b>Definition</b> <a href="add_21x1__au__std_8cpp_source.xhtml#l00041">1x1_au_std.cpp:41</a></div></div>

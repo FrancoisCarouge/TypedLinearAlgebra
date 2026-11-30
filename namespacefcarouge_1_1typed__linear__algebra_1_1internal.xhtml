@@ -448,7 +448,7 @@ template&lt;typename Storage&gt; </div>
 <div class="line">   index_candidate&lt;std::size_t&gt;&gt;::type</div>
 </div><!-- fragment -->
 <p>The index type of the storage element access. </p>
-<p>The first standard integer type the access takes as its exact index parameter type, such as <a class="el" href="namespace_eigen.xhtml">Eigen</a>'s signed <span class="tt">Index</span> or Armadillo's unsigned <span class="tt">uword</span>. Otherwise <span class="tt">std::size_t</span>, for an access taking any index type and converting it itself, such as <span class="tt">std::mdspan</span>'s. </p>
+<p>The first standard integer type the access takes as its exact index parameter type, such as Eigen's signed <span class="tt">Index</span> or Armadillo's unsigned <span class="tt">uword</span>. Otherwise <span class="tt">std::size_t</span>, for an access taking any index type and converting it itself, such as <span class="tt">std::mdspan</span>'s. </p>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00460">460</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
@@ -1512,12 +1512,11 @@ template&lt;typename Value, typename TypedMatrix&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01152">1152</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno"> 1152</span>                                                     {</div>
-<div class="line"><span class="lineno"> 1153</span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a> = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
+<div class="line"><span class="lineno"> 1153</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
 <div class="line"><span class="lineno"> 1154</span> </div>
 <div class="line"><span class="lineno"> 1155</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad915246b688b6ba84ba9e43dc480cb77">is_constructible_tuple_like_v</a>&lt;</div>
-<div class="line"><span class="lineno"> 1156</span>      Value, <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a>, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
+<div class="line"><span class="lineno"> 1156</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
 <div class="line"><span class="lineno"> 1157</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a0fa52776262afae30db82d7c0a9339ac"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">fcarouge::armadillo::matrix</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, Column &gt; matrix</div><div class="ttdoc">Compile-time sized Armadillo matrix.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00091">armadillo.hpp:91</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ad915246b688b6ba84ba9e43dc480cb77"><div class="ttname"><a href="#ad915246b688b6ba84ba9e43dc480cb77">fcarouge::typed_linear_algebra::internal::is_constructible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_constructible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01123">utility.hpp:1123</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01152">is_constructible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01123">is_constructible_tuple_like_v</a>.</p>
@@ -1574,10 +1573,10 @@ template&lt;typename Value, typename TypedMatrix&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01139">1139</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno"> 1139</span>                                                   {</div>
-<div class="line"><span class="lineno"> 1140</span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a> = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
+<div class="line"><span class="lineno"> 1140</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
 <div class="line"><span class="lineno"> 1141</span> </div>
 <div class="line"><span class="lineno"> 1142</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5bc12a83411a74e5df2d27ddcb89a057">is_convertible_tuple_like_v</a>&lt;</div>
-<div class="line"><span class="lineno"> 1143</span>      Value, <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a>, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
+<div class="line"><span class="lineno"> 1143</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
 <div class="line"><span class="lineno"> 1144</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a5bc12a83411a74e5df2d27ddcb89a057"><div class="ttname"><a href="#a5bc12a83411a74e5df2d27ddcb89a057">fcarouge::typed_linear_algebra::internal::is_convertible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_convertible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01113">utility.hpp:1113</a></div></div>
 </div><!-- fragment -->
@@ -1836,7 +1835,7 @@ template&lt;typename Type&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00806">806</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  806</span>                                                                          {</div>
-<div class="line"><span class="lineno">  807</span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix</a> = std::remove_cvref_t&lt;Type&gt;;</div>
+<div class="line"><span class="lineno">  807</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;Type&gt;;</div>
 <div class="line"><span class="lineno">  808</span>  <span class="keywordtype">bool</span> result{<span class="keyword">true</span>};</div>
 <div class="line"><span class="lineno">  809</span> </div>
 <div class="line"><span class="lineno">  810</span>  <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;matrix::rows&gt;</a>([&amp;result](<span class="keyword">auto</span> i) {</div>
@@ -1977,7 +1976,7 @@ template&lt;typename From, typename To&gt; </div>
 </div><div class="memdoc">
 
 <p>Frobenius norm of the backend storage, in the underlying type. </p>
-<p>Tries each backend's own spelling, most to least specific: an <a class="el" href="namespace_eigen.xhtml">Eigen</a> <span class="tt">.norm()</span> member, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">norm(X, "fro")</span>, then <span class="tt">std::linalg::matrix_frob_norm</span>. </p>
+<p>Tries each backend's own spelling, most to least specific: an Eigen <span class="tt">.norm()</span> member, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">norm(X, "fro")</span>, then <span class="tt">std::linalg::matrix_frob_norm</span>. </p>
 
 <p class="definition">Definition at line <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00056">56</a> of file <a class="el" href="matrix__frob__norm_8tpp_source.xhtml">matrix_frob_norm.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   56</span>                                                         {</div>
@@ -2045,8 +2044,8 @@ template&lt;typename From, typename To&gt; </div>
 </div><div class="memdoc">
 
 <p>Infinity norm of the backend storage, in the underlying type. </p>
-<p>Tries each backend's own spelling, most to least specific: an <a class="el" href="namespace_eigen.xhtml">Eigen</a> <span class="tt">.cwiseAbs()</span> row sum maximum, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">sum(abs(X), 1)</span> maximum, then <span class="tt">std::linalg::matrix_inf_norm</span>.</p>
-<dl class="section note"><dt>Note</dt><dd>Neither <a class="el" href="namespace_eigen.xhtml">Eigen</a>'s <span class="tt">lpNorm&lt;Eigen::Infinity&gt;()</span> nor Armadillo's <span class="tt">norm(X, "inf")</span> is the matrix infinity norm: the former is the largest absolute element, and the latter turns into it for any one-row or one-column input, for example a row vector, whose matrix infinity norm is the sum of its absolute elements instead. </dd></dl>
+<p>Tries each backend's own spelling, most to least specific: an Eigen <span class="tt">.cwiseAbs()</span> row sum maximum, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">sum(abs(X), 1)</span> maximum, then <span class="tt">std::linalg::matrix_inf_norm</span>.</p>
+<dl class="section note"><dt>Note</dt><dd>Neither Eigen's <span class="tt">lpNorm&lt;Eigen::Infinity&gt;()</span> nor Armadillo's <span class="tt">norm(X, "inf")</span> is the matrix infinity norm: the former is the largest absolute element, and the latter turns into it for any one-row or one-column input, for example a row vector, whose matrix infinity norm is the sum of its absolute elements instead. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00062">62</a> of file <a class="el" href="matrix__inf__norm_8tpp_source.xhtml">matrix_inf_norm.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   62</span>                                                        {</div>
@@ -2114,8 +2113,8 @@ template&lt;typename From, typename To&gt; </div>
 </div><div class="memdoc">
 
 <p>One norm of the backend storage, in the underlying type. </p>
-<p>Tries each backend's own spelling, most to least specific: an <a class="el" href="namespace_eigen.xhtml">Eigen</a> <span class="tt">.cwiseAbs()</span> column sum maximum, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">sum(abs(X), 0)</span> maximum, then <span class="tt">std::linalg::matrix_one_norm</span>.</p>
-<dl class="section note"><dt>Note</dt><dd>Neither <a class="el" href="namespace_eigen.xhtml">Eigen</a>'s <span class="tt">lpNorm&lt;1&gt;()</span> nor Armadillo's <span class="tt">norm(X, 1)</span> is the matrix one norm: the former is the sum of all absolute elements, and the latter turns into it for any one-row or one-column input, for example a row vector, whose matrix one norm is its largest absolute element instead. </dd></dl>
+<p>Tries each backend's own spelling, most to least specific: an Eigen <span class="tt">.cwiseAbs()</span> column sum maximum, a qualified recursion into <span class="tt">nested_typed_eigen</span>'s composed typed matrix storage, an ADL-found Armadillo <span class="tt">sum(abs(X), 0)</span> maximum, then <span class="tt">std::linalg::matrix_one_norm</span>.</p>
+<dl class="section note"><dt>Note</dt><dd>Neither Eigen's <span class="tt">lpNorm&lt;1&gt;()</span> nor Armadillo's <span class="tt">norm(X, 1)</span> is the matrix one norm: the former is the sum of all absolute elements, and the latter turns into it for any one-row or one-column input, for example a row vector, whose matrix one norm is its largest absolute element instead. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00061">61</a> of file <a class="el" href="matrix__one__norm_8tpp_source.xhtml">matrix_one_norm.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   61</span>                                                        {</div>

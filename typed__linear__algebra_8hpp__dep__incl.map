@@ -1,91 +1,9 @@
 <map id="/home/runner/work/TypedLinearAlgebra/TypedLinearAlgebra/include/fcarouge/typed_linear_algebra.hpp" name="/home/runner/work/TypedLinearAlgebra/TypedLinearAlgebra/include/fcarouge/typed_linear_algebra.hpp">
-<area shape="rect" id="Node000001" title="Typed linear algebra implementation." alt="" coords="3557,5,3784,84"/>
-<area shape="rect" id="Node000002" href="$typed__mdspan__product_8cpp.xhtml" title=" " alt="" coords="358,140,639,202"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3539,46,2960,51,2123,63,1685,73,1274,88,920,109,773,121,652,135,608,143,607,137,651,129,773,116,919,103,1274,83,1685,68,2123,57,2960,46,3545,46"/>
-<area shape="rect" id="Node000003" href="$typed__mdspan__tupled__product_8cpp.xhtml" title=" " alt="" coords="663,132,910,211"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="3539,46,3007,52,2251,64,1856,74,1487,89,1169,109,1037,121,928,135,911,138,910,132,927,129,1036,116,1168,104,1487,84,1856,69,2251,58,3007,47,3544,46"/>
-<area shape="rect" id="Node000004" href="$armadillo_8hpp.xhtml" title="Linear algebra facade for the Armadillo third party implementation." alt="" coords="1035,132,1261,211"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="3539,48,3076,58,2434,74,1790,99,1522,115,1319,135,1262,144,1261,139,1318,129,1521,110,1790,93,2434,68,3076,53,3545,47"/>
-<area shape="rect" id="Node000006" href="$armadilloxed_2fcarouge_2linalg_8hpp.xhtml" title="Scalar type typed linear algebra with the Armadillo implementation." alt="" coords="5,259,232,337"/>
-<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="3539,47,2935,54,2099,68,1692,79,1341,93,1087,112,1007,123,966,134,957,142,951,151,946,172,940,193,933,204,923,213,895,227,862,237,783,251,690,257,590,257,394,254,310,255,244,261,233,264,232,258,243,256,310,249,394,248,590,252,690,252,782,246,861,232,893,222,920,208,929,200,935,191,940,170,946,149,953,139,964,130,1006,117,1086,106,1341,88,1691,73,2099,62,2934,49,3545,46"/>
-<area shape="rect" id="Node000007" href="$au__armadillo_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with Au with Armadillo implementations." alt="" coords="256,259,482,337"/>
-<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="3539,47,2946,57,2131,72,1733,83,1391,97,1142,114,1064,124,1024,134,1005,151,996,172,987,194,967,213,924,229,868,240,734,249,599,252,541,255,495,261,483,264,482,259,494,256,540,250,599,247,734,244,867,235,922,224,964,208,982,191,991,170,1001,148,1021,130,1063,119,1142,109,1391,92,1733,78,2131,66,2946,51,3544,47"/>
-<area shape="rect" id="Node000008" href="$chrono__armadillo_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with std::chrono with Armadillo implementations." alt="" coords="758,259,1010,337"/>
-<area shape="poly" id="edge15_Node000001_Node000008" title=" " alt="" coords="3539,46,3104,51,2509,62,2202,72,1916,87,1670,108,1568,121,1484,135,1424,151,1379,171,1334,192,1274,213,1204,230,1149,239,1093,247,1023,261,1011,264,1010,259,1022,256,1092,242,1148,234,1203,225,1272,208,1332,187,1377,166,1422,146,1483,129,1568,115,1669,103,1916,82,2202,67,2509,56,3104,45,3544,46"/>
-<area shape="rect" id="Node000009" href="$mp__units__armadillo_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with mp&#45;units with Armadillo implementations." alt="" coords="1285,259,1512,337"/>
-<area shape="poly" id="edge38_Node000001_Node000009" title=" " alt="" coords="3539,48,3322,58,3033,72,2708,97,2543,114,2382,135,2280,153,2202,173,2124,194,2023,213,1883,229,1773,234,1663,240,1524,261,1512,264,1512,259,1523,256,1663,235,1772,229,1882,224,2022,208,2123,188,2201,168,2279,148,2381,129,2542,109,2708,92,3032,67,3321,53,3544,48"/>
-<area shape="rect" id="Node000010" href="$nholthaus__armadillo_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with nholthaus/units with Armadillo implementations." alt="" coords="1035,259,1261,337"/>
-<area shape="poly" id="edge43_Node000001_Node000010" title=" " alt="" coords="3539,48,3266,57,2889,71,2459,96,2238,113,2023,135,1810,159,1646,183,1482,214,1274,261,1262,264,1261,259,1273,256,1481,209,1645,178,1810,154,2022,129,2238,108,2458,91,2889,66,3266,51,3544,48"/>
-<area shape="rect" id="Node000011" href="$au__eigen_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with Au with Eigen implementations." alt="" coords="1536,259,1762,337"/>
-<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="3539,52,3313,66,3038,83,2776,107,2668,120,2586,135,2528,153,2484,174,2441,195,2382,213,2291,231,2213,239,2143,242,2079,241,1944,241,1866,247,1775,261,1763,264,1763,258,1774,256,1866,242,1944,236,2079,236,2143,236,2212,234,2290,225,2381,208,2439,190,2482,169,2526,148,2585,129,2667,115,2775,101,3038,78,3313,61,3544,51"/>
-<area shape="rect" id="Node000012" href="$au__sparse_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with Au with a compile&#45;time sparsity pattern implementation." alt="" coords="4943,259,5169,337"/>
-<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="3799,43,4007,47,4252,60,4372,71,4481,86,4574,105,4642,130,4666,148,4679,169,4692,190,4713,208,4743,224,4770,233,4818,241,4869,245,4932,256,4945,262,4939,261,4931,261,4868,250,4818,247,4768,238,4741,229,4710,213,4688,193,4675,172,4662,152,4640,134,4572,110,4480,91,4371,76,4252,65,4007,53,3799,49"/>
-<area shape="rect" id="Node000013" href="$au__std_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with Au with std::linalg implementations." alt="" coords="2771,140,3021,202"/>
-<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="3544,59,3308,90,3173,111,3040,135,3005,142,3004,137,3039,129,3173,105,3307,85,3539,59"/>
-<area shape="rect" id="Node000014" href="$chrono__eigen_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with std::chrono with Eigen implementations." alt="" coords="1787,259,2013,337"/>
-<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="3539,45,3382,52,3185,64,2971,91,2863,110,2759,135,2710,153,2673,174,2636,195,2586,213,2502,232,2430,241,2367,244,2307,243,2182,243,2110,248,2026,261,2014,264,2013,258,2025,256,2109,243,2182,237,2307,238,2366,239,2430,236,2501,226,2584,208,2634,190,2671,169,2707,148,2758,129,2862,105,2970,85,3185,59,3382,46,3544,45"/>
-<area shape="rect" id="Node000015" href="$chrono__sparse_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with std::chrono with a compile&#45;time sparsity pattern implementation." alt="" coords="5192,259,5426,337"/>
-<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="3799,48,4037,60,4315,78,4560,101,4646,115,4697,130,4719,149,4730,170,4740,191,4760,208,4817,235,4869,249,4916,253,4962,252,5060,245,5117,247,5182,256,5194,261,5189,261,5181,261,5116,252,5060,251,4963,258,4916,259,4868,254,4816,240,4757,213,4736,194,4725,172,4715,152,4695,134,4645,120,4559,106,4315,83,4037,65,3799,54"/>
-<area shape="rect" id="Node000016" href="$chrono__std_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with std::chrono with std::linalg implementations." alt="" coords="3483,132,3709,211"/>
-<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="3642,96,3620,134,3618,129,3637,99"/>
-<area shape="rect" id="Node000017" href="$eigen_8hpp.xhtml" title="Linear algebra facade for Eigen3 third party implementation." alt="" coords="3096,140,3339,202"/>
-<area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="3545,81,3328,143,3327,137,3539,82"/>
-<area shape="rect" id="Node000019" href="$eigexed_2fcarouge_2linalg_8hpp.xhtml" title="Scalar type linear algebra with Eigen implementation." alt="" coords="2037,267,2296,329"/>
-<area shape="poly" id="edge31_Node000001_Node000019" title=" " alt="" coords="3539,53,3418,65,3285,81,3166,104,3119,118,3085,134,3068,152,3061,173,3054,194,3035,213,3005,227,2969,238,2884,252,2785,258,2678,258,2469,254,2379,255,2308,261,2269,269,2269,264,2307,256,2379,250,2469,249,2678,253,2784,252,2883,246,2968,233,3003,222,3032,208,3049,191,3056,171,3064,149,3082,130,3118,113,3165,98,3284,75,3417,60,3544,52"/>
-<area shape="rect" id="Node000020" href="$mp__units__eigen_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with mp&#45;units with Eigen implementations." alt="" coords="4153,259,4396,337"/>
-<area shape="poly" id="edge39_Node000001_Node000020" title=" " alt="" coords="3769,88,4036,208,4163,258,4158,258,4033,213,3768,93"/>
-<area shape="rect" id="Node000021" href="$nested__typed__eigen_2fcarouge_2linalg_8hpp.xhtml" title="Scalar type nested linear algebra with Eigen implementation." alt="" coords="3633,259,3860,337"/>
-<area shape="poly" id="edge42_Node000001_Node000021" title=" " alt="" coords="3706,95,3724,131,3740,198,3747,260,3743,257,3735,199,3719,133,3704,100"/>
-<area shape="rect" id="Node000022" href="$nholthaus__eigen_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with nholthaus/units with Eigen implementations." alt="" coords="3883,259,4130,337"/>
-<area shape="poly" id="edge44_Node000001_Node000022" title=" " alt="" coords="3735,91,3957,259,3952,257,3733,96"/>
-<area shape="rect" id="Node000027" href="$freestanding_2fcarouge_2linalg_8hpp.xhtml" title="Scalar type linear algebra with a freestanding implementation." alt="" coords="4348,132,4574,211"/>
-<area shape="poly" id="edge32_Node000001_Node000027" title=" " alt="" coords="3799,54,4046,82,4189,103,4330,129,4350,136,4345,136,4329,135,4188,109,4045,88,3799,60"/>
-<area shape="rect" id="Node000028" href="$mp__units_8hpp.xhtml" title="Quantities and units facade for mp&#45;units third party implementation." alt="" coords="4047,132,4273,211"/>
-<area shape="poly" id="edge33_Node000001_Node000028" title=" " alt="" coords="3799,76,4049,141,4043,141,3798,81"/>
-<area shape="rect" id="Node000029" href="$mp__units__sparse_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with mp&#45;units with a compile&#45;time sparsity pattern implementation." alt="" coords="4670,259,4919,337"/>
-<area shape="poly" id="edge40_Node000001_Node000029" title=" " alt="" coords="3799,44,3995,49,4224,63,4336,74,4438,88,4524,107,4588,130,4612,147,4627,166,4640,187,4660,209,4728,259,4723,257,4657,213,4636,190,4623,169,4609,151,4585,134,4522,112,4437,93,4335,79,4224,68,3995,55,3799,49"/>
-<area shape="rect" id="Node000030" href="$mp__units__std_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with mp&#45;units with Eigen implementations." alt="" coords="4420,259,4646,337"/>
-<area shape="poly" id="edge41_Node000001_Node000030" title=" " alt="" coords="3799,49,3930,58,4072,74,4199,97,4249,112,4287,130,4306,148,4314,169,4322,189,4338,209,4377,236,4422,261,4417,260,4374,241,4334,213,4317,191,4309,171,4301,151,4284,134,4247,117,4197,102,4071,79,3930,63,3799,54"/>
-<area shape="rect" id="Node000031" href="$nholthaus__sparse_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with nholthaus/units with a compile&#45;time sparsity pattern implementation..." alt="" coords="5450,259,5704,337"/>
-<area shape="poly" id="edge45_Node000001_Node000031" title=" " alt="" coords="3799,44,4166,48,4633,61,4858,72,5056,87,5207,106,5260,117,5295,130,5315,148,5326,168,5335,189,5352,209,5400,238,5453,263,5447,262,5397,243,5349,213,5330,192,5321,170,5311,151,5292,134,5258,122,5206,111,5055,92,4858,77,4632,66,4166,54,3799,49"/>
-<area shape="rect" id="Node000032" href="$nholthaus__std_2fcarouge_2linalg_8hpp.xhtml" title="Indexed&#45;based linear algebra with nholthaus/units with std::linalg implementations." alt="" coords="5051,132,5282,211"/>
-<area shape="poly" id="edge46_Node000001_Node000032" title=" " alt="" coords="3799,48,4084,59,4441,77,4788,100,4931,114,5040,129,5053,134,5048,134,5039,135,4931,119,4787,106,4441,82,4084,64,3799,53"/>
-<area shape="rect" id="Node000033" href="$sparse_2fcarouge_2linalg_8hpp.xhtml" title="Scalar type linear algebra with a compile&#45;time sparsity pattern implementation." alt="" coords="5728,267,5978,329"/>
-<area shape="poly" id="edge47_Node000001_Node000033" title=" " alt="" coords="3799,43,4177,47,4658,59,4892,70,5096,84,5252,104,5307,116,5343,130,5362,148,5371,170,5379,190,5396,209,5439,231,5477,244,5513,249,5548,250,5623,247,5667,248,5716,256,5752,267,5747,266,5715,261,5666,254,5623,252,5548,255,5512,254,5476,249,5437,236,5393,213,5374,193,5366,172,5358,151,5340,134,5305,121,5251,109,5096,90,4892,75,4658,64,4177,52,3799,49"/>
-<area shape="rect" id="Node000034" href="$sparse_8hpp.xhtml" title="Typed matrices over the compile&#45;time sparsity pattern storage of the Sparse Linear Algebra library." alt="" coords="4770,140,5027,202"/>
-<area shape="poly" id="edge48_Node000001_Node000034" title=" " alt="" coords="3799,47,3986,54,4223,69,4486,94,4750,129,4792,140,4786,140,4749,135,4485,99,4223,75,3985,60,3799,52"/>
-<area shape="rect" id="Node000035" href="$find__package_8cpp.xhtml" title=" " alt="" coords="5407,132,5633,211"/>
-<area shape="poly" id="edge54_Node000001_Node000035" title=" " alt="" coords="3799,46,4150,55,4608,71,5059,96,5246,111,5388,129,5409,136,5403,135,5387,135,5246,117,5059,101,4608,77,4150,60,3799,51"/>
-<area shape="rect" id="Node000005" href="$armadillo_2fcarouge_2linalg_8hpp.xhtml" title="Scalar type linear algebra with the Armadillo implementation." alt="" coords="507,259,733,337"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1022,209,1016,213,940,228,881,237,821,246,746,261,734,264,733,259,745,256,820,240,880,232,940,223,1015,208,1017,210"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="1022,201,966,213,856,226,763,231,604,232,445,236,353,244,244,261,233,264,232,258,243,256,352,239,445,230,604,227,763,226,856,220,965,208,1017,202"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="1022,210,1016,213,937,226,870,233,755,237,640,241,573,248,495,261,483,264,483,258,494,256,573,243,640,236,755,231,870,227,937,221,1015,208,1017,210"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="1055,217,967,261,965,256,1050,218"/>
-<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="1240,215,1323,259,1318,258,1239,221"/>
-<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="1150,225,1150,260,1146,256,1146,228"/>
-<area shape="poly" id="edge20_Node000017_Node000011" title=" " alt="" coords="3083,203,3033,213,2842,231,2680,236,2536,234,2402,228,2269,223,2126,224,1965,235,1775,261,1763,263,1763,258,1774,256,1964,230,2126,219,2269,218,2403,223,2536,228,2680,231,2842,226,3033,208,3077,204"/>
-<area shape="poly" id="edge21_Node000017_Node000014" title=" " alt="" coords="3083,203,3034,213,2880,228,2750,234,2528,230,2421,227,2307,230,2177,240,2026,261,2014,264,2013,258,2025,256,2177,234,2306,224,2421,222,2528,224,2750,228,2880,223,3033,208,3077,204"/>
-<area shape="rect" id="Node000018" href="$eigen_2fcarouge_2linalg_8hpp.xhtml" title=" " alt="" coords="3366,267,3610,329"/>
-<area shape="poly" id="edge22_Node000017_Node000018" title=" " alt="" coords="3297,206,3425,267,3420,266,3296,212"/>
-<area shape="poly" id="edge23_Node000017_Node000019" title=" " alt="" coords="3104,206,3078,213,2961,229,2862,237,2693,237,2523,238,2424,246,2308,261,2269,269,2269,264,2307,256,2424,240,2523,233,2693,232,2862,231,2961,224,3077,208,3098,206"/>
-<area shape="poly" id="edge24_Node000017_Node000020" title=" " alt="" coords="3354,193,3471,208,3573,217,3659,222,3807,225,3954,231,4040,240,4142,256,4156,261,4150,261,4141,261,4040,246,3954,237,3807,230,3659,227,3572,223,3470,213,3354,198"/>
-<area shape="poly" id="edge25_Node000017_Node000021" title=" " alt="" coords="3354,196,3485,224,3622,256,3636,262,3630,261,3621,261,3483,229,3354,202"/>
-<area shape="poly" id="edge26_Node000017_Node000022" title=" " alt="" coords="3354,191,3471,208,3584,221,3672,228,3760,237,3872,256,3885,261,3880,261,3871,261,3759,242,3672,233,3583,226,3470,213,3354,197"/>
-<area shape="rect" id="Node000023" href="$column__typed__matrix_8cpp.xhtml" title=" " alt="" coords="2320,259,2568,337"/>
-<area shape="poly" id="edge27_Node000017_Node000023" title=" " alt="" coords="3102,206,3078,213,2938,232,2829,237,2719,242,2655,249,2580,261,2569,264,2568,258,2579,256,2655,244,2719,237,2828,232,2938,227,3077,208,3097,206"/>
-<area shape="rect" id="Node000024" href="$rank__typed__matrix_8cpp.xhtml" title=" " alt="" coords="2592,259,2818,337"/>
-<area shape="poly" id="edge28_Node000017_Node000024" title=" " alt="" coords="3097,206,3078,213,2954,237,2831,261,2819,264,2818,259,2830,256,2953,231,3077,208,3092,207"/>
-<area shape="rect" id="Node000025" href="$row__typed__matrix_8cpp.xhtml" title=" " alt="" coords="2843,259,3069,337"/>
-<area shape="poly" id="edge29_Node000017_Node000025" title=" " alt="" coords="3143,209,3038,261,3037,255,3138,210"/>
-<area shape="rect" id="Node000026" href="$same__shape_8cpp.xhtml" title=" " alt="" coords="3092,267,3342,329"/>
-<area shape="poly" id="edge30_Node000017_Node000026" title=" " alt="" coords="3219,216,3219,269,3215,265,3215,220"/>
-<area shape="poly" id="edge34_Node000028_Node000009" title=" " alt="" coords="4034,186,3721,213,3507,220,3240,221,2620,218,2302,219,2002,225,1737,238,1623,248,1524,261,1513,263,1512,258,1523,256,1622,243,1737,233,2002,220,2302,214,2620,213,3240,216,3506,214,3721,208,4029,186"/>
-<area shape="poly" id="edge35_Node000028_Node000020" title=" " alt="" coords="4207,220,4241,259,4236,257,4205,225"/>
-<area shape="poly" id="edge36_Node000028_Node000029" title=" " alt="" coords="4288,199,4336,208,4427,222,4498,230,4569,239,4659,256,4672,261,4667,261,4658,261,4568,245,4497,236,4426,228,4335,213,4288,204"/>
-<area shape="poly" id="edge37_Node000028_Node000030" title=" " alt="" coords="4288,212,4422,259,4417,259,4287,218"/>
-<area shape="poly" id="edge49_Node000034_Node000012" title=" " alt="" coords="4949,209,5009,259,5004,257,4948,215"/>
-<area shape="poly" id="edge50_Node000034_Node000015" title=" " alt="" coords="5013,204,5195,262,5189,261,5012,210"/>
-<area shape="poly" id="edge51_Node000034_Node000029" title=" " alt="" coords="4866,213,4828,260,4826,256,4861,215"/>
-<area shape="poly" id="edge52_Node000034_Node000031" title=" " alt="" coords="5019,204,5040,208,5152,225,5239,232,5327,239,5439,256,5453,261,5447,261,5438,261,5327,244,5239,237,5151,230,5039,213,5018,209"/>
-<area shape="poly" id="edge53_Node000034_Node000033" title=" " alt="" coords="5016,203,5040,208,5142,222,5229,229,5378,232,5527,234,5614,241,5716,256,5756,267,5751,266,5715,261,5613,247,5527,239,5378,237,5229,235,5142,228,5039,213,5016,209"/>
+<area shape="rect" id="Node000001" title="Typed linear algebra implementation." alt="" coords="321,5,547,84"/>
+<area shape="rect" id="Node000002" href="$typed__mdspan__product_8cpp.xhtml" title=" " alt="" coords="5,140,287,202"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="333,90,217,142,215,137,328,91"/>
+<area shape="rect" id="Node000003" href="$typed__mdspan__tupled__product_8cpp.xhtml" title=" " alt="" coords="311,132,557,211"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="436,98,436,133,432,130,432,102"/>
+<area shape="rect" id="Node000004" href="$find__package_8cpp.xhtml" title=" " alt="" coords="581,132,807,211"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="529,89,616,132,611,131,528,94"/>
 </map>

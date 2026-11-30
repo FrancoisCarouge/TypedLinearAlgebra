@@ -138,9 +138,9 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span>large_unit = std::chrono::duration&lt;representation, std::ratio&lt;60&gt;&gt;;</div>
 <div class="line">  <span class="keyword">using </span>scalars = std::tuple&lt;representation, representation&gt;;</div>
 <div class="line">  <span class="keyword">using </span>small_matrix =</div>
-<div class="line">      <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, std::tuple&lt;small_unit, small_unit&gt;</a>, scalars&gt;;</div>
+<div class="line">      matrix&lt;representation, std::tuple&lt;small_unit, small_unit&gt;, scalars&gt;;</div>
 <div class="line">  <span class="keyword">using </span>large_matrix =</div>
-<div class="line">      <a class="code hl_typedef" href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">matrix&lt;representation, std::tuple&lt;large_unit, large_unit&gt;</a>, scalars&gt;;</div>
+<div class="line">      matrix&lt;representation, std::tuple&lt;large_unit, large_unit&gt;, scalars&gt;;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> small_matrix lhs;</div>
 <div class="line">  <span class="keyword">const</span> large_matrix rhs;</div>
@@ -150,8 +150,7 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}()}</div>
-<div class="ttc" id="anamespacefcarouge_1_1armadillo_xhtml_a0fa52776262afae30db82d7c0a9339ac"><div class="ttname"><a href="namespacefcarouge_1_1armadillo.xhtml#a0fa52776262afae30db82d7c0a9339ac">fcarouge::armadillo::matrix</a></div><div class="ttdeci">typename arma::Mat&lt; Type &gt;::template fixed&lt; Row, Column &gt; matrix</div><div class="ttdoc">Compile-time sized Armadillo matrix.</div><div class="ttdef"><b>Definition</b> <a href="armadillo_8hpp_source.xhtml#l00091">armadillo.hpp:91</a></div></div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000524">Test</a></b></dt><dd>Verifies the subtraction rejects matrices of different scales, seconds and minutes: their stored numbers cannot be computed on directly. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000522">Test</a></b></dt><dd>Verifies the subtraction rejects matrices of different scales, seconds and minutes: their stored numbers cannot be computed on directly. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtraction__2x2__chrono__fail_8cpp_source.xhtml#l00044">44</a> of file <a class="el" href="subtraction__2x2__chrono__fail_8cpp_source.xhtml">subtraction_2x2_chrono_fail.cpp</a>.</p>
 

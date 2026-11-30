@@ -1,7 +1,4 @@
 var searchData=
 [
-  ['matrix_0',['matrix',['../structfcarouge_1_1freestanding_1_1matrix.xhtml',1,'fcarouge::freestanding']]],
-  ['matrix_3c_20float_2c_20columns_2c_20rows_20_3e_1',['matrix&lt; float, columns, rows &gt;',['../structfcarouge_1_1freestanding_1_1matrix.xhtml',1,'fcarouge::freestanding']]],
-  ['matrix_3c_20float_2c_20rows_2c_20columns_20_3e_2',['matrix&lt; float, rows, columns &gt;',['../structfcarouge_1_1freestanding_1_1matrix.xhtml',1,'fcarouge::freestanding']]],
-  ['multiplies_3c_20type_2c_20magnitude_20_3e_3',['multiplies&lt; Type, Magnitude &gt;',['../structfcarouge_1_1multiplies_3_01_type_00_01_magnitude_01_4.xhtml',1,'fcarouge']]]
+  ['positioned_5fstorage_0',['positioned_storage',['../classfcarouge_1_1test_1_1anonymous__namespace_022x2__compile__time__read_8cpp_03_1_1positioned__storage.xhtml',1,'fcarouge::test::anonymous_namespace{2x2_compile_time_read.cpp}']]]
 ];

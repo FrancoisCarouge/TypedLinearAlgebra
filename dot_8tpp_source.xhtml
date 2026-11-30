@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dot_8tpp_sourc
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>          }),</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>      <span class="stringliteral">&quot;Dot product requires terms of the same scale, convert first.&quot;</span>);</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">underlying</a> = <span class="keyword">typename</span> lhs_matrix::underlying;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> lhs_matrix::underlying;</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>  <span class="keywordflow">return</span> cast&lt;first_term, underlying&gt;(tla::dot(lhs, rhs));</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
@@ -234,7 +234,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dot_8tpp_sourc
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP</span></div>
 <div class="ttc" id="aas__vector__span_8hpp_xhtml"><div class="ttname"><a href="as__vector__span_8hpp.xhtml">as_vector_span.hpp</a></div><div class="ttdoc">Rank one view of a typed vector&#39;s storage, for std::linalg.</div></div>
-<div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1typed__matrix.xhtml">fcarouge::underlying</a></div></div>
 <div class="ttc" id="aconceptfcarouge_1_1rank__typed__matrix_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1rank__typed__matrix.xhtml">fcarouge::rank_typed_matrix</a></div><div class="ttdoc">Concept of a typed matrix of a given rank.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00084">typed_linear_algebra.hpp:84</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ac58e77b8d4db8cf5eea3af7dcaae5ca0"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ac58e77b8d4db8cf5eea3af7dcaae5ca0">fcarouge::typed_linear_algebra::internal::dot</a></div><div class="ttdeci">constexpr auto dot(const rank_typed_matrix&lt; 1 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 1 &gt; auto &amp;rhs)</div><div class="ttdef"><b>Definition</b> <a href="#l00048">dot.tpp:48</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml"><div class="ttname"><a href="namespacefcarouge.xhtml">fcarouge</a></div><div class="ttdoc">Francois Carouge&#39;s projects namespace.</div><div class="ttdef"><b>Definition</b> <a href="eigen__product_8cpp_source.xhtml#l00042">eigen_product.cpp:42</a></div></div>
