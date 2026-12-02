@@ -42,7 +42,7 @@ using representation = double;
 
 namespace {
 //! @test Verifies the singleton by singleton matrix addition operator with
-//! the mdspan backend.
+//! the mdspan backend and au element types.
 [[maybe_unused]] const auto test{[] -> int {
   using au::symbols::m;
 
