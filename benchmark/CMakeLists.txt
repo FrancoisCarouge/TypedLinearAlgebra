@@ -129,7 +129,8 @@ if(BUILD_BENCHMARKING)
   target_link_libraries(
     plot
     PRIVATE Matplot++::matplot typed_linear_algebra_realtime)
-  add_test(
-    NAME typed_linear_algebra_plot_bench
-    COMMAND $<TARGET_FILE:plot> DEPENDS ${DEPENDENCIES})
+  add_test(NAME typed_linear_algebra_plot_bench COMMAND $<TARGET_FILE:plot>)
+  set_tests_properties(
+    typed_linear_algebra_plot_bench
+    PROPERTIES DEPENDS "${DEPENDENCIES}")
 endif()
