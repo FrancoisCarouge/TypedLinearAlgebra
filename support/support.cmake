@@ -50,11 +50,12 @@ if(DEFINED CMAKE_INTERPROCEDURAL_OPTIMIZATION
   set(IPO_SUPPORTED OFF)
 endif()
 
-# Add a given test.
+# Add a given benchmark.
 #
-# * NAME The name of the test file without extension.
-# * BACKENDS Optional list of backends to use against the test.
-function(pass NAME)
+# * NAME The name of the benchmark file without extension.
+# * SIZE The size factor under measurement.
+# * BACKENDS Optional list of backends to use against the benchmark.
+function(bench NAME SIZE)
   set(multiValueArgs BACKENDS)
   cmake_parse_arguments(PARSE_ARGV 0 TEST "" "${oneValueArgs}"
                         "${multiValueArgs}")
@@ -62,22 +63,33 @@ function(pass NAME)
   get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
 
   foreach(BACKEND IN ITEMS ${TEST_BACKENDS})
-    add_executable(typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass_driver
-                   "${NAME}.cpp")
+    configure_file("${NAME}.cpp" "${NAME}_${SIZE}.cpp")
+    add_executable(
+      typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver
+      "${NAME}_${SIZE}.cpp")
     target_link_libraries(
-      typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass_driver
+      typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver
       PRIVATE
-        tlinalg typed_linear_algebra_main typed_linear_algebra_options
-        typed_linear_algebra_${BACKEND})
+        tlinalg typed_linear_algebra_realtime typed_linear_algebra_options
+        typed_linear_algebra_${BACKEND} nanobench::nanobench)
+    if(IPO_SUPPORTED)
+      set_target_properties(
+        typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver
+        PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
+    endif()
     separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
     add_test(
-      NAME typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass
+      NAME typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench
       COMMAND
         ${TEST_COMMAND}
-        $<TARGET_FILE:typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass_driver>
+        $<TARGET_FILE:typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver>
     )
+    if(DEFINED DEPENDENCIES)
+      list(APPEND ${DEPENDENCIES}
+           "typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench")
+    endif()
   endforeach()
-endfunction(pass)
+endfunction(bench)
 
 # Add a compile-time-only test.
 #
@@ -158,6 +170,35 @@ function(fail NAME)
   endforeach()
 endfunction(fail)
 
+# Add a given test.
+#
+# * NAME The name of the test file without extension.
+# * BACKENDS Optional list of backends to use against the test.
+function(pass NAME)
+  set(multiValueArgs BACKENDS)
+  cmake_parse_arguments(PARSE_ARGV 0 TEST "" "${oneValueArgs}"
+                        "${multiValueArgs}")
+
+  get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
+
+  foreach(BACKEND IN ITEMS ${TEST_BACKENDS})
+    add_executable(typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass_driver
+                   "${NAME}.cpp")
+    target_link_libraries(
+      typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass_driver
+      PRIVATE
+        tlinalg typed_linear_algebra_main typed_linear_algebra_options
+        typed_linear_algebra_${BACKEND})
+    separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
+    add_test(
+      NAME typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass
+      COMMAND
+        ${TEST_COMMAND}
+        $<TARGET_FILE:typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_pass_driver>
+    )
+  endforeach()
+endfunction(pass)
+
 # Add a given sample.
 #
 # The sample is a run-time test named `typed_linear_algebra_sample_<name>`.
@@ -183,44 +224,3 @@ function(sample NAME)
       ${SAMPLE_COMMAND}
       $<TARGET_FILE:typed_linear_algebra_sample_${NAME}_driver>)
 endfunction(sample)
-
-# Add a given benchmark.
-#
-# * NAME The name of the benchmark file without extension.
-# * SIZE The size factor under measurement.
-# * BACKENDS Optional list of backends to use against the benchmark.
-function(bench NAME SIZE)
-  set(multiValueArgs BACKENDS)
-  cmake_parse_arguments(PARSE_ARGV 0 TEST "" "${oneValueArgs}"
-                        "${multiValueArgs}")
-
-  get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
-
-  foreach(BACKEND IN ITEMS ${TEST_BACKENDS})
-    configure_file("${NAME}.cpp" "${NAME}_${SIZE}.cpp")
-    add_executable(
-      typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver
-      "${NAME}_${SIZE}.cpp")
-    target_link_libraries(
-      typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver
-      PRIVATE
-        tlinalg typed_linear_algebra_realtime typed_linear_algebra_options
-        typed_linear_algebra_${BACKEND} nanobench::nanobench)
-    if(IPO_SUPPORTED)
-      set_target_properties(
-        typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver
-        PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
-    endif()
-    separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
-    add_test(
-      NAME typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench
-      COMMAND
-        ${TEST_COMMAND}
-        $<TARGET_FILE:typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver>
-    )
-    if(DEFINED DEPENDENCIES)
-      list(APPEND ${DEPENDENCIES}
-           "typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench")
-    endif()
-  endforeach()
-endfunction(bench)
