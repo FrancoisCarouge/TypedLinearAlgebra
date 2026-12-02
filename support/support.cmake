@@ -91,7 +91,11 @@ function(bench NAME SIZE)
   endforeach()
 endfunction(bench)
 
-# Add a compile-time-only test.
+# Add a given compile-time-only test.
+#
+# The test passes when its file compiles: its verifications are static
+# assertions. No executable is linked nor run. The test is named as a run-time
+# test is: `typed_linear_algebra_<backend>_<directory>_<name>_pass`.
 #
 # * NAME The name of the test file without extension.
 # * BACKENDS Optional list of backends to use against the test.
@@ -170,7 +174,12 @@ function(fail NAME)
   endforeach()
 endfunction(fail)
 
-# Add a given test.
+# Add a given run-time test.
+#
+# The test passes when its file compiles, links, and runs to completion: its
+# verifications are assertions. The test is named after the backend, the
+# directory it is declared in, and its file name:
+# `typed_linear_algebra_<backend>_<directory>_<name>_pass`.
 #
 # * NAME The name of the test file without extension.
 # * BACKENDS Optional list of backends to use against the test.
