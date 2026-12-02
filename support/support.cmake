@@ -85,10 +85,14 @@ function(bench NAME SIZE)
         $<TARGET_FILE:typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench_driver>
     )
     if(DEFINED DEPENDENCIES)
-      list(APPEND ${DEPENDENCIES}
+      list(APPEND DEPENDENCIES
            "typed_linear_algebra_${BACKEND}_${CALLER}_${NAME}_${SIZE}_bench")
     endif()
   endforeach()
+
+  if(DEFINED DEPENDENCIES)
+    set(DEPENDENCIES "${DEPENDENCIES}" PARENT_SCOPE)
+  endif()
 endfunction(bench)
 
 # Add a given compile-time-only test.
