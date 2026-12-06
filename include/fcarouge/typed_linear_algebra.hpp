@@ -423,8 +423,9 @@ public:
   //! @brief Read the specified element.
   //!
   //! @details Returns a strongly typed element at the specified location. A
-  //! reference is returned for non-const calls, a const value when the storage
-  //! has no addressable element, so that a lost write does not compile. Bound
+  //! reference is returned for non-const calls when the storage has an
+  //! addressable element, a constant value otherwise, of a constant matrix
+  //! too, so that a write that would be lost does not compile. Bound
   //! checking is performed for compile-time indexes. This access operator
   //! cannot exist for heterogeneous matrices with runtime indexes.
   //!
@@ -434,7 +435,7 @@ public:
   //! @param indexes Position(s) of the element to return.
   //!
   //! @return A reference to the strongly typed element at the specified
-  //! location for non-const access, or a prvalue otherwise.
+  //! location for non-const access, or a constant prvalue otherwise.
   template <typename... Indexes>
   [[nodiscard]] constexpr auto operator[](this auto &&self, Indexes... indexes)
       -> decltype(auto)
@@ -444,8 +445,9 @@ public:
   //! @brief Read the specified element.
   //!
   //! @details Returns a strongly typed element at the specified location. A
-  //! reference is returned for non-const calls, a const value when the storage
-  //! has no addressable element, so that a lost write does not compile. Bound
+  //! reference is returned for non-const calls when the storage has an
+  //! addressable element, a constant value otherwise, of a constant matrix
+  //! too, so that a write that would be lost does not compile. Bound
   //! checking is performed for compile-time indexes. This access operator
   //! cannot exist for heterogeneous matrices with runtime indexes.
   //!
@@ -455,7 +457,7 @@ public:
   //! @param indexes Position(s) of the element to return.
   //!
   //! @return A reference to the strongly typed element at the specified
-  //! location for non-const access, or a prvalue otherwise.
+  //! location for non-const access, or a constant prvalue otherwise.
   template <typename... Indexes>
   [[nodiscard]] constexpr auto operator()(this auto &&self, Indexes... indexes)
       -> decltype(auto)
@@ -473,8 +475,11 @@ public:
   //!
   //! @warning Typed elements are not guaranteed to be referenceable. The
   //! underlying storage may not be referenceable. The returned value may be a
-  //! prvalue. There is no good solutions in C++: constant values cannot be
-  //! returned; temporary lifetime extension of constant reference is risky.
+  //! prvalue, then constant, so that a write to it, by assignment or by any
+  //! modifying function, a write that would be lost, does not compile, of a
+  //! constant matrix too. There is no good solutions in C++: constant values
+  //! cannot be returned; temporary lifetime extension of constant reference is
+  //! risky.
   //!
   //! @return The strongly typed element at the specified location.
   template <auto... Indexes>
@@ -496,8 +501,11 @@ public:
   //!
   //! @warning Typed elements are not guaranteed to be referenceable. The
   //! underlying storage may not be referenceable. The returned value may be a
-  //! prvalue. There is no good solutions in C++: constant values cannot be
-  //! returned; temporary lifetime extension of constant reference is risky.
+  //! prvalue, then constant, so that a write to it, by assignment or by any
+  //! modifying function, a write that would be lost, does not compile, of a
+  //! constant matrix too. There is no good solutions in C++: constant values
+  //! cannot be returned; temporary lifetime extension of constant reference is
+  //! risky.
   //!
   //! @return The strongly typed element the request resolves to, in its own
   //! element type rather than necessarily `Type`.

@@ -29,6 +29,20 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+build(
+  "1x2_const_write_au"
+  BACKENDS "au_eigen" "au_armadillo" "au_sparse" "au_std")
+build(
+  "1x2_const_write_chrono"
+  BACKENDS "chrono_eigen" "chrono_armadillo" "chrono_sparse" "chrono_std")
+build(
+  "1x2_const_write_mp_units"
+  BACKENDS
+    "mp_units_eigen" "mp_units_armadillo" "mp_units_sparse" "mp_units_std")
+build(
+  "1x2_const_write_nholthaus"
+  BACKENDS
+    "nholthaus_eigen" "nholthaus_armadillo" "nholthaus_sparse" "nholthaus_std")
 build("2x2_compile_time_read" BACKENDS "eigexed" "sparse")
 
 pass(
@@ -78,6 +92,18 @@ pass(
   BACKENDS "mp_units_eigen" "mp_units_armadillo" "mp_units_sparse")
 fail("1x1_no_match_fail" BACKENDS "eigexed")
 fail("1x2_ambiguous_fail" BACKENDS "eigexed")
+fail(
+  "1x2_const_assign_chrono_fail"
+  BACKENDS "chrono_eigen" "chrono_armadillo" "chrono_sparse")
+fail(
+  "1x2_const_assign_mp_units_fail"
+  BACKENDS "mp_units_eigen" "mp_units_armadillo" "mp_units_sparse")
+fail(
+  "1x2_const_increment_chrono_fail"
+  BACKENDS "chrono_eigen" "chrono_armadillo" "chrono_sparse")
+fail(
+  "1x2_const_run_time_assign_chrono_fail"
+  BACKENDS "chrono_eigen" "chrono_armadillo" "chrono_sparse")
 fail("3x1_no_match_fail" BACKENDS "mp_units_eigen" "mp_units_armadillo")
 fail("2x2_ambiguous_fail" BACKENDS "eigexed")
 fail("2x3_ambiguous_fail" BACKENDS "mp_units_eigen" "mp_units_armadillo")
