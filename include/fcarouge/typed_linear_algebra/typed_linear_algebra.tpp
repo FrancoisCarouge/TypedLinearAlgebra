@@ -255,9 +255,10 @@ typed_matrix<Matrix, RowIndexes, ColumnIndexes>::operator()(this auto &&self,
         std::conditional_t<by_value, tla::element_at<typed_matrix, 0, 0>,
                            tla::element_at<typed_matrix, 0, 0> &>;
 
-    if constexpr (by_value and not std::is_const_v<self_t>) {
-      // Const, so that assigning to this temporary, a write that would be lost,
-      // does not compile.
+    if constexpr (by_value) {
+      // Const, so that a write to this temporary, by assignment or by any
+      // modifying function, a write that would be lost, does not compile, of a
+      // constant matrix too.
       const tla::element_at<typed_matrix, 0, 0> value{
           cast<qualified_element, qualified_underlying>(
               tla::read_element<columns>(self.storage, indexes...))};
@@ -291,9 +292,10 @@ typed_matrix<Matrix, RowIndexes, ColumnIndexes>::at(this auto &&self)
   using qualified_element =
       std::conditional_t<by_value, element<Indexes...>, element<Indexes...> &>;
 
-  if constexpr (by_value and not std::is_const_v<self_t>) {
-    // Const, so that assigning to this temporary, a write that would be lost,
-    // does not compile.
+  if constexpr (by_value) {
+    // Const, so that a write to this temporary, by assignment or by any
+    // modifying function, a write that would be lost, does not compile, of a
+    // constant matrix too.
     const element<Indexes...> value{
         cast<qualified_element, qualified_underlying>(
             tla::read_element_at<columns, Indexes...>(self.storage))};

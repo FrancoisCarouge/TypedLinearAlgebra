@@ -8,6 +8,10 @@ All notable changes to TypedLinearAlgebra are documented here. The format follow
 
 - Requires CMake 4.5, up from 4.3.
 
+### Fixed
+
+- An element read by value from a constant matrix is constant, as from a modifiable one: a write to it, by assignment or by a modifying function of a class element type, would otherwise compile and be lost.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added
