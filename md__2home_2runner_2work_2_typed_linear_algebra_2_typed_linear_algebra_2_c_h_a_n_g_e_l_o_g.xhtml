@@ -125,6 +125,11 @@ Changed</h2>
 <ul>
 <li>Requires CMake 4.5, up from 4.3.</li>
 </ul>
+<h2 class="doxsection"><a class="anchor" id="fixed"></a>
+Fixed</h2>
+<ul>
+<li>An element read by value from a constant matrix is constant, as from a modifiable one: a write to it, by assignment or by a modifying function of a class element type, would otherwise compile and be lost.</li>
+</ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md040---2026-11-27"></a>
 <a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.3.0...0.4.0">0.4.0</a> - 2026-11-27</h1>
 <h2 class="doxsection"><a class="anchor" id="added"></a>
@@ -157,7 +162,7 @@ Compiler &amp; Build</h2>
 <li>macOS, real-time sanitizer, Coverity, and pre-commit workflows; full line and function coverage required; installation test.</li>
 <li>Conversion, old-style cast, cast-qual, and null-dereference warnings; MSVC <span class="tt">/permissive-</span>; CMake formatted with cmakefmt.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="fixed"></a>
+<h2 class="doxsection"><a class="anchor" id="fixed-1"></a>
 Fixed</h2>
 <ul>
 <li>Division units and types, and MSVC 19.52 and mp-units compatibility.</li>
@@ -184,7 +189,7 @@ Compiler &amp; Build</h2>
 <li>CI now covers Ubuntu 26.04 and Clang 19-22, alongside continued MSVC C++26 support and interprocedural-optimization/strict-aliasing hardening.</li>
 <li>Sanitizer coverage expanded with memory, control-flow integrity, and integer sanitizers; clang-tidy jobs sharded for turnaround.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="fixed-1"></a>
+<h2 class="doxsection"><a class="anchor" id="fixed-2"></a>
 Fixed</h2>
 <ul>
 <li>A typo in the <span class="tt">magnitude</span> assertion message.</li>
@@ -217,7 +222,7 @@ Breaking Changes &amp; Build Requirements</h2>
 <li><b>Compiler:</b> added Visual Studio 2026 / MSVC and GCC 15 pipelines, with MSVC warnings-as-errors enforced.</li>
 <li>Hardened structured-binding access was removed in favor of the safer write interface above; downstream code relying on the old accessor shape needs to migrate to <span class="tt">at&lt;i,j&gt;()</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="fixed-2"></a>
+<h2 class="doxsection"><a class="anchor" id="fixed-3"></a>
 Fixed</h2>
 <ul>
 <li>Compile-time accessor and access-constraint bugs.</li>

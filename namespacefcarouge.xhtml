@@ -278,7 +278,7 @@ template&lt;typename Matrix, typename... RowIndexes&gt; </div>
 </div><!-- fragment -->
 <p>Strongly typed column vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00550">550</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00558">558</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -300,7 +300,7 @@ template&lt;typename Matrix, typename... ColumnIndexes&gt; </div>
 </div><!-- fragment -->
 <p>Strongly typed row vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00545">545</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00553">553</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -569,14 +569,14 @@ template&lt;int Index&gt; </div>
 <p>Get function argument-dependent lookup overload. </p>
 <p>Also provides support for structured bindings. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00365">365</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  365</span>                                                              {</div>
-<div class="line"><span class="lineno">  366</span>  <span class="keyword">static_assert</span>(Index == 0, <span class="stringliteral">&quot;The index must be zero for a rank 0 matrix.&quot;</span>);</div>
-<div class="line"><span class="lineno">  367</span> </div>
-<div class="line"><span class="lineno">  368</span>  <span class="keywordflow">return</span> (value.at());</div>
-<div class="line"><span class="lineno">  369</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00367">367</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  367</span>                                                              {</div>
+<div class="line"><span class="lineno">  368</span>  <span class="keyword">static_assert</span>(Index == 0, <span class="stringliteral">&quot;The index must be zero for a rank 0 matrix.&quot;</span>);</div>
+<div class="line"><span class="lineno">  369</span> </div>
+<div class="line"><span class="lineno">  370</span>  <span class="keywordflow">return</span> (value.at());</div>
+<div class="line"><span class="lineno">  371</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">get()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00362">get()</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary">
 </div>
@@ -606,14 +606,14 @@ template&lt;int Index&gt; </div>
 <p>Get function argument-dependent lookup overload. </p>
 <p>Also provides support for structured bindings. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">360</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  360</span>                                                              {</div>
-<div class="line"><span class="lineno">  361</span>  <span class="keywordflow">return</span> (value.template at&lt;Index&gt;());</div>
-<div class="line"><span class="lineno">  362</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00362">362</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  362</span>                                                              {</div>
+<div class="line"><span class="lineno">  363</span>  <span class="keywordflow">return</span> (value.template at&lt;Index&gt;());</div>
+<div class="line"><span class="lineno">  364</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">get()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00362">get()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00365">get()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">get()</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00399">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00367">get()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00362">get()</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00399">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -716,18 +716,18 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <dl class="section warning"><dt>Warning</dt><dd>Useful for operations implementation where underlying data construction is needed. Not recommended for convenience construction due to absence of type validation.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Alternative design could evaluate feasibility of hiding this support. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">351</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  351</span>                                                             {</div>
-<div class="line"><span class="lineno">  352</span>  <span class="keyword">using </span>type = <span class="keyword">decltype</span>(value);</div>
-<div class="line"><span class="lineno">  353</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;type&gt;;</div>
-<div class="line"><span class="lineno">  354</span> </div>
-<div class="line"><span class="lineno">  355</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix&lt;matrix, RowIndexes, ColumnIndexes&gt;</a>{</div>
-<div class="line"><span class="lineno">  356</span>      std::forward&lt;type&gt;(value)};</div>
-<div class="line"><span class="lineno">  357</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">353</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  353</span>                                                             {</div>
+<div class="line"><span class="lineno">  354</span>  <span class="keyword">using </span>type = <span class="keyword">decltype</span>(value);</div>
+<div class="line"><span class="lineno">  355</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;type&gt;;</div>
+<div class="line"><span class="lineno">  356</span> </div>
+<div class="line"><span class="lineno">  357</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix&lt;matrix, RowIndexes, ColumnIndexes&gt;</a>{</div>
+<div class="line"><span class="lineno">  358</span>      std::forward&lt;type&gt;(value)};</div>
+<div class="line"><span class="lineno">  359</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, <a class="el" href="product_8tpp_source.xhtml#l00203">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00187">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>, <a class="el" href="add_8tpp_source.xhtml#l00082">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00042">operator+()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00079">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00054">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00036">operator-()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00129">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00148">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00072">transposed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, <a class="el" href="product_8tpp_source.xhtml#l00203">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00187">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>, <a class="el" href="add_8tpp_source.xhtml#l00082">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00042">operator+()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00079">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00054">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00036">operator-()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00129">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00148">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00072">transposed()</a>.</p>
 <div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
@@ -1031,9 +1031,9 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  214</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;tla::product&lt;row_indexes, type&gt;</a>, column_indexes&gt;(</div>
 <div class="line"><span class="lineno">  215</span>      cast&lt;underlying, type&gt;(lhs) * rhs.data());</div>
 <div class="line"><span class="lineno">  216</span>}</div>
-<div class="ttc" id="anamespacefcarouge_xhtml_a4073b31d56e98e110bf4a993ed190c80"><div class="ttname"><a href="#a4073b31d56e98e110bf4a993ed190c80">fcarouge::make_typed_matrix</a></div><div class="ttdeci">constexpr auto make_typed_matrix(auto &amp;&amp;value)</div><div class="ttdoc">Factory function for partial template deduction.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00351">typed_linear_algebra.tpp:351</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_a4073b31d56e98e110bf4a993ed190c80"><div class="ttname"><a href="#a4073b31d56e98e110bf4a993ed190c80">fcarouge::make_typed_matrix</a></div><div class="ttdeci">constexpr auto make_typed_matrix(auto &amp;&amp;value)</div><div class="ttdoc">Factory function for partial template deduction.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00353">typed_linear_algebra.tpp:353</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>.</p>
 <div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
@@ -1170,7 +1170,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  199</span>      lhs.data() * cast&lt;underlying, type&gt;(rhs));</div>
 <div class="line"><span class="lineno">  200</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>.</p>
 <div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-23-summary" class="dynsummary">
 </div>
@@ -1222,7 +1222,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  166</span>                                                        rhs.data());</div>
 <div class="line"><span class="lineno">  167</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00218">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00203">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00227">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00236">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00187">operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00152">operator*()</a>.</p>
 <div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1447,7 +1447,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  119</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_aab07647ab2fda77011c6b127be29046e"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aab07647ab2fda77011c6b127be29046e">fcarouge::typed_linear_algebra::internal::all_of_indexes</a></div><div class="ttdeci">consteval auto all_of_indexes(Predicate predicate) -&gt; bool</div><div class="ttdoc">Whether the predicate holds at each compile-time index, from zero to the size excluded,...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00208">utility.hpp:208</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00042">operator+()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00042">operator+()</a>.</p>
 <div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-29-summary" class="dynsummary">
 </div>
@@ -1525,7 +1525,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">   80</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a5ec0fee7d4cfbbe127a0fb0ca0ace00b"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a5ec0fee7d4cfbbe127a0fb0ca0ace00b">fcarouge::typed_linear_algebra::internal::all_of_distinct_positions</a></div><div class="ttdeci">consteval auto all_of_distinct_positions(Predicate predicate) -&gt; bool</div><div class="ttdoc">Whether the predicate holds at each compile-time position of typed matrices of the same shape,...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00364">utility.hpp:364</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00042">operator+()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00042">operator+()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="add_8tpp_source.xhtml#l00139">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00144">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00121">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00082">operator+()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00042">operator+()</a>.</p>
 <div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1569,7 +1569,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000012">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000013">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00139">139</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  140</span>                                                                             {</div>
@@ -1798,7 +1798,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  117</span>                                                        rhs.data());</div>
 <div class="line"><span class="lineno">  118</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>.</p>
 <div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-36-summary" class="dynsummary">
 </div>
@@ -1850,7 +1850,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">   69</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(-value.data());</div>
 <div class="line"><span class="lineno">   70</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>.</p>
 <div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-37-summary" class="dynsummary">
 </div>
@@ -1886,7 +1886,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000011">Todo</a></b></dt><dd>Requires, assert that the element types are compatible. </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000012">Todo</a></b></dt><dd>Requires, assert that the element types are compatible. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00038">38</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   39</span>                                                                             {</div>
@@ -1929,7 +1929,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">   76</span>                                                        rhs.data());</div>
 <div class="line"><span class="lineno">   77</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00139">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00145">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00120">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00072">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00079">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00054">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>, and <a class="el" href="minus_8tpp_source.xhtml#l00036">operator-()</a>.</p>
 <div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1989,7 +1989,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">   51</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(-value.data());</div>
 <div class="line"><span class="lineno">   52</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00038">operator-()</a>.</p>
 <div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-40-summary" class="dynsummary">
 </div>
@@ -2088,7 +2088,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  146</span>}</div>
 <div class="ttc" id="aconceptfcarouge_1_1column__typed__matrix_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1column__typed__matrix.xhtml">fcarouge::column_typed_matrix</a></div><div class="ttdoc">Concept of a column, one-dimension typed matrix, vector.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00080">typed_linear_algebra.hpp:80</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>.</p>
 <div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-42-summary" class="dynsummary">
 </div>
@@ -2223,7 +2223,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  158</span>      lhs.data() / cast&lt;underlying, type&gt;(rhs));</div>
 <div class="line"><span class="lineno">  159</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>.</p>
 <div id="dynsection-45" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-45-summary" class="dynsummary">
 </div>
@@ -2325,7 +2325,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  109</span>                                                        rhs.data());</div>
 <div class="line"><span class="lineno">  110</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00117">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00129">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00112">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00123">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00148">operator/()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00049">operator/()</a>.</p>
 <div id="dynsection-46" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -2630,7 +2630,7 @@ rank_typed_matrix&lt;2&gt; auto &amp;)</a> </dd></dl>
 <div class="line"><span class="lineno">   80</span>      std::move(data));</div>
 <div class="line"><span class="lineno">   81</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00351">make_typed_matrix()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00072">transposed()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00072">transposed()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00072">transposed()</a>.</p>
 <div id="dynsection-53" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -2674,7 +2674,7 @@ template&lt;typename To, typename From&gt; </div>
 <p>Matrix element and storage conversion CPO. </p>
 <p>Customization point object (CPO) for the element caster function objects which allows the end-user to specialize conversion of their element types to/from the storage underlying types. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00572">572</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00580">580</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>

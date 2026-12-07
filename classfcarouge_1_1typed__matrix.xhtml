@@ -411,9 +411,9 @@ requires std::default_initializable&lt;Matrix&gt;</div>
 <div class="line"><span class="lineno">   42</span>  }</div>
 <div class="line"><span class="lineno">   43</span>}</div>
 <div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1typed__matrix.xhtml">fcarouge::typed_matrix</a></div><div class="ttdoc">Strongly typed matrix.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00165">typed_linear_algebra.hpp:165</a></div></div>
-<div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml_a4329fed7250ec71b8b0312accb3ddff6"><div class="ttname"><a href="#a4329fed7250ec71b8b0312accb3ddff6">fcarouge::typed_matrix::storage</a></div><div class="ttdeci">Matrix storage</div><div class="ttdoc">Underlying algebraic backend data storage.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00538">typed_linear_algebra.hpp:538</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml_a4329fed7250ec71b8b0312accb3ddff6"><div class="ttname"><a href="#a4329fed7250ec71b8b0312accb3ddff6">fcarouge::typed_matrix::storage</a></div><div class="ttdeci">Matrix storage</div><div class="ttdoc">Underlying algebraic backend data storage.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00546">typed_linear_algebra.hpp:546</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00212">operator element&lt;&gt;()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00053">operator=()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00178">operator=()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00069">operator=()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00047">typed_matrix()</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00062">typed_matrix()</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -515,7 +515,7 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 <p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00047">47</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   49</span>    : <a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>{<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::converted_storage&lt;typed_matrix&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">other</a>)} {}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
 </div>
@@ -558,7 +558,7 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 <div class="fragment"><div class="line"><span class="lineno">   64</span>    : <a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>{<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::converted_storage&lt;typed_matrix&gt;</a>(</div>
 <div class="line"><span class="lineno">   65</span>          <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::forward</a>&lt;<span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">other</a>)&gt;(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">other</a>))} {}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -611,7 +611,7 @@ requires rank_typed_matrix&lt;typed_matrix, 0&gt;</div>
 <div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml_a240af7a39b0d2a71206ae7029667438f"><div class="ttname"><a href="#a240af7a39b0d2a71206ae7029667438f">fcarouge::typed_matrix::element</a></div><div class="ttdeci">tla::element&lt; typed_matrix, Indexes... &gt; element</div><div class="ttdoc">The type of the element at the given matrix indexes position.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00188">typed_linear_algebra.hpp:188</a></div></div>
 <div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml_a9904db59b08b0dfa24fe08ef574039b3"><div class="ttname"><a href="#a9904db59b08b0dfa24fe08ef574039b3">fcarouge::typed_matrix::underlying</a></div><div class="ttdeci">tla::underlying_t&lt; Matrix &gt; underlying</div><div class="ttdoc">The type of the element&#39;s underlying storage.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00180">typed_linear_algebra.hpp:180</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>.</p>
 
 </div>
 </div>
@@ -745,7 +745,7 @@ requires uniform_typed_matrix&lt;typed_matrix&gt;</div>
 <div class="line"><span class="lineno">  207</span>  }</div>
 <div class="line"><span class="lineno">  208</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>.</p>
 
 </div>
 </div>
@@ -809,7 +809,7 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 <p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00083">83</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   85</span>    : <a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>{<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::move</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">other</a>)} {}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>.</p>
 
 </div>
 </div>
@@ -1057,7 +1057,7 @@ requires tla::locatable_by&lt;<a class="el" href="#a6ff67c3079ecd22045c71eec9f03
   </table>
   </dd>
 </dl>
-<dl class="section warning"><dt>Warning</dt><dd>Typed elements are not guaranteed to be referenceable. The underlying storage may not be referenceable. The returned value may be a prvalue. There is no good solutions in C++: constant values cannot be returned; temporary lifetime extension of constant reference is risky.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Typed elements are not guaranteed to be referenceable. The underlying storage may not be referenceable. The returned value may be a prvalue, then constant, so that a write to it, by assignment or by any modifying function, a write that would be lost, does not compile, of a constant matrix too. There is no good solutions in C++: constant values cannot be returned; temporary lifetime extension of constant reference is risky.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>The strongly typed element the request resolves to, in its own element type rather than necessarily <span class="tt">Type</span>. </dd></dl>
 
 </div>
@@ -1099,38 +1099,39 @@ requires tla::locatable_by&lt;<a class="el" href="#a6ff67c3079ecd22045c71eec9f03
   </table>
   </dd>
 </dl>
-<dl class="section warning"><dt>Warning</dt><dd>Typed elements are not guaranteed to be referenceable. The underlying storage may not be referenceable. The returned value may be a prvalue. There is no good solutions in C++: constant values cannot be returned; temporary lifetime extension of constant reference is risky.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Typed elements are not guaranteed to be referenceable. The underlying storage may not be referenceable. The returned value may be a prvalue, then constant, so that a write to it, by assignment or by any modifying function, a write that would be lost, does not compile, of a constant matrix too. There is no good solutions in C++: constant values cannot be returned; temporary lifetime extension of constant reference is risky.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>The strongly typed element at the specified location. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00276">276</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  279</span>{</div>
-<div class="line"><span class="lineno">  280</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self_t</a> = <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::remove_reference_t</a>&lt;<span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>)&gt;;</div>
-<div class="line"><span class="lineno">  281</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">storage_access</a> =</div>
-<div class="line"><span class="lineno">  282</span>      <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element_at</a>&lt;<a class="code hl_variable" href="#ac58c4338ccd368b56b8dcf8d5c189769">columns</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt;(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>));</div>
-<div class="line"><span class="lineno">  283</span> </div>
-<div class="line"><span class="lineno">  284</span>  <span class="comment">// An unevaluated expression template has nothing to reference, so read it</span></div>
-<div class="line"><span class="lineno">  285</span>  <span class="comment">// by value even through a non-const `self`.</span></div>
-<div class="line"><span class="lineno">  286</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">by_value</a>{<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::is_const_v&lt;self_t&gt;</a> ||</div>
-<div class="line"><span class="lineno">  287</span>                                 <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">not</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::is_reference_v&lt;storage_access&gt;</a>};</div>
-<div class="line"><span class="lineno">  288</span> </div>
-<div class="line"><span class="lineno">  289</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">qualified_underlying</a> =</div>
-<div class="line"><span class="lineno">  290</span>      <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::conditional_t&lt;by_value, underlying, underlying &amp;&gt;</a>;</div>
-<div class="line"><span class="lineno">  291</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">qualified_element</a> =</div>
-<div class="line"><span class="lineno">  292</span>      <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::conditional_t</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">by_value</a>, <a class="code hl_typedef" href="#a240af7a39b0d2a71206ae7029667438f">element</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt;, <a class="code hl_typedef" href="#a240af7a39b0d2a71206ae7029667438f">element</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt; &amp;&gt;;</div>
-<div class="line"><span class="lineno">  293</span> </div>
-<div class="line"><span class="lineno">  294</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">by_value</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">and</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">not</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::is_const_v&lt;self_t&gt;</a>) {</div>
-<div class="line"><span class="lineno">  295</span>    <span class="comment">// Const, so that assigning to this temporary, a write that would be lost,</span></div>
-<div class="line"><span class="lineno">  296</span>    <span class="comment">// does not compile.</span></div>
-<div class="line"><span class="lineno">  297</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="#a240af7a39b0d2a71206ae7029667438f">element</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt; <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>{</div>
-<div class="line"><span class="lineno">  298</span>        <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast&lt;qualified_element, qualified_underlying&gt;</a>(</div>
-<div class="line"><span class="lineno">  299</span>            <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element_at&lt;columns, Indexes...&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>))};</div>
-<div class="line"><span class="lineno">  300</span> </div>
-<div class="line"><span class="lineno">  301</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>;</div>
-<div class="line"><span class="lineno">  302</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  303</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast&lt;qualified_element, qualified_underlying&gt;</a>(</div>
-<div class="line"><span class="lineno">  304</span>        <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element_at&lt;columns, Indexes...&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>));</div>
-<div class="line"><span class="lineno">  305</span>  }</div>
-<div class="line"><span class="lineno">  306</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00277">277</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  280</span>{</div>
+<div class="line"><span class="lineno">  281</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self_t</a> = <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::remove_reference_t</a>&lt;<span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>)&gt;;</div>
+<div class="line"><span class="lineno">  282</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">storage_access</a> =</div>
+<div class="line"><span class="lineno">  283</span>      <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element_at</a>&lt;<a class="code hl_variable" href="#ac58c4338ccd368b56b8dcf8d5c189769">columns</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt;(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>));</div>
+<div class="line"><span class="lineno">  284</span> </div>
+<div class="line"><span class="lineno">  285</span>  <span class="comment">// An unevaluated expression template has nothing to reference, so read it</span></div>
+<div class="line"><span class="lineno">  286</span>  <span class="comment">// by value even through a non-const `self`.</span></div>
+<div class="line"><span class="lineno">  287</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">by_value</a>{<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::is_const_v&lt;self_t&gt;</a> ||</div>
+<div class="line"><span class="lineno">  288</span>                                 <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">not</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::is_reference_v&lt;storage_access&gt;</a>};</div>
+<div class="line"><span class="lineno">  289</span> </div>
+<div class="line"><span class="lineno">  290</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">qualified_underlying</a> =</div>
+<div class="line"><span class="lineno">  291</span>      <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::conditional_t&lt;by_value, underlying, underlying &amp;&gt;</a>;</div>
+<div class="line"><span class="lineno">  292</span>  <span class="keyword">using </span><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">qualified_element</a> =</div>
+<div class="line"><span class="lineno">  293</span>      <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::conditional_t</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">by_value</a>, <a class="code hl_typedef" href="#a240af7a39b0d2a71206ae7029667438f">element</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt;, <a class="code hl_typedef" href="#a240af7a39b0d2a71206ae7029667438f">element</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt; &amp;&gt;;</div>
+<div class="line"><span class="lineno">  294</span> </div>
+<div class="line"><span class="lineno">  295</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">by_value</a>) {</div>
+<div class="line"><span class="lineno">  296</span>    <span class="comment">// Const, so that a write to this temporary, by assignment or by any</span></div>
+<div class="line"><span class="lineno">  297</span>    <span class="comment">// modifying function, a write that would be lost, does not compile, of a</span></div>
+<div class="line"><span class="lineno">  298</span>    <span class="comment">// constant matrix too.</span></div>
+<div class="line"><span class="lineno">  299</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="#a240af7a39b0d2a71206ae7029667438f">element</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt; <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>{</div>
+<div class="line"><span class="lineno">  300</span>        <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast&lt;qualified_element, qualified_underlying&gt;</a>(</div>
+<div class="line"><span class="lineno">  301</span>            <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element_at&lt;columns, Indexes...&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>))};</div>
+<div class="line"><span class="lineno">  302</span> </div>
+<div class="line"><span class="lineno">  303</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>;</div>
+<div class="line"><span class="lineno">  304</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  305</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast&lt;qualified_element, qualified_underlying&gt;</a>(</div>
+<div class="line"><span class="lineno">  306</span>        <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element_at&lt;columns, Indexes...&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>));</div>
+<div class="line"><span class="lineno">  307</span>  }</div>
+<div class="line"><span class="lineno">  308</span>}</div>
 <div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml_ac58c4338ccd368b56b8dcf8d5c189769"><div class="ttname"><a href="#ac58c4338ccd368b56b8dcf8d5c189769">fcarouge::typed_matrix::columns</a></div><div class="ttdeci">static constexpr auto columns</div><div class="ttdoc">The count of rows.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00199">typed_linear_algebra.hpp:199</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00199">columns</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00202">rank</a>.</p>
@@ -1187,15 +1188,15 @@ requires (sizeof...(Indexes) == <a class="el" href="#a187f5727fc775dc07aff603ee5
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00331">331</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  334</span>{</div>
-<div class="line"><span class="lineno">  335</span>  <span class="comment">// Forward the write operation to the storage through the shared element</span></div>
-<div class="line"><span class="lineno">  336</span>  <span class="comment">// access support, which selects the access pattern from the linear algebra</span></div>
-<div class="line"><span class="lineno">  337</span>  <span class="comment">// backend&#39;s available API. The value is converted to the storage underlying</span></div>
-<div class="line"><span class="lineno">  338</span>  <span class="comment">// type here, where both the element and underlying types are known.</span></div>
-<div class="line"><span class="lineno">  339</span>  <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::write_element_at</a>&lt;<a class="code hl_variable" href="#ac58c4338ccd368b56b8dcf8d5c189769">columns</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt;(</div>
-<div class="line"><span class="lineno">  340</span>      <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast</a>&lt;<a class="code hl_typedef" href="#a9904db59b08b0dfa24fe08ef574039b3">underlying</a>, <a class="code hl_typedef" href="#a240af7a39b0d2a71206ae7029667438f">element</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt;&gt;(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>));</div>
-<div class="line"><span class="lineno">  341</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00333">333</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  336</span>{</div>
+<div class="line"><span class="lineno">  337</span>  <span class="comment">// Forward the write operation to the storage through the shared element</span></div>
+<div class="line"><span class="lineno">  338</span>  <span class="comment">// access support, which selects the access pattern from the linear algebra</span></div>
+<div class="line"><span class="lineno">  339</span>  <span class="comment">// backend&#39;s available API. The value is converted to the storage underlying</span></div>
+<div class="line"><span class="lineno">  340</span>  <span class="comment">// type here, where both the element and underlying types are known.</span></div>
+<div class="line"><span class="lineno">  341</span>  <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::write_element_at</a>&lt;<a class="code hl_variable" href="#ac58c4338ccd368b56b8dcf8d5c189769">columns</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt;(</div>
+<div class="line"><span class="lineno">  342</span>      <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast</a>&lt;<a class="code hl_typedef" href="#a9904db59b08b0dfa24fe08ef574039b3">underlying</a>, <a class="code hl_typedef" href="#a240af7a39b0d2a71206ae7029667438f">element</a>&lt;<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">Indexes</a>...&gt;&gt;(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>));</div>
+<div class="line"><span class="lineno">  343</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00199">columns</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00202">rank</a>.</p>
 
@@ -1231,10 +1232,10 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 <dl class="section warning"><dt>Warning</dt><dd>Useful for operations implementation where underlying data access is needed. Not recommended for convenience access due to absence of type validation.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>A reference to the underlying element storage. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00345">345</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  346</span>                      {</div>
-<div class="line"><span class="lineno">  347</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::forward_like&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>);</div>
-<div class="line"><span class="lineno">  348</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00347">347</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  348</span>                      {</div>
+<div class="line"><span class="lineno">  349</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::forward_like&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>);</div>
+<div class="line"><span class="lineno">  350</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1272,7 +1273,7 @@ requires rank_typed_matrix&lt;<a class="el" href="#a6ff67c3079ecd22045c71eec9f03
 <div class="fragment"><div class="line"><span class="lineno">  214</span>{</div>
 <div class="line"><span class="lineno">  215</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_function" href="#ae9c0730004e254685aecc47c2e095007">at</a>();</div>
 <div class="line"><span class="lineno">  216</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml_ae9c0730004e254685aecc47c2e095007"><div class="ttname"><a href="#ae9c0730004e254685aecc47c2e095007">fcarouge::typed_matrix::at</a></div><div class="ttdeci">constexpr auto at(this auto &amp;&amp;self) -&gt; decltype(auto) requires(sizeof...(Indexes)==rank)</div><div class="ttdoc">Read the specified element.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00276">typed_linear_algebra.tpp:276</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml_ae9c0730004e254685aecc47c2e095007"><div class="ttname"><a href="#ae9c0730004e254685aecc47c2e095007">fcarouge::typed_matrix::at</a></div><div class="ttdeci">constexpr auto at(this auto &amp;&amp;self) -&gt; decltype(auto) requires(sizeof...(Indexes)==rank)</div><div class="ttdoc">Read the specified element.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00277">typed_linear_algebra.tpp:277</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1316,7 +1317,7 @@ template&lt;typename... Indexes&gt; </div>
 </div><div class="memdoc">
 
 <p>Read the specified element. </p>
-<p>Returns a strongly typed element at the specified location. A reference is returned for non-const calls, a const value when the storage has no addressable element, so that a lost write does not compile. Bound checking is performed for compile-time indexes. This access operator cannot exist for heterogeneous matrices with runtime indexes.</p>
+<p>Returns a strongly typed element at the specified location. A reference is returned for non-const calls when the storage has an addressable element, a constant value otherwise, of a constant matrix too, so that a write that would be lost does not compile. Bound checking is performed for compile-time indexes. This access operator cannot exist for heterogeneous matrices with runtime indexes.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Indexes</td><td>Type(s) of the indexes. Use a template pack because some compilers have internal compiler errors with a placeholder type specifier. </td></tr>
@@ -1330,7 +1331,7 @@ template&lt;typename... Indexes&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A reference to the strongly typed element at the specified location for non-const access, or a prvalue otherwise. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A reference to the strongly typed element at the specified location for non-const access, or a constant prvalue otherwise. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00233">233</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  238</span>{</div>
@@ -1353,22 +1354,23 @@ template&lt;typename... Indexes&gt; </div>
 <div class="line"><span class="lineno">  255</span>        <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::conditional_t&lt;by_value, tla::element_at&lt;typed_matrix, 0, 0&gt;</a>,</div>
 <div class="line"><span class="lineno">  256</span>                           <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::element_at&lt;typed_matrix, 0, 0&gt;</a> &amp;&gt;;</div>
 <div class="line"><span class="lineno">  257</span> </div>
-<div class="line"><span class="lineno">  258</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">by_value</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">and</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">not</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">std::is_const_v&lt;self_t&gt;</a>) {</div>
-<div class="line"><span class="lineno">  259</span>      <span class="comment">// Const, so that assigning to this temporary, a write that would be lost,</span></div>
-<div class="line"><span class="lineno">  260</span>      <span class="comment">// does not compile.</span></div>
-<div class="line"><span class="lineno">  261</span>      <span class="keyword">const</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::element_at&lt;typed_matrix, 0, 0&gt;</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>{</div>
-<div class="line"><span class="lineno">  262</span>          <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast&lt;qualified_element, qualified_underlying&gt;</a>(</div>
-<div class="line"><span class="lineno">  263</span>              <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element&lt;columns&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">indexes</a>...))};</div>
-<div class="line"><span class="lineno">  264</span> </div>
-<div class="line"><span class="lineno">  265</span>      <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>;</div>
-<div class="line"><span class="lineno">  266</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  267</span>      <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast&lt;qualified_element, qualified_underlying&gt;</a>(</div>
-<div class="line"><span class="lineno">  268</span>          <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element&lt;columns&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">indexes</a>...));</div>
-<div class="line"><span class="lineno">  269</span>    }</div>
-<div class="line"><span class="lineno">  270</span>  }</div>
-<div class="line"><span class="lineno">  271</span>}</div>
+<div class="line"><span class="lineno">  258</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">by_value</a>) {</div>
+<div class="line"><span class="lineno">  259</span>      <span class="comment">// Const, so that a write to this temporary, by assignment or by any</span></div>
+<div class="line"><span class="lineno">  260</span>      <span class="comment">// modifying function, a write that would be lost, does not compile, of a</span></div>
+<div class="line"><span class="lineno">  261</span>      <span class="comment">// constant matrix too.</span></div>
+<div class="line"><span class="lineno">  262</span>      <span class="keyword">const</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::element_at&lt;typed_matrix, 0, 0&gt;</a> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>{</div>
+<div class="line"><span class="lineno">  263</span>          <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast&lt;qualified_element, qualified_underlying&gt;</a>(</div>
+<div class="line"><span class="lineno">  264</span>              <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element&lt;columns&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">indexes</a>...))};</div>
+<div class="line"><span class="lineno">  265</span> </div>
+<div class="line"><span class="lineno">  266</span>      <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">value</a>;</div>
+<div class="line"><span class="lineno">  267</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  268</span>      <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">cast&lt;qualified_element, qualified_underlying&gt;</a>(</div>
+<div class="line"><span class="lineno">  269</span>          <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">tla::read_element&lt;columns&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">self</a>.<a class="code hl_variable" href="#a4329fed7250ec71b8b0312accb3ddff6">storage</a>, <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">indexes</a>...));</div>
+<div class="line"><span class="lineno">  270</span>    }</div>
+<div class="line"><span class="lineno">  271</span>  }</div>
+<div class="line"><span class="lineno">  272</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00276">at()</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00202">rank</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00277">at()</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00202">rank</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -1413,7 +1415,7 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 <div class="line"><span class="lineno">   57</span>  <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
 <div class="line"><span class="lineno">   58</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>
@@ -1502,7 +1504,7 @@ requires rank_typed_matrix&lt;<a class="el" href="#a6ff67c3079ecd22045c71eec9f03
 <div class="line"><span class="lineno">  184</span>  <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
 <div class="line"><span class="lineno">  185</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
 <div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
@@ -1613,7 +1615,7 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 <div class="line"><span class="lineno">   74</span>  <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
 <div class="line"><span class="lineno">   75</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">storage</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>.</p>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
 </div>
@@ -1684,7 +1686,7 @@ template&lt;typename... Indexes&gt; </div>
 </div><div class="memdoc">
 
 <p>Read the specified element. </p>
-<p>Returns a strongly typed element at the specified location. A reference is returned for non-const calls, a const value when the storage has no addressable element, so that a lost write does not compile. Bound checking is performed for compile-time indexes. This access operator cannot exist for heterogeneous matrices with runtime indexes.</p>
+<p>Returns a strongly typed element at the specified location. A reference is returned for non-const calls when the storage has an addressable element, a constant value otherwise, of a constant matrix too, so that a write that would be lost does not compile. Bound checking is performed for compile-time indexes. This access operator cannot exist for heterogeneous matrices with runtime indexes.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Indexes</td><td>Type(s) of the indexes. Use a template pack because some compilers have internal compiler errors with a placeholder type specifier. </td></tr>
@@ -1698,7 +1700,7 @@ template&lt;typename... Indexes&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A reference to the strongly typed element at the specified location for non-const access, or a prvalue otherwise. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A reference to the strongly typed element at the specified location for non-const access, or a constant prvalue otherwise. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00221">221</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  226</span>{</div>
@@ -1736,7 +1738,7 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 
 <p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00199">199</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00276">at()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00331">at()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00126">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00088">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00277">at()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00333">at()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00126">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00088">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>.</p>
 
 </div>
 </div>
@@ -1766,7 +1768,7 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 
 <p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00202">202</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00276">at()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00331">at()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00233">operator()()</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00221">operator[]()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00277">at()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00333">at()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00233">operator()()</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00221">operator[]()</a>.</p>
 
 </div>
 </div>
@@ -1860,7 +1862,7 @@ template&lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; </d
 
 <p>Underlying algebraic backend data storage. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00538">538</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00546">546</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00053">operator=()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00178">operator=()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00069">operator=()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00037">typed_matrix()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00047">typed_matrix()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00169">typed_matrix()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00062">typed_matrix()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00083">typed_matrix()</a>, and <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00191">typed_matrix()</a>.</p>
 

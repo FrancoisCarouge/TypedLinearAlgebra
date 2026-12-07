@@ -28,27 +28,28 @@ var NAVTREE =
     [ "François Carouge / Typed Linear Algebra", "index.xhtml", "index" ],
     [ "Changelog", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml", [
       [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.4.0...HEAD\">Unreleased</a>", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased", [
-        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ]
+        [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ],
+        [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.3.0...0.4.0\">0.4.0</a> - 2026-11-27", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md040---2026-11-27", [
         [ "Added", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
         [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1", null ],
         [ "Removed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#removed", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build", null ],
-        [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed", null ]
+        [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-1", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.2.0...0.3.0\">0.3.0</a> - 2026-09-12", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md030---2026-09-12", [
         [ "Added", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-1", null ],
         [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-2", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build-1", null ],
-        [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-1", null ],
+        [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-2", null ],
         [ "Dependencies", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#dependencies", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.1.0...0.2.0\">0.2.0</a> - 2026-06-30", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md020---2026-06-30", [
         [ "Added", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-2", null ],
         [ "Changed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-3", null ],
         [ "Breaking Changes &amp; Build Requirements", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#breaking-changes--build-requirements", null ],
-        [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-2", null ],
+        [ "Fixed", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-3", null ],
         [ "Dependencies", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#dependencies-1", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/TypedLinearAlgebra/releases/tag/0.1.0\">0.1.0</a> - 2026-03-16", "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md010---2026-03-16", [
@@ -132,17 +133,17 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "1x1__array_8cpp.xhtml",
-"boost__multi_2dot__1x2__nholthaus__std_8cpp_source.xhtml",
-"configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569",
-"equal__to_21x2__mp__units__eigen__fail_8cpp.xhtml",
-"matrix__one__norm_8tpp.xhtml#a33ed25de5f4c425a4b71036926d1f1c0",
-"namespacefcarouge_1_1benchmark.xhtml",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_021x1__no__match__fail_8cpp_03.xhtml#a457e099edbc7bfcfcb0475a66f1ae62c",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_024x1__mp__units__eigen_8cpp_03.xhtml#a0c264031ce87ed8a685ef4186c535f48",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02nholthaus__eigen_8cpp_03.xhtml#abfa9a9061fdcfe9b515b207d09ba19f4",
-"namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#afda6200599ba2c58e5656ebc21edf1d8",
-"structfcarouge_1_1test_1_1anonymous__namespace_021x2__ambiguous__fail_8cpp_03_1_1base.xhtml",
-"update__chrono__std_8cpp_source.xhtml"
+"at_23x1__chrono__std_8cpp.xhtml",
+"conceptfcarouge_1_1test_1_1anonymous__namespace_024x1__mp__units__eigen_8cpp_03_1_1locatable.xhtml",
+"equal__to_21x1__mp__units__eigen_8cpp.xhtml",
+"matrix__one__norm_22x2__au__std_8cpp_source.xhtml",
+"namespacefcarouge.xhtml#a665f6cfb183bfd7ed6cc59e4a5acc56a",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_021x1__const_8cpp_03.xhtml",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_022x3__repeated__mp__units__eigen_8cpp_03.xhtml#a7aeb0f9ae004f802bd52947e30ef1e2b",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02in__place__mp__units__std_8cpp_03.xhtml",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02unit__conversion_8cpp_03.xhtml#abce123880079af547bde84bb3863b6de",
+"size__mismatch__fail_8cpp.xhtml",
+"test_2uniform__typed__matrix_2au__eigen_8cpp_source.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
