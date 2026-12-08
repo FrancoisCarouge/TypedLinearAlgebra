@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1610" width="880" height="1610" role="img" aria-labelledby="title description" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 10 872 1588" width="872" height="1588" role="img" aria-labelledby="title description" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif">
   <title id="title">The public API of Typed Linear Algebra</title>
   <desc id="description">The public API of the fcarouge namespace. The typed_matrix class template composes a backend matrix with row and column index types that give each element its type. Concepts constrain it and its operations, and the element_caster and multiplies customization points convert and multiply its elements. Free functions and operators operate on it, aliases and functions make row and column vectors, the _i literal indexes it at compile time, and standard library specializations format it, find a common type, and bind its elements. A user supplied plug-in provides the backend matrix and specializes the customization points for strong element types.</desc>
   <style>
@@ -15,7 +15,7 @@
     }
   </style>
 
-  <rect class="card" x="0.5" y="0.5" width="879" height="1609" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+  <rect class="card" x="4.5" y="10.5" width="871" height="1587" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
 
   <text class="muted" x="32" y="30" font-size="12" fill="#59636e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">namespace fcarouge</text>
   <rect class="layer" x="32" y="44" width="400" height="240" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
