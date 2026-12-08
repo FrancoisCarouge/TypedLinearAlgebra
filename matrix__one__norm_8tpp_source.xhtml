@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('matrix__one__n
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        { lhs + rhs } -&gt; std::convertible_to&lt;element&gt;;</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>      }, <span class="stringliteral">&quot;One norm requires addable element types.&quot;</span>);</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacefcarouge.xhtml#aa6f7f6a8d1b65520e70b3e1330e880d2">cast&lt;element, underlying&gt;</a>(tla::matrix_one_norm(value));</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="keywordflow">return</span> cast&lt;element, underlying&gt;(tla::matrix_one_norm(value));</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
 </div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>} <span class="comment">// namespace fcarouge</span></div>
@@ -211,7 +211,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('matrix__one__n
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ad3198f186ca334e1bde53b5f7b98c323"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ad3198f186ca334e1bde53b5f7b98c323">fcarouge::typed_linear_algebra::internal::matrix_one_norm</a></div><div class="ttdeci">constexpr auto matrix_one_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">One norm of the backend storage, in the underlying type.</div><div class="ttdef"><b>Definition</b> <a href="#l00061">matrix_one_norm.tpp:61</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml"><div class="ttname"><a href="namespacefcarouge.xhtml">fcarouge</a></div><div class="ttdoc">Francois Carouge&#39;s projects namespace.</div><div class="ttdef"><b>Definition</b> <a href="eigen__product_8cpp_source.xhtml#l00042">eigen_product.cpp:42</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a7d5d3b12f0d7e033c68631bccf60765f"><div class="ttname"><a href="namespacefcarouge.xhtml#a7d5d3b12f0d7e033c68631bccf60765f">fcarouge::matrix_one_norm</a></div><div class="ttdeci">constexpr auto matrix_one_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">One norm of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00099">matrix_one_norm.tpp:99</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_aa6f7f6a8d1b65520e70b3e1330e880d2"><div class="ttname"><a href="namespacefcarouge.xhtml#aa6f7f6a8d1b65520e70b3e1330e880d2">fcarouge::cast</a></div><div class="ttdeci">static constexpr element_caster&lt; To, From &gt; cast</div><div class="ttdoc">Matrix element and storage conversion CPO.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00580">typed_linear_algebra.hpp:580</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
