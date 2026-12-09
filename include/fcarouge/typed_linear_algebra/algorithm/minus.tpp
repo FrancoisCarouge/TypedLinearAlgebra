@@ -33,6 +33,9 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_MINUS_TPP
 
 namespace fcarouge {
+//! @brief Element-wise negation of a typed matrix.
+//!
+//! @complexity Linear in the count of elements. Constant space.
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<2> auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;
 

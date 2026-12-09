@@ -39,6 +39,9 @@ For more information, please refer to <https://unlicense.org> */
 #endif
 
 namespace fcarouge {
+//! @brief Element-wise addition of two typed matrices of the same shape.
+//!
+//! @complexity Linear in the count of elements. Constant space.
 [[nodiscard]] constexpr auto operator+(const rank_typed_matrix<2> auto &lhs,
                                        const rank_typed_matrix<2> auto &rhs) {
   using lhs_matrix = std::remove_cvref_t<decltype(lhs)>;
@@ -151,6 +154,8 @@ namespace fcarouge {
 //! @brief Element-wise addition of two typed matrices.
 //!
 //! @see std::linalg::add
+//!
+//! @complexity Linear in the count of elements. Constant space.
 constexpr void add(const rank_typed_matrix<2> auto &lhs,
                    const rank_typed_matrix<2> auto &rhs,
                    same_as_typed_matrix auto &result) {

@@ -45,6 +45,11 @@ namespace fcarouge {
 //! dimensionally consistent, for example a dimensionless row divided by a
 //! matrix whose columns carry different units.
 //!
+//! @complexity That of the backend's solution: for a dense decomposition of
+//! `rhs`, of `R2` rows and `C` columns, `O(R2 * C * min(R2, C))` for the
+//! decomposition and `O(R1 * R2 * C)` for the substitution of the `R1` rows of
+//! `lhs`. Space of the decomposition, linear in the count of elements of `rhs`.
+//!
 //! @todo Combine? Generalize?
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs) {
@@ -145,6 +150,9 @@ namespace fcarouge {
       cast<underlying, type>(lhs) / rhs.data());
 }
 
+//! @brief Divides each element of a typed matrix by a scalar.
+//!
+//! @complexity Linear in the count of elements. Constant space.
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs) {
   //! @todo Should there be constraints on the type?

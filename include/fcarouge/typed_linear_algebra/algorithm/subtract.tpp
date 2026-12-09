@@ -34,6 +34,10 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge {
 
+//! @brief Element-wise subtraction of two typed matrices of the same shape.
+//!
+//! @complexity Linear in the count of elements. Constant space.
+//!
 //! @todo Requires, assert that the element types are compatible.
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<2> auto &lhs,
                                        const rank_typed_matrix<2> auto &rhs) {

@@ -97,6 +97,8 @@ matrix_inf_norm(const uniform_typed_matrix auto &value) {
 //! @return The infinity norm of `value`, of the element type.
 //!
 //! @see std::linalg::matrix_inf_norm
+//!
+//! @complexity Linear in the count of elements. Constant space.
 [[nodiscard]] constexpr auto
 matrix_inf_norm(const uniform_typed_matrix auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;

@@ -180,26 +180,26 @@ class typed_matrix
 
 ### Operations
 
-The following useful operations are supported. This library attempts to align its nomenclature aligned with that of the primitives provided by `std::linalg`. This library attempts some compatibility with other C++ standard library primitives, ranges, and iterators.
+The following useful operations are supported. Their complexity is that of the backend's, for one storing every element and evaluating eagerly, of `R` rows and `C` columns, `N` the inner dimension of a product or the size of a vector: the typed layer adds no run-time cost. The space is the auxiliary storage beyond the operands and the result. This library attempts to align its nomenclature aligned with that of the primitives provided by `std::linalg`. This library attempts some compatibility with other C++ standard library primitives, ranges, and iterators.
 
-| Operation | Definition |
-| --- | --- |
-| `-` | Subtraction where the terms are of identical shapes and subtractable types. Unary negation of a row, column, or regular matrix. |
-| `*` | Multiplication where the factors are of multipliable shapes and multipliable types. |
-| `/` | Solution, if there exists one, to the inverse multiplication, where the factor are of compatible shapes and types. |
-| `+` | Addition where the terms are of identical shapes and addable types. |
-| `==` | Direct, strict equality comparison, with traditional floating-point comparison pitfalls. |
-| `add` | Element-wise add two matrices. |
-| `dot` | Sum of the products of the corresponding elements of two vectors. |
-| `magnitude` | Euclidean L2 norm of a row or column vector. |
-| `matrix_frob_norm` | Frobenius norm of a matrix: the square root of the sum of the squares of the absolute values of its elements. |
-| `matrix_inf_norm` | Infinity norm of a matrix: the maximum absolute row sum. |
-| `matrix_one_norm` | One norm of a matrix: the maximum absolute column sum. |
-| `matrix_product` | General matrix-matrix product. |
-| `matrix_rank_1_update` | Outer product `A = x yᵀ` of two vectors, or its sum `A = E + x yᵀ` with a matrix. |
-| `matrix_vector_product` | Matrix-vector product. |
-| `scale` | Multiply matrix elements by a scalar. |
-| `transposed` | Transpose the input matrix. |
+| Operation | Definition | Time | Space |
+| --- | --- | --- | --- |
+| `-` | Subtraction where the terms are of identical shapes and subtractable types. Unary negation of a row, column, or regular matrix. | `O(R * C)`. | `O(1)`. |
+| `*` | Multiplication where the factors are of multipliable shapes and multipliable types. | `O(R * N * C)` of a product, `O(R * C)` of a scaling. | `O(1)`. |
+| `/` | Solution, if there exists one, to the inverse multiplication, where the factor are of compatible shapes and types. | The backend's solution, `O(R2 * C * min(R2, C) + R1 * R2 * C)` for a dense decomposition of the `R2 x C` divisor and the substitution of the `R1` rows of the dividend. | `O(R2 * C)`, of the decomposition. |
+| `+` | Addition where the terms are of identical shapes and addable types. | `O(R * C)`. | `O(1)`. |
+| `==` | Direct, strict equality comparison, with traditional floating-point comparison pitfalls. | `O(R * C)`. | `O(1)`. |
+| `add` | Element-wise add two matrices. | `O(R * C)`. | `O(1)`. |
+| `dot` | Sum of the products of the corresponding elements of two vectors. | `O(N)`. | `O(1)`. |
+| `magnitude` | Euclidean L2 norm of a row or column vector. | `O(N)`. | `O(1)`. |
+| `matrix_frob_norm` | Frobenius norm of a matrix: the square root of the sum of the squares of the absolute values of its elements. | `O(R * C)`. | `O(1)`. |
+| `matrix_inf_norm` | Infinity norm of a matrix: the maximum absolute row sum. | `O(R * C)`. | `O(1)`. |
+| `matrix_one_norm` | One norm of a matrix: the maximum absolute column sum. | `O(R * C)`. | `O(1)`. |
+| `matrix_product` | General matrix-matrix product. | `O(R * N * C)`. | `O(1)`. |
+| `matrix_rank_1_update` | Outer product `A = x yᵀ` of two vectors, or its sum `A = E + x yᵀ` with a matrix. | `O(R * C)`. | `O(1)`. |
+| `matrix_vector_product` | Matrix-vector product. | `O(R * C)`. | `O(1)`. |
+| `scale` | Multiply matrix elements by a scalar. | `O(R * C)`. | `O(1)`. |
+| `transposed` | Transpose the input matrix. | `O(R * C)`, `O(1)` for a backend returning a view. | `O(1)`. |
 
 ### Aliases
 

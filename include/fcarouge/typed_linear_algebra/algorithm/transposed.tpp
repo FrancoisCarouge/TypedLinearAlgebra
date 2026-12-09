@@ -68,6 +68,9 @@ namespace typed_linear_algebra::internal {
 //! @param value The typed matrix to transpose.
 //!
 //! @return A typed matrix with the row and column indexes swapped.
+//!
+//! @complexity Linear in the count of elements, constant for a backend
+//! returning a view. Constant space.
 [[nodiscard]] constexpr auto
 transposed(const same_as_typed_matrix auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;
