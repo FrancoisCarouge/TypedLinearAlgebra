@@ -57,18 +57,13 @@ constexpr void matrix_product(const same_as_typed_matrix auto &lhs,
   using result_matrix = std::remove_cvref_t<decltype(result)>;
 
   static_assert(
-      tla::all_of_positions<lhs_matrix::rows, rhs_matrix::columns>(
-          [](auto i, auto j) -> bool {
-            return tla::all_of_indexes<lhs_matrix::columns>([](auto k) -> bool {
-              constexpr std::size_t row{decltype(i)::value};
-              constexpr std::size_t column{decltype(j)::value};
-
-              return tla::is_same_scale<
-                  tla::product<tla::element_at<lhs_matrix, row, k>,
-                               tla::element_at<rhs_matrix, k, column>>,
-                  tla::element_at<result_matrix, row, column>,
-                  typename lhs_matrix::underlying>();
-            });
+      tla::all_of_distinct_terms<lhs_matrix, rhs_matrix, result_matrix>(
+          [](auto i, auto j, auto k) -> bool {
+            return tla::is_same_scale<
+                tla::product<tla::element_at<lhs_matrix, i, k>,
+                             tla::element_at<rhs_matrix, k, j>>,
+                tla::element_at<result_matrix, i, j>,
+                typename lhs_matrix::underlying>();
           }),
       "Matrix product requires a result of the scale of its terms, "
       "convert first.");

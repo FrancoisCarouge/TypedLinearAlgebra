@@ -369,6 +369,79 @@ template <typename... Matrices, typename Predicate>
       predicate, std::make_index_sequence<distinct_rows<Matrices...>.count>{});
 }
 
+//! @brief The first row of each distinct combination of the left operand and
+//! result row index types of a product, and their count.
+template <typename Lhs, typename Result>
+inline constexpr auto distinct_term_rows{
+    distinct_indexes<Lhs::rows, typename Lhs::row_indexes,
+                     typename Result::row_indexes>(
+        std::make_index_sequence<Lhs::rows>{})};
+
+//! @brief The first column of each distinct combination of the right operand
+//! and result column index types of a product, and their count.
+template <typename Rhs, typename Result>
+inline constexpr auto distinct_term_columns{
+    distinct_indexes<Rhs::columns, typename Rhs::column_indexes,
+                     typename Result::column_indexes>(
+        std::make_index_sequence<Rhs::columns>{})};
+
+//! @brief The first inner index of each distinct combination of the left
+//! operand column and right operand row index types of a product, and their
+//! count.
+template <typename Lhs, typename Rhs>
+inline constexpr auto distinct_term_inners{
+    distinct_indexes<Lhs::columns, typename Lhs::column_indexes,
+                     typename Rhs::row_indexes>(
+        std::make_index_sequence<Lhs::columns>{})};
+
+template <auto Inners, typename Predicate, typename Row, typename Column,
+          std::size_t... Ks>
+[[nodiscard]] consteval auto
+all_of_distinct_inners(const Predicate &predicate, Row row, Column column,
+                       [[maybe_unused]] std::index_sequence<Ks...> inners)
+    -> bool {
+  return (
+      predicate(row, column,
+                std::integral_constant<std::size_t, Inners.indexes[Ks]>{}) and
+      ...);
+}
+
+//! @brief Whether the predicate holds at each compile-time term of the product
+//! of two typed matrices into a result, as a row, a column, and an inner
+//! `std::integral_constant` arguments, checked once per distinct combination of
+//! their element types.
+//!
+//! @details The term at the row `i`, the column `j`, and the inner index `k`
+//! multiplies the left element at `(i, k)` by the right element at `(k, j)`
+//! into the result element at `(i, j)`. The type of an element is the product
+//! of the types of its row and column indexes: the predicate is evaluated at
+//! the first row of each distinct combination of the left and result row index
+//! types, the first column of each distinct combination of the right and
+//! result column index types, and the first inner index of each distinct
+//! combination of the left column and right row index types only. A product of
+//! a few kinds of elements is checked at a cost that grows with its kinds of
+//! elements, not with the cube of its size. Evaluated at compile time only, as
+//! `all_of_positions`.
+//!
+//! @pre The matrices are of product-compatible shapes, and the predicate
+//! depends on the term only through the element types of the matrices.
+//!
+//! @tparam Lhs The left operand typed matrix type.
+//! @tparam Rhs The right operand typed matrix type.
+//! @tparam Result The result typed matrix type.
+template <typename Lhs, typename Rhs, typename Result, typename Predicate>
+[[nodiscard]] consteval auto all_of_distinct_terms(Predicate predicate)
+    -> bool {
+  return all_of_distinct_positions_detail<distinct_term_rows<Lhs, Result>,
+                                          distinct_term_columns<Rhs, Result>>(
+      [&predicate](auto i, auto j) -> bool {
+        return all_of_distinct_inners<distinct_term_inners<Lhs, Rhs>>(
+            predicate, i, j,
+            std::make_index_sequence<distinct_term_inners<Lhs, Rhs>.count>{});
+      },
+      std::make_index_sequence<distinct_term_rows<Lhs, Result>.count>{});
+}
+
 //! @brief Whether the type is a typed matrix class template instantiation.
 //!
 //! @details Matched by partial specialization on the template arguments alone,
