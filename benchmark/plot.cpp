@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief Benchmark result visualization tool.
 
 #include "fcarouge/realtime.hpp"
@@ -53,10 +54,12 @@ const fcarouge::not_realtime opt_out;
 } // namespace
 
 //! @brief Main entry point for benchmark result visualization.
+//!
 //! @details Reads benchmark results from results.txt, parses the data,
 //!          and generates a visualization plot showing performance metrics
 //!          across different matrix sizes and methods. Saves the plot as
 //!          plot.png.
+//!
 //! @return EXIT_SUCCESS on successful execution, EXIT_FAILURE on error.
 int main() {
 #if defined(_WIN32)

@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief Unit safe linear algebra with nholthaus/units and std::linalg.
 //!
 //! @details Demonstrate a variety of linear algebra operations with the

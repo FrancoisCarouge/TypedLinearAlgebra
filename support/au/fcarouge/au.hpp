@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_AU_HPP
 
 //! @file
+//!
 //! @brief Quantities and units facade for the Au third party implementation.
 //!
 //! @details Supporting the conversion of typed matrix elements to and from

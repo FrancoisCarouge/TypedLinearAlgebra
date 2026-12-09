@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_COMMON_TYPE_TPP
 
 //! @file
+//!
 //! @brief Common type support for the typed matrix.
 
 #include "fcarouge/typed_linear_algebra_forward.hpp"

@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_HPP
 
 //! @file
+//!
 //! @brief Typed matrices over the compile-time sparsity pattern storage of the
 //! Sparse Linear Algebra library.
 //!

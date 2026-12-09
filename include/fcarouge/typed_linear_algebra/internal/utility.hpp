@@ -477,6 +477,7 @@ using storage_index_t = typename std::disjunction<
 //! row-major as `element_t` does, no index to the origin.
 //!
 //! @tparam Columns The count of columns of the typed matrix.
+//!
 //! @param indexes Compile-time or runtime position(s) of the element.
 template <std::size_t Columns>
 [[nodiscard]] constexpr auto
@@ -501,6 +502,7 @@ storage_position(std::convertible_to<std::size_t> auto... indexes)
 //! reaches the storage through an implicit sign or narrowing conversion.
 //!
 //! @tparam Columns The count of columns of the typed matrix.
+//!
 //! @param storage Passed unforwarded, as an lvalue: constness, not value
 //! category, flows from the caller.
 //! @param indexes Compile-time or runtime position(s) of the element.
@@ -541,6 +543,7 @@ read_element(Storage &&storage,
 //!
 //! @tparam Columns The count of columns of the typed matrix.
 //! @tparam Indexes Compile-time position(s) of the element.
+//!
 //! @param storage Passed unforwarded, as an lvalue: constness, not value
 //! category, flows from the caller.
 template <std::size_t Columns, auto... Indexes, typename Storage>

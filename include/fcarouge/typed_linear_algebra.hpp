@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_HPP
 
 //! @file
+//!
 //! @brief Typed linear algebra implementation.
 //!
 //! @details Typed matrix, vectors, and operations.
@@ -492,6 +493,7 @@ public:
   //!
   //! @tparam Indexes Type(s) of the indexes. Use a template pack because some
   //! compilers have internal compiler errors with a placeholder type specifier.
+  //!
   //! @param self Explicit object parameter deducing this: not user specified.
   //! @param indexes Position(s) of the element to return.
   //!
@@ -516,6 +518,7 @@ public:
   //!
   //! @tparam Indexes Type(s) of the indexes. Use a template pack because some
   //! compilers have internal compiler errors with a placeholder type specifier.
+  //!
   //! @param self Explicit object parameter deducing this: not user specified.
   //! @param indexes Position(s) of the element to return.
   //!

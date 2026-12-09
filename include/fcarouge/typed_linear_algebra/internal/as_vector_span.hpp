@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_INTERNAL_AS_VECTOR_SPAN_HPP
 
 //! @file
+//!
 //! @brief Rank one view of a typed vector's storage, for `std::linalg`.
 //!
 //! @details Kept apart from `utility.hpp` so that only the hosted backends
