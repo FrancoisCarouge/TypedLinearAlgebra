@@ -444,6 +444,7 @@ public:
   //! @tparam Invocable Type of the invocable, without arguments, returning
   //! the underlying matrix by value.
   //!
+  //! @param tag The in-place construction tag.
   //! @param invocable The invocable returning the underlying matrix.
   //!
   //! @warning Same type validation absence as the copy overload.
@@ -451,8 +452,7 @@ public:
   //! @complexity That of the invocable. Constant space.
   template <std::invocable Invocable>
     requires std::same_as<std::invoke_result_t<Invocable>, Matrix>
-  constexpr explicit typed_matrix(std::in_place_t /*tag*/,
-                                  Invocable &&invocable);
+  constexpr explicit typed_matrix(std::in_place_t tag, Invocable &&invocable);
 
   //! @brief Convert construct a typed vector from a tuple-like value.
   //!
