@@ -95,6 +95,8 @@ matrix_one_norm(const uniform_typed_matrix auto &value) {
 //! @return The one norm of `value`, of the element type.
 //!
 //! @see std::linalg::matrix_one_norm
+//!
+//! @complexity Linear in the count of elements. Constant space.
 [[nodiscard]] constexpr auto
 matrix_one_norm(const uniform_typed_matrix auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;

@@ -52,6 +52,8 @@ namespace fcarouge {
 //! for `lhs` and `rhs`, as only their elements' order matters.
 //!
 //! @see std::linalg::matrix_rank_1_update
+//!
+//! @complexity Linear in the count of elements of the result. Constant space.
 constexpr void matrix_rank_1_update(const rank_typed_matrix<1> auto &lhs,
                                     const rank_typed_matrix<1> auto &rhs,
                                     rank_typed_matrix<2> auto &result) {
@@ -115,6 +117,8 @@ constexpr void matrix_rank_1_update(const rank_typed_matrix<1> auto &lhs,
 //! `result += lhs rhsᵀ`.
 //!
 //! @see std::linalg::matrix_rank_1_update
+//!
+//! @complexity Linear in the count of elements of the result. Constant space.
 constexpr void matrix_rank_1_update(const rank_typed_matrix<1> auto &lhs,
                                     const rank_typed_matrix<1> auto &rhs,
                                     const rank_typed_matrix<2> auto &addend,

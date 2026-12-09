@@ -149,6 +149,11 @@ concept scalable_by = requires {
   std::declval<const Scaled &>() * std::declval<const Scale &>();
 };
 
+//! @brief Multiplies two matrices, or a matrix and a vector, of multipliable
+//! shapes and element types.
+//!
+//! @complexity Linear in the product of the counts of rows of `lhs`, of columns
+//! of `lhs`, and of columns of `rhs`. Constant space.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
   requires multipliable<decltype(lhs), decltype(rhs)>
@@ -184,6 +189,8 @@ concept matrix_scalable_by = requires {
 //! @details A singleton is scaled by its own overloads instead, into an
 //! element. The two sets are disjoint rather than ordered by constraint
 //! subsumption, which compilers do not agree on across these constraints.
+//!
+//! @complexity Linear in the count of elements. Constant space.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs)
   requires(not rank_typed_matrix<decltype(lhs), 0>) and

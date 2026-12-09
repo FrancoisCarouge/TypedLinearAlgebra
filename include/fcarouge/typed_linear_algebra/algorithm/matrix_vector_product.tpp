@@ -44,6 +44,8 @@ namespace fcarouge {
 //! @brief Computes the product of a matrix and a vector.
 //!
 //! @see std::linalg::matrix_vector_product
+//!
+//! @complexity Linear in the count of elements of the matrix. Constant space.
 constexpr void matrix_vector_product(const rank_typed_matrix<2> auto &lhs,
                                      const rank_typed_matrix<1> auto &rhs,
                                      rank_typed_matrix<1> auto &result) {

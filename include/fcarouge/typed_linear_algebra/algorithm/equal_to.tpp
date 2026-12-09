@@ -48,6 +48,9 @@ namespace fcarouge {
 //!
 //! @note Deliberately excludes singleton, rank zero, matrices: those are
 //! served by the dedicated overloads below.
+//!
+//! @complexity Linear in the count of elements, every element compared.
+//! Constant space.
 [[nodiscard]] constexpr auto operator==(const rank_typed_matrix<2> auto &lhs,
                                         const rank_typed_matrix<2> auto &rhs)
     -> bool {

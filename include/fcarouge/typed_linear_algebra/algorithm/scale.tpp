@@ -44,6 +44,8 @@ namespace fcarouge {
 //! @brief Multiply the elements of an object in place by a scalar.
 //!
 //! @see std::linalg::scale
+//!
+//! @complexity Linear in the count of elements. Constant space.
 constexpr void scale(const auto &α, same_as_typed_matrix auto &result) {
   using std::linalg::scale;
   scale(α, result.data());
