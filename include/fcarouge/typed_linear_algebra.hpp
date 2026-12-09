@@ -48,6 +48,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <cstddef>
 #include <initializer_list>
 #include <tuple>
+#include <type_traits>
 #include <utility>
 
 namespace fcarouge {
@@ -430,6 +431,29 @@ public:
   //! @complexity Linear in the count of elements, constant for a backend moving
   //! its storage by pointer. Constant space.
   constexpr explicit typed_matrix(Matrix &&other);
+
+  //! @brief Construct a typed matrix in place from the underlying matrix an
+  //! invocable returns.
+  //!
+  //! @details The storage is initialized directly from the returned value,
+  //! without copy nor move. The `std::in_place` tag selects the construction,
+  //! as it does for `std::optional`, `std::variant`, or `std::expected`, whose
+  //! constructors forward arguments to the contained value's constructor. The
+  //! argument here is instead invoked, the only way to initialize the storage
+  //! from the result of an operation without an intermediate value.
+  //!
+  //! @tparam Invocable Type of the invocable, without arguments, returning
+  //! the underlying matrix by value.
+  //!
+  //! @param invocable The invocable returning the underlying matrix.
+  //!
+  //! @warning Same type validation absence as the copy overload.
+  //!
+  //! @complexity That of the invocable. Constant space.
+  template <std::invocable Invocable>
+    requires std::same_as<std::invoke_result_t<Invocable>, Matrix>
+  constexpr explicit typed_matrix(std::in_place_t /*tag*/,
+                                  Invocable &&invocable);
 
   //! @brief Convert construct a typed vector from a tuple-like value.
   //!

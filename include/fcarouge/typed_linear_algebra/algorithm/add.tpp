@@ -78,8 +78,10 @@ namespace fcarouge {
   using row_indexes = typename lhs_matrix::row_indexes;
   using column_indexes = typename lhs_matrix::column_indexes;
 
-  return make_typed_matrix<row_indexes, column_indexes>(lhs.data() +
-                                                        rhs.data());
+  const auto sum{[&] -> auto { return lhs.data() + rhs.data(); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(sum)>, row_indexes,
+                      column_indexes>{std::in_place, sum};
 }
 
 [[nodiscard]] constexpr auto operator+(const rank_typed_matrix<1> auto &lhs,
@@ -117,8 +119,10 @@ namespace fcarouge {
   using row_indexes = typename lhs_matrix::row_indexes;
   using column_indexes = typename lhs_matrix::column_indexes;
 
-  return make_typed_matrix<row_indexes, column_indexes>(lhs.data() +
-                                                        rhs.data());
+  const auto sum{[&] -> auto { return lhs.data() + rhs.data(); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(sum)>, row_indexes,
+                      column_indexes>{std::in_place, sum};
 }
 
 [[nodiscard]] constexpr auto operator+(const rank_typed_matrix<0> auto &lhs,

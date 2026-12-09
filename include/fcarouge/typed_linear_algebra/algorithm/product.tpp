@@ -167,8 +167,10 @@ concept scalable_by = requires {
   using column_indexes = tla::product<typename rhs_matrix::column_indexes,
                                       std::tuple_element_t<0, rhs_row_indexes>>;
 
-  return make_typed_matrix<row_indexes, column_indexes>(lhs.data() *
-                                                        rhs.data());
+  const auto product{[&] -> auto { return lhs.data() * rhs.data(); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(product)>, row_indexes,
+                      column_indexes>{std::in_place, product};
 }
 
 //! @brief Concept of a typed matrix scalable by a type.
@@ -202,8 +204,12 @@ concept matrix_scalable_by = requires {
   using column_indexes = typename matrix::column_indexes;
   using underlying = typename matrix::underlying;
 
-  return make_typed_matrix<tla::product<row_indexes, type>, column_indexes>(
-      lhs.data() * cast<underlying, type>(rhs));
+  const auto product{
+      [&] -> auto { return lhs.data() * cast<underlying, type>(rhs); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(product)>,
+                      tla::product<row_indexes, type>, column_indexes>{
+      std::in_place, product};
 }
 
 //! @see operator*(const same_as_typed_matrix auto &, const other auto &)
@@ -218,8 +224,12 @@ concept matrix_scalable_by = requires {
   using column_indexes = typename matrix::column_indexes;
   using underlying = typename matrix::underlying;
 
-  return make_typed_matrix<tla::product<row_indexes, type>, column_indexes>(
-      cast<underlying, type>(lhs) * rhs.data());
+  const auto product{
+      [&] -> auto { return cast<underlying, type>(lhs) * rhs.data(); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(product)>,
+                      tla::product<row_indexes, type>, column_indexes>{
+      std::in_place, product};
 }
 
 [[nodiscard]] constexpr auto operator*(const other auto &lhs,

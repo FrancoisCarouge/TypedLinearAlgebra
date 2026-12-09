@@ -123,5 +123,14 @@ static_assert([] -> bool {
 
   return result.data().copies() == 0 && result.data().moves() == 1;
 }());
+
+//! @test Verifies the construction in place from the underlying matrix an
+//! invocable returns neither copies nor moves it.
+static_assert([] -> bool {
+  const matrix result{std::in_place,
+                      [] -> counted_storage { return counted_storage{}; }};
+
+  return result.data().copies() == 0 && result.data().moves() == 0;
+}());
 } // namespace
 } // namespace fcarouge::test
