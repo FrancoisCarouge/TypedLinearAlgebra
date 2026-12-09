@@ -279,11 +279,11 @@ template&lt;typename Matrix, typename... RowIndexes&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> </div>
 <div class="line"><a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;Matrix, std::tuple&lt;RowIndexes...&gt;, tla::identity_index&gt;</div>
-<div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1typed__matrix.xhtml">fcarouge::typed_matrix</a></div><div class="ttdoc">Strongly typed matrix.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00173">typed_linear_algebra.hpp:173</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1typed__matrix.xhtml">fcarouge::typed_matrix</a></div><div class="ttdoc">Strongly typed matrix.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00174">typed_linear_algebra.hpp:174</a></div></div>
 </div><!-- fragment -->
 <p>Strongly typed column vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00635">635</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00659">659</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -305,7 +305,7 @@ template&lt;typename Matrix, typename... ColumnIndexes&gt; </div>
 </div><!-- fragment -->
 <p>Strongly typed row vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00630">630</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00654">654</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -576,14 +576,14 @@ template&lt;int Index&gt; </div>
 <p>Also provides support for structured bindings.</p>
 <dl class="section user"><dt>Complexity</dt><dd>Constant time and space. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00367">367</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  367</span>                                                              {</div>
-<div class="line"><span class="lineno">  368</span>  <span class="keyword">static_assert</span>(Index == 0, <span class="stringliteral">&quot;The index must be zero for a rank 0 matrix.&quot;</span>);</div>
-<div class="line"><span class="lineno">  369</span> </div>
-<div class="line"><span class="lineno">  370</span>  <span class="keywordflow">return</span> (value.at());</div>
-<div class="line"><span class="lineno">  371</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00374">374</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  374</span>                                                              {</div>
+<div class="line"><span class="lineno">  375</span>  <span class="keyword">static_assert</span>(Index == 0, <span class="stringliteral">&quot;The index must be zero for a rank 0 matrix.&quot;</span>);</div>
+<div class="line"><span class="lineno">  376</span> </div>
+<div class="line"><span class="lineno">  377</span>  <span class="keywordflow">return</span> (value.at());</div>
+<div class="line"><span class="lineno">  378</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00362">get()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00369">get()</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary">
 </div>
@@ -614,14 +614,14 @@ template&lt;int Index&gt; </div>
 <p>Also provides support for structured bindings.</p>
 <dl class="section user"><dt>Complexity</dt><dd>Constant time and space. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00362">362</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  362</span>                                                              {</div>
-<div class="line"><span class="lineno">  363</span>  <span class="keywordflow">return</span> (value.template at&lt;Index&gt;());</div>
-<div class="line"><span class="lineno">  364</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00369">369</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  369</span>                                                              {</div>
+<div class="line"><span class="lineno">  370</span>  <span class="keywordflow">return</span> (value.template at&lt;Index&gt;());</div>
+<div class="line"><span class="lineno">  371</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00362">get()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00369">get()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00367">get()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00362">get()</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00456">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00374">get()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00369">get()</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00480">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -674,7 +674,7 @@ template&lt;int Index&gt; </div>
 <div class="line"><span class="lineno">   49</span> </div>
 <div class="line"><span class="lineno">   50</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#aa315b3e178e104f9914d9c34f4caa464">fcarouge::matrix_frob_norm</a>(value);</div>
 <div class="line"><span class="lineno">   51</span>}</div>
-<div class="ttc" id="aconceptfcarouge_1_1rank__typed__matrix_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1rank__typed__matrix.xhtml">fcarouge::rank_typed_matrix</a></div><div class="ttdoc">Concept of a typed matrix of a given rank.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00085">typed_linear_algebra.hpp:85</a></div></div>
+<div class="ttc" id="aconceptfcarouge_1_1rank__typed__matrix_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1rank__typed__matrix.xhtml">fcarouge::rank_typed_matrix</a></div><div class="ttdoc">Concept of a typed matrix of a given rank.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00086">typed_linear_algebra.hpp:86</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_aa315b3e178e104f9914d9c34f4caa464"><div class="ttname"><a href="#aa315b3e178e104f9914d9c34f4caa464">fcarouge::matrix_frob_norm</a></div><div class="ttdeci">constexpr auto matrix_frob_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">Frobenius norm of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix__frob__norm_8tpp_source.xhtml#l00096">matrix_frob_norm.tpp:96</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="magnitude_8tpp_source.xhtml#l00045">magnitude()</a>, and <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00096">matrix_frob_norm()</a>.</p>
@@ -726,18 +726,18 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <dl class="section note"><dt>Note</dt><dd>Alternative design could evaluate feasibility of hiding this support.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant for an expression, linear in the count of elements for a copied storage. Constant space. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">353</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  353</span>                                                             {</div>
-<div class="line"><span class="lineno">  354</span>  <span class="keyword">using </span>type = <span class="keyword">decltype</span>(value);</div>
-<div class="line"><span class="lineno">  355</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;type&gt;;</div>
-<div class="line"><span class="lineno">  356</span> </div>
-<div class="line"><span class="lineno">  357</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix&lt;matrix, RowIndexes, ColumnIndexes&gt;</a>{</div>
-<div class="line"><span class="lineno">  358</span>      std::forward&lt;type&gt;(value)};</div>
-<div class="line"><span class="lineno">  359</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">360</a> of file <a class="el" href="typed__linear__algebra_8tpp_source.xhtml">typed_linear_algebra.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  360</span>                                                             {</div>
+<div class="line"><span class="lineno">  361</span>  <span class="keyword">using </span>type = <span class="keyword">decltype</span>(value);</div>
+<div class="line"><span class="lineno">  362</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;type&gt;;</div>
+<div class="line"><span class="lineno">  363</span> </div>
+<div class="line"><span class="lineno">  364</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix&lt;matrix, RowIndexes, ColumnIndexes&gt;</a>{</div>
+<div class="line"><span class="lineno">  365</span>      std::forward&lt;type&gt;(value)};</div>
+<div class="line"><span class="lineno">  366</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>.</p>
+<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">make_typed_matrix()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, <a class="el" href="product_8tpp_source.xhtml#l00210">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00194">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>, <a class="el" href="add_8tpp_source.xhtml#l00085">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00083">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00057">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00039">operator-()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00134">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00156">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00075">transposed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">make_typed_matrix()</a>.</p>
 <div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
@@ -748,7 +748,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
 <div id="dynsection-12-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a4073b31d56e98e110bf4a993ed190c80_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a4073b31d56e98e110bf4a993ed190c80_icgraph.svg" width="178" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -945,7 +945,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  112</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ad3198f186ca334e1bde53b5f7b98c323"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ad3198f186ca334e1bde53b5f7b98c323">fcarouge::typed_linear_algebra::internal::matrix_one_norm</a></div><div class="ttdeci">constexpr auto matrix_one_norm(const uniform_typed_matrix auto &amp;value)</div><div class="ttdoc">One norm of the backend storage, in the underlying type.</div><div class="ttdef"><b>Definition</b> <a href="matrix__one__norm_8tpp_source.xhtml#l00061">matrix_one_norm.tpp:61</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00657">cast</a>, and <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00101">matrix_one_norm()</a>.</p>
+<p class="reference">References <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00101">matrix_one_norm()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00101">matrix_one_norm()</a>, and <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00061">fcarouge::typed_linear_algebra::internal::matrix_one_norm()</a>.</p>
 <div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -990,17 +990,17 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00225">225</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  229</span>{</div>
-<div class="line"><span class="lineno">  230</span>  <span class="keywordflow">return</span> lhs * rhs.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">  231</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00235">235</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  239</span>{</div>
+<div class="line"><span class="lineno">  240</span>  <span class="keywordflow">return</span> lhs * rhs.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">  241</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
 <div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-19-summary" class="dynsummary">
 </div>
 <div id="dynsection-19-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ad99a5a334fa58d66e27f25c909c55154_cgraph.svg" width="570" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ad99a5a334fa58d66e27f25c909c55154_cgraph.svg" width="356" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1033,25 +1033,29 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </div><div class="memdoc">
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a8013b3b6d3d02c1caeae7afe29a3fe9b" title="Scales a vector or a matrix.">operator*(const same_as_typed_matrix auto &amp;, const other auto &amp;)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00210">210</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  214</span>{</div>
-<div class="line"><span class="lineno">  215</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">  216</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">  217</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
-<div class="line"><span class="lineno">  218</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
-<div class="line"><span class="lineno">  219</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
-<div class="line"><span class="lineno">  220</span> </div>
-<div class="line"><span class="lineno">  221</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;tla::product&lt;row_indexes, type&gt;</a>, column_indexes&gt;(</div>
-<div class="line"><span class="lineno">  222</span>      cast&lt;underlying, type&gt;(lhs) * rhs.data());</div>
-<div class="line"><span class="lineno">  223</span>}</div>
-<div class="ttc" id="anamespacefcarouge_xhtml_a4073b31d56e98e110bf4a993ed190c80"><div class="ttname"><a href="#a4073b31d56e98e110bf4a993ed190c80">fcarouge::make_typed_matrix</a></div><div class="ttdeci">constexpr auto make_typed_matrix(auto &amp;&amp;value)</div><div class="ttdoc">Factory function for partial template deduction.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00353">typed_linear_algebra.tpp:353</a></div></div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00216">216</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  220</span>{</div>
+<div class="line"><span class="lineno">  221</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">  222</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><span class="lineno">  223</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
+<div class="line"><span class="lineno">  224</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
+<div class="line"><span class="lineno">  225</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
+<div class="line"><span class="lineno">  226</span> </div>
+<div class="line"><span class="lineno">  227</span>  <span class="keyword">const</span> <span class="keyword">auto</span> product{</div>
+<div class="line"><span class="lineno">  228</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> cast&lt;underlying, type&gt;(lhs) * rhs.data(); }};</div>
+<div class="line"><span class="lineno">  229</span> </div>
+<div class="line"><span class="lineno">  230</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(<a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>)&gt;,</div>
+<div class="line"><span class="lineno">  231</span>                      <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">tla::product&lt;row_indexes, type&gt;</a>, column_indexes&gt;{</div>
+<div class="line"><span class="lineno">  232</span>      std::in_place, <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>};</div>
+<div class="line"><span class="lineno">  233</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a0659020dfaef848bf9f5f3b745fa7690"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">fcarouge::typed_linear_algebra::internal::product</a></div><div class="ttdeci">std::invoke_result_t&lt; multiplies&lt; Lhs, Rhs &gt;, Lhs, Rhs &gt; product</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00130">utility.hpp:130</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00657">cast</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
+<p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
 <div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
 <div id="dynsection-20-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a61045dda563d6f4e4e5d11fb1fd5c2d9_cgraph.svg" width="570" height="108"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a61045dda563d6f4e4e5d11fb1fd5c2d9_cgraph.svg" width="356" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1084,17 +1088,17 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </div><div class="memdoc">
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#ad99a5a334fa58d66e27f25c909c55154">operator*(const other auto &amp;, const rank_typed_matrix&lt;0&gt; auto &amp;)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00234">234</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  239</span>{</div>
-<div class="line"><span class="lineno">  240</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() * rhs;</div>
-<div class="line"><span class="lineno">  241</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00244">244</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  249</span>{</div>
+<div class="line"><span class="lineno">  250</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() * rhs;</div>
+<div class="line"><span class="lineno">  251</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
 <div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-21-summary" class="dynsummary">
 </div>
 <div id="dynsection-21-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ad052a320f0080e84808a7819f5180ccd_cgraph.svg" width="570" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ad052a320f0080e84808a7819f5180ccd_cgraph.svg" width="356" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1126,17 +1130,17 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00243">243</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  244</span>                                                                             {</div>
-<div class="line"><span class="lineno">  245</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() * rhs.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">  246</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00253">253</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  254</span>                                                                             {</div>
+<div class="line"><span class="lineno">  255</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() * rhs.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">  256</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
 <div id="dynsection-22-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a6da3918f25b928681a6a9c691487986f_cgraph.svg" width="570" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a6da3918f25b928681a6a9c691487986f_cgraph.svg" width="356" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1172,24 +1176,28 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <p>A singleton is scaled by its own overloads instead, into an element. The two sets are disjoint rather than ordered by constraint subsumption, which compilers do not agree on across these constraints.</p>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements. Constant space. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00194">194</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  198</span>{</div>
-<div class="line"><span class="lineno">  199</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">  200</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">  201</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
-<div class="line"><span class="lineno">  202</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
-<div class="line"><span class="lineno">  203</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
-<div class="line"><span class="lineno">  204</span> </div>
-<div class="line"><span class="lineno">  205</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;tla::product&lt;row_indexes, type&gt;</a>, column_indexes&gt;(</div>
-<div class="line"><span class="lineno">  206</span>      lhs.data() * cast&lt;underlying, type&gt;(rhs));</div>
-<div class="line"><span class="lineno">  207</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00196">196</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  200</span>{</div>
+<div class="line"><span class="lineno">  201</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><span class="lineno">  202</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">  203</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
+<div class="line"><span class="lineno">  204</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
+<div class="line"><span class="lineno">  205</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
+<div class="line"><span class="lineno">  206</span> </div>
+<div class="line"><span class="lineno">  207</span>  <span class="keyword">const</span> <span class="keyword">auto</span> product{</div>
+<div class="line"><span class="lineno">  208</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() * cast&lt;underlying, type&gt;(rhs); }};</div>
+<div class="line"><span class="lineno">  209</span> </div>
+<div class="line"><span class="lineno">  210</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(<a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>)&gt;,</div>
+<div class="line"><span class="lineno">  211</span>                      <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">tla::product&lt;row_indexes, type&gt;</a>, column_indexes&gt;{</div>
+<div class="line"><span class="lineno">  212</span>      std::in_place, <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>};</div>
+<div class="line"><span class="lineno">  213</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00657">cast</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
+<p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
 <div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-23-summary" class="dynsummary">
 </div>
 <div id="dynsection-23-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a8013b3b6d3d02c1caeae7afe29a3fe9b_cgraph.svg" width="570" height="108"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a8013b3b6d3d02c1caeae7afe29a3fe9b_cgraph.svg" width="356" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1235,18 +1243,20 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  167</span>  <span class="keyword">using </span>column_indexes = tla::product&lt;<span class="keyword">typename</span> rhs_matrix::column_indexes,</div>
 <div class="line"><span class="lineno">  168</span>                                      std::tuple_element_t&lt;0, rhs_row_indexes&gt;&gt;;</div>
 <div class="line"><span class="lineno">  169</span> </div>
-<div class="line"><span class="lineno">  170</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(lhs.data() *</div>
-<div class="line"><span class="lineno">  171</span>                                                        rhs.data());</div>
-<div class="line"><span class="lineno">  172</span>}</div>
+<div class="line"><span class="lineno">  170</span>  <span class="keyword">const</span> <span class="keyword">auto</span> product{[&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() * rhs.data(); }};</div>
+<div class="line"><span class="lineno">  171</span> </div>
+<div class="line"><span class="lineno">  172</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(<a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">  173</span>                      column_indexes&gt;{std::in_place, <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>};</div>
+<div class="line"><span class="lineno">  174</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
+<p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00225">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00210">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00234">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00243">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00194">operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00235">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00216">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00244">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00253">operator*()</a>, <a class="el" href="product_8tpp_source.xhtml#l00196">operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00157">operator*()</a>.</p>
 <div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-24-summary" class="dynsummary">
 </div>
 <div id="dynsection-24-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a303b231efb2cf893d3da21cab8d5f8c6_cgraph.svg" width="374" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a303b231efb2cf893d3da21cab8d5f8c6_cgraph.svg" width="159" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-25-summary" class="dynsummary">
@@ -1284,17 +1294,17 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00142">142</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  143</span>                                                                             {</div>
-<div class="line"><span class="lineno">  144</span>  <span class="keywordflow">return</span> lhs + rhs.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">  145</span>}</div>
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00146">146</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  147</span>                                                                             {</div>
+<div class="line"><span class="lineno">  148</span>  <span class="keywordflow">return</span> lhs + rhs.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">  149</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
 <div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-26-summary" class="dynsummary">
 </div>
 <div id="dynsection-26-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a64718d1d1ee302a9bb95d33fe03fb30c_cgraph.svg" width="578" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a64718d1d1ee302a9bb95d33fe03fb30c_cgraph.svg" width="364" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1326,17 +1336,17 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00147">147</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  148</span>                                                              {</div>
-<div class="line"><span class="lineno">  149</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() + rhs;</div>
-<div class="line"><span class="lineno">  150</span>}</div>
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00151">151</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  152</span>                                                              {</div>
+<div class="line"><span class="lineno">  153</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() + rhs;</div>
+<div class="line"><span class="lineno">  154</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
 <div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-27-summary" class="dynsummary">
 </div>
 <div id="dynsection-27-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a38293a160a5055f6c2f29b21c346773f_cgraph.svg" width="578" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a38293a160a5055f6c2f29b21c346773f_cgraph.svg" width="364" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1368,31 +1378,31 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00124">124</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  125</span>                                                                             {</div>
-<div class="line"><span class="lineno">  126</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">  127</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">  128</span> </div>
-<div class="line"><span class="lineno">  129</span>  <span class="keyword">static_assert</span>(<a class="code hl_concept" href="conceptfcarouge_1_1same__shape.xhtml">same_shape&lt;lhs_matrix, rhs_matrix&gt;</a>,</div>
-<div class="line"><span class="lineno">  130</span>                <span class="stringliteral">&quot;Matrix addition requires matrices of the same shapes, sizes.&quot;</span>);</div>
-<div class="line"><span class="lineno">  131</span> </div>
-<div class="line"><span class="lineno">  132</span>  <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;&gt;;</div>
-<div class="line"><span class="lineno">  133</span>  <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;&gt;;</div>
-<div class="line"><span class="lineno">  134</span> </div>
-<div class="line"><span class="lineno">  135</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">  136</span>      <span class="keyword">requires</span> { std::declval&lt;lhs_element&gt;() + std::declval&lt;rhs_element&gt;(); },</div>
-<div class="line"><span class="lineno">  137</span>      <span class="stringliteral">&quot;Matrix addition requires compatible element types.&quot;</span>);</div>
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00128">128</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  129</span>                                                                             {</div>
+<div class="line"><span class="lineno">  130</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">  131</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><span class="lineno">  132</span> </div>
+<div class="line"><span class="lineno">  133</span>  <span class="keyword">static_assert</span>(<a class="code hl_concept" href="conceptfcarouge_1_1same__shape.xhtml">same_shape&lt;lhs_matrix, rhs_matrix&gt;</a>,</div>
+<div class="line"><span class="lineno">  134</span>                <span class="stringliteral">&quot;Matrix addition requires matrices of the same shapes, sizes.&quot;</span>);</div>
+<div class="line"><span class="lineno">  135</span> </div>
+<div class="line"><span class="lineno">  136</span>  <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;&gt;;</div>
+<div class="line"><span class="lineno">  137</span>  <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;&gt;;</div>
 <div class="line"><span class="lineno">  138</span> </div>
-<div class="line"><span class="lineno">  139</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() + rhs.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">  140</span>}</div>
-<div class="ttc" id="aconceptfcarouge_1_1same__shape_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1same__shape.xhtml">fcarouge::same_shape</a></div><div class="ttdoc">Concept of matrices of the same shape.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00092">typed_linear_algebra.hpp:92</a></div></div>
+<div class="line"><span class="lineno">  139</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">  140</span>      <span class="keyword">requires</span> { std::declval&lt;lhs_element&gt;() + std::declval&lt;rhs_element&gt;(); },</div>
+<div class="line"><span class="lineno">  141</span>      <span class="stringliteral">&quot;Matrix addition requires compatible element types.&quot;</span>);</div>
+<div class="line"><span class="lineno">  142</span> </div>
+<div class="line"><span class="lineno">  143</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() + rhs.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">  144</span>}</div>
+<div class="ttc" id="aconceptfcarouge_1_1same__shape_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1same__shape.xhtml">fcarouge::same_shape</a></div><div class="ttdoc">Concept of matrices of the same shape.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00093">typed_linear_algebra.hpp:93</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
 <div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-28-summary" class="dynsummary">
 </div>
 <div id="dynsection-28-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_aa8e8adfcb1bb983c404fcd14282fcafa_cgraph.svg" width="578" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_aa8e8adfcb1bb983c404fcd14282fcafa_cgraph.svg" width="364" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1424,52 +1434,54 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00085">85</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   86</span>                                                                             {</div>
-<div class="line"><span class="lineno">   87</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">   88</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">   89</span> </div>
-<div class="line"><span class="lineno">   90</span>  <span class="keyword">static_assert</span>(<a class="code hl_concept" href="conceptfcarouge_1_1same__shape.xhtml">same_shape&lt;lhs_matrix, rhs_matrix&gt;</a>,</div>
-<div class="line"><span class="lineno">   91</span>                <span class="stringliteral">&quot;Matrix addition requires matrices of the same shapes, sizes.&quot;</span>);</div>
-<div class="line"><span class="lineno">   92</span> </div>
-<div class="line"><span class="lineno">   93</span>  <span class="comment">// Each typed element of the lhs matrix must be addable to the corresponding</span></div>
-<div class="line"><span class="lineno">   94</span>  <span class="comment">// typed element of the rhs matrix.</span></div>
-<div class="line"><span class="lineno">   95</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">   96</span>      tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;(</div>
-<div class="line"><span class="lineno">   97</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><span class="lineno">   98</span>            <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">   99</span>            <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">  100</span> </div>
-<div class="line"><span class="lineno">  101</span>            <span class="keywordflow">return</span> <span class="keyword">requires</span> {</div>
-<div class="line"><span class="lineno">  102</span>              std::declval&lt;lhs_element&gt;() + std::declval&lt;rhs_element&gt;();</div>
-<div class="line"><span class="lineno">  103</span>            };</div>
-<div class="line"><span class="lineno">  104</span>          }),</div>
-<div class="line"><span class="lineno">  105</span>      <span class="stringliteral">&quot;Matrix addition requires compatible element types.&quot;</span>);</div>
-<div class="line"><span class="lineno">  106</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">  107</span>      <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aab07647ab2fda77011c6b127be29046e">tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;</a>(</div>
-<div class="line"><span class="lineno">  108</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><span class="lineno">  109</span>            <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">  110</span>            <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">  111</span> </div>
-<div class="line"><span class="lineno">  112</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2473932eaa72753d9b4a44a75b715bc2">tla::is_same_scale</a>&lt;lhs_element, rhs_element,</div>
-<div class="line"><span class="lineno">  113</span>                                      <span class="keyword">typename</span> lhs_matrix::underlying&gt;();</div>
-<div class="line"><span class="lineno">  114</span>          }),</div>
-<div class="line"><span class="lineno">  115</span>      <span class="stringliteral">&quot;Matrix addition requires elements of the same scale, convert first.&quot;</span>);</div>
-<div class="line"><span class="lineno">  116</span> </div>
-<div class="line"><span class="lineno">  117</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> lhs_matrix::row_indexes;</div>
-<div class="line"><span class="lineno">  118</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> lhs_matrix::column_indexes;</div>
-<div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(lhs.data() +</div>
-<div class="line"><span class="lineno">  121</span>                                                        rhs.data());</div>
-<div class="line"><span class="lineno">  122</span>}</div>
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00087">87</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   88</span>                                                                             {</div>
+<div class="line"><span class="lineno">   89</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">   90</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><span class="lineno">   91</span> </div>
+<div class="line"><span class="lineno">   92</span>  <span class="keyword">static_assert</span>(<a class="code hl_concept" href="conceptfcarouge_1_1same__shape.xhtml">same_shape&lt;lhs_matrix, rhs_matrix&gt;</a>,</div>
+<div class="line"><span class="lineno">   93</span>                <span class="stringliteral">&quot;Matrix addition requires matrices of the same shapes, sizes.&quot;</span>);</div>
+<div class="line"><span class="lineno">   94</span> </div>
+<div class="line"><span class="lineno">   95</span>  <span class="comment">// Each typed element of the lhs matrix must be addable to the corresponding</span></div>
+<div class="line"><span class="lineno">   96</span>  <span class="comment">// typed element of the rhs matrix.</span></div>
+<div class="line"><span class="lineno">   97</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">   98</span>      tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;(</div>
+<div class="line"><span class="lineno">   99</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><span class="lineno">  100</span>            <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">  101</span>            <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">  102</span> </div>
+<div class="line"><span class="lineno">  103</span>            <span class="keywordflow">return</span> <span class="keyword">requires</span> {</div>
+<div class="line"><span class="lineno">  104</span>              std::declval&lt;lhs_element&gt;() + std::declval&lt;rhs_element&gt;();</div>
+<div class="line"><span class="lineno">  105</span>            };</div>
+<div class="line"><span class="lineno">  106</span>          }),</div>
+<div class="line"><span class="lineno">  107</span>      <span class="stringliteral">&quot;Matrix addition requires compatible element types.&quot;</span>);</div>
+<div class="line"><span class="lineno">  108</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">  109</span>      <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aab07647ab2fda77011c6b127be29046e">tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;</a>(</div>
+<div class="line"><span class="lineno">  110</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><span class="lineno">  111</span>            <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">  112</span>            <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">  113</span> </div>
+<div class="line"><span class="lineno">  114</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2473932eaa72753d9b4a44a75b715bc2">tla::is_same_scale</a>&lt;lhs_element, rhs_element,</div>
+<div class="line"><span class="lineno">  115</span>                                      <span class="keyword">typename</span> lhs_matrix::underlying&gt;();</div>
+<div class="line"><span class="lineno">  116</span>          }),</div>
+<div class="line"><span class="lineno">  117</span>      <span class="stringliteral">&quot;Matrix addition requires elements of the same scale, convert first.&quot;</span>);</div>
+<div class="line"><span class="lineno">  118</span> </div>
+<div class="line"><span class="lineno">  119</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> lhs_matrix::row_indexes;</div>
+<div class="line"><span class="lineno">  120</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> lhs_matrix::column_indexes;</div>
+<div class="line"><span class="lineno">  121</span> </div>
+<div class="line"><span class="lineno">  122</span>  <span class="keyword">const</span> <span class="keyword">auto</span> sum{[&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() + rhs.data(); }};</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(sum)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">  125</span>                      column_indexes&gt;{std::in_place, sum};</div>
+<div class="line"><span class="lineno">  126</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_aab07647ab2fda77011c6b127be29046e"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aab07647ab2fda77011c6b127be29046e">fcarouge::typed_linear_algebra::internal::all_of_indexes</a></div><div class="ttdeci">consteval auto all_of_indexes(Predicate predicate) -&gt; bool</div><div class="ttdoc">Whether the predicate holds at each compile-time index, from zero to the size excluded,...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00208">utility.hpp:208</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
+<p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
 <div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-29-summary" class="dynsummary">
 </div>
 <div id="dynsection-29-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_adc895f9d4a1c299ca7e31547e040ef67_cgraph.svg" width="578" height="108"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_adc895f9d4a1c299ca7e31547e040ef67_cgraph.svg" width="364" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1540,19 +1552,21 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">   78</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> lhs_matrix::row_indexes;</div>
 <div class="line"><span class="lineno">   79</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> lhs_matrix::column_indexes;</div>
 <div class="line"><span class="lineno">   80</span> </div>
-<div class="line"><span class="lineno">   81</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(lhs.data() +</div>
-<div class="line"><span class="lineno">   82</span>                                                        rhs.data());</div>
-<div class="line"><span class="lineno">   83</span>}</div>
+<div class="line"><span class="lineno">   81</span>  <span class="keyword">const</span> <span class="keyword">auto</span> sum{[&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() + rhs.data(); }};</div>
+<div class="line"><span class="lineno">   82</span> </div>
+<div class="line"><span class="lineno">   83</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(sum)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">   84</span>                      column_indexes&gt;{std::in_place, sum};</div>
+<div class="line"><span class="lineno">   85</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a5ec0fee7d4cfbbe127a0fb0ca0ace00b"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a5ec0fee7d4cfbbe127a0fb0ca0ace00b">fcarouge::typed_linear_algebra::internal::all_of_distinct_positions</a></div><div class="ttdeci">consteval auto all_of_distinct_positions(Predicate predicate) -&gt; bool</div><div class="ttdoc">Whether the predicate holds at each compile-time position of typed matrices of the same shape,...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00364">utility.hpp:364</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
+<p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="add_8tpp_source.xhtml#l00142">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00147">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00124">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00085">operator+()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="add_8tpp_source.xhtml#l00146">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00151">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00128">operator+()</a>, <a class="el" href="add_8tpp_source.xhtml#l00087">operator+()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00045">operator+()</a>.</p>
 <div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-30-summary" class="dynsummary">
 </div>
 <div id="dynsection-30-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a39499b89177950c51011bb844e488446_cgraph.svg" width="378" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a39499b89177950c51011bb844e488446_cgraph.svg" width="163" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-31-summary" class="dynsummary">
@@ -1589,19 +1603,19 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000013">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000012">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00143">143</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  144</span>                                                                             {</div>
-<div class="line"><span class="lineno">  146</span>  <span class="keywordflow">return</span> lhs - rhs.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">  147</span>}</div>
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00147">147</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  148</span>                                                                             {</div>
+<div class="line"><span class="lineno">  150</span>  <span class="keywordflow">return</span> lhs - rhs.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">  151</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
 <div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-32-summary" class="dynsummary">
 </div>
 <div id="dynsection-32-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ae6f2fed3e944cb891edc8ae34fd43b57_cgraph.svg" width="566" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ae6f2fed3e944cb891edc8ae34fd43b57_cgraph.svg" width="352" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1632,19 +1646,19 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000014">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000013">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00149">149</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  150</span>                                                              {</div>
-<div class="line"><span class="lineno">  152</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() - rhs;</div>
-<div class="line"><span class="lineno">  153</span>}</div>
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00153">153</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  154</span>                                                              {</div>
+<div class="line"><span class="lineno">  156</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() - rhs;</div>
+<div class="line"><span class="lineno">  157</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
 <div id="dynsection-33" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-33-summary" class="dynsummary">
 </div>
 <div id="dynsection-33-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a476be0a8c07e74b003ee7c132dd84017_cgraph.svg" width="566" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a476be0a8c07e74b003ee7c132dd84017_cgraph.svg" width="352" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1676,31 +1690,31 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00124">124</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  125</span>                                                                             {</div>
-<div class="line"><span class="lineno">  126</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">  127</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">  128</span> </div>
-<div class="line"><span class="lineno">  129</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">  130</span>      <a class="code hl_concept" href="conceptfcarouge_1_1same__shape.xhtml">same_shape&lt;lhs_matrix, rhs_matrix&gt;</a>,</div>
-<div class="line"><span class="lineno">  131</span>      <span class="stringliteral">&quot;Matrix subtraction requires matrices of the same shapes, sizes.&quot;</span>);</div>
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00128">128</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  129</span>                                                                             {</div>
+<div class="line"><span class="lineno">  130</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">  131</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
 <div class="line"><span class="lineno">  132</span> </div>
-<div class="line"><span class="lineno">  133</span>  <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;&gt;;</div>
-<div class="line"><span class="lineno">  134</span>  <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;&gt;;</div>
-<div class="line"><span class="lineno">  135</span> </div>
-<div class="line"><span class="lineno">  136</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">  137</span>      <span class="keyword">requires</span> { std::declval&lt;lhs_element&gt;() - std::declval&lt;rhs_element&gt;(); },</div>
-<div class="line"><span class="lineno">  138</span>      <span class="stringliteral">&quot;Matrix subtraction requires compatible element types.&quot;</span>);</div>
+<div class="line"><span class="lineno">  133</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">  134</span>      <a class="code hl_concept" href="conceptfcarouge_1_1same__shape.xhtml">same_shape&lt;lhs_matrix, rhs_matrix&gt;</a>,</div>
+<div class="line"><span class="lineno">  135</span>      <span class="stringliteral">&quot;Matrix subtraction requires matrices of the same shapes, sizes.&quot;</span>);</div>
+<div class="line"><span class="lineno">  136</span> </div>
+<div class="line"><span class="lineno">  137</span>  <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;&gt;;</div>
+<div class="line"><span class="lineno">  138</span>  <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;&gt;;</div>
 <div class="line"><span class="lineno">  139</span> </div>
-<div class="line"><span class="lineno">  140</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() - rhs.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">  141</span>}</div>
+<div class="line"><span class="lineno">  140</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">  141</span>      <span class="keyword">requires</span> { std::declval&lt;lhs_element&gt;() - std::declval&lt;rhs_element&gt;(); },</div>
+<div class="line"><span class="lineno">  142</span>      <span class="stringliteral">&quot;Matrix subtraction requires compatible element types.&quot;</span>);</div>
+<div class="line"><span class="lineno">  143</span> </div>
+<div class="line"><span class="lineno">  144</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() - rhs.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">  145</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
 <div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-34-summary" class="dynsummary">
 </div>
 <div id="dynsection-34-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ab6a1b6f7873a10f4ec2fa8d6e14882dd_cgraph.svg" width="566" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ab6a1b6f7873a10f4ec2fa8d6e14882dd_cgraph.svg" width="352" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1728,24 +1742,24 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="minus_8tpp_source.xhtml#l00075">75</a> of file <a class="el" href="minus_8tpp_source.xhtml">minus.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   75</span>                                                                               {</div>
-<div class="line"><span class="lineno">   76</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(value)&gt;;</div>
-<div class="line"><span class="lineno">   77</span>  <span class="keyword">using </span>element = <span class="keyword">typename</span> matrix::template element&lt;&gt;;</div>
-<div class="line"><span class="lineno">   78</span> </div>
-<div class="line"><span class="lineno">   79</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">   80</span>      <span class="keyword">requires</span> { -std::declval&lt;element&gt;(); },</div>
-<div class="line"><span class="lineno">   81</span>      <span class="stringliteral">&quot;Matrix negation requires negatable element types.&quot;</span>);</div>
-<div class="line"><span class="lineno">   82</span> </div>
-<div class="line"><span class="lineno">   83</span>  <span class="keywordflow">return</span> -value.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">   84</span>}</div>
+<p class="definition">Definition at line <a class="el" href="minus_8tpp_source.xhtml#l00081">81</a> of file <a class="el" href="minus_8tpp_source.xhtml">minus.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   81</span>                                                                               {</div>
+<div class="line"><span class="lineno">   82</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(value)&gt;;</div>
+<div class="line"><span class="lineno">   83</span>  <span class="keyword">using </span>element = <span class="keyword">typename</span> matrix::template element&lt;&gt;;</div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">   86</span>      <span class="keyword">requires</span> { -std::declval&lt;element&gt;(); },</div>
+<div class="line"><span class="lineno">   87</span>      <span class="stringliteral">&quot;Matrix negation requires negatable element types.&quot;</span>);</div>
+<div class="line"><span class="lineno">   88</span> </div>
+<div class="line"><span class="lineno">   89</span>  <span class="keywordflow">return</span> -value.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">   90</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
 <div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-35-summary" class="dynsummary">
 </div>
 <div id="dynsection-35-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a628508ca8ad24e4dc4425bc92cb41956_cgraph.svg" width="566" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a628508ca8ad24e4dc4425bc92cb41956_cgraph.svg" width="352" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1777,53 +1791,55 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00083">83</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   84</span>                                                                             {</div>
-<div class="line"><span class="lineno">   85</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">   86</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">   87</span> </div>
-<div class="line"><span class="lineno">   88</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">   89</span>      <a class="code hl_concept" href="conceptfcarouge_1_1same__shape.xhtml">same_shape&lt;lhs_matrix, rhs_matrix&gt;</a>,</div>
-<div class="line"><span class="lineno">   90</span>      <span class="stringliteral">&quot;Matrix subtraction requires matrices of the same shapes, sizes.&quot;</span>);</div>
-<div class="line"><span class="lineno">   91</span> </div>
-<div class="line"><span class="lineno">   92</span>  <span class="comment">// Each typed element of the lhs matrix must be subtractable to the</span></div>
-<div class="line"><span class="lineno">   93</span>  <span class="comment">// corresponding typed element of the rhs matrix.</span></div>
-<div class="line"><span class="lineno">   94</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">   95</span>      tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;(</div>
-<div class="line"><span class="lineno">   96</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><span class="lineno">   97</span>            <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">   98</span>            <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">   99</span> </div>
-<div class="line"><span class="lineno">  100</span>            <span class="keywordflow">return</span> <span class="keyword">requires</span> {</div>
-<div class="line"><span class="lineno">  101</span>              std::declval&lt;lhs_element&gt;() - std::declval&lt;rhs_element&gt;();</div>
-<div class="line"><span class="lineno">  102</span>            };</div>
-<div class="line"><span class="lineno">  103</span>          }),</div>
-<div class="line"><span class="lineno">  104</span>      <span class="stringliteral">&quot;Matrix subtraction requires compatible element types.&quot;</span>);</div>
-<div class="line"><span class="lineno">  105</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">  106</span>      <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aab07647ab2fda77011c6b127be29046e">tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;</a>(</div>
-<div class="line"><span class="lineno">  107</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><span class="lineno">  108</span>            <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">  109</span>            <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">  110</span> </div>
-<div class="line"><span class="lineno">  111</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2473932eaa72753d9b4a44a75b715bc2">tla::is_same_scale</a>&lt;lhs_element, rhs_element,</div>
-<div class="line"><span class="lineno">  112</span>                                      <span class="keyword">typename</span> lhs_matrix::underlying&gt;();</div>
-<div class="line"><span class="lineno">  113</span>          }),</div>
-<div class="line"><span class="lineno">  114</span>      <span class="stringliteral">&quot;Matrix subtraction requires elements of the same scale, &quot;</span></div>
-<div class="line"><span class="lineno">  115</span>      <span class="stringliteral">&quot;convert first.&quot;</span>);</div>
-<div class="line"><span class="lineno">  116</span> </div>
-<div class="line"><span class="lineno">  117</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> lhs_matrix::row_indexes;</div>
-<div class="line"><span class="lineno">  118</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> lhs_matrix::column_indexes;</div>
-<div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(lhs.data() -</div>
-<div class="line"><span class="lineno">  121</span>                                                        rhs.data());</div>
-<div class="line"><span class="lineno">  122</span>}</div>
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00085">85</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   86</span>                                                                             {</div>
+<div class="line"><span class="lineno">   87</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">   88</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><span class="lineno">   89</span> </div>
+<div class="line"><span class="lineno">   90</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">   91</span>      <a class="code hl_concept" href="conceptfcarouge_1_1same__shape.xhtml">same_shape&lt;lhs_matrix, rhs_matrix&gt;</a>,</div>
+<div class="line"><span class="lineno">   92</span>      <span class="stringliteral">&quot;Matrix subtraction requires matrices of the same shapes, sizes.&quot;</span>);</div>
+<div class="line"><span class="lineno">   93</span> </div>
+<div class="line"><span class="lineno">   94</span>  <span class="comment">// Each typed element of the lhs matrix must be subtractable to the</span></div>
+<div class="line"><span class="lineno">   95</span>  <span class="comment">// corresponding typed element of the rhs matrix.</span></div>
+<div class="line"><span class="lineno">   96</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">   97</span>      tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;(</div>
+<div class="line"><span class="lineno">   98</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><span class="lineno">   99</span>            <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">  100</span>            <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">  101</span> </div>
+<div class="line"><span class="lineno">  102</span>            <span class="keywordflow">return</span> <span class="keyword">requires</span> {</div>
+<div class="line"><span class="lineno">  103</span>              std::declval&lt;lhs_element&gt;() - std::declval&lt;rhs_element&gt;();</div>
+<div class="line"><span class="lineno">  104</span>            };</div>
+<div class="line"><span class="lineno">  105</span>          }),</div>
+<div class="line"><span class="lineno">  106</span>      <span class="stringliteral">&quot;Matrix subtraction requires compatible element types.&quot;</span>);</div>
+<div class="line"><span class="lineno">  107</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">  108</span>      <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aab07647ab2fda77011c6b127be29046e">tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;</a>(</div>
+<div class="line"><span class="lineno">  109</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><span class="lineno">  110</span>            <span class="keyword">using </span>lhs_element = <span class="keyword">typename</span> lhs_matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">  111</span>            <span class="keyword">using </span>rhs_element = <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">  112</span> </div>
+<div class="line"><span class="lineno">  113</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2473932eaa72753d9b4a44a75b715bc2">tla::is_same_scale</a>&lt;lhs_element, rhs_element,</div>
+<div class="line"><span class="lineno">  114</span>                                      <span class="keyword">typename</span> lhs_matrix::underlying&gt;();</div>
+<div class="line"><span class="lineno">  115</span>          }),</div>
+<div class="line"><span class="lineno">  116</span>      <span class="stringliteral">&quot;Matrix subtraction requires elements of the same scale, &quot;</span></div>
+<div class="line"><span class="lineno">  117</span>      <span class="stringliteral">&quot;convert first.&quot;</span>);</div>
+<div class="line"><span class="lineno">  118</span> </div>
+<div class="line"><span class="lineno">  119</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> lhs_matrix::row_indexes;</div>
+<div class="line"><span class="lineno">  120</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> lhs_matrix::column_indexes;</div>
+<div class="line"><span class="lineno">  121</span> </div>
+<div class="line"><span class="lineno">  122</span>  <span class="keyword">const</span> <span class="keyword">auto</span> difference{[&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() - rhs.data(); }};</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(difference)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">  125</span>                      column_indexes&gt;{std::in_place, difference};</div>
+<div class="line"><span class="lineno">  126</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
 <div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-36-summary" class="dynsummary">
 </div>
 <div id="dynsection-36-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ab6014eb6c1cf2576e5b75ebb5b8c41ed_cgraph.svg" width="566" height="108"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ab6014eb6c1cf2576e5b75ebb5b8c41ed_cgraph.svg" width="352" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1851,31 +1867,34 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="minus_8tpp_source.xhtml#l00057">57</a> of file <a class="el" href="minus_8tpp_source.xhtml">minus.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   57</span>                                                                               {</div>
-<div class="line"><span class="lineno">   58</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(value)&gt;;</div>
-<div class="line"><span class="lineno">   59</span> </div>
-<div class="line"><span class="lineno">   60</span>  <span class="comment">// Each typed element of the matrix must be negatable.</span></div>
-<div class="line"><span class="lineno">   61</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><span class="lineno">   62</span>      tla::all_of_indexes&lt;matrix::rows * matrix::columns&gt;([](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><span class="lineno">   63</span>        <span class="keyword">using </span>element = <span class="keyword">typename</span> matrix::template element&lt;i&gt;;</div>
-<div class="line"><span class="lineno">   64</span> </div>
-<div class="line"><span class="lineno">   65</span>        <span class="keywordflow">return</span> <span class="keyword">requires</span> { -std::declval&lt;element&gt;(); };</div>
-<div class="line"><span class="lineno">   66</span>      }),</div>
-<div class="line"><span class="lineno">   67</span>      <span class="stringliteral">&quot;Matrix negation requires negatable element types.&quot;</span>);</div>
-<div class="line"><span class="lineno">   68</span> </div>
-<div class="line"><span class="lineno">   69</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
-<div class="line"><span class="lineno">   70</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
+<p class="definition">Definition at line <a class="el" href="minus_8tpp_source.xhtml#l00060">60</a> of file <a class="el" href="minus_8tpp_source.xhtml">minus.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   60</span>                                                                               {</div>
+<div class="line"><span class="lineno">   61</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(value)&gt;;</div>
+<div class="line"><span class="lineno">   62</span> </div>
+<div class="line"><span class="lineno">   63</span>  <span class="comment">// Each typed element of the matrix must be negatable.</span></div>
+<div class="line"><span class="lineno">   64</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><span class="lineno">   65</span>      tla::all_of_indexes&lt;matrix::rows * matrix::columns&gt;([](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><span class="lineno">   66</span>        <span class="keyword">using </span>element = <span class="keyword">typename</span> matrix::template element&lt;i&gt;;</div>
+<div class="line"><span class="lineno">   67</span> </div>
+<div class="line"><span class="lineno">   68</span>        <span class="keywordflow">return</span> <span class="keyword">requires</span> { -std::declval&lt;element&gt;(); };</div>
+<div class="line"><span class="lineno">   69</span>      }),</div>
+<div class="line"><span class="lineno">   70</span>      <span class="stringliteral">&quot;Matrix negation requires negatable element types.&quot;</span>);</div>
 <div class="line"><span class="lineno">   71</span> </div>
-<div class="line"><span class="lineno">   72</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(-value.data());</div>
-<div class="line"><span class="lineno">   73</span>}</div>
+<div class="line"><span class="lineno">   72</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
+<div class="line"><span class="lineno">   73</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>  <span class="keyword">const</span> <span class="keyword">auto</span> negation{[&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> -value.data(); }};</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(negation)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">   78</span>                      column_indexes&gt;{std::in_place, negation};</div>
+<div class="line"><span class="lineno">   79</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
 <div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-37-summary" class="dynsummary">
 </div>
 <div id="dynsection-37-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a2344640d78c1f58a56551e030b6afc71_cgraph.svg" width="566" height="108"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a2344640d78c1f58a56551e030b6afc71_cgraph.svg" width="352" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1909,7 +1928,7 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 
 <p>Element-wise subtraction of two typed matrices of the same shape. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements. Constant space.</dd></dl>
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000012">Todo</a></b></dt><dd>Requires, assert that the element types are compatible. </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000011">Todo</a></b></dt><dd>Requires, assert that the element types are compatible. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00042">42</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   43</span>                                                                             {</div>
@@ -1948,18 +1967,20 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">   76</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> lhs_matrix::row_indexes;</div>
 <div class="line"><span class="lineno">   77</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> lhs_matrix::column_indexes;</div>
 <div class="line"><span class="lineno">   78</span> </div>
-<div class="line"><span class="lineno">   79</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(lhs.data() -</div>
-<div class="line"><span class="lineno">   80</span>                                                        rhs.data());</div>
-<div class="line"><span class="lineno">   81</span>}</div>
+<div class="line"><span class="lineno">   79</span>  <span class="keyword">const</span> <span class="keyword">auto</span> difference{[&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() - rhs.data(); }};</div>
+<div class="line"><span class="lineno">   80</span> </div>
+<div class="line"><span class="lineno">   81</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(difference)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">   82</span>                      column_indexes&gt;{std::in_place, difference};</div>
+<div class="line"><span class="lineno">   83</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00143">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00149">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00124">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00075">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00083">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00057">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>, and <a class="el" href="minus_8tpp_source.xhtml#l00039">operator-()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00147">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00153">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00128">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00081">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00085">operator-()</a>, <a class="el" href="minus_8tpp_source.xhtml#l00060">operator-()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>, and <a class="el" href="minus_8tpp_source.xhtml#l00039">operator-()</a>.</p>
 <div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-38-summary" class="dynsummary">
 </div>
 <div id="dynsection-38-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a851f07d816a2f625ad6deeebdf91576e_cgraph.svg" width="372" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a851f07d816a2f625ad6deeebdf91576e_cgraph.svg" width="158" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-39" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-39-summary" class="dynsummary">
@@ -2012,15 +2033,18 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">   51</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
 <div class="line"><span class="lineno">   52</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
 <div class="line"><span class="lineno">   53</span> </div>
-<div class="line"><span class="lineno">   54</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(-value.data());</div>
-<div class="line"><span class="lineno">   55</span>}</div>
+<div class="line"><span class="lineno">   54</span>  <span class="keyword">const</span> <span class="keyword">auto</span> negation{[&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> -value.data(); }};</div>
+<div class="line"><span class="lineno">   55</span> </div>
+<div class="line"><span class="lineno">   56</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(negation)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">   57</span>                      column_indexes&gt;{std::in_place, negation};</div>
+<div class="line"><span class="lineno">   58</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00042">operator-()</a>.</p>
 <div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-40-summary" class="dynsummary">
 </div>
 <div id="dynsection-40-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ad978c01bfb7916300af3a28970bf7824_cgraph.svg" width="566" height="108"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ad978c01bfb7916300af3a28970bf7824_cgraph.svg" width="352" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -2053,17 +2077,17 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </div><div class="memdoc">
 <dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000003">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00122">122</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  123</span>                                                                             {</div>
-<div class="line"><span class="lineno">  125</span>  <span class="keywordflow">return</span> lhs / rhs.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">  126</span>}</div>
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00124">124</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  125</span>                                                                             {</div>
+<div class="line"><span class="lineno">  127</span>  <span class="keywordflow">return</span> lhs / rhs.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">  128</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
 <div id="dynsection-41" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-41-summary" class="dynsummary">
 </div>
 <div id="dynsection-41-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a1dc3ffebc86482dad70f1cb19a7812fd_cgraph.svg" width="564" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a1dc3ffebc86482dad70f1cb19a7812fd_cgraph.svg" width="350" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -2096,30 +2120,34 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </div><div class="memdoc">
 <dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000005">Todo</a></b></dt><dd>Add type verification, perhaps with a generalization of the multiplication verification? </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00134">134</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  135</span>                                                                             {</div>
-<div class="line"><span class="lineno">  136</span>  <span class="keyword">static_assert</span>(<a class="code hl_concept" href="conceptfcarouge_1_1column__typed__matrix.xhtml">column_typed_matrix</a>&lt;<span class="keyword">decltype</span>(rhs)&gt;,</div>
-<div class="line"><span class="lineno">  137</span>                <span class="stringliteral">&quot;Division of an element is only valid for a column vector.&quot;</span>);</div>
-<div class="line"><span class="lineno">  138</span> </div>
-<div class="line"><span class="lineno">  139</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">  140</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">  141</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
-<div class="line"><span class="lineno">  142</span>  <span class="keyword">using </span>row_indexes = tla::quotient&lt;type, typename matrix::column_indexes&gt;;</div>
-<div class="line"><span class="lineno">  143</span>  <span class="keyword">using </span>column_indexes =</div>
-<div class="line"><span class="lineno">  144</span>      tla::quotient&lt;std::identity, typename matrix::row_indexes&gt;;</div>
-<div class="line"><span class="lineno">  145</span></div>
-<div class="line"><span class="lineno">  148</span> </div>
-<div class="line"><span class="lineno">  149</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(</div>
-<div class="line"><span class="lineno">  150</span>      cast&lt;underlying, type&gt;(lhs) / rhs.data());</div>
-<div class="line"><span class="lineno">  151</span>}</div>
-<div class="ttc" id="aconceptfcarouge_1_1column__typed__matrix_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1column__typed__matrix.xhtml">fcarouge::column_typed_matrix</a></div><div class="ttdoc">Concept of a column, one-dimension typed matrix, vector.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00081">typed_linear_algebra.hpp:81</a></div></div>
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00136">136</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  137</span>                                                                             {</div>
+<div class="line"><span class="lineno">  138</span>  <span class="keyword">static_assert</span>(<a class="code hl_concept" href="conceptfcarouge_1_1column__typed__matrix.xhtml">column_typed_matrix</a>&lt;<span class="keyword">decltype</span>(rhs)&gt;,</div>
+<div class="line"><span class="lineno">  139</span>                <span class="stringliteral">&quot;Division of an element is only valid for a column vector.&quot;</span>);</div>
+<div class="line"><span class="lineno">  140</span> </div>
+<div class="line"><span class="lineno">  141</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">  142</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><span class="lineno">  143</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
+<div class="line"><span class="lineno">  144</span>  <span class="keyword">using </span>row_indexes = tla::quotient&lt;type, typename matrix::column_indexes&gt;;</div>
+<div class="line"><span class="lineno">  145</span>  <span class="keyword">using </span>column_indexes =</div>
+<div class="line"><span class="lineno">  146</span>      tla::quotient&lt;std::identity, typename matrix::row_indexes&gt;;</div>
+<div class="line"><span class="lineno">  147</span></div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span>  <span class="keyword">const</span> <span class="keyword">auto</span> quotient{</div>
+<div class="line"><span class="lineno">  152</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> cast&lt;underlying, type&gt;(lhs) / rhs.data(); }};</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(<a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2bd83533329c8f8c32a899d8eb9c2713">quotient</a>)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">  155</span>                      column_indexes&gt;{std::in_place, <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2bd83533329c8f8c32a899d8eb9c2713">quotient</a>};</div>
+<div class="line"><span class="lineno">  156</span>}</div>
+<div class="ttc" id="aconceptfcarouge_1_1column__typed__matrix_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1column__typed__matrix.xhtml">fcarouge::column_typed_matrix</a></div><div class="ttdoc">Concept of a column, one-dimension typed matrix, vector.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00082">typed_linear_algebra.hpp:82</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a2bd83533329c8f8c32a899d8eb9c2713"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2bd83533329c8f8c32a899d8eb9c2713">fcarouge::typed_linear_algebra::internal::quotient</a></div><div class="ttdeci">std::invoke_result_t&lt; divides&lt; Lhs, Rhs &gt;, const Lhs &amp;, const Rhs &amp; &gt; quotient</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00062">utility.hpp:62</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
+<p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
 <div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-42-summary" class="dynsummary">
 </div>
 <div id="dynsection-42-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a03ddaec779f1cf52456f36645dfec4ba_cgraph.svg" width="564" height="108"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a03ddaec779f1cf52456f36645dfec4ba_cgraph.svg" width="350" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -2151,17 +2179,17 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00117">117</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  118</span>                                                              {</div>
-<div class="line"><span class="lineno">  119</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() / rhs;</div>
-<div class="line"><span class="lineno">  120</span>}</div>
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00119">119</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  120</span>                                                              {</div>
+<div class="line"><span class="lineno">  121</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() / rhs;</div>
+<div class="line"><span class="lineno">  122</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
 <div id="dynsection-43" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-43-summary" class="dynsummary">
 </div>
 <div id="dynsection-43-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ac41003c1ca8e0f92e0a0c8bee827121c_cgraph.svg" width="564" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ac41003c1ca8e0f92e0a0c8bee827121c_cgraph.svg" width="350" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -2194,17 +2222,17 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 </div><div class="memdoc">
 <dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000004">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00128">128</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  129</span>                                                                             {</div>
-<div class="line"><span class="lineno">  131</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() / rhs.template at&lt;&gt;();</div>
-<div class="line"><span class="lineno">  132</span>}</div>
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00130">130</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  131</span>                                                                             {</div>
+<div class="line"><span class="lineno">  133</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() / rhs.template at&lt;&gt;();</div>
+<div class="line"><span class="lineno">  134</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
 <div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-44-summary" class="dynsummary">
 </div>
 <div id="dynsection-44-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ab0b660d7a013025989c027fd286d9e0c_cgraph.svg" width="564" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ab0b660d7a013025989c027fd286d9e0c_cgraph.svg" width="350" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -2240,24 +2268,27 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements. Constant space. </dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000006">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00156">156</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  157</span>                                                              {</div>
-<div class="line"><span class="lineno">  159</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">  160</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">  161</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
-<div class="line"><span class="lineno">  162</span>  <span class="keyword">using </span>row_indexes = tla::quotient&lt;typename matrix::row_indexes, type&gt;;</div>
-<div class="line"><span class="lineno">  163</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
-<div class="line"><span class="lineno">  164</span> </div>
-<div class="line"><span class="lineno">  165</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(</div>
-<div class="line"><span class="lineno">  166</span>      lhs.data() / cast&lt;underlying, type&gt;(rhs));</div>
-<div class="line"><span class="lineno">  167</span>}</div>
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00161">161</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  162</span>                                                              {</div>
+<div class="line"><span class="lineno">  164</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><span class="lineno">  165</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">  166</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
+<div class="line"><span class="lineno">  167</span>  <span class="keyword">using </span>row_indexes = tla::quotient&lt;typename matrix::row_indexes, type&gt;;</div>
+<div class="line"><span class="lineno">  168</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
+<div class="line"><span class="lineno">  169</span> </div>
+<div class="line"><span class="lineno">  170</span>  <span class="keyword">const</span> <span class="keyword">auto</span> quotient{</div>
+<div class="line"><span class="lineno">  171</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() / cast&lt;underlying, type&gt;(rhs); }};</div>
+<div class="line"><span class="lineno">  172</span> </div>
+<div class="line"><span class="lineno">  173</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(<a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2bd83533329c8f8c32a899d8eb9c2713">quotient</a>)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">  174</span>                      column_indexes&gt;{std::in_place, <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2bd83533329c8f8c32a899d8eb9c2713">quotient</a>};</div>
+<div class="line"><span class="lineno">  175</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
+<p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
 <div id="dynsection-45" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-45-summary" class="dynsummary">
 </div>
 <div id="dynsection-45-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_aff2f70ca99030562d79527d2c291d50e_cgraph.svg" width="564" height="108"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_aff2f70ca99030562d79527d2c291d50e_cgraph.svg" width="350" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -2351,18 +2382,20 @@ template&lt;typename RowIndexes, typename ColumnIndexes&gt; </div>
 <div class="line"><span class="lineno">  110</span>        [&amp;verify, &amp;first](<span class="keyword">auto</span> j) { verify(first, j); });</div>
 <div class="line"><span class="lineno">  111</span>  }</div>
 <div class="line"><span class="lineno">  112</span> </div>
-<div class="line"><span class="lineno">  113</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;row_indexes, column_indexes&gt;</a>(lhs.data() /</div>
-<div class="line"><span class="lineno">  114</span>                                                        rhs.data());</div>
-<div class="line"><span class="lineno">  115</span>}</div>
+<div class="line"><span class="lineno">  113</span>  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2bd83533329c8f8c32a899d8eb9c2713">quotient</a>{[&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() / rhs.data(); }};</div>
+<div class="line"><span class="lineno">  114</span> </div>
+<div class="line"><span class="lineno">  115</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(<a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2bd83533329c8f8c32a899d8eb9c2713">quotient</a>)&gt;, row_indexes,</div>
+<div class="line"><span class="lineno">  116</span>                      column_indexes&gt;{std::in_place, <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2bd83533329c8f8c32a899d8eb9c2713">quotient</a>};</div>
+<div class="line"><span class="lineno">  117</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
+<p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00122">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00134">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00117">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00128">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00156">operator/()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00124">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00136">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00119">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00130">operator/()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00161">operator/()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00054">operator/()</a>.</p>
 <div id="dynsection-46" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-46-summary" class="dynsummary">
 </div>
 <div id="dynsection-46-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a4a42c4c8d581da180467e6b5596343ff_cgraph.svg" width="371" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a4a42c4c8d581da180467e6b5596343ff_cgraph.svg" width="156" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-47" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-47-summary" class="dynsummary">
@@ -2656,20 +2689,22 @@ rank_typed_matrix&lt;2&gt; auto &amp;)</a> </dd></dl>
 <div class="line"><span class="lineno">   77</span>  <span class="keyword">using </span>transposed_row_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
 <div class="line"><span class="lineno">   78</span>  <span class="keyword">using </span>transposed_column_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
 <div class="line"><span class="lineno">   79</span> </div>
-<div class="line"><span class="lineno">   80</span>  <span class="keyword">auto</span> data{tla::transposed(value.data())};</div>
-<div class="line"><span class="lineno">   81</span> </div>
-<div class="line"><span class="lineno">   82</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a4073b31d56e98e110bf4a993ed190c80">make_typed_matrix&lt;transposed_row_indexes, transposed_column_indexes&gt;</a>(</div>
-<div class="line"><span class="lineno">   83</span>      std::move(data));</div>
-<div class="line"><span class="lineno">   84</span>}</div>
+<div class="line"><span class="lineno">   80</span>  <span class="keyword">const</span> <span class="keyword">auto</span> transposition{</div>
+<div class="line"><span class="lineno">   81</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> tla::transposed(value.data()); }};</div>
+<div class="line"><span class="lineno">   82</span> </div>
+<div class="line"><span class="lineno">   83</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(transposition)&gt;,</div>
+<div class="line"><span class="lineno">   84</span>                      transposed_row_indexes, transposed_column_indexes&gt;{</div>
+<div class="line"><span class="lineno">   85</span>      std::in_place, transposition};</div>
+<div class="line"><span class="lineno">   86</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00353">make_typed_matrix()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00075">transposed()</a>.</p>
+<p class="reference">References <a class="el" href="transposed_8tpp_source.xhtml#l00075">transposed()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00075">transposed()</a>.</p>
 <div id="dynsection-53" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-53-summary" class="dynsummary">
 </div>
 <div id="dynsection-53-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a39c15f9009b3d9cfed2a5d90b56a5ac3_cgraph.svg" width="384" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a39c15f9009b3d9cfed2a5d90b56a5ac3_cgraph.svg" width="170" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-54" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-54-summary" class="dynsummary">
@@ -2706,9 +2741,7 @@ template&lt;typename To, typename From&gt; </div>
 <p>Matrix element and storage conversion CPO. </p>
 <p>Customization point object (CPO) for the element caster function objects which allows the end-user to specialize conversion of their element types to/from the storage underlying types. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00657">657</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00101">matrix_one_norm()</a>, <a class="el" href="product_8tpp_source.xhtml#l00210">operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00194">operator*()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00681">681</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>

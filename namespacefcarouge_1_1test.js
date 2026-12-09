@@ -940,6 +940,9 @@ var namespacefcarouge_1_1test =
     [ "anonymous_namespace{underlying_expression.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02underlying__expression_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02underlying__expression_8cpp_03.xhtml#a216b639c394c14be6e1ec4cd8f496756", null ]
     ] ],
+    [ "anonymous_namespace{underlying_in_place_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02underlying__in__place__fail_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02underlying__in__place__fail_8cpp_03.xhtml#a9516af87e8f648914d13d45c7c55c2d6", null ]
+    ] ],
     [ "anonymous_namespace{uniform_mp_units_eigen.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02uniform__mp__units__eigen_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02uniform__mp__units__eigen_8cpp_03" ],
     [ "anonymous_namespace{uniform_typed_matrix.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02uniform__typed__matrix_8cpp_03.xhtml", [
       [ "m", "namespacefcarouge_1_1test_1_1anonymous__namespace_02uniform__typed__matrix_8cpp_03.xhtml#a12fe8c59c681cdb089ab5577a7d216e5", null ]

@@ -1,5 +1,9 @@
 var NAVTREEINDEX11 =
 {
+"test_2same__shape_2chrono__eigen_8cpp_source.xhtml":[16,0,3,32,1],
+"test_2same__shape_2mp__units__eigen_8cpp.xhtml":[16,0,3,32,2],
+"test_2same__shape_2mp__units__eigen_8cpp_source.xhtml":[16,0,3,32,2],
+"test_2uniform__typed__matrix_2au__eigen_8cpp.xhtml":[16,0,3,39,0],
 "test_2uniform__typed__matrix_2au__eigen_8cpp_source.xhtml":[16,0,3,39,0],
 "test_2uniform__typed__matrix_2mp__units__eigen_8cpp.xhtml":[16,0,3,39,1],
 "test_2uniform__typed__matrix_2mp__units__eigen_8cpp_source.xhtml":[16,0,3,39,1],
@@ -59,6 +63,8 @@ var NAVTREEINDEX11 =
 "underlying__count_8cpp_source.xhtml":[16,0,3,8,15],
 "underlying__expression_8cpp.xhtml":[16,0,3,8,16],
 "underlying__expression_8cpp_source.xhtml":[16,0,3,8,16],
+"underlying__in__place__fail_8cpp.xhtml":[16,0,3,8,17],
+"underlying__in__place__fail_8cpp_source.xhtml":[16,0,3,8,17],
 "uniform__typed__matrix_8cpp.xhtml":[16,0,3,39,2],
 "uniform__typed__matrix_8cpp_source.xhtml":[16,0,3,39,2],
 "unit__conversion_8cpp.xhtml":[16,0,3,25,4],

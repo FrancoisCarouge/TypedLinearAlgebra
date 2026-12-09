@@ -461,7 +461,7 @@ Lessons Learned</h2>
 <h2 class="doxsection"><a class="anchor" id="performance"></a>
 Performance</h2>
 <p>The speed of the typed matrix product is compared to that of its backends in the <a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/benchmark/README.md">benchmarks</a>.</p>
-<p>The <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/footprint.xhtml">embedded footprint</a> reports the flash, RAM, and worst-case stack sizes of the operations of the freestanding backend on a bare-metal Arm Cortex-M4 target, for the typed matrix and for its untyped storage. The typing costs zero bytes for the addition, the subtraction, the negation, and the scaling, verified by the continuous integration. The typed product copies its result once more than its storage.</p>
+<p>The <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/footprint.xhtml">embedded footprint</a> reports the flash, RAM, and worst-case stack sizes of the operations of the freestanding backend on a bare-metal Arm Cortex-M4 target, for the typed matrix and for its untyped storage. The typing costs zero bytes for the addition, the subtraction, the negation, the scaling, and the product, verified by the continuous integration, except for a product result small enough to be returned in floating-point registers, of which the typed operator keeps one more copy on the stack.</p>
 <h2 class="doxsection"><a class="anchor" id="projects"></a>
 Projects</h2>
 <p>The library is used in projects:</p>

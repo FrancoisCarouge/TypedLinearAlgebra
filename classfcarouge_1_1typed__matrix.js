@@ -16,6 +16,7 @@ var classfcarouge_1_1typed__matrix =
     [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a11e2205f0d772bd9a39d1fe3b520fa7b", null ],
     [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#ae014b983605e224a4aaca58940f2cb52", null ],
     [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a7afbf46d3de5535e1a5d5b60c63fceeb", null ],
+    [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a3aa7a1d9ce413dc92160e01e8ae1ddc3", null ],
     [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a61e17e74f5cb17bfd0640a26dad4c265", null ],
     [ "~typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a11b18c32111d6f1651c01469c7a0322f", null ],
     [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a22191eddf921e1c967561948b1afb4e4", null ],
