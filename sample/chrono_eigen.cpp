@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief Time safe linear algebra with std::chrono and Eigen.
 //!
 //! @details Demonstrate a variety of linear algebra operations over a vector

@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_CHRONO_TPP
 
 //! @file
+//!
 //! @brief Time quantities facade for the standard `<chrono>` library.
 //!
 //! @details Supporting the conversion of typed matrix elements to and from

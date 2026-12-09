@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief Unit safe sparse linear algebra with mp-units.
 //!
 //! @details Demonstrate the compile-time sparsity pattern backend: only the

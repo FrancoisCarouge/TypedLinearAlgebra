@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_NHOLTHAUS_HPP
 
 //! @file
+//!
 //! @brief Quantities and units facade for the nholthaus/units implementation.
 //!
 //! @details Supporting the conversion of typed matrix elements to and from

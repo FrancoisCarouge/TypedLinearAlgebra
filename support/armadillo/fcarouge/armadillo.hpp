@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_ARMADILLO_HPP
 
 //! @file
+//!
 //! @brief Linear algebra facade for the Armadillo third party implementation.
 //!
 //! @details Supporting compile-time sized matrices and vectors.
