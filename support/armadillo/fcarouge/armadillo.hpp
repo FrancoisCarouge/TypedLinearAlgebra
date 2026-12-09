@@ -45,6 +45,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <algorithm>
 #include <array>
 #include <charconv>
+#include <cmath>
 #include <concepts>
 #include <cstddef>
 #include <format>
@@ -101,6 +102,64 @@ using column_vector = typename arma::Mat<Type>::template fixed<Row, 1>;
 
 //! @}
 
+//! @name Algorithms
+//! @{
+
+//! @brief Solves the square system `coefficients * X = solution` in place, by
+//! Gaussian elimination with partial pivoting: `solution` becomes `X`.
+//!
+//! @details Armadillo's `solve()` needs LAPACK, which the facade does not use.
+//! The elimination works in the storage of its operands, and so does not
+//! allocate for compile-time sized operands.
+//!
+//! @warning The coefficients must be invertible: a singular matrix divides by a
+//! zero pivot.
+template <typename Coefficients, typename Solution>
+inline void solve_transposed(Coefficients &coefficients, Solution &solution) {
+  using element = typename Coefficients::elem_type;
+  const arma::uword size{coefficients.n_rows};
+  const arma::uword count{solution.n_cols};
+
+  for (arma::uword pivot{0}; pivot < size; ++pivot) {
+    arma::uword largest{pivot};
+    for (arma::uword row{pivot + 1}; row < size; ++row) {
+      if (std::abs(coefficients.at(row, pivot)) >
+          std::abs(coefficients.at(largest, pivot))) {
+        largest = row;
+      }
+    }
+
+    if (largest != pivot) {
+      coefficients.swap_rows(largest, pivot);
+      solution.swap_rows(largest, pivot);
+    }
+
+    for (arma::uword row{pivot + 1}; row < size; ++row) {
+      const element factor{coefficients.at(row, pivot) /
+                           coefficients.at(pivot, pivot)};
+      for (arma::uword column{pivot + 1}; column < size; ++column) {
+        coefficients.at(row, column) -= factor * coefficients.at(pivot, column);
+      }
+      for (arma::uword column{0}; column < count; ++column) {
+        solution.at(row, column) -= factor * solution.at(pivot, column);
+      }
+    }
+  }
+
+  for (arma::uword rank{0}; rank < size; ++rank) {
+    const arma::uword row{size - 1 - rank};
+    for (arma::uword column{0}; column < count; ++column) {
+      element sum{solution.at(row, column)};
+      for (arma::uword known{row + 1}; known < size; ++known) {
+        sum -= coefficients.at(row, known) * solution.at(known, column);
+      }
+      solution.at(row, column) = sum / coefficients.at(row, row);
+    }
+  }
+}
+
+//! @}
+
 } // namespace fcarouge::armadillo
 
 namespace arma {
@@ -132,6 +191,50 @@ template <typename Lhs, typename Rhs>
            fcarouge::armadillo::statically_sized<Rhs>
 [[nodiscard]] inline auto operator!=(const Lhs &lhs, const Rhs &rhs) -> bool {
   return not(lhs == rhs);
+}
+
+//! @brief Right division of Armadillo types: the solution `X` of
+//! `X * rhs = lhs`.
+//!
+//! @details Armadillo's own `operator/` divides element-wise; this facade
+//! mirrors Eigen, whose facade `operator/` is the matrix division, so the
+//! typed matrix division and the raw backend behave alike. More constrained
+//! than Armadillo's operator, so it wins overload resolution. The quotient of
+//! compile-time sized operands is compile-time sized, and is computed without
+//! allocation. An expression operand, as the typed matrices evaluate, is of
+//! run-time size, and so is its quotient.
+//!
+//! @warning The denominator must be square and invertible.
+template <typename Lhs, typename Rhs>
+  requires fcarouge::armadillo::is_armadillo<Lhs> &&
+           fcarouge::armadillo::is_armadillo<Rhs>
+[[nodiscard]] inline auto operator/(const Lhs &lhs, const Rhs &rhs) {
+  using element = typename Rhs::elem_type;
+
+  if constexpr (fcarouge::armadillo::statically_sized<Lhs> &&
+                fcarouge::armadillo::statically_sized<Rhs>) {
+    static_assert(Rhs::n_rows == Rhs::n_cols,
+                  "Matrix division requires a square denominator.");
+    static_assert(Lhs::n_cols == Rhs::n_cols,
+                  "Matrix division requires compatible sizes.");
+
+    fcarouge::armadillo::matrix<element, Rhs::n_rows, Rhs::n_rows> coefficients{
+        rhs.t()};
+    fcarouge::armadillo::matrix<element, Rhs::n_rows, Lhs::n_rows> solution{
+        lhs.t()};
+
+    fcarouge::armadillo::solve_transposed(coefficients, solution);
+
+    return fcarouge::armadillo::matrix<element, Lhs::n_rows, Rhs::n_rows>{
+        solution.t()};
+  } else {
+    arma::Mat<element> coefficients{rhs.t()};
+    arma::Mat<element> solution{lhs.t()};
+
+    fcarouge::armadillo::solve_transposed(coefficients, solution);
+
+    return arma::Mat<element>{solution.t()};
+  }
 }
 
 //! @brief Get function argument-dependent lookup overload of Armadillo types
