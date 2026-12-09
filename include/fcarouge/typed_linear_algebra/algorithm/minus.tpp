@@ -51,7 +51,10 @@ namespace fcarouge {
   using row_indexes = typename matrix::row_indexes;
   using column_indexes = typename matrix::column_indexes;
 
-  return make_typed_matrix<row_indexes, column_indexes>(-value.data());
+  const auto negation{[&] -> auto { return -value.data(); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(negation)>, row_indexes,
+                      column_indexes>{std::in_place, negation};
 }
 
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<1> auto &value) {
@@ -69,7 +72,10 @@ namespace fcarouge {
   using row_indexes = typename matrix::row_indexes;
   using column_indexes = typename matrix::column_indexes;
 
-  return make_typed_matrix<row_indexes, column_indexes>(-value.data());
+  const auto negation{[&] -> auto { return -value.data(); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(negation)>, row_indexes,
+                      column_indexes>{std::in_place, negation};
 }
 
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<0> auto &value) {

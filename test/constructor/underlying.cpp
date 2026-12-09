@@ -37,7 +37,7 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge::test {
 namespace {
 //! @test Verifies the construction from an underlying matrix of every value
-//! category.
+//! category, and in place from the one an invocable returns.
 [[maybe_unused]] const auto test{[] -> int {
   using typed = matrix<double, 2, 3>;
   using storage = typed::matrix;
@@ -54,11 +54,14 @@ namespace {
   const typed from_const_lvalue{const_lvalue};
   const typed from_xvalue{std::move(xvalue)};
   const typed from_prvalue{storage{expected.data()}};
+  const typed from_invocable{
+      std::in_place, [&expected] -> storage { return expected.data(); }};
 
   assert(from_lvalue == expected);
   assert(from_const_lvalue == expected);
   assert(from_xvalue == expected);
   assert(from_prvalue == expected);
+  assert(from_invocable == expected);
 
   return 0;
 }()};

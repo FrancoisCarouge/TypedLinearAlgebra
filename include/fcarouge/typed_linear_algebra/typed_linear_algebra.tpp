@@ -85,6 +85,13 @@ constexpr typed_matrix<Matrix, RowIndexes, ColumnIndexes>::typed_matrix(
     : storage{std::move(other)} {}
 
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
+template <std::invocable Invocable>
+  requires std::same_as<std::invoke_result_t<Invocable>, Matrix>
+constexpr typed_matrix<Matrix, RowIndexes, ColumnIndexes>::typed_matrix(
+    std::in_place_t /*tag*/, Invocable &&invocable)
+    : storage{std::forward<Invocable>(invocable)()} {}
+
+template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
 constexpr typed_matrix<Matrix, RowIndexes, ColumnIndexes>::typed_matrix(
     const element<> (&elements)[typed_matrix::rows * typed_matrix::columns])
   requires rank_typed_matrix<typed_matrix, 0>

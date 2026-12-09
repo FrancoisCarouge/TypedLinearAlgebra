@@ -110,8 +110,10 @@ namespace fcarouge {
         [&verify, &first](auto j) { verify(first, j); });
   }
 
-  return make_typed_matrix<row_indexes, column_indexes>(lhs.data() /
-                                                        rhs.data());
+  const auto quotient{[&] -> auto { return lhs.data() / rhs.data(); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(quotient)>, row_indexes,
+                      column_indexes>{std::in_place, quotient};
 }
 
 [[nodiscard]] constexpr auto operator/(const rank_typed_matrix<0> auto &lhs,
@@ -146,8 +148,11 @@ namespace fcarouge {
   //! @todo Add type verification, perhaps with a generalization of the
   //! multiplication verification?
 
-  return make_typed_matrix<row_indexes, column_indexes>(
-      cast<underlying, type>(lhs) / rhs.data());
+  const auto quotient{
+      [&] -> auto { return cast<underlying, type>(lhs) / rhs.data(); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(quotient)>, row_indexes,
+                      column_indexes>{std::in_place, quotient};
 }
 
 //! @brief Divides each element of a typed matrix by a scalar.
@@ -162,8 +167,11 @@ namespace fcarouge {
   using row_indexes = tla::quotient<typename matrix::row_indexes, type>;
   using column_indexes = typename matrix::column_indexes;
 
-  return make_typed_matrix<row_indexes, column_indexes>(
-      lhs.data() / cast<underlying, type>(rhs));
+  const auto quotient{
+      [&] -> auto { return lhs.data() / cast<underlying, type>(rhs); }};
+
+  return typed_matrix<std::invoke_result_t<decltype(quotient)>, row_indexes,
+                      column_indexes>{std::in_place, quotient};
 }
 } // namespace fcarouge
 

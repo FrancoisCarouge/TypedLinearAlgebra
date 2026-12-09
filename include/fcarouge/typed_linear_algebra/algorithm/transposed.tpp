@@ -77,10 +77,12 @@ transposed(const same_as_typed_matrix auto &value) {
   using transposed_row_indexes = typename matrix::column_indexes;
   using transposed_column_indexes = typename matrix::row_indexes;
 
-  auto data{tla::transposed(value.data())};
+  const auto transposition{
+      [&] -> auto { return tla::transposed(value.data()); }};
 
-  return make_typed_matrix<transposed_row_indexes, transposed_column_indexes>(
-      std::move(data));
+  return typed_matrix<std::invoke_result_t<decltype(transposition)>,
+                      transposed_row_indexes, transposed_column_indexes>{
+      std::in_place, transposition};
 }
 } // namespace fcarouge
 
