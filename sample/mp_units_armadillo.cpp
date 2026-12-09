@@ -198,10 +198,11 @@ using row_vector = row_vector<representation, Types...>;
   // Singleton division reduces to a scalar quotient.
   assert(std::format("{}", s1 / s1) == "1");
 
-  //! @note Vector and matrix division (`1. / x5`, `x5 / x5`, ...) resolves to
-  //! a least-squares solve, which needs LAPACK. This facade fetches Armadillo
-  //! in pure header-only mode, without LAPACK, so those forms are unavailable
-  //! with the Armadillo backend. See the Eigen sample for that demonstration.
+  //! @note Division by a vector (`1. / x5`, `x5 / x5`, ...) resolves to a
+  //! least-squares solve, which needs LAPACK. This facade fetches Armadillo in
+  //! pure header-only mode, without LAPACK, so those forms are unavailable
+  //! with the Armadillo backend: it only divides by a square matrix. See the
+  //! Eigen sample for that demonstration.
 
   // Homogeneously quantity typed vector.
   using vector3d =
