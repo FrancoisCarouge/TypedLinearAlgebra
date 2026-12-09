@@ -82,8 +82,8 @@ template <auto Size> void bench() {
 
   for (std::size_t i{0}; i < Size; ++i) {
     for (std::size_t j{0}; j < Size; ++j) {
-      a(i, j) = distribution(generator);
-      b(i, j) = distribution(generator);
+      mdspan_a[i, j] = distribution(generator);
+      mdspan_b[i, j] = distribution(generator);
     }
   }
 
