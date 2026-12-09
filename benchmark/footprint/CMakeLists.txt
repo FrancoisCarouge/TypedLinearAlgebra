@@ -180,11 +180,7 @@ else()
     PROPERTIES EXCLUDE_FROM_ALL TRUE)
 endif()
 
-# Changing a criterion requires its reason in the commit message. The product
-# variants of a 1x1 and a 2x3 matrix are measured apart. A 1x1 matrix is
-# multiplied as a scalar. The 2x2 result of a 2x3 matrix is returned in
-# floating-point registers, and the typed operator, a function returning it by
-# value over its storage's, keeps one more copy of it on the stack.
+# Changing a criterion requires its reason in the commit message.
 footprint("1x1" "addition" "O2" FLASH 24 RAM 4 STACK 0)
 footprint("1x1" "addition" "Os" FLASH 28 RAM 4 STACK 0)
 footprint("1x1" "equal_to" "O2" VARIANT "typed" FLASH 24 RAM 0 STACK 0)

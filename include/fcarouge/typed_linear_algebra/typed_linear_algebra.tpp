@@ -88,7 +88,7 @@ template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
 template <std::invocable Invocable>
   requires std::same_as<std::invoke_result_t<Invocable>, Matrix>
 constexpr typed_matrix<Matrix, RowIndexes, ColumnIndexes>::typed_matrix(
-    std::in_place_t /*tag*/, Invocable &&invocable)
+    [[maybe_unused]] std::in_place_t tag, Invocable &&invocable)
     : storage{std::forward<Invocable>(invocable)()} {}
 
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
