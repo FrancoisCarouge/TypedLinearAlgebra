@@ -31,6 +31,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/linalg.hpp"
 
+#include <algorithm>
 #include <cassert>
 #include <cstddef>
 #include <mdspan>
@@ -65,10 +66,8 @@ constexpr std::size_t size{64};
   double storage_b[size * size]{};
   double storage_r[size * size]{};
 
-  for (std::size_t index{0}; index < size * size; ++index) {
-    storage_a[index] = 1.;
-    storage_b[index] = 2.;
-  }
+  std::ranges::fill(storage_a, 1.);
+  std::ranges::fill(storage_b, 2.);
 
   std::mdspan span_a{&storage_a[0], std::extents<std::size_t, size, size>{}};
   std::mdspan span_b{&storage_b[0], std::extents<std::size_t, size, size>{}};
