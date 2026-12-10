@@ -179,7 +179,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span>au::symbols::s;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">using </span>position = au::QuantityD&lt;au::Meters&gt;;</div>
-<div class="line">  <span class="keyword">using </span>velocity = au::QuantityD&lt;au::UnitQuotientT&lt;au::Meters, au::Seconds&gt;&gt;;</div>
+<div class="line">  <span class="keyword">using </span>velocity = au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::Seconds&gt;&gt;;</div>
 <div class="line"> </div>
 <div class="line">  row_vector&lt;representation, position, velocity&gt; a{1. * m, 2. * m / s};</div>
 <div class="line">  row_vector&lt;representation, position, velocity&gt; b{3. * m, 4. * m / s};</div>
@@ -197,11 +197,11 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}()}</div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000024">Test</a></b></dt><dd>Verifies the addition operator with non-trivial types. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000037">Test</a></b></dt><dd>Verifies the assignment operator for a row vector of heterogeneous, non-trivial types. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000025">Test</a></b></dt><dd>Verifies the addition operator with non-trivial types. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000036">Test</a></b></dt><dd>Verifies the assignment operator for a row vector of heterogeneous, non-trivial types. </dd></dl>
 <dl class="test"><dt><b><a class="el" href="test.xhtml#_test000051">Test</a></b></dt><dd>The by-type <span class="tt">at</span> accessor resolves each element of a distinct row vector to the same position, value, and type its integral index does, Au quantities, Eigen-family backend. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000133">Test</a></b></dt><dd>Verifies the dot product of two row vectors of quantities. The result carries the squared unit of the vectors' uniform element type. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000176">Test</a></b></dt><dd>Verifies the equal to algorithm for a row vector of heterogeneous, non-trivial types. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000132">Test</a></b></dt><dd>Verifies the dot product of two row vectors of quantities. The result carries the squared unit of the vectors' uniform element type. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000175">Test</a></b></dt><dd>Verifies the equal to algorithm for a row vector of heterogeneous, non-trivial types. </dd></dl>
 <dl class="test"><dt><b><a class="el" href="test.xhtml#_test000226">Test</a></b></dt><dd>Verifies the magnitude, the Euclidean L2 norm, of a row vector of quantities. The result carries the same unit as the vector's uniform element type. </dd></dl>
 <dl class="test"><dt><b><a class="el" href="test.xhtml#_test000450">Test</a></b></dt><dd>Verifies the subtraction operator with non-trivial types. </dd></dl>
 

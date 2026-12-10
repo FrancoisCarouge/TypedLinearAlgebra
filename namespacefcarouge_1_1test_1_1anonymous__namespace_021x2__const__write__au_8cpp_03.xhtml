@@ -125,8 +125,8 @@ Concepts</h2></td></tr>
 Typedefs</h2></td></tr>
 <tr class="memitem:a443de203b123e75f4b0da7718702df9f" id="r_a443de203b123e75f4b0da7718702df9f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a443de203b123e75f4b0da7718702df9f">representation</a> = double</td></tr>
 <tr class="memitem:a0611005b791d81305c261593dfccc87d" id="r_a0611005b791d81305c261593dfccc87d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0611005b791d81305c261593dfccc87d">position</a> = au::QuantityD&lt;au::Meters&gt;</td></tr>
-<tr class="memitem:adc80a6c640af0d76f35f1ef8fd2ce37b" id="r_adc80a6c640af0d76f35f1ef8fd2ce37b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#adc80a6c640af0d76f35f1ef8fd2ce37b">velocity</a> = au::QuantityD&lt;au::UnitQuotientT&lt;au::Meters, au::Seconds&gt;&gt;</td></tr>
-<tr class="memitem:ab93b3359926fd85e0faae677d358de32" id="r_ab93b3359926fd85e0faae677d358de32"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab93b3359926fd85e0faae677d358de32">distinct</a> = row_vector&lt;<a class="el" href="#a443de203b123e75f4b0da7718702df9f">representation</a>, <a class="el" href="#a0611005b791d81305c261593dfccc87d">position</a>, <a class="el" href="#adc80a6c640af0d76f35f1ef8fd2ce37b">velocity</a>&gt;</td></tr>
+<tr class="memitem:a3b2a23e6d3c06e3883a4553ecd304bf6" id="r_a3b2a23e6d3c06e3883a4553ecd304bf6"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a3b2a23e6d3c06e3883a4553ecd304bf6">velocity</a> = au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::Seconds&gt;&gt;</td></tr>
+<tr class="memitem:ab93b3359926fd85e0faae677d358de32" id="r_ab93b3359926fd85e0faae677d358de32"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab93b3359926fd85e0faae677d358de32">distinct</a> = row_vector&lt;<a class="el" href="#a443de203b123e75f4b0da7718702df9f">representation</a>, <a class="el" href="#a0611005b791d81305c261593dfccc87d">position</a>, <a class="el" href="#a3b2a23e6d3c06e3883a4553ecd304bf6">velocity</a>&gt;</td></tr>
 <tr class="memitem:a9a60d3ea70a476dd1bfa9aece9088dcc" id="r_a9a60d3ea70a476dd1bfa9aece9088dcc"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a9a60d3ea70a476dd1bfa9aece9088dcc">uniform</a> = row_vector&lt;<a class="el" href="#a443de203b123e75f4b0da7718702df9f">representation</a>, <a class="el" href="#a0611005b791d81305c261593dfccc87d">position</a>, <a class="el" href="#a0611005b791d81305c261593dfccc87d">position</a>&gt;</td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
@@ -137,7 +137,7 @@ Typedefs</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using fcarouge::test::anonymous_namespace{1x2_const_write_au.cpp}::distinct = row_vector&lt;<a class="el" href="#a443de203b123e75f4b0da7718702df9f">representation</a>, <a class="el" href="#a0611005b791d81305c261593dfccc87d">position</a>, <a class="el" href="#adc80a6c640af0d76f35f1ef8fd2ce37b">velocity</a>&gt;</td>
+          <td class="memname">using fcarouge::test::anonymous_namespace{1x2_const_write_au.cpp}::distinct = row_vector&lt;<a class="el" href="#a443de203b123e75f4b0da7718702df9f">representation</a>, <a class="el" href="#a0611005b791d81305c261593dfccc87d">position</a>, <a class="el" href="#a3b2a23e6d3c06e3883a4553ecd304bf6">velocity</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -194,14 +194,14 @@ Typedefs</h2></td></tr>
 
 </div>
 </div>
-<a id="adc80a6c640af0d76f35f1ef8fd2ce37b" name="adc80a6c640af0d76f35f1ef8fd2ce37b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adc80a6c640af0d76f35f1ef8fd2ce37b">&#9670;&#160;</a></span>velocity</h2>
+<a id="a3b2a23e6d3c06e3883a4553ecd304bf6" name="a3b2a23e6d3c06e3883a4553ecd304bf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b2a23e6d3c06e3883a4553ecd304bf6">&#9670;&#160;</a></span>velocity</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using fcarouge::test::anonymous_namespace{1x2_const_write_au.cpp}::velocity = au::QuantityD&lt;au::UnitQuotientT&lt;au::Meters, au::Seconds&gt;&gt;</td>
+          <td class="memname">using fcarouge::test::anonymous_namespace{1x2_const_write_au.cpp}::velocity = au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::Seconds&gt;&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -138,7 +138,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span>au::symbols::s;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">using </span>position = au::QuantityD&lt;au::Meters&gt;;</div>
-<div class="line">  <span class="keyword">using </span>velocity = au::QuantityD&lt;au::UnitQuotientT&lt;au::Meters, au::Seconds&gt;&gt;;</div>
+<div class="line">  <span class="keyword">using </span>velocity = au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::Seconds&gt;&gt;;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> row_vector&lt;representation, position, position&gt; a{2. * m, 3. * m};</div>
 <div class="line">  <span class="keyword">const</span> row_vector&lt;representation, velocity, velocity&gt; b{4. * m / s,</div>
@@ -149,7 +149,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}()}</div>
 <div class="ttc" id="anamespacefcarouge_xhtml_abd59a3fd717517a0bf8904bb70974aab"><div class="ttname"><a href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">fcarouge::dot</a></div><div class="ttdeci">constexpr auto dot(const rank_typed_matrix&lt; 1 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 1 &gt; auto &amp;rhs)</div><div class="ttdoc">Sum of the products of the corresponding elements of two vectors.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00088">dot.tpp:88</a></div></div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000144">Test</a></b></dt><dd>Verifies the dot product of a row vector of positions and a row vector of velocities, per-element types distinct from one operand to the other, proving per-element typing: each term's product is a position by velocity quantity, not a squared position or a squared velocity. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000146">Test</a></b></dt><dd>Verifies the dot product of a row vector of positions and a row vector of velocities, per-element types distinct from one operand to the other, proving per-element typing: each term's product is a position by velocity quantity, not a squared position or a squared velocity. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="position__velocity__au__eigen_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="position__velocity__au__eigen_8cpp_source.xhtml">position_velocity_au_eigen.cpp</a>.</p>
 

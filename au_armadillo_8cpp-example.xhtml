@@ -166,9 +166,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('au_armadillo_8
 <div class="line"><span class="keyword">namespace </span>{</div>
 <div class="line"><span class="keyword">using </span>representation = double;</div>
 <div class="line"><span class="keyword">using </span>position = au::QuantityD&lt;au::Meters&gt;;</div>
-<div class="line"><span class="keyword">using </span>velocity = au::QuantityD&lt;au::UnitQuotientT&lt;au::Meters, au::Seconds&gt;&gt;;</div>
-<div class="line"><span class="keyword">using </span>acceleration = au::QuantityD&lt;</div>
-<div class="line">    au::UnitQuotientT&lt;au::Meters, au::UnitPowerT&lt;au::Seconds, 2&gt;&gt;&gt;;</div>
+<div class="line"><span class="keyword">using </span>velocity = au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::Seconds&gt;&gt;;</div>
+<div class="line"><span class="keyword">using </span>acceleration =</div>
+<div class="line">    au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::UnitPower&lt;au::Seconds, 2&gt;&gt;&gt;;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> RowIndexes, <span class="keyword">typename</span> ColumnIndexes&gt;</div>
 <div class="line"><span class="keyword">using </span>matrix = matrix&lt;representation, RowIndexes, ColumnIndexes&gt;;</div>

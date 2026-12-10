@@ -121,8 +121,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefcaro
 Typedefs</h2></td></tr>
 <tr class="memitem:a2e57a5321dd80ed393c882764c8350a2" id="r_a2e57a5321dd80ed393c882764c8350a2"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a2e57a5321dd80ed393c882764c8350a2">representation</a> = double</td></tr>
 <tr class="memitem:a973cf284f7c952c73d7a1f166cebbe21" id="r_a973cf284f7c952c73d7a1f166cebbe21"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a973cf284f7c952c73d7a1f166cebbe21">position</a> = au::QuantityD&lt;au::Meters&gt;</td></tr>
-<tr class="memitem:aa238ede5c286b6673cd991a11cb56be1" id="r_aa238ede5c286b6673cd991a11cb56be1"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aa238ede5c286b6673cd991a11cb56be1">velocity</a> = au::QuantityD&lt;au::UnitQuotientT&lt;au::Meters, au::Seconds&gt;&gt;</td></tr>
-<tr class="memitem:a7622137317fd62601310124a71c57ce5" id="r_a7622137317fd62601310124a71c57ce5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a7622137317fd62601310124a71c57ce5">acceleration</a></td></tr>
+<tr class="memitem:ae01b698d2526f80b6116483b8d630e14" id="r_ae01b698d2526f80b6116483b8d630e14"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ae01b698d2526f80b6116483b8d630e14">velocity</a> = au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::Seconds&gt;&gt;</td></tr>
+<tr class="memitem:a95988205fbfd53a2913b182ae45a6b01" id="r_a95988205fbfd53a2913b182ae45a6b01"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a95988205fbfd53a2913b182ae45a6b01">acceleration</a></td></tr>
 <tr class="memitem:ab2c1576384ba08f93784395ea8071fd9" id="r_ab2c1576384ba08f93784395ea8071fd9"><td class="memTemplParams" colspan="2">template&lt;typename RowIndexes, typename ColumnIndexes&gt; </td></tr>
 <tr class="memitem:ab2c1576384ba08f93784395ea8071fd9 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab2c1576384ba08f93784395ea8071fd9">matrix</a> = <a class="el" href="#ab2c1576384ba08f93784395ea8071fd9">matrix</a>&lt;<a class="el" href="#a2e57a5321dd80ed393c882764c8350a2">representation</a>, RowIndexes, ColumnIndexes&gt;</td></tr>
 <tr class="memitem:a720da609d4006c1b1945d347ac5494c5" id="r_a720da609d4006c1b1945d347ac5494c5"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; </td></tr>
@@ -135,8 +135,8 @@ Variables</h2></td></tr>
 <tr class="memitem:a5981ba7054407b047ccaa99ef849d77d" id="r_a5981ba7054407b047ccaa99ef849d77d"><td class="memItemLeft">const auto&#160;</td><td class="memItemRight"><a class="el" href="#a5981ba7054407b047ccaa99ef849d77d">sample</a></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
-<a id="a7622137317fd62601310124a71c57ce5" name="a7622137317fd62601310124a71c57ce5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7622137317fd62601310124a71c57ce5">&#9670;&#160;</a></span>acceleration</h2>
+<a id="a95988205fbfd53a2913b182ae45a6b01" name="a95988205fbfd53a2913b182ae45a6b01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95988205fbfd53a2913b182ae45a6b01">&#9670;&#160;</a></span>acceleration</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -146,8 +146,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line">au::QuantityD&lt;</div>
-<div class="line">   au::UnitQuotientT&lt;au::Meters, au::UnitPowerT&lt;au::Seconds, 2&gt;&gt;&gt;</div>
+<b>Initial value:</b><div class="fragment"><div class="line"> </div>
+<div class="line">au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::UnitPower&lt;au::Seconds, 2&gt;&gt;&gt;</div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="au__armadillo_8cpp_source.xhtml#l00060">60</a> of file <a class="el" href="au__armadillo_8cpp_source.xhtml">au_armadillo.cpp</a>.</p>
 
@@ -239,14 +239,14 @@ template&lt;typename... Types&gt; </div>
 
 </div>
 </div>
-<a id="aa238ede5c286b6673cd991a11cb56be1" name="aa238ede5c286b6673cd991a11cb56be1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa238ede5c286b6673cd991a11cb56be1">&#9670;&#160;</a></span>velocity</h2>
+<a id="ae01b698d2526f80b6116483b8d630e14" name="ae01b698d2526f80b6116483b8d630e14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae01b698d2526f80b6116483b8d630e14">&#9670;&#160;</a></span>velocity</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using fcarouge::sample::anonymous_namespace{au_armadillo.cpp}::velocity = au::QuantityD&lt;au::UnitQuotientT&lt;au::Meters, au::Seconds&gt;&gt;</td>
+          <td class="memname">using fcarouge::sample::anonymous_namespace{au_armadillo.cpp}::velocity = au::QuantityD&lt;au::UnitQuotient&lt;au::Meters, au::Seconds&gt;&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">

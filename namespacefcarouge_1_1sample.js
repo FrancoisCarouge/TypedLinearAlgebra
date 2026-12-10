@@ -1,27 +1,27 @@
 var namespacefcarouge_1_1sample =
 [
     [ "anonymous_namespace{au_armadillo.cpp}", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml", [
-      [ "acceleration", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#a7622137317fd62601310124a71c57ce5", null ],
+      [ "acceleration", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#a95988205fbfd53a2913b182ae45a6b01", null ],
       [ "column_vector", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#a720da609d4006c1b1945d347ac5494c5", null ],
       [ "matrix", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#ab2c1576384ba08f93784395ea8071fd9", null ],
       [ "position", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#a973cf284f7c952c73d7a1f166cebbe21", null ],
       [ "representation", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#a2e57a5321dd80ed393c882764c8350a2", null ],
       [ "row_vector", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#abb34473258c45c411e78456099f203ce", null ],
-      [ "velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#aa238ede5c286b6673cd991a11cb56be1", null ],
+      [ "velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#ae01b698d2526f80b6116483b8d630e14", null ],
       [ "sample", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__armadillo_8cpp_03.xhtml#a5981ba7054407b047ccaa99ef849d77d", null ]
     ] ],
     [ "anonymous_namespace{au_eigen.cpp}", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml", [
-      [ "acceleration", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#a642a3994c3cb7fd3ee0535d002130bc4", null ],
+      [ "acceleration", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#ae895a571de9e1b7a57617baf8253ab78", null ],
       [ "column_vector", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#a0588d5a79337e8a6821a57445f044753", null ],
       [ "matrix", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#a162dc300c30a70e1d50499e1b63f403c", null ],
       [ "position", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#a21aa6560df20cbba27b26052c8097645", null ],
       [ "representation", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#a5d4f41ca132d253835af80fe3e24fe87", null ],
       [ "row_vector", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#a2298cbec613bde66becb45068c778a27", null ],
-      [ "velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#abd9234c79492b60204762a73f8bf32ea", null ],
+      [ "velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#abe844419f21f08dd0a64d988a5fae71e", null ],
       [ "sample", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__eigen_8cpp_03.xhtml#adb740be24e42f63f9c8821039bfa0e3b", null ]
     ] ],
     [ "anonymous_namespace{au_std.cpp}", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml", [
-      [ "acceleration", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a3749d51a2df28cb736bfc57fb1519a60", null ],
+      [ "acceleration", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a9719b9d517ed529cfa4004072d883784", null ],
       [ "column_extents", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a45b9ae231b1a3072c4bb41b4b73ae8ee", null ],
       [ "column_vector", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#af8a2a4a241788a178ce6f4e6424634d5", null ],
       [ "matrix", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a7a20d722c5f241b52488d62dfae31959", null ],
@@ -29,7 +29,7 @@ var namespacefcarouge_1_1sample =
       [ "representation", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#af50595f090c2f50401b203597ceaecec", null ],
       [ "row_extents", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#ad41656c3da74f342df591b3debb4686e", null ],
       [ "row_vector", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a47aad183b99956330634fc4063d3b56d", null ],
-      [ "velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a5a798cc8d1494773c3edaf22ec232cc8", null ],
+      [ "velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a7c70db10d92b38c3c09ef7db24688c47", null ],
       [ "extents_size", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#a029a815cdafeb9c0ff113a78e4ca31bc", null ],
       [ "sample", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02au__std_8cpp_03.xhtml#aa0226b036fe565490e69914b559b0157", null ]
     ] ],
