@@ -69,8 +69,8 @@ namespace typed_linear_algebra::internal {
 //!
 //! @return A typed matrix with the row and column indexes swapped.
 //!
-//! @complexity Linear in the count of elements, constant for a backend
-//! returning a view. Constant space.
+//! @complexity Linear in the count of elements, `O(rc)`, constant for a backend
+//! returning a view, `O(1)`. Constant space, `O(1)`.
 [[nodiscard]] constexpr auto
 transposed(const same_as_typed_matrix auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;

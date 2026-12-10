@@ -48,7 +48,7 @@ namespace fcarouge {
 //! @see std::linalg::matrix_product
 //!
 //! @complexity Linear in the product of the counts of rows of `lhs`, of columns
-//! of `lhs`, and of columns of `rhs`. Constant space.
+//! of `lhs`, and of columns of `rhs`, `O(rkc)`. Constant space, `O(1)`.
 constexpr void matrix_product(const same_as_typed_matrix auto &lhs,
                               const same_as_typed_matrix auto &rhs,
                               same_as_typed_matrix auto &result) {

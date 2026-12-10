@@ -41,7 +41,8 @@ matrix_frob_norm(const uniform_typed_matrix auto &value);
 //! @details The Frobenius norm of a vector, under its geometric name.
 //! Restricted to vectors, where the norm has this conventional meaning.
 //!
-//! @complexity Linear in the count of elements. Constant space.
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+//! `O(1)`.
 [[nodiscard]] constexpr auto magnitude(const uniform_typed_matrix auto &value) {
   static_assert(
       rank_typed_matrix<decltype(value), 1>,

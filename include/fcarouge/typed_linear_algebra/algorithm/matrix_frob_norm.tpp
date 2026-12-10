@@ -91,7 +91,8 @@ matrix_frob_norm(const uniform_typed_matrix auto &value) {
 //!
 //! @see std::linalg::matrix_frob_norm
 //!
-//! @complexity Linear in the count of elements. Constant space.
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+//! `O(1)`.
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const uniform_typed_matrix auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;
