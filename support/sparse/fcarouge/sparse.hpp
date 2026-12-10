@@ -149,15 +149,13 @@ template <typename TypedMatrix, typename... Values>
                                      structural_zero_t>) {
         static constexpr std::size_t row{Position / TypedMatrix::columns};
         static constexpr std::size_t column{Position % TypedMatrix::columns};
-        static constexpr std::size_t index{
-            TypedMatrix::matrix::structure.index_of(row, column)};
 
         using element = tla::element_at<TypedMatrix, row, column>;
 
         // Not braces: a conversion to the element type may narrow.
         const element converted(value);
 
-        result.data().values[index] =
+        result.data().template at<row, column>() =
             cast<typename TypedMatrix::underlying, element>(converted);
       }
     }};
