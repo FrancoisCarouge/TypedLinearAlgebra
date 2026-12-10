@@ -41,7 +41,7 @@ namespace fcarouge::test {
 namespace {
 using representation = double;
 using position = au::QuantityD<au::Meters>;
-using velocity = au::QuantityD<au::UnitQuotientT<au::Meters, au::Seconds>>;
+using velocity = au::QuantityD<au::UnitQuotient<au::Meters, au::Seconds>>;
 
 //! @test Verifies the uniform typed matrix concept, Au quantity types.
 static_assert(uniform_typed_matrix<matrix<representation, std::tuple<position>,

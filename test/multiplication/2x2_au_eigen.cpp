@@ -48,7 +48,7 @@ namespace {
   constexpr auto m4{pow<4>(m)};
 
   using length = au::QuantityD<au::Meters>;
-  using area = au::QuantityD<au::UnitPowerT<au::Meters, 2>>;
+  using area = au::QuantityD<au::UnitPower<au::Meters, 2>>;
   using indexes = std::tuple<length, length>;
   using result_indexes = std::tuple<area, area>;
 

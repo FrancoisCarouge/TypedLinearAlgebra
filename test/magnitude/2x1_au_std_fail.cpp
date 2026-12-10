@@ -47,7 +47,7 @@ namespace {
 //! the mdspan-backed, non-owning storage backend.
 [[maybe_unused]] const auto test{[] {
   using position = au::QuantityD<au::Meters>;
-  using velocity = au::QuantityD<au::UnitQuotientT<au::Meters, au::Seconds>>;
+  using velocity = au::QuantityD<au::UnitQuotient<au::Meters, au::Seconds>>;
 
   double storage[]{0., 0.};
 

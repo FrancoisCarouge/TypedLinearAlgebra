@@ -45,7 +45,7 @@ namespace {
 //! non-matrix `lhs`.
 [[maybe_unused]] const auto test{[] -> int {
   using length = au::QuantityD<au::Meters>;
-  using volume = au::QuantityD<au::UnitPowerT<au::Meters, 3>>;
+  using volume = au::QuantityD<au::UnitPower<au::Meters, 3>>;
 
   double storage_a[4]{};
   double storage_x[2]{};

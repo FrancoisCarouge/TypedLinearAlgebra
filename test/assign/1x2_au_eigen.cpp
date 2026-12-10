@@ -47,7 +47,7 @@ namespace {
   using au::symbols::s;
 
   using position = au::QuantityD<au::Meters>;
-  using velocity = au::QuantityD<au::UnitQuotientT<au::Meters, au::Seconds>>;
+  using velocity = au::QuantityD<au::UnitQuotient<au::Meters, au::Seconds>>;
 
   const row_vector<representation, position, velocity> source{1. * m,
                                                               2. * m / s};

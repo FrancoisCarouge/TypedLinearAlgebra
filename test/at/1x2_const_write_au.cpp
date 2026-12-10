@@ -42,7 +42,7 @@ namespace {
 using literals::operator""_i;
 using representation = double;
 using position = au::QuantityD<au::Meters>;
-using velocity = au::QuantityD<au::UnitQuotientT<au::Meters, au::Seconds>>;
+using velocity = au::QuantityD<au::UnitQuotient<au::Meters, au::Seconds>>;
 
 using distinct = row_vector<representation, position, velocity>;
 using uniform = row_vector<representation, position, position>;

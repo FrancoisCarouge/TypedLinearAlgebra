@@ -56,9 +56,9 @@ namespace fcarouge::sample {
 namespace {
 using representation = double;
 using position = au::QuantityD<au::Meters>;
-using velocity = au::QuantityD<au::UnitQuotientT<au::Meters, au::Seconds>>;
-using acceleration = au::QuantityD<
-    au::UnitQuotientT<au::Meters, au::UnitPowerT<au::Seconds, 2>>>;
+using velocity = au::QuantityD<au::UnitQuotient<au::Meters, au::Seconds>>;
+using acceleration =
+    au::QuantityD<au::UnitQuotient<au::Meters, au::UnitPower<au::Seconds, 2>>>;
 
 template <typename RowIndexes, typename ColumnIndexes>
 using matrix = matrix<representation, RowIndexes, ColumnIndexes>;

@@ -51,7 +51,7 @@ namespace {
   using au::symbols::s;
 
   using position = au::QuantityD<au::Meters>;
-  using velocity = au::QuantityD<au::UnitQuotientT<au::Meters, au::Seconds>>;
+  using velocity = au::QuantityD<au::UnitQuotient<au::Meters, au::Seconds>>;
 
   double storage[]{0., 0.};
   std::mdspan span{&storage[0], std::extents<std::size_t, 1, 2>{}};

@@ -49,7 +49,7 @@ namespace {
   using au::symbols::s;
 
   using position = au::QuantityD<au::Meters>;
-  using velocity = au::QuantityD<au::UnitQuotientT<au::Meters, au::Seconds>>;
+  using velocity = au::QuantityD<au::UnitQuotient<au::Meters, au::Seconds>>;
 
   double storage_a[]{0., 0.};
   double storage_b[]{0., 0.};

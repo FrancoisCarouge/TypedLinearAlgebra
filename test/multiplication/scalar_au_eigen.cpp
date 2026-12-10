@@ -49,7 +49,7 @@ namespace {
   constexpr auto m3{au::cubed(m)};
 
   using length = au::QuantityD<au::Meters>;
-  using area = au::QuantityD<au::UnitPowerT<au::Meters, 2>>;
+  using area = au::QuantityD<au::UnitPower<au::Meters, 2>>;
 
   const matrix<representation, std::tuple<length, length>,
                std::tuple<length, length>>
