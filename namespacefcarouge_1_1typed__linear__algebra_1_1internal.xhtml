@@ -184,6 +184,7 @@ Typedefs</h2></td></tr>
 <tr class="memitem:aa7edbb6c75d6e336989e7c49fdc1c570 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aa7edbb6c75d6e336989e7c49fdc1c570">tuple_typed_matrix</a> = typename tuple_typed_matrix_t&lt;Type&gt;::type</td></tr>
 <tr class="memitem:aeffe7fc6bb97d584b4a063eb0a2641a0" id="r_aeffe7fc6bb97d584b4a063eb0a2641a0"><td class="memTemplParams" colspan="2">template&lt;typename Type, std::size_t Size&gt; </td></tr>
 <tr class="memitem:aeffe7fc6bb97d584b4a063eb0a2641a0 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aeffe7fc6bb97d584b4a063eb0a2641a0">tuple_n_type</a> = typename tupler&lt;Type, Size&gt;::type</td></tr>
+<tr class="memdesc:aeffe7fc6bb97d584b4a063eb0a2641a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">An alias for making a tuple of the same type.  <br /></td></tr>
 <tr class="memitem:ae8c912e436a2523bb6d22e98883960cd" id="r_ae8c912e436a2523bb6d22e98883960cd"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ae8c912e436a2523bb6d22e98883960cd">identity_index</a> = std::tuple&lt;std::identity&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -360,7 +361,7 @@ template&lt;typename Type, std::size_t RowIndex, std::size_t ColumnIndex&gt; </d
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01081">1081</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01085">1085</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
 </div>
 </div>
@@ -468,7 +469,10 @@ template&lt;typename Type, std::size_t Size&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01079">1079</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p>An alias for making a tuple of the same type. </p>
+<p>Not <span class="tt">std::tuple_cat</span> of a <span class="tt">std::array</span>: libstdc++ nests one template instantiation per element, exceeding the depth limit near 900. </p>
+
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01083">1083</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
 </div>
 </div>
@@ -1511,18 +1515,18 @@ template&lt;typename Value, typename TypedMatrix&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01156">1156</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1156</span>                                                     {</div>
-<div class="line"><span class="lineno"> 1157</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
-<div class="line"><span class="lineno"> 1158</span> </div>
-<div class="line"><span class="lineno"> 1159</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad915246b688b6ba84ba9e43dc480cb77">is_constructible_tuple_like_v</a>&lt;</div>
-<div class="line"><span class="lineno"> 1160</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
-<div class="line"><span class="lineno"> 1161</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ad915246b688b6ba84ba9e43dc480cb77"><div class="ttname"><a href="#ad915246b688b6ba84ba9e43dc480cb77">fcarouge::typed_linear_algebra::internal::is_constructible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_constructible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01127">utility.hpp:1127</a></div></div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01160">1160</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1160</span>                                                     {</div>
+<div class="line"><span class="lineno"> 1161</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
+<div class="line"><span class="lineno"> 1162</span> </div>
+<div class="line"><span class="lineno"> 1163</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad915246b688b6ba84ba9e43dc480cb77">is_constructible_tuple_like_v</a>&lt;</div>
+<div class="line"><span class="lineno"> 1164</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
+<div class="line"><span class="lineno"> 1165</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ad915246b688b6ba84ba9e43dc480cb77"><div class="ttname"><a href="#ad915246b688b6ba84ba9e43dc480cb77">fcarouge::typed_linear_algebra::internal::is_constructible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_constructible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01131">utility.hpp:1131</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01156">is_constructible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01127">is_constructible_tuple_like_v</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01160">is_constructible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01131">is_constructible_tuple_like_v</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01156">is_constructible_tuple_like()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01160">is_constructible_tuple_like()</a>.</p>
 <div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-32-summary" class="dynsummary">
 </div>
@@ -1572,18 +1576,18 @@ template&lt;typename Value, typename TypedMatrix&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01143">1143</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1143</span>                                                   {</div>
-<div class="line"><span class="lineno"> 1144</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
-<div class="line"><span class="lineno"> 1145</span> </div>
-<div class="line"><span class="lineno"> 1146</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5bc12a83411a74e5df2d27ddcb89a057">is_convertible_tuple_like_v</a>&lt;</div>
-<div class="line"><span class="lineno"> 1147</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
-<div class="line"><span class="lineno"> 1148</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a5bc12a83411a74e5df2d27ddcb89a057"><div class="ttname"><a href="#a5bc12a83411a74e5df2d27ddcb89a057">fcarouge::typed_linear_algebra::internal::is_convertible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_convertible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01117">utility.hpp:1117</a></div></div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01147">1147</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1147</span>                                                   {</div>
+<div class="line"><span class="lineno"> 1148</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
+<div class="line"><span class="lineno"> 1149</span> </div>
+<div class="line"><span class="lineno"> 1150</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5bc12a83411a74e5df2d27ddcb89a057">is_convertible_tuple_like_v</a>&lt;</div>
+<div class="line"><span class="lineno"> 1151</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
+<div class="line"><span class="lineno"> 1152</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a5bc12a83411a74e5df2d27ddcb89a057"><div class="ttname"><a href="#a5bc12a83411a74e5df2d27ddcb89a057">fcarouge::typed_linear_algebra::internal::is_convertible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_convertible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01121">utility.hpp:1121</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01143">is_convertible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01117">is_convertible_tuple_like_v</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01147">is_convertible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01121">is_convertible_tuple_like_v</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01143">is_convertible_tuple_like()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01147">is_convertible_tuple_like()</a>.</p>
 <div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-34-summary" class="dynsummary">
 </div>
@@ -2183,20 +2187,20 @@ template&lt;char... Digits&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01184">1184</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1184</span>                                                                     {</div>
-<div class="line"><span class="lineno"> 1185</span>  <span class="keyword">static_assert</span>(((<span class="charliteral">&#39;0&#39;</span> &lt;= Digits &amp;&amp; Digits &lt;= <span class="charliteral">&#39;9&#39;</span>) &amp;&amp; ...),</div>
-<div class="line"><span class="lineno"> 1186</span>                <span class="stringliteral">&quot;Characters must only be digits.&quot;</span>);</div>
-<div class="line"><span class="lineno"> 1187</span> </div>
-<div class="line"><span class="lineno"> 1188</span>  std::size_t number{0};</div>
-<div class="line"><span class="lineno"> 1189</span>  ((number = (number * 10) + (Digits - <span class="charliteral">&#39;0&#39;</span>)), ...);</div>
-<div class="line"><span class="lineno"> 1190</span> </div>
-<div class="line"><span class="lineno"> 1191</span>  <span class="keywordflow">return</span> number;</div>
-<div class="line"><span class="lineno"> 1192</span>}</div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01188">1188</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1188</span>                                                                     {</div>
+<div class="line"><span class="lineno"> 1189</span>  <span class="keyword">static_assert</span>(((<span class="charliteral">&#39;0&#39;</span> &lt;= Digits &amp;&amp; Digits &lt;= <span class="charliteral">&#39;9&#39;</span>) &amp;&amp; ...),</div>
+<div class="line"><span class="lineno"> 1190</span>                <span class="stringliteral">&quot;Characters must only be digits.&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1191</span> </div>
+<div class="line"><span class="lineno"> 1192</span>  std::size_t number{0};</div>
+<div class="line"><span class="lineno"> 1193</span>  ((number = (number * 10) + (Digits - <span class="charliteral">&#39;0&#39;</span>)), ...);</div>
+<div class="line"><span class="lineno"> 1194</span> </div>
+<div class="line"><span class="lineno"> 1195</span>  <span class="keywordflow">return</span> number;</div>
+<div class="line"><span class="lineno"> 1196</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01184">parse_digits()</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01188">parse_digits()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01184">parse_digits()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01188">parse_digits()</a>.</p>
 <div id="dynsection-52" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-52-summary" class="dynsummary">
 </div>
@@ -2762,9 +2766,9 @@ template&lt;typename Value, typename Matrix, typename Indexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01127">1127</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01131">1131</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01156">is_constructible_tuple_like()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01160">is_constructible_tuple_like()</a>.</p>
 
 </div>
 </div>
@@ -2796,7 +2800,7 @@ template&lt;typename Value, typename Matrix, std::size_t... Indexes&gt; </div>
 <div class="line">     ...)}</div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a0756c9c3868ee00a5fbc858c522a048b"><div class="ttname"><a href="namespacefcarouge.xhtml#a0756c9c3868ee00a5fbc858c522a048b">fcarouge::get</a></div><div class="ttdeci">auto get(rank_typed_matrix&lt; 1 &gt; auto &amp;&amp;value) -&gt; decltype(auto)</div><div class="ttdoc">Get function argument-dependent lookup overload.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00369">typed_linear_algebra.tpp:369</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01130">1130</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01134">1134</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
 </div>
 </div>
@@ -2822,9 +2826,9 @@ template&lt;typename Value, typename Matrix, typename Indexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01117">1117</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01121">1121</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01143">is_convertible_tuple_like()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01147">is_convertible_tuple_like()</a>.</p>
 
 </div>
 </div>
@@ -2855,7 +2859,7 @@ template&lt;typename Value, typename Matrix, std::size_t... Indexes&gt; </div>
 <div class="line">    ...)}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a9382a03c870ee0c7618bf220b95ed7a7"><div class="ttname"><a href="#a9382a03c870ee0c7618bf220b95ed7a7">fcarouge::typed_linear_algebra::internal::element</a></div><div class="ttdeci">element_t&lt; Type, Indexes... &gt;::type element</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00725">utility.hpp:725</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01120">1120</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01124">1124</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
 </div>
 </div>
