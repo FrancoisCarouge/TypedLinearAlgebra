@@ -164,7 +164,9 @@ concept index = tla::index<Type>;
 //! beyond the operands and the result, for a backend storing every element and
 //! evaluating eagerly. A backend of expression templates defers the cost of an
 //! operation to the evaluation of its expression, and a sparse backend's cost
-//! is in its stored elements instead.
+//! is in its stored elements instead. The Big-O notations are of a matrix of
+//! `r` rows and `c` columns, and of a product of a `lhs` of `r` rows and `k`
+//! columns by a `rhs` of `k` rows and `c` columns.
 //!
 //! @todo Don't limit the dimension to two? Use parameter pack of index tuples
 //! for tensor types.
@@ -217,31 +219,34 @@ public:
 
   //! @brief Construct a zero-initialized typed matrix.
   //!
-  //! @complexity Linear in the count of elements. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+  //! `O(1)`.
   constexpr typed_matrix()
     requires std::default_initializable<Matrix>;
 
   //! @brief Copy construct a typed matrix.
   //!
-  //! @complexity Linear in the count of elements. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+  //! `O(1)`.
   constexpr typed_matrix(const typed_matrix &other) = default;
 
   //! @brief Copy assign a typed matrix.
   //!
-  //! @complexity Linear in the count of elements. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+  //! `O(1)`.
   constexpr auto operator=(const typed_matrix &other)
       -> typed_matrix & = default;
 
   //! @brief Move construct a typed matrix.
   //!
-  //! @complexity Linear in the count of elements, constant for a backend moving
-  //! its storage by pointer. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`, constant for a
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
   constexpr typed_matrix(typed_matrix &&other) = default;
 
   //! @brief Move construct a typed matrix.
   //!
-  //! @complexity Linear in the count of elements, constant for a backend moving
-  //! its storage by pointer. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`, constant for a
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
   constexpr auto operator=(typed_matrix &&other) -> typed_matrix & = default;
 
   //! @brief Copy construct generalization of a compatible typed matrix.
@@ -258,8 +263,8 @@ public:
   //! participate, nor does a storage element it cannot write whose conversion
   //! would change its value.
   //!
-  //! @complexity Linear in the count of elements, each converted. Constant
-  //! space.
+  //! @complexity Linear in the count of elements, `O(rc)`, each converted.
+  //! Constant space, `O(1)`.
   constexpr explicit(false)
       typed_matrix(const convertible_typed_matrix<typed_matrix> auto &other);
 
@@ -267,8 +272,8 @@ public:
   //!
   //! @details Same element type requirements as the converting constructor.
   //!
-  //! @complexity Linear in the count of elements, each converted. Space linear
-  //! in the count of elements, of the converted storage.
+  //! @complexity Linear in the count of elements, `O(rc)`, each converted.
+  //! Space linear in the count of elements, `O(rc)`, of the converted storage.
   constexpr auto
   operator=(const convertible_typed_matrix<typed_matrix> auto &other)
       -> typed_matrix &;
@@ -277,8 +282,8 @@ public:
   //!
   //! @details Same element type requirements as the converting constructor.
   //!
-  //! @complexity Linear in the count of elements, each converted. Constant
-  //! space.
+  //! @complexity Linear in the count of elements, `O(rc)`, each converted.
+  //! Constant space, `O(1)`.
   constexpr explicit(false)
       typed_matrix(convertible_typed_matrix<typed_matrix> auto &&other);
 
@@ -286,8 +291,8 @@ public:
   //!
   //! @details Same element type requirements as the converting constructor.
   //!
-  //! @complexity Linear in the count of elements, each converted. Space linear
-  //! in the count of elements, of the converted storage.
+  //! @complexity Linear in the count of elements, `O(rc)`, each converted.
+  //! Space linear in the count of elements, `O(rc)`, of the converted storage.
   constexpr auto operator=(convertible_typed_matrix<typed_matrix> auto &&other)
       -> typed_matrix &;
 
@@ -297,7 +302,7 @@ public:
   //!
   //! @param value Element of compatible type.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   constexpr explicit typed_matrix(const element<> &value)
     requires rank_typed_matrix<typed_matrix, 0>;
 
@@ -307,7 +312,7 @@ public:
   //!
   //! @param value Element of compatible type.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   constexpr auto operator=(const element<> &value) -> typed_matrix &
     requires rank_typed_matrix<typed_matrix, 0>;
 
@@ -319,7 +324,7 @@ public:
   //!
   //! @param elements C-style array of the single element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   constexpr explicit(false)
       typed_matrix(const element<> (&elements)[rows * columns])
     requires rank_typed_matrix<typed_matrix, 0>;
@@ -331,7 +336,7 @@ public:
   //!
   //! @param elements C-style array of the single element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   constexpr auto operator=(const element<> (&elements)[rows * columns])
       -> typed_matrix &
     requires rank_typed_matrix<typed_matrix, 0>;
@@ -344,7 +349,8 @@ public:
   //!
   //! @param elements C-style array of elements of identical types.
   //!
-  //! @complexity Linear in the count of elements. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+  //! `O(1)`.
   constexpr explicit(false)
       typed_matrix(const element<0> (&elements)[rows * columns])
     requires rank_typed_matrix<typed_matrix, 1> and
@@ -358,7 +364,8 @@ public:
   //!
   //! @param elements C-style array of elements of identical types.
   //!
-  //! @complexity Linear in the count of elements. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+  //! `O(1)`.
   constexpr auto operator=(const element<0> (&elements)[rows * columns])
       -> typed_matrix &
     requires rank_typed_matrix<typed_matrix, 1> and
@@ -371,7 +378,8 @@ public:
   //!
   //! @param row_list List-initializers of list-initializer of elements.
   //!
-  //! @complexity Linear in the count of elements. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+  //! `O(1)`.
   template <typename Type>
   constexpr explicit(false)
       typed_matrix(std::initializer_list<std::initializer_list<Type>> row_list)
@@ -394,8 +402,8 @@ public:
   //! @param second_value Second element.
   //! @param values Other elements.
   //!
-  //! @complexity Linear in the count of elements, each converted. Constant
-  //! space.
+  //! @complexity Linear in the count of elements, `O(rc)`, each converted.
+  //! Constant space, `O(1)`.
   //
   // Defined in the class: MSVC drops the value-dependent explicit specifier
   // of a constructor template once its out-of-class definition is seen, see
@@ -421,15 +429,16 @@ public:
   //! @note Alternative design could evaluate feasibility of private
   //! constructor, operator friendship, attorney-client, or key idioms.
   //!
-  //! @complexity Linear in the count of elements. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+  //! `O(1)`.
   constexpr explicit typed_matrix(const Matrix &other);
 
   //! @brief Convert move construct a typed matrix from an underlying matrix.
   //!
   //! @warning Same type validation absence as the copy overload.
   //!
-  //! @complexity Linear in the count of elements, constant for a backend moving
-  //! its storage by pointer. Constant space.
+  //! @complexity Linear in the count of elements, `O(rc)`, constant for a
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
   constexpr explicit typed_matrix(Matrix &&other);
 
   //! @brief Construct a typed matrix in place from the underlying matrix an
@@ -450,7 +459,7 @@ public:
   //!
   //! @warning Same type validation absence as the copy overload.
   //!
-  //! @complexity That of the invocable. Constant space.
+  //! @complexity That of the invocable. Constant space, `O(1)`.
   template <std::invocable Invocable>
     requires std::same_as<std::invoke_result_t<Invocable>, Matrix>
   constexpr explicit typed_matrix(std::in_place_t tag, Invocable &&invocable);
@@ -470,8 +479,8 @@ public:
   //! @param value Tuple-like value presenting a `get<Index>` API over its
   //! elements.
   //!
-  //! @complexity Linear in the count of elements, each converted. Constant
-  //! space.
+  //! @complexity Linear in the count of elements, `O(rc)`, each converted.
+  //! Constant space, `O(1)`.
   //
   // Defined in the class: MSVC drops the value-dependent explicit specifier
   // of a constructor template once its out-of-class definition is seen, see
@@ -491,8 +500,8 @@ public:
 
   //! @brief Destruct a default typed matrix.
   //!
-  //! @complexity Constant, or linear in the count of elements for an element
-  //! type with a destructor. Constant space.
+  //! @complexity Constant, `O(1)`, or linear in the count of elements for an
+  //! element type with a destructor, `O(rc)`. Constant space, `O(1)`.
   constexpr ~typed_matrix() = default;
 
   //! @brief Read the singleton, one-element typed matrix element.
@@ -502,7 +511,7 @@ public:
   //!
   //! @return The unique element of the typed matrix.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr explicit operator element<>(this auto &&self)
     requires rank_typed_matrix<typed_matrix, 0>;
 
@@ -524,7 +533,8 @@ public:
   //! @return A reference to the strongly typed element at the specified
   //! location for non-const access, or a constant prvalue otherwise.
   //!
-  //! @complexity Constant, the backend's element access. Constant space.
+  //! @complexity Constant, `O(1)`, the backend's element access. Constant
+  //! space, `O(1)`.
   template <typename... Indexes>
   [[nodiscard]] constexpr auto operator[](this auto &&self, Indexes... indexes)
       -> decltype(auto)
@@ -549,7 +559,8 @@ public:
   //! @return A reference to the strongly typed element at the specified
   //! location for non-const access, or a constant prvalue otherwise.
   //!
-  //! @complexity Constant, the backend's element access. Constant space.
+  //! @complexity Constant, `O(1)`, the backend's element access. Constant
+  //! space, `O(1)`.
   template <typename... Indexes>
   [[nodiscard]] constexpr auto operator()(this auto &&self, Indexes... indexes)
       -> decltype(auto)
@@ -575,7 +586,7 @@ public:
   //!
   //! @return The strongly typed element at the specified location.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <auto... Indexes>
   [[nodiscard]] constexpr auto at(this auto &&self) -> decltype(auto)
     requires(sizeof...(Indexes) == rank);
@@ -604,8 +615,8 @@ public:
   //! @return The strongly typed element the request resolves to, in its own
   //! element type rather than necessarily `Type`.
   //!
-  //! @complexity Constant time and space. The lookup of the element is linear
-  //! in the count of elements, at compile time.
+  //! @complexity Constant time and space, `O(1)`. The lookup of the element is
+  //! linear in the count of elements, `O(rc)`, at compile time.
   template <typename Type>
   [[nodiscard]] constexpr auto at(this auto &&self) -> decltype(auto)
     requires tla::locatable_by<typed_matrix, Type>;
@@ -619,7 +630,7 @@ public:
   //! indexes for any matrix, one index for one-dimension matrices, no index for
   //! singleton matrices.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <auto... Indexes>
   constexpr void at(this auto &&self, const element<Indexes...> &value)
     requires(sizeof...(Indexes) == rank);
@@ -634,7 +645,7 @@ public:
   //!
   //! @return A reference to the underlying element storage.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr auto data(this auto &&self) -> decltype(auto);
 
   //! @}
@@ -700,8 +711,8 @@ using tla::multiplies;
 //!
 //! @note Alternative design could evaluate feasibility of hiding this support.
 //!
-//! @complexity Constant for an expression, linear in the count of elements for
-//! a copied storage. Constant space.
+//! @complexity Constant for an expression, `O(1)`, linear in the count of
+//! elements for a copied storage, `O(rc)`. Constant space, `O(1)`.
 template <typename RowIndexes, typename ColumnIndexes>
 [[nodiscard]] constexpr auto make_typed_matrix(auto &&value);
 
@@ -709,7 +720,7 @@ template <typename RowIndexes, typename ColumnIndexes>
 //!
 //! @details Also provides support for structured bindings.
 //!
-//! @complexity Constant time and space.
+//! @complexity Constant time and space, `O(1)`.
 template <int Index>
 auto get(rank_typed_matrix<1> auto &&value) -> decltype(auto);
 
@@ -717,7 +728,7 @@ auto get(rank_typed_matrix<1> auto &&value) -> decltype(auto);
 //!
 //! @details Also provides support for structured bindings.
 //!
-//! @complexity Constant time and space.
+//! @complexity Constant time and space, `O(1)`.
 template <int Index>
 auto get(rank_typed_matrix<0> auto &&value) -> decltype(auto);
 
@@ -727,8 +738,8 @@ namespace literals {
 //! @details Converts an integer to an integral constant typed index which
 //! permits compile-time indexing for the access operators.
 //!
-//! @complexity Linear in the count of digits, at compile time. Constant time
-//! and space at run time.
+//! @complexity Linear in the count `d` of digits, `O(d)`, at compile time.
+//! Constant time and space at run time, `O(1)`.
 template <char... Digits> constexpr auto operator""_i() noexcept {
   return std::integral_constant<size_t, tla::parse_digits<Digits...>()>{};
 }

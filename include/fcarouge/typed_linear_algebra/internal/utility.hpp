@@ -261,8 +261,9 @@ template <std::size_t Size> struct distinct_indexes_t {
 //! @brief The first index of each distinct combination of the types at an
 //! index of several index tuples of the same size.
 //!
-//! @complexity One type instantiation per index, and a count of address
-//! comparisons of the size times the count of distinct combinations, at most.
+//! @complexity One type instantiation per index, `O(s)`, and a count of address
+//! comparisons of the size `s` times the count `d` of distinct combinations,
+//! `O(sd)`, at most.
 template <std::size_t Size, typename... Indexes, std::size_t... Is>
 [[nodiscard]] consteval auto
 distinct_indexes([[maybe_unused]] std::index_sequence<Is...> indexes)

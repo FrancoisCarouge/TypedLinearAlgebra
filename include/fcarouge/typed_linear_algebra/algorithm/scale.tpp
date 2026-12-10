@@ -45,7 +45,8 @@ namespace fcarouge {
 //!
 //! @see std::linalg::scale
 //!
-//! @complexity Linear in the count of elements. Constant space.
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+//! `O(1)`.
 constexpr void scale(const auto &α, same_as_typed_matrix auto &result) {
   using std::linalg::scale;
   scale(α, result.data());

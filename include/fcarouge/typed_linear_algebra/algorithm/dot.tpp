@@ -83,7 +83,8 @@ namespace typed_linear_algebra::internal {
 //! @return The sum of the products of the corresponding elements of `lhs`
 //! and `rhs`.
 //!
-//! @complexity Linear in the count of elements. Constant space.
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+//! `O(1)`.
 [[nodiscard]] constexpr auto dot(const rank_typed_matrix<1> auto &lhs,
                                  const rank_typed_matrix<1> auto &rhs) {
   using lhs_matrix = std::remove_cvref_t<decltype(lhs)>;

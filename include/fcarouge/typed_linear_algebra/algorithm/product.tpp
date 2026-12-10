@@ -153,7 +153,7 @@ concept scalable_by = requires {
 //! shapes and element types.
 //!
 //! @complexity Linear in the product of the counts of rows of `lhs`, of columns
-//! of `lhs`, and of columns of `rhs`. Constant space.
+//! of `lhs`, and of columns of `rhs`, `O(rkc)`. Constant space, `O(1)`.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
   requires multipliable<decltype(lhs), decltype(rhs)>
@@ -192,7 +192,8 @@ concept matrix_scalable_by = requires {
 //! element. The two sets are disjoint rather than ordered by constraint
 //! subsumption, which compilers do not agree on across these constraints.
 //!
-//! @complexity Linear in the count of elements. Constant space.
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+//! `O(1)`.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs)
   requires(not rank_typed_matrix<decltype(lhs), 0>) and

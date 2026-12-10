@@ -48,7 +48,8 @@ namespace fcarouge {
 //! @complexity That of the backend's solution: for a dense decomposition of
 //! `rhs`, of `R2` rows and `C` columns, `O(R2 * C * min(R2, C))` for the
 //! decomposition and `O(R1 * R2 * C)` for the substitution of the `R1` rows of
-//! `lhs`. Space of the decomposition, linear in the count of elements of `rhs`.
+//! `lhs`. Space of the decomposition, linear in the count of elements of `rhs`,
+//! `O(R2 * C)`.
 //!
 //! @todo Combine? Generalize?
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
@@ -157,7 +158,8 @@ namespace fcarouge {
 
 //! @brief Divides each element of a typed matrix by a scalar.
 //!
-//! @complexity Linear in the count of elements. Constant space.
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+//! `O(1)`.
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs) {
   //! @todo Should there be constraints on the type?
