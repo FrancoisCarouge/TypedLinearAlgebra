@@ -46,7 +46,7 @@ namespace {
   constexpr auto m2{au::squared(m)};
 
   using length = au::QuantityD<au::Meters>;
-  using area = au::QuantityD<au::UnitPowerT<au::Meters, 2>>;
+  using area = au::QuantityD<au::UnitPower<au::Meters, 2>>;
 
   const row_vector<representation, length> a{2. * m};
   const row_vector<representation, length> b{3. * m};

@@ -59,8 +59,8 @@ concept locatable = requires(Matrix value) { value.template at<Type>(); };
   using length = au::QuantityD<au::Meters>;
   using mass = au::QuantityD<au::Grams>;
   using time = au::QuantityD<au::Seconds>;
-  using length_time = au::QuantityD<au::UnitProductT<au::Meters, au::Seconds>>;
-  using mass_time = au::QuantityD<au::UnitProductT<au::Grams, au::Seconds>>;
+  using length_time = au::QuantityD<au::UnitProduct<au::Meters, au::Seconds>>;
+  using mass_time = au::QuantityD<au::UnitProduct<au::Grams, au::Seconds>>;
 
   using rows = std::tuple<length, mass>;
   using columns = std::tuple<std::identity, std::identity, time>;

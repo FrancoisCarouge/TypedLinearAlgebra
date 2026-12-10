@@ -50,8 +50,8 @@ namespace {
   constexpr auto m2{au::squared(m)};
 
   using length = au::QuantityD<au::Meters>;
-  using area = au::QuantityD<au::UnitPowerT<au::Meters, 2>>;
-  using inverse_length = au::QuantityD<au::UnitInverseT<au::Meters>>;
+  using area = au::QuantityD<au::UnitPower<au::Meters, 2>>;
+  using inverse_length = au::QuantityD<au::UnitInverse<au::Meters>>;
 
   const column_vector<representation, length> a{3. * m};
   const column_vector<representation, length, area> b{2. * m, 6. * m2};

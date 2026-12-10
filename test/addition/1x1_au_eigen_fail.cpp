@@ -47,7 +47,7 @@ namespace {
 
   using length = au::QuantityD<au::Meters>;
 
-  using area = au::QuantityD<au::UnitPowerT<au::Meters, 2>>;
+  using area = au::QuantityD<au::UnitPower<au::Meters, 2>>;
 
   // Intended:
   // const row_vector<representation, length> a{3. * m};

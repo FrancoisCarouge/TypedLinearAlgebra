@@ -52,7 +52,7 @@ namespace {
   constexpr auto m3{au::cubed(m)};
 
   using length = au::QuantityD<au::Meters>;
-  using volume = au::QuantityD<au::UnitPowerT<au::Meters, 3>>;
+  using volume = au::QuantityD<au::UnitPower<au::Meters, 3>>;
   using row_indexes = std::tuple<length, length, length>;
   using column_indexes = std::tuple<length, length>;
 
