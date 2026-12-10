@@ -192,52 +192,52 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dot_8tpp_sourc
 </div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>} <span class="comment">// namespace typed_linear_algebra::internal</span></div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
-<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">   87</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">dot</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;1&gt;</a> <span class="keyword">auto</span> &amp;lhs,</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                                 <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;1&gt;</a> <span class="keyword">auto</span> &amp;rhs) {</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  <span class="keyword">static_assert</span>(lhs_matrix::rows * lhs_matrix::columns ==</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                    rhs_matrix::rows * rhs_matrix::columns,</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                <span class="stringliteral">&quot;Dot product requires vectors of the same size.&quot;</span>);</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="keyword">using </span>first_term = tla::product&lt;typename lhs_matrix::template element&lt;0&gt;,</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>                                  <span class="keyword">typename</span> rhs_matrix::template element&lt;0&gt;&gt;;</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>      tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;(</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            <span class="keyword">using </span>term = tla::product&lt;typename lhs_matrix::template element&lt;i&gt;,</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                                      <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;&gt;;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keywordflow">return</span> std::is_convertible_v&lt;term, first_term&gt;;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>          }),</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>      <span class="stringliteral">&quot;Dot product requires compatible element types.&quot;</span>);</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="keyword">static_assert</span>(</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>      tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;(</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            <span class="keyword">using </span>term = tla::product&lt;typename lhs_matrix::template element&lt;i&gt;,</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>                                      <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;&gt;;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            <span class="keywordflow">return</span> tla::is_same_scale&lt;term, first_term,</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>                                      <span class="keyword">typename</span> lhs_matrix::underlying&gt;();</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>          }),</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>      <span class="stringliteral">&quot;Dot product requires terms of the same scale, convert first.&quot;</span>);</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> lhs_matrix::underlying;</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>  <span class="keywordflow">return</span> cast&lt;first_term, underlying&gt;(tla::dot(lhs, rhs));</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">   88</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">dot</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;1&gt;</a> <span class="keyword">auto</span> &amp;lhs,</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                                 <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;1&gt;</a> <span class="keyword">auto</span> &amp;rhs) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  <span class="keyword">using </span>rhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  <span class="keyword">static_assert</span>(lhs_matrix::rows * lhs_matrix::columns ==</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                    rhs_matrix::rows * rhs_matrix::columns,</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                <span class="stringliteral">&quot;Dot product requires vectors of the same size.&quot;</span>);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <span class="keyword">using </span>first_term = tla::product&lt;typename lhs_matrix::template element&lt;0&gt;,</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>                                  <span class="keyword">typename</span> rhs_matrix::template element&lt;0&gt;&gt;;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;(</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <span class="keyword">using </span>term = tla::product&lt;typename lhs_matrix::template element&lt;i&gt;,</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>                                      <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;&gt;;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <span class="keywordflow">return</span> std::is_convertible_v&lt;term, first_term&gt;;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>          }),</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>      <span class="stringliteral">&quot;Dot product requires compatible element types.&quot;</span>);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="keyword">static_assert</span>(</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>      tla::all_of_indexes&lt;lhs_matrix::rows * lhs_matrix::columns&gt;(</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>          [](<span class="keyword">auto</span> i) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            <span class="keyword">using </span>term = tla::product&lt;typename lhs_matrix::template element&lt;i&gt;,</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                                      <span class="keyword">typename</span> rhs_matrix::template element&lt;i&gt;&gt;;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            <span class="keywordflow">return</span> tla::is_same_scale&lt;term, first_term,</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                                      <span class="keyword">typename</span> lhs_matrix::underlying&gt;();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>          }),</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      <span class="stringliteral">&quot;Dot product requires terms of the same scale, convert first.&quot;</span>);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> lhs_matrix::underlying;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>  <span class="keywordflow">return</span> cast&lt;first_term, underlying&gt;(tla::dot(lhs, rhs));</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>}</div>
 </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>} <span class="comment">// namespace fcarouge</span></div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>} <span class="comment">// namespace fcarouge</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP</span></div>
 <div class="ttc" id="aas__vector__span_8hpp_xhtml"><div class="ttname"><a href="as__vector__span_8hpp.xhtml">as_vector_span.hpp</a></div><div class="ttdoc">Rank one view of a typed vector&#39;s storage, for std::linalg.</div></div>
 <div class="ttc" id="aconceptfcarouge_1_1rank__typed__matrix_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1rank__typed__matrix.xhtml">fcarouge::rank_typed_matrix</a></div><div class="ttdoc">Concept of a typed matrix of a given rank.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00086">typed_linear_algebra.hpp:86</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ac58e77b8d4db8cf5eea3af7dcaae5ca0"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ac58e77b8d4db8cf5eea3af7dcaae5ca0">fcarouge::typed_linear_algebra::internal::dot</a></div><div class="ttdeci">constexpr auto dot(const rank_typed_matrix&lt; 1 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 1 &gt; auto &amp;rhs)</div><div class="ttdef"><b>Definition</b> <a href="#l00048">dot.tpp:48</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml"><div class="ttname"><a href="namespacefcarouge.xhtml">fcarouge</a></div><div class="ttdoc">Francois Carouge&#39;s projects namespace.</div><div class="ttdef"><b>Definition</b> <a href="eigen__product_8cpp_source.xhtml#l00042">eigen_product.cpp:42</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_abd59a3fd717517a0bf8904bb70974aab"><div class="ttname"><a href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">fcarouge::dot</a></div><div class="ttdeci">constexpr auto dot(const rank_typed_matrix&lt; 1 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 1 &gt; auto &amp;rhs)</div><div class="ttdoc">Sum of the products of the corresponding elements of two vectors.</div><div class="ttdef"><b>Definition</b> <a href="#l00087">dot.tpp:87</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_abd59a3fd717517a0bf8904bb70974aab"><div class="ttname"><a href="namespacefcarouge.xhtml#abd59a3fd717517a0bf8904bb70974aab">fcarouge::dot</a></div><div class="ttdeci">constexpr auto dot(const rank_typed_matrix&lt; 1 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 1 &gt; auto &amp;rhs)</div><div class="ttdoc">Sum of the products of the corresponding elements of two vectors.</div><div class="ttdef"><b>Definition</b> <a href="#l00088">dot.tpp:88</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
