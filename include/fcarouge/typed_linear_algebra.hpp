@@ -166,7 +166,11 @@ concept index = tla::index<Type>;
 //! operation to the evaluation of its expression, and a sparse backend's cost
 //! is in its stored elements instead. The Big-O notations are of a matrix of
 //! `r` rows and `c` columns, and of a product of a `lhs` of `r` rows and `k`
-//! columns by a `rhs` of `k` rows and `c` columns.
+//! columns by a `rhs` of `k` rows and `c` columns. A last sentence states the
+//! cost at compile time when it grows with the sizes, as measured on Clang in
+//! template instantiations, over a backend whose own instantiations do not grow
+//! with them, such as Eigen's fixed-size matrices: `d` counts the distinct
+//! element types of a matrix, at most `rc`.
 //!
 //! @todo Don't limit the dimension to two? Use parameter pack of index tuples
 //! for tensor types.
@@ -227,26 +231,36 @@ public:
   //! @brief Copy construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-  //! `O(1)`.
+  //! `O(1)`. At compile time, linear in the count of elements, `O(rc)` template
+  //! instantiations, once per type: overload resolution also checks the
+  //! converting constructor's conversion of every element.
   constexpr typed_matrix(const typed_matrix &other) = default;
 
   //! @brief Copy assign a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-  //! `O(1)`.
+  //! `O(1)`. At compile time, linear in the count of elements, `O(rc)` template
+  //! instantiations, once per type: overload resolution also checks the
+  //! converting constructor's conversion of every element.
   constexpr auto operator=(const typed_matrix &other)
       -> typed_matrix & = default;
 
   //! @brief Move construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, constant for a
-  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`. At
+  //! compile time, linear in the count of elements, `O(rc)` template
+  //! instantiations, once per type: overload resolution also checks the
+  //! converting constructor's conversion of every element.
   constexpr typed_matrix(typed_matrix &&other) = default;
 
   //! @brief Move construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, constant for a
-  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`. At
+  //! compile time, linear in the count of elements, `O(rc)` template
+  //! instantiations, once per type: overload resolution also checks the
+  //! converting constructor's conversion of every element.
   constexpr auto operator=(typed_matrix &&other) -> typed_matrix & = default;
 
   //! @brief Copy construct generalization of a compatible typed matrix.
@@ -264,7 +278,8 @@ public:
   //! would change its value.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
-  //! Constant space, `O(1)`.
+  //! Constant space, `O(1)`. At compile time, the conversion of every element
+  //! is checked, `O(rc)` template instantiations.
   constexpr explicit(false)
       typed_matrix(const convertible_typed_matrix<typed_matrix> auto &other);
 
@@ -274,6 +289,8 @@ public:
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Space linear in the count of elements, `O(rc)`, of the converted storage.
+  //! At compile time, the conversion of every element is checked, `O(rc)`
+  //! template instantiations.
   constexpr auto
   operator=(const convertible_typed_matrix<typed_matrix> auto &other)
       -> typed_matrix &;
@@ -283,7 +300,8 @@ public:
   //! @details Same element type requirements as the converting constructor.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
-  //! Constant space, `O(1)`.
+  //! Constant space, `O(1)`. At compile time, the conversion of every element
+  //! is checked, `O(rc)` template instantiations.
   constexpr explicit(false)
       typed_matrix(convertible_typed_matrix<typed_matrix> auto &&other);
 
@@ -293,6 +311,8 @@ public:
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Space linear in the count of elements, `O(rc)`, of the converted storage.
+  //! At compile time, the conversion of every element is checked, `O(rc)`
+  //! template instantiations.
   constexpr auto operator=(convertible_typed_matrix<typed_matrix> auto &&other)
       -> typed_matrix &;
 

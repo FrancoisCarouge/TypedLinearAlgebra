@@ -42,7 +42,9 @@ namespace fcarouge {
 //! @brief Element-wise addition of two typed matrices of the same shape.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the counts of rows and columns, and in
+//! the count `d` of distinct element types, `O(r + c + d)` template
+//! instantiations.
 [[nodiscard]] constexpr auto operator+(const rank_typed_matrix<2> auto &lhs,
                                        const rank_typed_matrix<2> auto &rhs) {
   using lhs_matrix = std::remove_cvref_t<decltype(lhs)>;

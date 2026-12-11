@@ -36,7 +36,9 @@ namespace fcarouge {
 //! @brief Element-wise negation of a typed matrix.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the counts of rows and columns, and in
+//! the count `d` of distinct element types, `O(r + c + d)` template
+//! instantiations.
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<2> auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;
 
