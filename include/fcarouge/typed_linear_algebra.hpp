@@ -701,21 +701,6 @@ static inline constexpr element_caster<To, From> cast{};
 //! multiplies::operator(const U& lhs, const V& rhs)`.
 using tla::multiplies;
 
-//! @brief Factory function for partial template deduction.
-//!
-//! @details Composed as-is, expression templates included.
-//!
-//! @warning Useful for operations implementation where underlying data
-//! construction is needed. Not recommended for convenience construction due to
-//! absence of type validation.
-//!
-//! @note Alternative design could evaluate feasibility of hiding this support.
-//!
-//! @complexity Constant for an expression, `O(1)`, linear in the count of
-//! elements for a copied storage, `O(rc)`. Constant space, `O(1)`.
-template <typename RowIndexes, typename ColumnIndexes>
-[[nodiscard]] constexpr auto make_typed_matrix(auto &&value);
-
 //! @brief Get function argument-dependent lookup overload.
 //!
 //! @details Also provides support for structured bindings.
