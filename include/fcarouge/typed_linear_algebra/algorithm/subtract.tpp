@@ -37,7 +37,9 @@ namespace fcarouge {
 //! @brief Element-wise subtraction of two typed matrices of the same shape.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the counts of rows and columns, and in
+//! the count `d` of distinct element types, `O(r + c + d)` template
+//! instantiations.
 //!
 //! @todo Requires, assert that the element types are compatible.
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<2> auto &lhs,

@@ -50,7 +50,8 @@ namespace fcarouge {
 //! served by the dedicated overloads below.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`, every element
-//! compared. Constant space, `O(1)`.
+//! compared. Constant space, `O(1)`. At compile time, a comparison instantiated
+//! per element, `O(rc)` template instantiations.
 [[nodiscard]] constexpr auto operator==(const rank_typed_matrix<2> auto &lhs,
                                         const rank_typed_matrix<2> auto &rhs)
     -> bool {

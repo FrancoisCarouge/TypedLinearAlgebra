@@ -159,7 +159,8 @@ namespace fcarouge {
 //! @brief Divides each element of a typed matrix by a scalar.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the count of rows, `O(r)` template
+//! instantiations.
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs) {
   //! @todo Should there be constraints on the type?
