@@ -680,7 +680,7 @@ template <typename To, typename From> struct element_caster {
 
 //! @}
 
-//! @name Adaptors
+//! @name Adapters
 //! @{
 
 //! @brief Matrix element and storage conversion CPO.
