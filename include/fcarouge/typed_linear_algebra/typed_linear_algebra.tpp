@@ -356,15 +356,6 @@ typed_matrix<Matrix, RowIndexes, ColumnIndexes>::data(this auto &&self)
   return std::forward_like<decltype(self)>(self.storage);
 }
 
-template <typename RowIndexes, typename ColumnIndexes>
-[[nodiscard]] constexpr auto make_typed_matrix(auto &&value) {
-  using type = decltype(value);
-  using matrix = std::remove_cvref_t<type>;
-
-  return typed_matrix<matrix, RowIndexes, ColumnIndexes>{
-      std::forward<type>(value)};
-}
-
 template <int Index>
 auto get(rank_typed_matrix<1> auto &&value) -> decltype(auto) {
   return (value.template at<Index>());
