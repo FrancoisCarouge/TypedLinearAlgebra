@@ -292,6 +292,9 @@ var namespacefcarouge_1_1test =
     [ "anonymous_namespace{2x3.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_022x3_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_022x3_8cpp_03.xhtml#ae42fa81889d34dd50a4fd9c66afb7576", null ]
     ] ],
+    [ "anonymous_namespace{2x3_3x3.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_022x3__3x3_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_022x3__3x3_8cpp_03.xhtml#aa316b9f72fd187dfdf903d7780e44d52", null ]
+    ] ],
     [ "anonymous_namespace{2x3_ambiguous_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_022x3__ambiguous__fail_8cpp_03.xhtml", [
       [ "columns", "namespacefcarouge_1_1test_1_1anonymous__namespace_022x3__ambiguous__fail_8cpp_03.xhtml#a3686c2283332fa7a18608e919d11a947", null ],
       [ "length", "namespacefcarouge_1_1test_1_1anonymous__namespace_022x3__ambiguous__fail_8cpp_03.xhtml#a6a7069a6ebe9150e48188ea966f64bde", null ],
@@ -417,6 +420,10 @@ var namespacefcarouge_1_1test =
     ] ],
     [ "anonymous_namespace{5x5.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_025x5_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_025x5_8cpp_03.xhtml#a9b5a3b08c30832af0f0a23d0e7b5b8c1", null ]
+    ] ],
+    [ "anonymous_namespace{64x64_mp_units_std.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_0264x64__mp__units__std_8cpp_03.xhtml", [
+      [ "size", "namespacefcarouge_1_1test_1_1anonymous__namespace_0264x64__mp__units__std_8cpp_03.xhtml#ac6b254e690493356df1645ac71421ee2", null ],
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_0264x64__mp__units__std_8cpp_03.xhtml#abe0472eeeed54bec7445b663b03d3664", null ]
     ] ],
     [ "anonymous_namespace{add_1x2_chrono_std.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02add__1x2__chrono__std_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02add__1x2__chrono__std_8cpp_03.xhtml#a2958b271da21059a9d82c7620393bcb3", null ]
@@ -679,6 +686,9 @@ var namespacefcarouge_1_1test =
     ] ],
     [ "anonymous_namespace{matrix_product_nholthaus_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__product__nholthaus__std__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__product__nholthaus__std__fail_8cpp_03.xhtml#a0b5892b98a75b189271143ae44da6a62", null ]
+    ] ],
+    [ "anonymous_namespace{matrix_product_repeated_rows_mp_units_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__product__repeated__rows__mp__units__std__fail_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__product__repeated__rows__mp__units__std__fail_8cpp_03.xhtml#ac95e850f84749123b4d5a9ddc450cd87", null ]
     ] ],
     [ "anonymous_namespace{matrix_rank_1_update_au_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__au__std__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__au__std__fail_8cpp_03.xhtml#a8485e8b6ea55c1a7ada69496e2d8408d", null ]

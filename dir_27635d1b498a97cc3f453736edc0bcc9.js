@@ -50,6 +50,7 @@ var dir_27635d1b498a97cc3f453736edc0bcc9 =
     [ "matrix_product_chrono_std_fail.cpp", "matrix__product__chrono__std__fail_8cpp.xhtml", "matrix__product__chrono__std__fail_8cpp" ],
     [ "matrix_product_mp_units_std_fail.cpp", "matrix__product__mp__units__std__fail_8cpp.xhtml", "matrix__product__mp__units__std__fail_8cpp" ],
     [ "matrix_product_nholthaus_std_fail.cpp", "matrix__product__nholthaus__std__fail_8cpp.xhtml", "matrix__product__nholthaus__std__fail_8cpp" ],
+    [ "matrix_product_repeated_rows_mp_units_std_fail.cpp", "matrix__product__repeated__rows__mp__units__std__fail_8cpp.xhtml", "matrix__product__repeated__rows__mp__units__std__fail_8cpp" ],
     [ "matrix_rank_1_update_au_std_fail.cpp", "matrix__rank__1__update__au__std__fail_8cpp.xhtml", "matrix__rank__1__update__au__std__fail_8cpp" ],
     [ "matrix_rank_1_update_chrono_std_fail.cpp", "matrix__rank__1__update__chrono__std__fail_8cpp.xhtml", "matrix__rank__1__update__chrono__std__fail_8cpp" ],
     [ "matrix_rank_1_update_mp_units_std_fail.cpp", "matrix__rank__1__update__mp__units__std__fail_8cpp.xhtml", "matrix__rank__1__update__mp__units__std__fail_8cpp" ],
