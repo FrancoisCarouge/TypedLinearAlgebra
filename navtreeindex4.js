@@ -235,8 +235,10 @@ var NAVTREEINDEX4 =
 "multiplication_22x2__mp__units__eigen_8cpp_source.xhtml":[16,0,3,26,12],
 "multiplication__2x3__3x2_8cpp.xhtml":[16,0,3,15,5],
 "multiplication__2x3__3x2_8cpp_source.xhtml":[16,0,3,15,5],
-"multiplication__scalar_8cpp.xhtml":[16,0,3,15,6],
-"multiplication__scalar_8cpp_source.xhtml":[16,0,3,15,6],
+"multiplication__3x2__2x3_8cpp.xhtml":[16,0,3,15,6],
+"multiplication__3x2__2x3_8cpp_source.xhtml":[16,0,3,15,6],
+"multiplication__scalar_8cpp.xhtml":[16,0,3,15,7],
+"multiplication__scalar_8cpp_source.xhtml":[16,0,3,15,7],
 "namespaceanonymous__namespace_02plot_8cpp_03.xhtml":[13,0,0],
 "namespaceanonymous__namespace_02plot_8cpp_03.xhtml#a4a13e853a3fd53613e37d7ccae207678":[13,0,0,0],
 "namespacefcarouge.xhtml":[13,0,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "namespacefcarouge.xhtml#a2344640d78c1f58a56551e030b6afc71":[13,0,1,50],
 "namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6":[13,0,1,39],
 "namespacefcarouge.xhtml#a32db71004cc93275418f89c64e2a852a":[13,0,1,23],
-"namespacefcarouge.xhtml#a38293a160a5055f6c2f29b21c346773f":[13,0,1,41],
-"namespacefcarouge.xhtml#a39499b89177950c51011bb844e488446":[13,0,1,44],
-"namespacefcarouge.xhtml#a39c15f9009b3d9cfed2a5d90b56a5ac3":[13,0,1,63]
+"namespacefcarouge.xhtml#a38293a160a5055f6c2f29b21c346773f":[13,0,1,41]
 };

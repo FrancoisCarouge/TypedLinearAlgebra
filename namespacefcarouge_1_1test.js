@@ -750,6 +750,7 @@ var namespacefcarouge_1_1test =
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02mp__units__std_8cpp_03.xhtml#a961887bd2e886e565218d25f04db5b34", null ]
     ] ],
     [ "anonymous_namespace{multiplication_2x3_3x2.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication__2x3__3x2_8cpp_03.xhtml", null ],
+    [ "anonymous_namespace{multiplication_3x2_2x3.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication__3x2__2x3_8cpp_03.xhtml", null ],
     [ "anonymous_namespace{multiplication_scalar.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication__scalar_8cpp_03.xhtml", null ],
     [ "anonymous_namespace{nested.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02nested_8cpp_03.xhtml", [
       [ "innermost", "namespacefcarouge_1_1test_1_1anonymous__namespace_02nested_8cpp_03.xhtml#a14f5066328c6ad47b18e48cf047f3516", null ],

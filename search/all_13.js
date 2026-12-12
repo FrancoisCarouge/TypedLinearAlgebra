@@ -66,5 +66,6 @@ var searchData=
   ['multipliable_5felements_63',['multipliable_elements',['../conceptfcarouge_1_1multipliable__elements.xhtml',1,'fcarouge']]],
   ['multipliable_5fshape_64',['multipliable_shape',['../conceptfcarouge_1_1multipliable__shape.xhtml',1,'fcarouge']]],
   ['multiplication_5f2x3_5f3x2_2ecpp_65',['multiplication_2x3_3x2.cpp',['../multiplication__2x3__3x2_8cpp.xhtml',1,'']]],
-  ['multiplication_5fscalar_2ecpp_66',['multiplication_scalar.cpp',['../multiplication__scalar_8cpp.xhtml',1,'']]]
+  ['multiplication_5f3x2_5f2x3_2ecpp_66',['multiplication_3x2_2x3.cpp',['../multiplication__3x2__2x3_8cpp.xhtml',1,'']]],
+  ['multiplication_5fscalar_2ecpp_67',['multiplication_scalar.cpp',['../multiplication__scalar_8cpp.xhtml',1,'']]]
 ];

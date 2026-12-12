@@ -6,6 +6,7 @@ var dir_72a26bf6ebae4768851e30ada741b0a4 =
     [ "freestanding.cpp", "freestanding_8cpp.xhtml", null ],
     [ "minus_2x2.cpp", "minus__2x2_8cpp.xhtml", null ],
     [ "multiplication_2x3_3x2.cpp", "multiplication__2x3__3x2_8cpp.xhtml", null ],
+    [ "multiplication_3x2_2x3.cpp", "multiplication__3x2__2x3_8cpp.xhtml", null ],
     [ "multiplication_scalar.cpp", "multiplication__scalar_8cpp.xhtml", null ],
     [ "subtraction_2x2.cpp", "subtraction__2x2_8cpp.xhtml", null ]
 ];
