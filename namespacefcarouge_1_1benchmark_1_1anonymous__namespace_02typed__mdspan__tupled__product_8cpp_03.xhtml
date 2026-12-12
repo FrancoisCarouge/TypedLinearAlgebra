@@ -213,8 +213,8 @@ template&lt;auto Size&gt; </div>
 <div class="line"><span class="lineno">  131</span> </div>
 <div class="line"><span class="lineno">  132</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Size; ++i) {</div>
 <div class="line"><span class="lineno">  133</span>    <span class="keywordflow">for</span> (std::size_t j{0}; j &lt; Size; ++j) {</div>
-<div class="line"><span class="lineno">  134</span>      a(i, j) = distribution(generator);</div>
-<div class="line"><span class="lineno">  135</span>      b(i, j) = distribution(generator);</div>
+<div class="line"><span class="lineno">  134</span>      mdspan_a[i, j] = distribution(generator);</div>
+<div class="line"><span class="lineno">  135</span>      mdspan_b[i, j] = distribution(generator);</div>
 <div class="line"><span class="lineno">  136</span>    }</div>
 <div class="line"><span class="lineno">  137</span>  }</div>
 <div class="line"><span class="lineno">  138</span> </div>

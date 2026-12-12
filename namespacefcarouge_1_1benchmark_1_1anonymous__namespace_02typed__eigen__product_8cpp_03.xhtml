@@ -158,10 +158,10 @@ template&lt;auto Size&gt; </div>
 <div class="line"><span class="lineno">   61</span>  std::mt19937 generator{device()};</div>
 <div class="line"><span class="lineno">   62</span>  std::uniform_real_distribution&lt;&gt; distribution{0., 1.};</div>
 <div class="line"><span class="lineno">   63</span> </div>
-<div class="line"><span class="lineno">   64</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Size; ++i) {</div>
-<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">for</span> (std::size_t j{0}; j &lt; Size; ++j) {</div>
-<div class="line"><span class="lineno">   66</span>      a(i, j) = distribution(generator);</div>
-<div class="line"><span class="lineno">   67</span>      b(i, j) = distribution(generator);</div>
+<div class="line"><span class="lineno">   64</span>  <span class="keywordflow">for</span> (Eigen::Index i{0}; i &lt; Size; ++i) {</div>
+<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">for</span> (Eigen::Index j{0}; j &lt; Size; ++j) {</div>
+<div class="line"><span class="lineno">   66</span>      a.data()(i, j) = distribution(generator);</div>
+<div class="line"><span class="lineno">   67</span>      b.data()(i, j) = distribution(generator);</div>
 <div class="line"><span class="lineno">   68</span>    }</div>
 <div class="line"><span class="lineno">   69</span>  }</div>
 <div class="line"><span class="lineno">   70</span> </div>

@@ -196,8 +196,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('typed__mdspan_
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Size; ++i) {</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">for</span> (std::size_t j{0}; j &lt; Size; ++j) {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>      a(i, j) = distribution(generator);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>      b(i, j) = distribution(generator);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>      mdspan_a[i, j] = distribution(generator);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>      mdspan_b[i, j] = distribution(generator);</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    }</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  }</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
