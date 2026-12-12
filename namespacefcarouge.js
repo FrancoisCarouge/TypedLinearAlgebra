@@ -33,7 +33,6 @@ var namespacefcarouge =
     [ "get", "namespacefcarouge.xhtml#a85bf4d94c90e04287495f05e468ca66f", null ],
     [ "get", "namespacefcarouge.xhtml#a0756c9c3868ee00a5fbc858c522a048b", null ],
     [ "magnitude", "namespacefcarouge.xhtml#a3b31459df9951d183e7e7f065a28bc32", null ],
-    [ "make_typed_matrix", "namespacefcarouge.xhtml#a4073b31d56e98e110bf4a993ed190c80", null ],
     [ "matrix_frob_norm", "namespacefcarouge.xhtml#aa315b3e178e104f9914d9c34f4caa464", null ],
     [ "matrix_inf_norm", "namespacefcarouge.xhtml#a913f5d0fe3d1db7677e3d1462b57829c", null ],
     [ "matrix_one_norm", "namespacefcarouge.xhtml#a7d5d3b12f0d7e033c68631bccf60765f", null ],

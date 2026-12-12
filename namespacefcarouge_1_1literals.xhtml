@@ -153,10 +153,10 @@ template&lt;char... Digits&gt; </div>
 <p>Converts an integer to an integral constant typed index which permits compile-time indexing for the access operators.</p>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count <span class="tt">d</span> of digits, <span class="tt">O(d)</span>, at compile time. Constant time and space at run time, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00743">743</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  743</span>                                                                 {</div>
-<div class="line"><span class="lineno">  744</span>  <span class="keywordflow">return</span> std::integral_constant&lt;size_t, tla::parse_digits&lt;Digits...&gt;()&gt;{};</div>
-<div class="line"><span class="lineno">  745</span>}</div>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00748">748</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  748</span>                                                                 {</div>
+<div class="line"><span class="lineno">  749</span>  <span class="keywordflow">return</span> std::integral_constant&lt;size_t, tla::parse_digits&lt;Digits...&gt;()&gt;{};</div>
+<div class="line"><span class="lineno">  750</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

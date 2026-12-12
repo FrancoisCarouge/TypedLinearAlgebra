@@ -532,8 +532,11 @@ using row_indexes = product<lhs_row_indexes,
 using column_indexes = product<rhs_column_indexes,
                          std::tuple_element_t<0, rhs_row_indexes>>;
 
-return make_typed_matrix<row_indexes, column_indexes>(
-  lhs.data() * rhs.data());
+const auto product{[&] { return lhs.data() * rhs.data(); }};
+
+return typed_matrix<std::invoke_result_t<decltype(product)>,
+                    row_indexes, column_indexes>{
+  std::in_place, product};
 }
 ```
 
@@ -541,7 +544,7 @@ return make_typed_matrix<row_indexes, column_indexes>(
 The matrix-matrix product shows a few of the techniques needed to implement the operations.
 The operations leverage ADL, overloads, and concepts to transparently select the most appropriate implementation.
 Overloads for matrix-vector products, matrix-scalar products, singleton products are provided, not shown here.
-This is the general matrix-matrix product. Operations typically follow this idiomatic implementation: first verify linear algebra and type safety requirements, contracts, assertions; second express the return row and column index types; third and last perform the operation through the backend while using a factory function to decay and forward the resulting types while retaining the possible expression templates of the backend. 
+This is the general matrix-matrix product. Operations typically follow this idiomatic implementation: first verify linear algebra and type safety requirements, contracts, assertions; second express the return row and column index types; third and last perform the operation through the backend, constructing the result in place from the backend expression while retaining the possible expression templates of the backend. 
 For the matrix-matrix product, it appears that the resulting type is the matrix where the row index types are constituted by the product of the left-hand-side matrix row index types with the 0-th column type, and equivalently for the resulting column index types.
 <b>What do think you are some of the requirements, assertions, or contracts needed to ensure the matrix-matrix product is a correct and safe operation?</b>
 </aside>
