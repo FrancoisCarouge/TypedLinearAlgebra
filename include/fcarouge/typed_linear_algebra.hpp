@@ -51,6 +51,10 @@ For more information, please refer to <https://unlicense.org> */
 #include <type_traits>
 #include <utility>
 
+#if __STDC_HOSTED__
+#include <format>
+#endif
+
 namespace fcarouge {
 namespace tla = typed_linear_algebra::internal;
 
@@ -753,6 +757,18 @@ template <char... Digits> constexpr auto operator""_i() noexcept {
 //! @}
 
 } // namespace fcarouge
+
+//! @name Adapters
+//! @{
+
+#if __STDC_HOSTED__
+template <typename Matrix, typename RowIndexes, typename ColumnIndexes,
+          typename Char>
+struct std::formatter<fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>,
+                      Char>;
+#endif // __STDC_HOSTED__
+
+//! @}
 
 #include "typed_linear_algebra/algorithm/add.tpp"
 #include "typed_linear_algebra/algorithm/divide.tpp"
