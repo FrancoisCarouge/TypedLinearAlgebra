@@ -324,7 +324,7 @@ Type safety cannot be guaranteed at compilation time without **index safety**. T
 
 The speed of the typed matrix product is compared to that of its backends in the [benchmarks](https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/benchmark/README.md).
 
-The [embedded footprint](https://francoiscarouge.github.io/TypedLinearAlgebra/footprint.xhtml) reports the flash, RAM, and worst-case stack sizes of the operations of the freestanding backend on a bare-metal Arm Cortex-M4 target, for the typed matrix and for its untyped storage. The typing costs zero bytes for the addition, the subtraction, the negation, the scaling, and the product, verified by the continuous integration, except for a product result small enough to be returned in floating-point registers, of which the typed operator keeps one more copy on the stack.
+The [embedded footprint](https://francoiscarouge.github.io/TypedLinearAlgebra/footprint.xhtml) reports the flash, RAM, and worst-case stack sizes of the operations of the freestanding backend on a bare-metal Arm Cortex-M4 target, for the typed matrix and for its untyped storage. The typing costs zero bytes for the addition, the subtraction, the negation, the scaling, and the product, verified by the continuous integration.
 
 ### Projects
 

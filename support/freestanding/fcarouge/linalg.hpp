@@ -103,10 +103,24 @@ struct matrix {
   }
 
   //! @brief Matrix multiplication.
+  //!
+  //! @details A result of at most four elements, which the calling conventions
+  //! return in registers, is built from compile-time positions. Indexed in
+  //! loops instead, GCC keeps it in memory and copies it on the stack once per
+  //! function returning it by value, the typed operator included.
   template <std::size_t Other>
   [[nodiscard]] friend constexpr auto
   operator*(const matrix &lhs, const matrix<Type, Column, Other> &rhs)
       -> matrix<Type, Row, Other> {
+    if constexpr (Row * Other <= 4) {
+      return
+          [&]<std::size_t... Positions>(
+              std::index_sequence<Positions...>) -> matrix<Type, Row, Other> {
+            return {{matrix::product_at<Positions / Other, Positions % Other>(
+                lhs, rhs)...}};
+          }(std::make_index_sequence<Row * Other>{});
+    }
+
     matrix<Type, Row, Other> result;
 
     for (std::size_t i{0}; i < Row; ++i) {
@@ -121,6 +135,20 @@ struct matrix {
   }
 
 private:
+  //! @brief The element of the product of the given matrices at the given row
+  //! and column, summed in the order of the loop.
+  template <std::size_t RowIndex, std::size_t ColumnIndex, std::size_t Other>
+  [[nodiscard]] static constexpr auto
+  product_at(const matrix &lhs, const matrix<Type, Column, Other> &rhs)
+      -> Type {
+    return
+        [&]<std::size_t... Indexes>(std::index_sequence<Indexes...>) -> Type {
+          return (Type{} + ... +
+                  (std::get<(RowIndex * Column) + Indexes>(lhs.elements) *
+                   std::get<(Indexes * Other) + ColumnIndex>(rhs.elements)));
+        }(std::make_index_sequence<Column>{});
+  }
+
   //! @brief The function applied to the elements of the given matrices at the
   //! given position.
   template <std::size_t Position>
