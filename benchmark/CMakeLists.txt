@@ -52,8 +52,8 @@ target_link_libraries(nanobench PRIVATE typed_linear_algebra_options)
 # Without benchmarking, each benchmark is built and run at one size only, its
 # largest that runs within the test timeout under Valgrind, to verify it still
 # compiles and runs: the largest sizes are the first to exceed a compiler limit.
-# The mdspan products stop at 64, their 128 size running over two minutes under
-# Valgrind.
+# The mdspan products stop at 32, their 64 size exceeding the timeout on the
+# Valgrind runner.
 if(BUILD_BENCHMARKING)
   FetchContent_Declare(
     matplotplusplus
@@ -94,24 +94,24 @@ if(BUILD_BENCHMARKING)
   bench("mdspan_product" "4" BACKENDS "kokkos")
   bench("mdspan_product" "8" BACKENDS "kokkos")
   bench("mdspan_product" "16" BACKENDS "kokkos")
-  bench("mdspan_product" "32" BACKENDS "kokkos")
 endif()
 
-bench("mdspan_product" "64" BACKENDS "kokkos")
+bench("mdspan_product" "32" BACKENDS "kokkos")
 
 if(BUILD_BENCHMARKING)
+  bench("mdspan_product" "64" BACKENDS "kokkos")
   bench("mdspan_product" "128" BACKENDS "kokkos")
   bench("typed_mdspan_product" "1" BACKENDS "mp_units_std")
   bench("typed_mdspan_product" "2" BACKENDS "mp_units_std")
   bench("typed_mdspan_product" "4" BACKENDS "mp_units_std")
   bench("typed_mdspan_product" "8" BACKENDS "mp_units_std")
   bench("typed_mdspan_product" "16" BACKENDS "mp_units_std")
-  bench("typed_mdspan_product" "32" BACKENDS "mp_units_std")
 endif()
 
-bench("typed_mdspan_product" "64" BACKENDS "mp_units_std")
+bench("typed_mdspan_product" "32" BACKENDS "mp_units_std")
 
 if(BUILD_BENCHMARKING)
+  bench("typed_mdspan_product" "64" BACKENDS "mp_units_std")
   bench("typed_mdspan_product" "128" BACKENDS "mp_units_std")
   bench("mdspan_tuple_product" "1" BACKENDS "mp_units_std")
   bench("mdspan_tuple_product" "2" BACKENDS "mp_units_std")
