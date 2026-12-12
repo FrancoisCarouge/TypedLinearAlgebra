@@ -832,6 +832,7 @@ matrix_one_norm(const uniform_typed_matrix auto &value);
 
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<2> auto &value);
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<1> auto &value);
+[[nodiscard]] constexpr auto operator-(const rank_typed_matrix<0> auto &value);
 
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs)

@@ -184,7 +184,7 @@ The following useful operations are supported. This library attempts to align it
 
 | Operation | Definition |
 | --- | --- |
-| `-` | Subtraction where the terms are of identical shapes and subtractable types. Unary negation of a row, column, or regular matrix. |
+| `-` | Subtraction where the terms are of identical shapes and subtractable types. Unary negation of a singleton, row, column, or regular matrix. |
 | `*` | Multiplication where the factors are of multipliable shapes and multipliable types. |
 | `/` | Solution, if there exists one, to the inverse multiplication, where the factor are of compatible shapes and types. |
 | `+` | Addition where the terms are of identical shapes and addable types. |
