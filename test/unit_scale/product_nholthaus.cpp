@@ -60,15 +60,15 @@ namespace {
              std::tuple<small_unit, large_unit>>;
 
   // Terms of one scale.
-  static_assert(multipliable<gain, small_column>);
-  static_assert(multipliable<gain, large_column>);
-  static_assert(multipliable<scalar_row, small_column>);
+  static_assert(tla::multipliable<gain, small_column>);
+  static_assert(tla::multipliable<gain, large_column>);
+  static_assert(tla::multipliable<scalar_row, small_column>);
 
   // Terms of different scales in a sum, whichever operand holds the units.
-  static_assert(not multipliable<gain, mixed_column>);
-  static_assert(not multipliable<scalar_row, mixed_column>);
-  static_assert(not multipliable<mixed_row, gain>);
-  static_assert(not multipliable<mixed_columns, scalar_column>);
+  static_assert(not tla::multipliable<gain, mixed_column>);
+  static_assert(not tla::multipliable<scalar_row, mixed_column>);
+  static_assert(not tla::multipliable<mixed_row, gain>);
+  static_assert(not tla::multipliable<mixed_columns, scalar_column>);
 
   return 0;
 }()};
