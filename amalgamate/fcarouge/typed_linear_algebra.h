@@ -1426,7 +1426,11 @@ concept index = tla::index<Type>;
 //! operation to the evaluation of its expression, and a sparse backend's cost
 //! is in its stored elements instead. The Big-O notations are of a matrix of
 //! `r` rows and `c` columns, and of a product of a `lhs` of `r` rows and `k`
-//! columns by a `rhs` of `k` rows and `c` columns.
+//! columns by a `rhs` of `k` rows and `c` columns. A last sentence states the
+//! cost at compile time when it grows with the sizes, as measured on Clang in
+//! template instantiations, over a backend whose own instantiations do not grow
+//! with them, such as Eigen's fixed-size matrices: `d` counts the distinct
+//! element types of a matrix, at most `rc`.
 //!
 //! @todo Don't limit the dimension to two? Use parameter pack of index tuples
 //! for tensor types.
@@ -1487,26 +1491,36 @@ public:
   //! @brief Copy construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-  //! `O(1)`.
+  //! `O(1)`. At compile time, linear in the count of elements, `O(rc)` template
+  //! instantiations, once per type: overload resolution also checks the
+  //! converting constructor's conversion of every element.
   constexpr typed_matrix(const typed_matrix &other) = default;
 
   //! @brief Copy assign a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-  //! `O(1)`.
+  //! `O(1)`. At compile time, linear in the count of elements, `O(rc)` template
+  //! instantiations, once per type: overload resolution also checks the
+  //! converting constructor's conversion of every element.
   constexpr auto operator=(const typed_matrix &other)
       -> typed_matrix & = default;
 
   //! @brief Move construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, constant for a
-  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`. At
+  //! compile time, linear in the count of elements, `O(rc)` template
+  //! instantiations, once per type: overload resolution also checks the
+  //! converting constructor's conversion of every element.
   constexpr typed_matrix(typed_matrix &&other) = default;
 
   //! @brief Move construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, constant for a
-  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`. At
+  //! compile time, linear in the count of elements, `O(rc)` template
+  //! instantiations, once per type: overload resolution also checks the
+  //! converting constructor's conversion of every element.
   constexpr auto operator=(typed_matrix &&other) -> typed_matrix & = default;
 
   //! @brief Copy construct generalization of a compatible typed matrix.
@@ -1524,7 +1538,8 @@ public:
   //! would change its value.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
-  //! Constant space, `O(1)`.
+  //! Constant space, `O(1)`. At compile time, the conversion of every element
+  //! is checked, `O(rc)` template instantiations.
   constexpr explicit(false)
       typed_matrix(const convertible_typed_matrix<typed_matrix> auto &other);
 
@@ -1534,6 +1549,8 @@ public:
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Space linear in the count of elements, `O(rc)`, of the converted storage.
+  //! At compile time, the conversion of every element is checked, `O(rc)`
+  //! template instantiations.
   constexpr auto
   operator=(const convertible_typed_matrix<typed_matrix> auto &other)
       -> typed_matrix &;
@@ -1543,7 +1560,8 @@ public:
   //! @details Same element type requirements as the converting constructor.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
-  //! Constant space, `O(1)`.
+  //! Constant space, `O(1)`. At compile time, the conversion of every element
+  //! is checked, `O(rc)` template instantiations.
   constexpr explicit(false)
       typed_matrix(convertible_typed_matrix<typed_matrix> auto &&other);
 
@@ -1553,6 +1571,8 @@ public:
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Space linear in the count of elements, `O(rc)`, of the converted storage.
+  //! At compile time, the conversion of every element is checked, `O(rc)`
+  //! template instantiations.
   constexpr auto operator=(convertible_typed_matrix<typed_matrix> auto &&other)
       -> typed_matrix &;
 
@@ -1961,21 +1981,6 @@ static inline constexpr element_caster<To, From> cast{};
 //! multiplies::operator(const U& lhs, const V& rhs)`.
 using tla::multiplies;
 
-//! @brief Factory function for partial template deduction.
-//!
-//! @details Composed as-is, expression templates included.
-//!
-//! @warning Useful for operations implementation where underlying data
-//! construction is needed. Not recommended for convenience construction due to
-//! absence of type validation.
-//!
-//! @note Alternative design could evaluate feasibility of hiding this support.
-//!
-//! @complexity Constant for an expression, `O(1)`, linear in the count of
-//! elements for a copied storage, `O(rc)`. Constant space, `O(1)`.
-template <typename RowIndexes, typename ColumnIndexes>
-[[nodiscard]] constexpr auto make_typed_matrix(auto &&value);
-
 //! @brief Get function argument-dependent lookup overload.
 //!
 //! @details Also provides support for structured bindings.
@@ -2022,7 +2027,9 @@ namespace fcarouge {
 //! @brief Element-wise addition of two typed matrices of the same shape.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the counts of rows and columns, and in
+//! the count `d` of distinct element types, `O(r + c + d)` template
+//! instantiations.
 [[nodiscard]] constexpr auto operator+(const rank_typed_matrix<2> auto &lhs,
                                        const rank_typed_matrix<2> auto &rhs) {
   using lhs_matrix = std::remove_cvref_t<decltype(lhs)>;
@@ -2399,7 +2406,8 @@ namespace fcarouge {
 //! @brief Divides each element of a typed matrix by a scalar.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the count of rows, `O(r)` template
+//! instantiations.
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs) {
   //! @todo Should there be constraints on the type?
@@ -2573,7 +2581,8 @@ namespace fcarouge {
 //! served by the dedicated overloads below.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`, every element
-//! compared. Constant space, `O(1)`.
+//! compared. Constant space, `O(1)`. At compile time, a comparison instantiated
+//! per element, `O(rc)` template instantiations.
 [[nodiscard]] constexpr auto operator==(const rank_typed_matrix<2> auto &lhs,
                                         const rank_typed_matrix<2> auto &rhs)
     -> bool {
@@ -3239,7 +3248,9 @@ namespace fcarouge {
 //! @brief Element-wise negation of a typed matrix.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the counts of rows and columns, and in
+//! the count `d` of distinct element types, `O(r + c + d)` template
+//! instantiations.
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<2> auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;
 
@@ -3420,7 +3431,9 @@ concept scalable_by = requires {
 //! shapes and element types.
 //!
 //! @complexity Linear in the product of the counts of rows of `lhs`, of columns
-//! of `lhs`, and of columns of `rhs`, `O(rkc)`. Constant space, `O(1)`.
+//! of `lhs`, and of columns of `rhs`, `O(rkc)`. Constant space, `O(1)`. At
+//! compile time, linear in the counts of rows, of inner indexes, and of
+//! columns, `O(r + k + c)` template instantiations.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
   requires multipliable<decltype(lhs), decltype(rhs)>
@@ -3460,7 +3473,8 @@ concept matrix_scalable_by = requires {
 //! subsumption, which compilers do not agree on across these constraints.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the count of rows, `O(r)` template
+//! instantiations.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs)
   requires(not rank_typed_matrix<decltype(lhs), 0>) and
@@ -3561,7 +3575,9 @@ namespace fcarouge {
 //! @brief Element-wise subtraction of two typed matrices of the same shape.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-//! `O(1)`.
+//! `O(1)`. At compile time, linear in the counts of rows and columns, and in
+//! the count `d` of distinct element types, `O(r + c + d)` template
+//! instantiations.
 //!
 //! @todo Requires, assert that the element types are compatible.
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<2> auto &lhs,
@@ -3725,7 +3741,8 @@ namespace typed_linear_algebra::internal {
 //! @return A typed matrix with the row and column indexes swapped.
 //!
 //! @complexity Linear in the count of elements, `O(rc)`, constant for a backend
-//! returning a view, `O(1)`. Constant space, `O(1)`.
+//! returning a view, `O(1)`. Constant space, `O(1)`. At compile time, linear in
+//! the counts of rows and columns, `O(r + c)` template instantiations.
 [[nodiscard]] constexpr auto
 transposed(const same_as_typed_matrix auto &value) {
   using matrix = std::remove_cvref_t<decltype(value)>;
@@ -4435,15 +4452,6 @@ template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
 typed_matrix<Matrix, RowIndexes, ColumnIndexes>::data(this auto &&self)
     -> decltype(auto) {
   return std::forward_like<decltype(self)>(self.storage);
-}
-
-template <typename RowIndexes, typename ColumnIndexes>
-[[nodiscard]] constexpr auto make_typed_matrix(auto &&value) {
-  using type = decltype(value);
-  using matrix = std::remove_cvref_t<type>;
-
-  return typed_matrix<matrix, RowIndexes, ColumnIndexes>{
-      std::forward<type>(value)};
 }
 
 template <int Index>
