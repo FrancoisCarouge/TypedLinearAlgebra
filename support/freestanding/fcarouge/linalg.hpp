@@ -116,8 +116,8 @@ struct matrix {
       return
           [&]<std::size_t... Positions>(
               std::index_sequence<Positions...>) -> matrix<Type, Row, Other> {
-            return {{product_at<Positions / Other, Positions % Other>(lhs,
-                                                                      rhs)...}};
+            return {{matrix::product_at<Positions / Other, Positions % Other>(
+                lhs, rhs)...}};
           }(std::make_index_sequence<Row * Other>{});
     }
 
