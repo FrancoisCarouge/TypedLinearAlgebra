@@ -187,7 +187,6 @@ Typedefs</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ac41003c1ca8e0f92e0a0c8bee827121c" id="r_ac41003c1ca8e0f92e0a0c8bee827121c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac41003c1ca8e0f92e0a0c8bee827121c">operator/</a> (const rank_typed_matrix&lt; 0 &gt; auto &amp;lhs, const other auto &amp;rhs)</td></tr>
-<tr class="memitem:a628508ca8ad24e4dc4425bc92cb41956" id="r_a628508ca8ad24e4dc4425bc92cb41956"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a628508ca8ad24e4dc4425bc92cb41956">operator-</a> (const rank_typed_matrix&lt; 0 &gt; auto &amp;value)</td></tr>
 <tr class="memitem:a09164269dac3324dcdda78393657933d" id="r_a09164269dac3324dcdda78393657933d"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; </td></tr>
 <tr class="memitem:a09164269dac3324dcdda78393657933d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a09164269dac3324dcdda78393657933d">are_terms_multipliable</a> () -&gt; bool</td></tr>
 <tr class="memdesc:a09164269dac3324dcdda78393657933d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether every per-term product of the <span class="tt">Lhs * Rhs</span> matrix product converts to the type of its row-column's first term, as required to sum them.  <br /></td></tr>
@@ -228,6 +227,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ad978c01bfb7916300af3a28970bf7824" id="r_ad978c01bfb7916300af3a28970bf7824"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad978c01bfb7916300af3a28970bf7824">operator-</a> (const rank_typed_matrix&lt; 2 &gt; auto &amp;value)</td></tr>
 <tr class="memdesc:ad978c01bfb7916300af3a28970bf7824"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element-wise negation of a typed matrix.  <br /></td></tr>
 <tr class="memitem:a2344640d78c1f58a56551e030b6afc71" id="r_a2344640d78c1f58a56551e030b6afc71"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2344640d78c1f58a56551e030b6afc71">operator-</a> (const rank_typed_matrix&lt; 1 &gt; auto &amp;value)</td></tr>
+<tr class="memitem:a628508ca8ad24e4dc4425bc92cb41956" id="r_a628508ca8ad24e4dc4425bc92cb41956"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a628508ca8ad24e4dc4425bc92cb41956">operator-</a> (const rank_typed_matrix&lt; 0 &gt; auto &amp;value)</td></tr>
 <tr class="memitem:a303b231efb2cf893d3da21cab8d5f8c6" id="r_a303b231efb2cf893d3da21cab8d5f8c6"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a> (const same_as_typed_matrix auto &amp;lhs, const same_as_typed_matrix auto &amp;rhs)</td></tr>
 <tr class="memdesc:a303b231efb2cf893d3da21cab8d5f8c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies two matrices, or a matrix and a vector, of multipliable shapes and element types.  <br /></td></tr>
 <tr class="memitem:a8013b3b6d3d02c1caeae7afe29a3fe9b" id="r_a8013b3b6d3d02c1caeae7afe29a3fe9b"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8013b3b6d3d02c1caeae7afe29a3fe9b">operator*</a> (const same_as_typed_matrix auto &amp;lhs, const other auto &amp;rhs)</td></tr>
@@ -1542,7 +1542,7 @@ template&lt;int Index&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000012">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000013">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00150">150</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  151</span>                                                                             {</div>
@@ -1585,7 +1585,7 @@ template&lt;int Index&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000013">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000014">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00156">156</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  157</span>                                                              {</div>

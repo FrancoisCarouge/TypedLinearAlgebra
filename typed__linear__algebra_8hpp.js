@@ -36,6 +36,7 @@ var typed__linear__algebra_8hpp =
     [ "fcarouge::operator-", "namespacefcarouge.xhtml#ae6f2fed3e944cb891edc8ae34fd43b57", null ],
     [ "fcarouge::operator-", "namespacefcarouge.xhtml#a476be0a8c07e74b003ee7c132dd84017", null ],
     [ "fcarouge::operator-", "namespacefcarouge.xhtml#ab6a1b6f7873a10f4ec2fa8d6e14882dd", null ],
+    [ "fcarouge::operator-", "namespacefcarouge.xhtml#a628508ca8ad24e4dc4425bc92cb41956", null ],
     [ "fcarouge::operator-", "namespacefcarouge.xhtml#ab6014eb6c1cf2576e5b75ebb5b8c41ed", null ],
     [ "fcarouge::operator-", "namespacefcarouge.xhtml#a2344640d78c1f58a56551e030b6afc71", null ],
     [ "fcarouge::operator-", "namespacefcarouge.xhtml#a851f07d816a2f625ad6deeebdf91576e", null ],
