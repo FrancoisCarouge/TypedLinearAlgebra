@@ -41,6 +41,7 @@ For more information, please refer to <https://unlicense.org> */
 //! @note Freestanding compatible. The formatting and `std::chrono` support
 //! require a hosted implementation.
 
+#include "typed_linear_algebra/internal/chrono.hpp"
 #include "typed_linear_algebra/internal/utility.hpp"
 #include "typed_linear_algebra_forward.hpp"
 
@@ -50,6 +51,10 @@ For more information, please refer to <https://unlicense.org> */
 #include <tuple>
 #include <type_traits>
 #include <utility>
+
+#if __STDC_HOSTED__
+#include <format>
+#endif
 
 namespace fcarouge {
 namespace tla = typed_linear_algebra::internal;
@@ -711,6 +716,26 @@ template <typename To, typename From> struct element_caster {
 template <typename To, typename From>
 static inline constexpr element_caster<To, From> cast{};
 
+#if __STDC_HOSTED__
+template <typename To, tla::chrono_duration From>
+struct element_caster<To, From>;
+
+template <tla::chrono_duration To, typename From>
+struct element_caster<To, From>;
+
+template <tla::chrono_duration To, typename From>
+struct element_caster<To &, From &>;
+
+template <typename To, tla::chrono_time_point From>
+struct element_caster<To, From>;
+
+template <tla::chrono_time_point To, typename From>
+struct element_caster<To, From>;
+
+template <tla::chrono_time_point To, typename From>
+struct element_caster<To &, From &>;
+#endif // __STDC_HOSTED__
+
 //! @brief Element type computation CPO.
 //!
 //! @details Customization point object (CPO) for computing the element type of
@@ -753,6 +778,53 @@ template <char... Digits> constexpr auto operator""_i() noexcept {
 //! @}
 
 } // namespace fcarouge
+
+//! @name Adapters
+//! @{
+
+template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
+  requires fcarouge::rank_typed_matrix<
+      fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>, 1>
+struct std::tuple_size<
+    fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>>;
+
+template <std::size_t Index, typename Matrix, typename RowIndexes,
+          typename ColumnIndexes>
+  requires fcarouge::rank_typed_matrix<
+               fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>, 1> and
+           (Index <
+            std::tuple_size_v<RowIndexes> * std::tuple_size_v<ColumnIndexes>)
+struct std::tuple_element<
+    Index, fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>>;
+
+template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
+  requires fcarouge::rank_typed_matrix<
+      fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>, 0>
+struct std::tuple_size<
+    fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>>;
+
+template <std::size_t Index, typename Matrix, typename RowIndexes,
+          typename ColumnIndexes>
+  requires fcarouge::rank_typed_matrix<
+               fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>, 0> and
+           (Index == 0)
+struct std::tuple_element<
+    Index, fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>>;
+
+template <typename Lhs, typename Rhs, typename RowIndexes,
+          typename ColumnIndexes>
+  requires std::common_with<Lhs, Rhs>
+struct std::common_type<fcarouge::typed_matrix<Lhs, RowIndexes, ColumnIndexes>,
+                        fcarouge::typed_matrix<Rhs, RowIndexes, ColumnIndexes>>;
+
+#if __STDC_HOSTED__
+template <typename Matrix, typename RowIndexes, typename ColumnIndexes,
+          typename Char>
+struct std::formatter<fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>,
+                      Char>;
+#endif // __STDC_HOSTED__
+
+//! @}
 
 #include "typed_linear_algebra/algorithm/add.tpp"
 #include "typed_linear_algebra/algorithm/divide.tpp"
@@ -832,29 +904,31 @@ matrix_one_norm(const uniform_typed_matrix auto &value);
 
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<2> auto &value);
 [[nodiscard]] constexpr auto operator-(const rank_typed_matrix<1> auto &value);
+[[nodiscard]] constexpr auto operator-(const rank_typed_matrix<0> auto &value);
 
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
-  requires multipliable<decltype(lhs), decltype(rhs)>;
+  requires tla::multipliable<decltype(lhs), decltype(rhs)>;
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs)
   requires(not rank_typed_matrix<decltype(lhs), 0>) and
-          matrix_scalable_by<decltype(lhs), decltype(rhs)>;
+          tla::matrix_scalable_by<decltype(lhs), decltype(rhs)>;
 [[nodiscard]] constexpr auto operator*(const other auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
   requires(not rank_typed_matrix<decltype(rhs), 0>) and
-          matrix_scalable_by<decltype(rhs), decltype(lhs)>;
+          tla::matrix_scalable_by<decltype(rhs), decltype(lhs)>;
 [[nodiscard]] constexpr auto operator*(const rank_typed_matrix<0> auto &lhs,
                                        const rank_typed_matrix<0> auto &rhs);
 [[nodiscard]] constexpr auto operator*(const rank_typed_matrix<0> auto &lhs,
                                        const other auto &rhs)
-  requires scalable_by<
+  requires tla::scalable_by<
       typename std::remove_cvref_t<decltype(lhs)>::template element<>,
       decltype(rhs)>;
 [[nodiscard]] constexpr auto operator*(const other auto &lhs,
                                        const rank_typed_matrix<0> auto &rhs)
-  requires scalable_by<decltype(lhs), typename std::remove_cvref_t<
-                                          decltype(rhs)>::template element<>>;
+  requires tla::scalable_by<
+      decltype(lhs),
+      typename std::remove_cvref_t<decltype(rhs)>::template element<>>;
 
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs);
