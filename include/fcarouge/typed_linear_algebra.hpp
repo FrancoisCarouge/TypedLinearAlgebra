@@ -702,6 +702,16 @@ template <typename To, typename From> struct element_caster {
   [[nodiscard]] static constexpr auto operator()(From value) -> To;
 };
 
+//! @brief Element type computation CPO.
+//!
+//! @details Customization point object (CPO) for computing the element type of
+//! a matrix. The element type is computed from the row and column indexes of
+//! the matrix. The end-user can specialize this CPO to provide their own
+//! element type computation. This is a multiplication function object. Unlike
+//! `std::multiplies` the two operands and resulting types can be different: `W
+//! multiplies::operator(const U& lhs, const V& rhs)`.
+using tla::multiplies;
+
 //! @}
 
 //! @name Adapters
@@ -714,16 +724,6 @@ template <typename To, typename From> struct element_caster {
 //! types to/from the storage underlying types.
 template <typename To, typename From>
 static inline constexpr element_caster<To, From> cast{};
-
-//! @brief Element type computation CPO.
-//!
-//! @details Customization point object (CPO) for computing the element type of
-//! a matrix. The element type is computed from the row and column indexes of
-//! the matrix. The end-user can specialize this CPO to provide their own
-//! element type computation. This is a multiplication function object. Unlike
-//! `std::multiplies` the two operands and resulting types can be different: `W
-//! multiplies::operator(const U& lhs, const V& rhs)`.
-using tla::multiplies;
 
 //! @brief Get function argument-dependent lookup overload.
 //!
@@ -741,6 +741,22 @@ auto get(rank_typed_matrix<1> auto &&value) -> decltype(auto);
 template <int Index>
 auto get(rank_typed_matrix<0> auto &&value) -> decltype(auto);
 
+} // namespace fcarouge
+
+#if __STDC_HOSTED__
+template <typename Matrix, typename RowIndexes, typename ColumnIndexes,
+          typename Char>
+struct std::formatter<fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>,
+                      Char>;
+#endif // __STDC_HOSTED__
+
+namespace fcarouge {
+
+//! @}
+
+//! @name Literals
+//! @{
+
 namespace literals {
 //! @brief Integer literal operator to compile-time index.
 //!
@@ -757,18 +773,6 @@ template <char... Digits> constexpr auto operator""_i() noexcept {
 //! @}
 
 } // namespace fcarouge
-
-//! @name Adapters
-//! @{
-
-#if __STDC_HOSTED__
-template <typename Matrix, typename RowIndexes, typename ColumnIndexes,
-          typename Char>
-struct std::formatter<fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>,
-                      Char>;
-#endif // __STDC_HOSTED__
-
-//! @}
 
 #include "typed_linear_algebra/algorithm/add.tpp"
 #include "typed_linear_algebra/algorithm/divide.tpp"
