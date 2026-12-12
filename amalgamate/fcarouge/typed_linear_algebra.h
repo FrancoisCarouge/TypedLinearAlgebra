@@ -1311,6 +1311,10 @@ template <char... Digits> constexpr auto parse_digits() -> std::size_t {
 #include <type_traits>
 #include <utility>
 
+#if __STDC_HOSTED__
+#include <format>
+#endif
+
 namespace fcarouge {
 namespace tla = typed_linear_algebra::internal;
 
@@ -2013,6 +2017,18 @@ template <char... Digits> constexpr auto operator""_i() noexcept {
 //! @}
 
 } // namespace fcarouge
+
+//! @name Adapters
+//! @{
+
+#if __STDC_HOSTED__
+template <typename Matrix, typename RowIndexes, typename ColumnIndexes,
+          typename Char>
+struct std::formatter<fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>,
+                      Char>;
+#endif // __STDC_HOSTED__
+
+//! @}
 
 #ifndef FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_ADD_TPP
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_ADD_TPP
