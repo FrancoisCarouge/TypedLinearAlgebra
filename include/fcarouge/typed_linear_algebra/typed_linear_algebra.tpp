@@ -356,12 +356,12 @@ typed_matrix<Matrix, RowIndexes, ColumnIndexes>::data(this auto &&self)
   return std::forward_like<decltype(self)>(self.storage);
 }
 
-template <int Index>
+template <std::size_t Index>
 auto get(rank_typed_matrix<1> auto &&value) -> decltype(auto) {
   return (value.template at<Index>());
 }
 
-template <int Index>
+template <std::size_t Index>
 auto get(rank_typed_matrix<0> auto &&value) -> decltype(auto) {
   static_assert(Index == 0, "The index must be zero for a rank 0 matrix.");
 
