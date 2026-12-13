@@ -217,7 +217,9 @@ typed_column_vector;
 | --- | --- |
 | `std::common_type` | The typed matrix of the common type of the underlying matrices, with the same indexes. |
 | `std::formatter` | See [Format](#format). |
-| `std::tuple_size`, `std::tuple_element`, `get` | The tuple protocol of the vectors and singletons, in support of structured bindings. |
+| `std::tuple_size` | The element count of the vectors and singletons, in support of structured bindings. |
+| `std::tuple_element` | The type of an element of the vectors and singletons by its index, in support of structured bindings. |
+| `get` | The element of the vectors and singletons by its index, found by argument-dependent lookup, in support of structured bindings. |
 
 ### Format
 
