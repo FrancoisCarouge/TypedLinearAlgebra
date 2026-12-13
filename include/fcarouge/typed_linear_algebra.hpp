@@ -730,7 +730,7 @@ static inline constexpr element_caster<To, From> cast{};
 //! @details Also provides support for structured bindings.
 //!
 //! @complexity Constant time and space, `O(1)`.
-template <int Index>
+template <std::size_t Index>
 auto get(rank_typed_matrix<1> auto &&value) -> decltype(auto);
 
 //! @brief Get function argument-dependent lookup overload.
@@ -738,7 +738,7 @@ auto get(rank_typed_matrix<1> auto &&value) -> decltype(auto);
 //! @details Also provides support for structured bindings.
 //!
 //! @complexity Constant time and space, `O(1)`.
-template <int Index>
+template <std::size_t Index>
 auto get(rank_typed_matrix<0> auto &&value) -> decltype(auto);
 
 } // namespace fcarouge

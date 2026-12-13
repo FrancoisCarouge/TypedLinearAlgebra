@@ -29,6 +29,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+fail("1x3_negative_index_fail" BACKENDS "eigexed" "armadilloxed" "sparse")
 pass("1x1_const" BACKENDS "eigen" "eigexed" "armadilloxed" "armadillo" "sparse")
 pass("1x1" BACKENDS "eigen" "eigexed" "armadilloxed" "armadillo" "sparse")
 pass("1x3_const" BACKENDS "eigen" "eigexed" "armadilloxed" "armadillo" "sparse")
