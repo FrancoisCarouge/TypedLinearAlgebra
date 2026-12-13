@@ -213,7 +213,11 @@ typed_column_vector;
 
 ### Format
 
-A specialization of the standard formatter is provided for the typed matrix. Use `std::format` to store a formatted representation of the matrix. Standard format parameters to be supported. Hosted implementation only.
+A specialization of the standard formatter is provided for the typed matrix. A matrix formats every element with the formatter of its own type: a singleton as its element, a row vector as a list of elements, a column vector or a matrix as a list of rows. No format specification is supported yet. Hosted implementation only.
+
+```cpp
+std::println("{}", x); // [[3 m], [2 m/s], [1 m/s²]]
+```
 
 ### Literals
 

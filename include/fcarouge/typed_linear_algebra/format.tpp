@@ -34,7 +34,8 @@ For more information, please refer to <https://unlicense.org> */
 
 //! @file
 //!
-//! @brief Formatting support for the typed matrix.
+//! @brief The formatter definition, declared and documented in
+//! `typed_linear_algebra.hpp`.
 //!
 //! @note The standard `<format>` library is not part of the freestanding
 //! subset: a freestanding implementation omits this formatting support.
@@ -47,7 +48,6 @@ For more information, please refer to <https://unlicense.org> */
 #include <cstddef>
 #include <format>
 
-//! @brief Specialization of the standard formatter for the typed matrix.
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes,
           typename Char>
 struct std::formatter<fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>,

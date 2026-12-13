@@ -744,6 +744,15 @@ auto get(rank_typed_matrix<0> auto &&value) -> decltype(auto);
 } // namespace fcarouge
 
 #if __STDC_HOSTED__
+//! @brief Specialization of the standard formatter for the typed matrix.
+//!
+//! @details Formats every element with the formatter of its own type: a
+//! singleton as its element, a row vector as a list of elements, a column
+//! vector or a matrix as a list of rows. No format specification is supported.
+//! Hosted implementation only.
+//!
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space beyond
+//! the output, `O(1)`.
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes,
           typename Char>
 struct std::formatter<fcarouge::typed_matrix<Matrix, RowIndexes, ColumnIndexes>,
