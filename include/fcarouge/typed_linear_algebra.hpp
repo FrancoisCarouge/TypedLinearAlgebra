@@ -743,6 +743,20 @@ auto get(rank_typed_matrix<0> auto &&value) -> decltype(auto);
 
 } // namespace fcarouge
 
+//! @brief Common type specialization of two typed matrices of the same indexes.
+//!
+//! @details The typed matrix of the standard common type of the underlying
+//! matrices, with the same row and column indexes. None if the underlying
+//! matrices have no common type.
+//!
+//! @complexity That of the common type of the underlying matrices, at compile
+//! time.
+template <typename Lhs, typename Rhs, typename RowIndexes,
+          typename ColumnIndexes>
+  requires std::common_with<Lhs, Rhs>
+struct std::common_type<fcarouge::typed_matrix<Lhs, RowIndexes, ColumnIndexes>,
+                        fcarouge::typed_matrix<Rhs, RowIndexes, ColumnIndexes>>;
+
 #if __STDC_HOSTED__
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes,
           typename Char>

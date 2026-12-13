@@ -88,7 +88,7 @@ The library is header-only. Two single-header amalgamations are also published: 
 
 ### Public API
 
-![The public API of Typed Linear Algebra: the typed_matrix class template, its member types, construction, and element access, the concepts and customization points around it, its operations, aliases, literal, and standard library specializations, and the plug-in a user supplies.](https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/api.svg)
+![The public API of Typed Linear Algebra: the typed_matrix class template, its member types, construction, and element access, the concepts and customization points around it, its operations, aliases, literal, and adapters to the standard library, and the plug-in a user supplies.](https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/api.svg)
 
 Every public class, function, type, constant, and customization point of the library at a glance, detailed in the reference below.
 
@@ -210,6 +210,14 @@ typed_row_vector;
 template <typename Matrix, typename... RowIndexes>
 typed_column_vector;
 ```
+
+### Adapters
+
+| Adapter | Definition |
+| --- | --- |
+| `std::common_type` | The typed matrix of the common type of the underlying matrices, with the same indexes. |
+| `std::formatter` | See [Format](#format). |
+| `std::tuple_size`, `std::tuple_element`, `get` | The tuple protocol of the vectors and singletons, in support of structured bindings. |
 
 ### Format
 
