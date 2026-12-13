@@ -34,7 +34,8 @@ For more information, please refer to <https://unlicense.org> */
 
 //! @file
 //!
-//! @brief Common type support for the typed matrix.
+//! @brief The common type definition, declared and documented in
+//! `typed_linear_algebra.hpp`.
 
 #include "fcarouge/typed_linear_algebra_forward.hpp"
 
