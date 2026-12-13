@@ -58,6 +58,7 @@ target_sources(
       "fcarouge/typed_linear_algebra/common_type.tpp"
       "fcarouge/typed_linear_algebra/format.tpp"
       "fcarouge/typed_linear_algebra/internal/as_vector_span.hpp"
+      "fcarouge/typed_linear_algebra/internal/chrono.hpp"
       "fcarouge/typed_linear_algebra/internal/utility.hpp"
       "fcarouge/typed_linear_algebra/tuple.tpp"
       "fcarouge/typed_linear_algebra/typed_linear_algebra.tpp"

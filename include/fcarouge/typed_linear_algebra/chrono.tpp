@@ -48,6 +48,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #if __STDC_HOSTED__
 
+#include "fcarouge/typed_linear_algebra/internal/chrono.hpp"
 #include "fcarouge/typed_linear_algebra_forward.hpp"
 
 #include <chrono>
@@ -55,24 +56,10 @@ For more information, please refer to <https://unlicense.org> */
 #include <type_traits>
 
 namespace fcarouge {
-// True for a `std::chrono::duration`, regardless of its period or
-// representation.
-template <typename T>
-concept chrono_duration = std::same_as<
-    std::remove_cvref_t<T>,
-    std::chrono::duration<typename std::remove_cvref_t<T>::rep,
-                          typename std::remove_cvref_t<T>::period>>;
-
-// True for a `std::chrono::time_point`, regardless of its clock or duration.
-template <typename T>
-concept chrono_time_point = std::same_as<
-    std::remove_cvref_t<T>,
-    std::chrono::time_point<typename std::remove_cvref_t<T>::clock,
-                            typename std::remove_cvref_t<T>::duration>>;
-
 // Teach the typed linear algebra library how to convert underlying scalar
 // types to and from `std::chrono` durations.
-template <typename To, chrono_duration From> struct element_caster<To, From> {
+template <typename To, tla::chrono_duration From>
+struct element_caster<To, From> {
   [[nodiscard]] static constexpr auto operator()(From value) -> To {
     static_assert(std::same_as<typename From::rep, std::remove_cvref_t<To>>,
                   "The underlying storage type must be identical to the "
@@ -83,7 +70,8 @@ template <typename To, chrono_duration From> struct element_caster<To, From> {
   }
 };
 
-template <chrono_duration To, typename From> struct element_caster<To, From> {
+template <tla::chrono_duration To, typename From>
+struct element_caster<To, From> {
   [[nodiscard]] static constexpr auto operator()(From value) -> To {
     static_assert(std::same_as<typename To::rep, std::remove_cvref_t<From>>,
                   "The underlying storage type must be identical to the "
@@ -94,7 +82,7 @@ template <chrono_duration To, typename From> struct element_caster<To, From> {
   }
 };
 
-template <chrono_duration To, typename From>
+template <tla::chrono_duration To, typename From>
 struct element_caster<To &, From &> {
   // A duration reference cannot be safely materialized out of a representation
   // reference. The best we can do is a constant duration value to inform the
@@ -111,7 +99,8 @@ struct element_caster<To &, From &> {
 
 // Teach the typed linear algebra library how to convert underlying scalar
 // types to and from `std::chrono` time points, measured from their epoch.
-template <typename To, chrono_time_point From> struct element_caster<To, From> {
+template <typename To, tla::chrono_time_point From>
+struct element_caster<To, From> {
   [[nodiscard]] static constexpr auto operator()(From value) -> To {
     static_assert(
         std::same_as<typename From::rep, std::remove_cvref_t<To>>,
@@ -123,7 +112,8 @@ template <typename To, chrono_time_point From> struct element_caster<To, From> {
   }
 };
 
-template <chrono_time_point To, typename From> struct element_caster<To, From> {
+template <tla::chrono_time_point To, typename From>
+struct element_caster<To, From> {
   [[nodiscard]] static constexpr auto operator()(From value) -> To {
     static_assert(
         std::same_as<typename To::rep, std::remove_cvref_t<From>>,
@@ -135,7 +125,7 @@ template <chrono_time_point To, typename From> struct element_caster<To, From> {
   }
 };
 
-template <chrono_time_point To, typename From>
+template <tla::chrono_time_point To, typename From>
 struct element_caster<To &, From &> {
   // See the duration reference caster: a time point reference cannot be safely
   // materialized out of a representation reference.
