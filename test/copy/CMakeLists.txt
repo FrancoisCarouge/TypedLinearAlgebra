@@ -32,3 +32,4 @@ For more information, please refer to <https://unlicense.org> ]]
 pass(
   "5x5"
   BACKENDS "eigen" "eigexed" "nested_typed_eigen" "armadilloxed" "sparse")
+build("trivial" BACKENDS "freestanding" "sparse")

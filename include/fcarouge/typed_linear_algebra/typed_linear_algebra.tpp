@@ -61,6 +61,7 @@ constexpr auto typed_matrix<Matrix, RowIndexes, ColumnIndexes>::operator=(
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
 constexpr typed_matrix<Matrix, RowIndexes, ColumnIndexes>::typed_matrix(
     convertible_typed_matrix<typed_matrix> auto &&other)
+  requires(not std::same_as<std::remove_cvref_t<decltype(other)>, typed_matrix>)
     : storage{tla::converted_storage<typed_matrix>(
           std::forward<decltype(other)>(other))} {}
 
@@ -68,7 +69,9 @@ constexpr typed_matrix<Matrix, RowIndexes, ColumnIndexes>::typed_matrix(
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
 constexpr auto typed_matrix<Matrix, RowIndexes, ColumnIndexes>::operator=(
     convertible_typed_matrix<typed_matrix> auto &&other)
-    -> typed_matrix<Matrix, RowIndexes, ColumnIndexes> & {
+    -> typed_matrix<Matrix, RowIndexes, ColumnIndexes> &
+  requires(not std::same_as<std::remove_cvref_t<decltype(other)>, typed_matrix>)
+{
   storage = tla::converted_storage<typed_matrix>(
       std::forward<decltype(other)>(other));
   return *this;
