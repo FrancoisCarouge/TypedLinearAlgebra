@@ -34,8 +34,7 @@ For more information, please refer to <https://unlicense.org> */
 
 //! @file
 //!
-//! @brief The formatter definition, declared and documented in
-//! `typed_linear_algebra.hpp`.
+//! @brief Template implementation of the formatter adapter.
 //!
 //! @note The standard `<format>` library is not part of the freestanding
 //! subset: a freestanding implementation omits this formatting support.
