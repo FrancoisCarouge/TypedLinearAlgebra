@@ -1076,18 +1076,21 @@ constexpr auto keeps_fixed_elements() -> bool {
 //! element the storage cannot write whose value the conversion would change.
 //! Either way, the destination storage is constructed from the source storage,
 //! which a storage holding fewer elements, as a narrower sparsity pattern, may
-//! not be.
+//! not be. A typed matrix converts to its own type without verifying its
+//! elements, which overload resolution would otherwise do on each copy and move
+//! of a typed matrix, at a cost linear in its count of elements.
 //!
 //! @tparam From The source typed matrix type.
 //! @tparam To The destination typed matrix type.
 template <typename From, typename To>
 concept convertible_typed_matrix =
-    same_shape<From, To> and is_convertible_typed_matrix<From, To>() and
-    std::constructible_from<typename std::remove_cvref_t<To>::matrix,
-                            decltype(std::declval<const From &>().data())> and
-    (is_same_scale_typed_matrix<From, To>() or
-     (owning_storage<typename std::remove_cvref_t<To>::matrix> and
-      keeps_fixed_elements<From, To>()));
+    std::same_as<std::remove_cvref_t<From>, std::remove_cvref_t<To>> or
+    (same_shape<From, To> and is_convertible_typed_matrix<From, To>() and
+     std::constructible_from<typename std::remove_cvref_t<To>::matrix,
+                             decltype(std::declval<const From &>().data())> and
+     (is_same_scale_typed_matrix<From, To>() or
+      (owning_storage<typename std::remove_cvref_t<To>::matrix> and
+       keeps_fixed_elements<From, To>())));
 
 //! @brief The storage of the typed matrix `To` keeping the values of `from`.
 //!

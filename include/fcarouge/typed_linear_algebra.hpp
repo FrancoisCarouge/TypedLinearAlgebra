@@ -235,36 +235,26 @@ public:
   //! @brief Copy construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-  //! `O(1)`. At compile time, linear in the count of elements, `O(rc)` template
-  //! instantiations, once per type: overload resolution also checks the
-  //! converting constructor's conversion of every element.
+  //! `O(1)`.
   constexpr typed_matrix(const typed_matrix &other) = default;
 
   //! @brief Copy assign a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-  //! `O(1)`. At compile time, linear in the count of elements, `O(rc)` template
-  //! instantiations, once per type: overload resolution also checks the
-  //! converting constructor's conversion of every element.
+  //! `O(1)`.
   constexpr auto operator=(const typed_matrix &other)
       -> typed_matrix & = default;
 
   //! @brief Move construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, constant for a
-  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`. At
-  //! compile time, linear in the count of elements, `O(rc)` template
-  //! instantiations, once per type: overload resolution also checks the
-  //! converting constructor's conversion of every element.
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
   constexpr typed_matrix(typed_matrix &&other) = default;
 
   //! @brief Move construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, constant for a
-  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`. At
-  //! compile time, linear in the count of elements, `O(rc)` template
-  //! instantiations, once per type: overload resolution also checks the
-  //! converting constructor's conversion of every element.
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
   constexpr auto operator=(typed_matrix &&other) -> typed_matrix & = default;
 
   //! @brief Copy construct generalization of a compatible typed matrix.
@@ -301,24 +291,32 @@ public:
 
   //! @brief Move construct generalization of a compatible typed matrix.
   //!
-  //! @details Same element type requirements as the converting constructor.
+  //! @details Same element type requirements as the converting constructor. A
+  //! typed matrix of the same type, a non-const lvalue included, is taken by
+  //! the copy or move constructor instead.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Constant space, `O(1)`. At compile time, the conversion of every element
   //! is checked, `O(rc)` template instantiations.
   constexpr explicit(false)
-      typed_matrix(convertible_typed_matrix<typed_matrix> auto &&other);
+      typed_matrix(convertible_typed_matrix<typed_matrix> auto &&other)
+    requires(
+        not std::same_as<std::remove_cvref_t<decltype(other)>, typed_matrix>);
 
   //! @brief Move assign generalization of a compatible typed matrix.
   //!
-  //! @details Same element type requirements as the converting constructor.
+  //! @details Same element type requirements as the converting constructor. A
+  //! typed matrix of the same type, a non-const lvalue included, is taken by
+  //! the copy or move assignment operator instead.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Space linear in the count of elements, `O(rc)`, of the converted storage.
   //! At compile time, the conversion of every element is checked, `O(rc)`
   //! template instantiations.
   constexpr auto operator=(convertible_typed_matrix<typed_matrix> auto &&other)
-      -> typed_matrix &;
+      -> typed_matrix &
+    requires(
+        not std::same_as<std::remove_cvref_t<decltype(other)>, typed_matrix>);
 
   //! @brief Convert construct a singleton typed matrix from a single value.
   //!
