@@ -298,10 +298,8 @@ public:
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Constant space, `O(1)`. At compile time, the conversion of every element
   //! is checked, `O(rc)` template instantiations.
-  constexpr explicit(false)
-      typed_matrix(convertible_typed_matrix<typed_matrix> auto &&other)
-    requires(
-        not std::same_as<std::remove_cvref_t<decltype(other)>, typed_matrix>);
+  constexpr explicit(false) typed_matrix(
+      tla::other_convertible_typed_matrix<typed_matrix> auto &&other);
 
   //! @brief Move assign generalization of a compatible typed matrix.
   //!
@@ -313,10 +311,9 @@ public:
   //! Space linear in the count of elements, `O(rc)`, of the converted storage.
   //! At compile time, the conversion of every element is checked, `O(rc)`
   //! template instantiations.
-  constexpr auto operator=(convertible_typed_matrix<typed_matrix> auto &&other)
-      -> typed_matrix &
-    requires(
-        not std::same_as<std::remove_cvref_t<decltype(other)>, typed_matrix>);
+  constexpr auto
+  operator=(tla::other_convertible_typed_matrix<typed_matrix> auto &&other)
+      -> typed_matrix &;
 
   //! @brief Convert construct a singleton typed matrix from a single value.
   //!
