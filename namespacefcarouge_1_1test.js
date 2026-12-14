@@ -188,6 +188,9 @@ var namespacefcarouge_1_1test =
     [ "anonymous_namespace{1x3_mp_units_std.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_021x3__mp__units__std_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_021x3__mp__units__std_8cpp_03.xhtml#ad81098d1d123ccd993df3be8e4a9ce0a", null ]
     ] ],
+    [ "anonymous_namespace{1x3_negative_index_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_021x3__negative__index__fail_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_021x3__negative__index__fail_8cpp_03.xhtml#a1460920f617c186cc01fe1c5c118eb60", null ]
+    ] ],
     [ "anonymous_namespace{1x5_is_assignable.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_021x5__is__assignable_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_021x5__is__assignable_8cpp_03.xhtml#a72d79c49cf3c438e373616dbdc319cbd", null ]
     ] ],

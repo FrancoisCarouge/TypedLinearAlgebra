@@ -364,8 +364,9 @@ Aliases</h2>
 <div class="line">typed_column_vector;</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="format"></a>
 Format</h2>
-<p>A specialization of the standard formatter is provided for the typed matrix. Use <span class="tt">std::format</span> to store a formatted representation of the matrix. Standard format parameters to be supported. Hosted implementation only.</p>
-<h2 class="doxsection"><a class="anchor" id="literals"></a>
+<p>A specialization of the standard formatter is provided for the typed matrix. A matrix formats every element with the formatter of its own type: a singleton as its element, a row vector as a list of elements, a column vector or a matrix as a list of rows. No format specification is supported yet. Hosted implementation only.</p>
+<div class="fragment"><div class="line">std::println(<span class="stringliteral">&quot;{}&quot;</span>, x); <span class="comment">// [[3 m], [2 m/s], [1 m/s²]]</span></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="literals"></a>
 Literals</h2>
 <p>A user-defined literal <span class="tt">_i</span> operator in the <span class="tt"><a class="el" href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></span> namespace that converts a decimal integer literal into a compile-time index type permitting the use of traditional accessor operator with strong types.</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>literals::operator<span class="stringliteral">&quot;&quot;</span>_i;</div>
