@@ -1092,6 +1092,20 @@ concept convertible_typed_matrix =
       (owning_storage<typename std::remove_cvref_t<To>::matrix> and
        keeps_fixed_elements<From, To>())));
 
+//! @brief A typed matrix convertible to the typed matrix `To`, of another type.
+//!
+//! @details Practical to disambiguate the forwarding converting constructor and
+//! assignment operator from the copy and move ones, which then also take a
+//! non-const lvalue of the same type. The type is checked first, so a typed
+//! matrix of the same type is rejected without verifying its elements.
+//!
+//! @tparam From The source typed matrix type.
+//! @tparam To The destination typed matrix type.
+template <typename From, typename To>
+concept other_convertible_typed_matrix =
+    (not std::same_as<std::remove_cvref_t<From>, std::remove_cvref_t<To>>) and
+    convertible_typed_matrix<From, To>;
+
 //! @brief The storage of the typed matrix `To` keeping the values of `from`.
 //!
 //! @details Elements of one scale need no conversion: their storage is passed
