@@ -18,6 +18,7 @@ var index =
       ] ],
       [ "Operations", "index.xhtml#operations", null ],
       [ "Aliases", "index.xhtml#aliases", null ],
+      [ "Adapters", "index.xhtml#adapters", null ],
       [ "Format", "index.xhtml#format", null ],
       [ "Literals", "index.xhtml#literals", null ],
       [ "Concepts", "index.xhtml#concepts", null ],

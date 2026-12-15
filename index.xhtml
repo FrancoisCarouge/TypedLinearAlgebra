@@ -188,7 +188,7 @@ Include</h2>
 </div><!-- fragment --><p>The library is header-only. Two single-header amalgamations are also published: <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/amalgamate/fcarouge/typed_linear_algebra.h"><span class="tt">typed_linear_algebra.h</span></a>, the library alone, and <a href="https://francoiscarouge.github.io/TypedLinearAlgebra/amalgamate/fcarouge/typed_linear_algebra_mp_units_eigen.h"><span class="tt">typed_linear_algebra_mp_units_eigen.h</span></a>, the library with its mp-units and Eigen plug-in, for use with those libraries.</p>
 <h2 class="doxsection"><a class="anchor" id="public-api"></a>
 Public API</h2>
-<p><img src="https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/api.svg" alt="The public API of Typed Linear Algebra: the typed_matrix class template, its member types, construction, and element access, the concepts and customization points around it, its operations, aliases, literal, and standard library specializations, and the plug-in a user supplies." style="pointer-events: none;" class="inline"/></p>
+<p><img src="https://francoiscarouge.github.io/TypedLinearAlgebra/typed_linear_algebra/api.svg" alt="The public API of Typed Linear Algebra: the typed_matrix class template, its member types, construction, and element access, the concepts and customization points around it, its operations, aliases, literal, and adapters to the standard library, and the plug-in a user supplies." style="pointer-events: none;" class="inline"/></p>
 <p>Every public class, function, type, constant, and customization point of the library at a glance, detailed in the reference below.</p>
 <h2 class="doxsection"><a class="anchor" id="namespace"></a>
 Namespace</h2>
@@ -362,7 +362,23 @@ Aliases</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span>... RowIndexes&gt;</div>
 <div class="line">typed_column_vector;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="format"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="adapters"></a>
+Adapters</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Adapter  </th><th class="markdownTableHeadNone">Definition  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">std::common_type</span>  </td><td class="markdownTableBodyNone">The typed matrix of the common type of the underlying matrices, with the same indexes.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">std::formatter</span>  </td><td class="markdownTableBodyNone">See <a class="el" href="#format" title="Format">Format</a>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">std::tuple_size</span>  </td><td class="markdownTableBodyNone">The element count of the vectors and singletons, in support of structured bindings.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">std::tuple_element</span>  </td><td class="markdownTableBodyNone">The type of an element of the vectors and singletons by its index, in support of structured bindings.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">get</span>  </td><td class="markdownTableBodyNone">The element of the vectors and singletons by its index, found by argument-dependent lookup, in support of structured bindings.  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="format"></a>
 Format</h2>
 <p>A specialization of the standard formatter is provided for the typed matrix. A matrix formats every element with the formatter of its own type: a singleton as its element, a row vector as a list of elements, a column vector or a matrix as a list of rows. No format specification is supported yet. Hosted implementation only.</p>
 <div class="fragment"><div class="line">std::println(<span class="stringliteral">&quot;{}&quot;</span>, x); <span class="comment">// [[3 m], [2 m/s], [1 m/s²]]</span></div>

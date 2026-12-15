@@ -931,6 +931,10 @@ var namespacefcarouge_1_1test =
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02time__point__chrono__eigen__fail_8cpp_03.xhtml#ade4faa4668b58c7ea1c0b16fb2cf8cd3", null ]
     ] ],
     [ "anonymous_namespace{transpose_shape_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02transpose__shape__fail_8cpp_03.xhtml", null ],
+    [ "anonymous_namespace{trivial.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02trivial_8cpp_03.xhtml", [
+      [ "matrix23", "namespacefcarouge_1_1test_1_1anonymous__namespace_02trivial_8cpp_03.xhtml#a33e1579059d5b4f6914ea4ddf427017f", null ],
+      [ "vector3", "namespacefcarouge_1_1test_1_1anonymous__namespace_02trivial_8cpp_03.xhtml#ab6176a5daf18457c2e88bcd05bd2089a", null ]
+    ] ],
     [ "anonymous_namespace{typed_linear_algebra.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02typed__linear__algebra_8cpp_03.xhtml", [
       [ "matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02typed__linear__algebra_8cpp_03.xhtml#afa87651a6dde452c3bab402b23bea7b8", null ],
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02typed__linear__algebra_8cpp_03.xhtml#ac95c0a8b11bf9bdba7dc36475bce0dc0", null ]
