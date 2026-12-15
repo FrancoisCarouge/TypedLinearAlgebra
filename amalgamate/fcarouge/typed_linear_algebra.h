@@ -1107,18 +1107,35 @@ constexpr auto keeps_fixed_elements() -> bool {
 //! element the storage cannot write whose value the conversion would change.
 //! Either way, the destination storage is constructed from the source storage,
 //! which a storage holding fewer elements, as a narrower sparsity pattern, may
-//! not be.
+//! not be. A typed matrix converts to its own type without verifying its
+//! elements, which overload resolution would otherwise do on each copy and move
+//! of a typed matrix, at a cost linear in its count of elements.
 //!
 //! @tparam From The source typed matrix type.
 //! @tparam To The destination typed matrix type.
 template <typename From, typename To>
 concept convertible_typed_matrix =
-    same_shape<From, To> and is_convertible_typed_matrix<From, To>() and
-    std::constructible_from<typename std::remove_cvref_t<To>::matrix,
-                            decltype(std::declval<const From &>().data())> and
-    (is_same_scale_typed_matrix<From, To>() or
-     (owning_storage<typename std::remove_cvref_t<To>::matrix> and
-      keeps_fixed_elements<From, To>()));
+    std::same_as<std::remove_cvref_t<From>, std::remove_cvref_t<To>> or
+    (same_shape<From, To> and is_convertible_typed_matrix<From, To>() and
+     std::constructible_from<typename std::remove_cvref_t<To>::matrix,
+                             decltype(std::declval<const From &>().data())> and
+     (is_same_scale_typed_matrix<From, To>() or
+      (owning_storage<typename std::remove_cvref_t<To>::matrix> and
+       keeps_fixed_elements<From, To>())));
+
+//! @brief A typed matrix convertible to the typed matrix `To`, of another type.
+//!
+//! @details Practical to disambiguate the forwarding converting constructor and
+//! assignment operator from the copy and move ones, which then also take a
+//! non-const lvalue of the same type. The type is checked first, so a typed
+//! matrix of the same type is rejected without verifying its elements.
+//!
+//! @tparam From The source typed matrix type.
+//! @tparam To The destination typed matrix type.
+template <typename From, typename To>
+concept other_convertible_typed_matrix =
+    (not std::same_as<std::remove_cvref_t<From>, std::remove_cvref_t<To>>) and
+    convertible_typed_matrix<From, To>;
 
 //! @brief The storage of the typed matrix `To` keeping the values of `from`.
 //!
@@ -1495,36 +1512,26 @@ public:
   //! @brief Copy construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-  //! `O(1)`. At compile time, linear in the count of elements, `O(rc)` template
-  //! instantiations, once per type: overload resolution also checks the
-  //! converting constructor's conversion of every element.
+  //! `O(1)`.
   constexpr typed_matrix(const typed_matrix &other) = default;
 
   //! @brief Copy assign a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
-  //! `O(1)`. At compile time, linear in the count of elements, `O(rc)` template
-  //! instantiations, once per type: overload resolution also checks the
-  //! converting constructor's conversion of every element.
+  //! `O(1)`.
   constexpr auto operator=(const typed_matrix &other)
       -> typed_matrix & = default;
 
   //! @brief Move construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, constant for a
-  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`. At
-  //! compile time, linear in the count of elements, `O(rc)` template
-  //! instantiations, once per type: overload resolution also checks the
-  //! converting constructor's conversion of every element.
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
   constexpr typed_matrix(typed_matrix &&other) = default;
 
   //! @brief Move construct a typed matrix.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, constant for a
-  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`. At
-  //! compile time, linear in the count of elements, `O(rc)` template
-  //! instantiations, once per type: overload resolution also checks the
-  //! converting constructor's conversion of every element.
+  //! backend moving its storage by pointer, `O(1)`. Constant space, `O(1)`.
   constexpr auto operator=(typed_matrix &&other) -> typed_matrix & = default;
 
   //! @brief Copy construct generalization of a compatible typed matrix.
@@ -1561,23 +1568,28 @@ public:
 
   //! @brief Move construct generalization of a compatible typed matrix.
   //!
-  //! @details Same element type requirements as the converting constructor.
+  //! @details Same element type requirements as the converting constructor. A
+  //! typed matrix of the same type, a non-const lvalue included, is taken by
+  //! the copy or move constructor instead.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Constant space, `O(1)`. At compile time, the conversion of every element
   //! is checked, `O(rc)` template instantiations.
-  constexpr explicit(false)
-      typed_matrix(convertible_typed_matrix<typed_matrix> auto &&other);
+  constexpr explicit(false) typed_matrix(
+      tla::other_convertible_typed_matrix<typed_matrix> auto &&other);
 
   //! @brief Move assign generalization of a compatible typed matrix.
   //!
-  //! @details Same element type requirements as the converting constructor.
+  //! @details Same element type requirements as the converting constructor. A
+  //! typed matrix of the same type, a non-const lvalue included, is taken by
+  //! the copy or move assignment operator instead.
   //!
   //! @complexity Linear in the count of elements, `O(rc)`, each converted.
   //! Space linear in the count of elements, `O(rc)`, of the converted storage.
   //! At compile time, the conversion of every element is checked, `O(rc)`
   //! template instantiations.
-  constexpr auto operator=(convertible_typed_matrix<typed_matrix> auto &&other)
+  constexpr auto
+  operator=(tla::other_convertible_typed_matrix<typed_matrix> auto &&other)
       -> typed_matrix &;
 
   //! @brief Convert construct a singleton typed matrix from a single value.
@@ -2002,6 +2014,20 @@ template <std::size_t Index>
 auto get(rank_typed_matrix<0> auto &&value) -> decltype(auto);
 
 } // namespace fcarouge
+
+//! @brief Common type specialization of two typed matrices of the same indexes.
+//!
+//! @details The typed matrix of the standard common type of the underlying
+//! matrices, with the same row and column indexes. None if the underlying
+//! matrices have no common type.
+//!
+//! @complexity That of the common type of the underlying matrices, at compile
+//! time.
+template <typename Lhs, typename Rhs, typename RowIndexes,
+          typename ColumnIndexes>
+  requires std::common_with<Lhs, Rhs>
+struct std::common_type<fcarouge::typed_matrix<Lhs, RowIndexes, ColumnIndexes>,
+                        fcarouge::typed_matrix<Rhs, RowIndexes, ColumnIndexes>>;
 
 #if __STDC_HOSTED__
 //! @brief Specialization of the standard formatter for the typed matrix.
@@ -3932,7 +3958,8 @@ struct element_caster<To &, From &> {
 
 //! @file
 //!
-//! @brief Common type support for the typed matrix.
+//! @brief The common type definition, declared and documented in
+//! `typed_linear_algebra.hpp`.
 
 
 
@@ -4186,14 +4213,14 @@ constexpr auto typed_matrix<Matrix, RowIndexes, ColumnIndexes>::operator=(
 //! @todo Verify storage (?) compatibility.
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
 constexpr typed_matrix<Matrix, RowIndexes, ColumnIndexes>::typed_matrix(
-    convertible_typed_matrix<typed_matrix> auto &&other)
+    tla::other_convertible_typed_matrix<typed_matrix> auto &&other)
     : storage{tla::converted_storage<typed_matrix>(
           std::forward<decltype(other)>(other))} {}
 
 //! @todo Verify storage (?) compatibility.
 template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
 constexpr auto typed_matrix<Matrix, RowIndexes, ColumnIndexes>::operator=(
-    convertible_typed_matrix<typed_matrix> auto &&other)
+    tla::other_convertible_typed_matrix<typed_matrix> auto &&other)
     -> typed_matrix<Matrix, RowIndexes, ColumnIndexes> & {
   storage = tla::converted_storage<typed_matrix>(
       std::forward<decltype(other)>(other));
