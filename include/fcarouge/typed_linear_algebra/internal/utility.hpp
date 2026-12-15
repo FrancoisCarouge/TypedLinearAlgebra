@@ -1021,6 +1021,141 @@ template <typename Matrix>
 concept owning_storage = std::default_initializable<Matrix> and
                          not requires(Matrix &value) { value.data_handle(); };
 
+//! @brief Concept of a typed matrix a compound assignment can modify: not
+//! constant, of a storage holding its own elements or of a view of elements it
+//! can write, which neither an expression nor a view of constant elements is.
+template <typename Type>
+concept modifiable_typed_matrix =
+    same_as_typed_matrix<Type> and
+    (not std::is_const_v<std::remove_reference_t<Type>>) and
+    (owning_storage<typename std::remove_cvref_t<Type>::matrix> or
+     std::is_assignable_v<
+         decltype(read_element<std::remove_cvref_t<Type>::columns>(
+             std::declval<typename std::remove_cvref_t<Type>::matrix &>(),
+             std::size_t{0}, std::size_t{0})),
+         typename std::remove_cvref_t<Type>::underlying>);
+
+//! @brief Concept of a conversion keeping the fraction of a value, which the
+//! implicit conversion of a floating-point number to an integer loses.
+template <typename From, typename To>
+concept keeps_fraction = not(std::floating_point<From> and std::integral<To>);
+
+//! @brief Whether a result of the stored numbers of elements of type `From`
+//! assigns as is to elements of type `To`.
+//!
+//! @details The element converts implicitly, keeping its fraction, and the
+//! types are of one scale, as the numbers are not converted.
+template <typename From, typename To, typename FromUnderlying,
+          typename ToUnderlying>
+[[nodiscard]] consteval auto is_assignable_in_place() -> bool {
+  if constexpr (std::is_convertible_v<From, To> and keeps_fraction<From, To>) {
+    return is_same_scale<From, To, FromUnderlying, ToUnderlying>();
+  } else {
+    return false;
+  }
+}
+
+//! @brief Whether each element of an element-wise operation assigns in place to
+//! that of its left operand.
+//!
+//! @details The operands are of one scale, as their stored numbers are combined
+//! directly, and the typed result converts to the left operand's element type.
+//!
+//! @tparam Operation The function object of the operation.
+//! @tparam Lhs The left operand typed matrix type, the result.
+//! @tparam Rhs The right operand typed matrix type, of the same shape.
+template <typename Operation, typename Lhs, typename Rhs>
+[[nodiscard]] consteval auto is_elementwise_assignable() -> bool {
+  return all_of_distinct_positions<Lhs, Rhs>([](auto i, auto j) -> bool {
+    using lhs_element = element_at<Lhs, i, j>;
+    using rhs_element = element_at<Rhs, i, j>;
+
+    // The scale first: the operation may hard-error instead of being absent,
+    // as in Au between dimensions.
+    if constexpr (not is_same_scale<lhs_element, rhs_element,
+                                    typename Lhs::underlying,
+                                    typename Rhs::underlying>()) {
+      return false;
+    } else if constexpr (std::invocable<Operation, const lhs_element &,
+                                        const rhs_element &>) {
+      using result = std::remove_cvref_t<std::invoke_result_t<
+          Operation, const lhs_element &, const rhs_element &>>;
+
+      return std::is_convertible_v<result, lhs_element> and
+             keeps_fraction<result, lhs_element>;
+    } else {
+      return false;
+    }
+  });
+}
+
+//! @brief Concept of typed matrices, singletons excepted, whose element-wise
+//! operation assigns in place to the left operand.
+//!
+//! @details Of one storage type: a backend may hard-error on mixing two, as
+//! Eigen does.
+template <typename Operation, typename Lhs, typename Rhs>
+concept elementwise_assignable =
+    modifiable_typed_matrix<Lhs> and same_shape<Lhs, Rhs> and
+    (not rank_typed_matrix<Lhs, 0>) and
+    std::same_as<typename std::remove_cvref_t<Rhs>::underlying,
+                 typename std::remove_cvref_t<Lhs>::underlying> and
+    is_elementwise_assignable<Operation, std::remove_cvref_t<Lhs>,
+                              std::remove_cvref_t<Rhs>>();
+
+//! @brief Concept of elements an operation can be asked of without a hard
+//! error, which Au's addition of two dimensions is: those of a product, of a
+//! common type, or converting to the assigned one.
+template <typename Operation, typename Lhs, typename Rhs>
+concept combinable = std::same_as<Operation, std::multiplies<>> or
+                     std::is_convertible_v<Rhs, Lhs> or
+                     requires { typename std::common_type_t<Lhs, Rhs>; };
+
+//! @brief Concept of a singleton whose operation with an element assigns to it.
+//!
+//! @details Computed on the typed elements, the scales of which may then
+//! differ, as for the binary operators of a singleton.
+template <typename Operation, typename Lhs, typename Element>
+concept singleton_assignable =
+    modifiable_typed_matrix<Lhs> and rank_typed_matrix<Lhs, 0> and
+    combinable<Operation, element_at<Lhs, 0, 0>,
+               std::remove_cvref_t<Element>> and
+    std::invocable<Operation, const element_at<Lhs, 0, 0> &,
+                   const std::remove_cvref_t<Element> &> and
+    std::is_convertible_v<
+        std::invoke_result_t<Operation, const element_at<Lhs, 0, 0> &,
+                             const std::remove_cvref_t<Element> &>,
+        element_at<Lhs, 0, 0>> and
+    keeps_fraction<std::remove_cvref_t<std::invoke_result_t<
+                       Operation, const element_at<Lhs, 0, 0> &,
+                       const std::remove_cvref_t<Element> &>>,
+                   element_at<Lhs, 0, 0>>;
+
+//! @brief Assign to a singleton the result of an operation on typed elements.
+template <typename Operation>
+constexpr void assign_singleton(auto &lhs, const auto &value) {
+  using lhs_element = element_at<decltype(lhs), 0, 0>;
+
+  // Copy-initialization: the implicit conversion the concept verified.
+  const lhs_element result = Operation{}(lhs.template at<>(), value);
+
+  lhs.template at<>(result);
+}
+
+//! @brief Whether each element of a result assigns in place to that of the
+//! typed matrix of the same shape.
+//!
+//! @tparam From The result typed matrix type.
+//! @tparam To The assigned typed matrix type.
+template <typename From, typename To>
+[[nodiscard]] consteval auto is_result_assignable() -> bool {
+  return all_of_distinct_positions<To, From>([](auto i, auto j) -> bool {
+    return is_assignable_in_place<element_at<From, i, j>, element_at<To, i, j>,
+                                  typename From::underlying,
+                                  typename To::underlying>();
+  });
+}
+
 //! @brief Whether each element the storage of `To` cannot write keeps its value
 //! on conversion from `From`.
 //!

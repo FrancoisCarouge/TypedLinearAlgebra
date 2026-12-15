@@ -44,9 +44,15 @@ inline constexpr std::size_t columns{${COLUMNS}};
 using typed = matrix<float, rows, columns>;
 using typed_factor = matrix<float, columns, rows>;
 
+//! @brief The square factor keeping the shape of the typed matrix.
+using typed_square = matrix<float, columns, columns>;
+
 //! @brief The freestanding storage of the typed matrix and of its factor.
 using storage = freestanding::matrix<float, rows, columns>;
 using storage_factor = freestanding::matrix<float, columns, rows>;
+
+//! @brief The freestanding storage of the square factor.
+using storage_square = freestanding::matrix<float, columns, columns>;
 } // namespace fcarouge::benchmark
 
 //! @brief The entry points of the operations, each linked alone, of the typed
@@ -54,13 +60,16 @@ using storage_factor = freestanding::matrix<float, columns, rows>;
 //! operation.
 //!
 //! @details The operands are the caller's. A matrix result is statically
-//! allocated, a scalar result returned. The equality has no storage operation:
-//! the library implements it over the typed elements.
+//! allocated, a scalar result returned, and a compound assignment updates the
+//! caller's. The equality has no storage operation: the library implements it
+//! over the typed elements.
 extern "C" {
 using fcarouge::benchmark::storage;
 using fcarouge::benchmark::storage_factor;
+using fcarouge::benchmark::storage_square;
 using fcarouge::benchmark::typed;
 using fcarouge::benchmark::typed_factor;
+using fcarouge::benchmark::typed_square;
 
 [[gnu::flatten]] auto typed_addition(const typed &lhs, const typed &rhs)
     -> const decltype(lhs + rhs) * {
@@ -146,6 +155,58 @@ using fcarouge::benchmark::typed_factor;
   static decltype(lhs * rhs) result;
   result = lhs * rhs;
   return &result;
+}
+
+[[gnu::flatten]] auto typed_addition_assignment(typed &lhs, const typed &rhs)
+    -> const typed * {
+  lhs += rhs;
+  return &lhs;
+}
+
+[[gnu::flatten]] auto storage_addition_assignment(storage &lhs,
+                                                  const storage &rhs)
+    -> const storage * {
+  lhs += rhs;
+  return &lhs;
+}
+
+[[gnu::flatten]] auto typed_subtraction_assignment(typed &lhs, const typed &rhs)
+    -> const typed * {
+  lhs -= rhs;
+  return &lhs;
+}
+
+[[gnu::flatten]] auto storage_subtraction_assignment(storage &lhs,
+                                                     const storage &rhs)
+    -> const storage * {
+  lhs -= rhs;
+  return &lhs;
+}
+
+[[gnu::flatten]] auto typed_scale_assignment(typed &lhs, float rhs)
+    -> const typed * {
+  lhs *= rhs;
+  return &lhs;
+}
+
+[[gnu::flatten]] auto storage_scale_assignment(storage &lhs, float rhs)
+    -> const storage * {
+  lhs *= rhs;
+  return &lhs;
+}
+
+[[gnu::flatten]] auto typed_product_assignment(typed &lhs,
+                                               const typed_square &rhs)
+    -> const typed * {
+  lhs *= rhs;
+  return &lhs;
+}
+
+[[gnu::flatten]] auto storage_product_assignment(storage &lhs,
+                                                 const storage_square &rhs)
+    -> const storage * {
+  lhs = lhs * rhs;
+  return &lhs;
 }
 
 [[gnu::flatten]] auto typed_equal_to(const typed &lhs, const typed &rhs)
