@@ -30,11 +30,14 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("addition_2x2" BACKENDS "freestanding")
+build("addition_assignment_2x2" BACKENDS "freestanding")
 build("constructor_2x3" BACKENDS "freestanding")
 build("equal_to_2x2" BACKENDS "freestanding")
 build("freestanding" BACKENDS "freestanding")
 build("minus_2x2" BACKENDS "freestanding")
 build("multiplication_2x3_3x2" BACKENDS "freestanding")
 build("multiplication_3x2_2x3" BACKENDS "freestanding")
+build("multiplication_assignment_2x2" BACKENDS "freestanding")
 build("multiplication_scalar" BACKENDS "freestanding")
 build("subtraction_2x2" BACKENDS "freestanding")
+build("subtraction_assignment_2x2" BACKENDS "freestanding")

@@ -42,6 +42,18 @@ fail(
 fail(
   "addition_2x2_nholthaus_fail"
   BACKENDS "nholthaus_armadillo" "nholthaus_eigen" "nholthaus_sparse")
+fail(
+  "addition_assignment_2x2_au_fail"
+  BACKENDS "au_armadillo" "au_eigen" "au_sparse")
+fail(
+  "addition_assignment_2x2_chrono_fail"
+  BACKENDS "chrono_armadillo" "chrono_eigen" "chrono_sparse")
+fail(
+  "addition_assignment_2x2_mp_units_fail"
+  BACKENDS "mp_units_armadillo" "mp_units_eigen" "mp_units_sparse")
+fail(
+  "addition_assignment_2x2_nholthaus_fail"
+  BACKENDS "nholthaus_armadillo" "nholthaus_eigen" "nholthaus_sparse")
 fail("addition_au_fail" BACKENDS "au_armadillo" "au_eigen" "au_sparse")
 fail(
   "addition_chrono_fail"
@@ -92,6 +104,18 @@ fail(
   BACKENDS "mp_units_armadillo" "mp_units_eigen" "mp_units_sparse")
 fail(
   "subtraction_2x2_nholthaus_fail"
+  BACKENDS "nholthaus_armadillo" "nholthaus_eigen" "nholthaus_sparse")
+fail(
+  "subtraction_assignment_2x2_au_fail"
+  BACKENDS "au_armadillo" "au_eigen" "au_sparse")
+fail(
+  "subtraction_assignment_2x2_chrono_fail"
+  BACKENDS "chrono_armadillo" "chrono_eigen" "chrono_sparse")
+fail(
+  "subtraction_assignment_2x2_mp_units_fail"
+  BACKENDS "mp_units_armadillo" "mp_units_eigen" "mp_units_sparse")
+fail(
+  "subtraction_assignment_2x2_nholthaus_fail"
   BACKENDS "nholthaus_armadillo" "nholthaus_eigen" "nholthaus_sparse")
 fail("subtraction_au_fail" BACKENDS "au_armadillo" "au_eigen" "au_sparse")
 fail(

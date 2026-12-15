@@ -4,6 +4,10 @@ All notable changes to TypedLinearAlgebra are documented here. The format follow
 
 ## [Unreleased]
 
+### Added
+
+- The compound assignments `+=`, `-=`, and `*=`, by a matrix or a scalar, delegating to the backend, where the result keeps the shape and the types of the assigned matrix.
+
 ### Changed
 
 - Requires CMake 4.5, up from 4.3.
