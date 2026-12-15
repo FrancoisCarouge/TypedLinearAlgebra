@@ -65,6 +65,15 @@ if(BUILD_BENCHMARKING)
 
   set(DEPENDENCIES "")
 
+  bench("compound_assignment" "2" BACKENDS "eigexed" "armadilloxed" "sparse")
+  bench("compound_assignment" "4" BACKENDS "eigexed" "armadilloxed" "sparse")
+  bench("compound_assignment" "8" BACKENDS "eigexed" "armadilloxed" "sparse")
+  bench("compound_assignment" "16" BACKENDS "eigexed" "armadilloxed" "sparse")
+endif()
+
+bench("compound_assignment" "32" BACKENDS "eigexed" "armadilloxed" "sparse")
+
+if(BUILD_BENCHMARKING)
   bench("eigen_product" "1" BACKENDS "eigen")
   bench("eigen_product" "2" BACKENDS "eigen")
   bench("eigen_product" "4" BACKENDS "eigen")

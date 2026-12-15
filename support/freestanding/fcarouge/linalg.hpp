@@ -55,7 +55,8 @@ namespace fcarouge::freestanding {
 //! @brief Compile-time sized matrix storage.
 //!
 //! @details Supporting the element access, the addition, the subtraction, the
-//! negation, the matrix multiplication, and the scaling by a scalar factor.
+//! negation, the matrix multiplication, and the scaling by a scalar factor, the
+//! addition, the subtraction, and the scaling in place included.
 //!
 //! @tparam Type The matrix element type.
 //! @tparam Row The number of rows of the matrix.
@@ -100,6 +101,35 @@ struct matrix {
                                                 const matrix &rhs) -> matrix {
     return transform(
         [&lhs](const Type &element) -> Type { return lhs * element; }, rhs);
+  }
+
+  //! @brief Element-wise addition of a matrix, in place.
+  friend constexpr auto operator+=(matrix &lhs, const matrix &rhs) -> matrix & {
+    for (std::size_t i{0}; i < Row * Column; ++i) {
+      lhs.elements[i] += rhs.elements[i];
+    }
+
+    return lhs;
+  }
+
+  //! @brief Element-wise subtraction of a matrix, in place.
+  friend constexpr auto operator-=(matrix &lhs, const matrix &rhs) -> matrix & {
+    for (std::size_t i{0}; i < Row * Column; ++i) {
+      lhs.elements[i] -= rhs.elements[i];
+    }
+
+    return lhs;
+  }
+
+  //! @brief Scaling of a matrix by a scalar factor, in place.
+  //!
+  //! @details The factor is taken by value: it may be an element of the matrix.
+  friend constexpr auto operator*=(matrix &lhs, Type rhs) -> matrix & {
+    for (Type &element : lhs.elements) {
+      element *= rhs;
+    }
+
+    return lhs;
   }
 
   //! @brief Matrix multiplication.

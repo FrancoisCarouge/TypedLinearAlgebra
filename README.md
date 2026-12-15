@@ -188,6 +188,9 @@ The following useful operations are supported. This library attempts to align it
 | `*` | Multiplication where the factors are of multipliable shapes and multipliable types. |
 | `/` | Solution, if there exists one, to the inverse multiplication, where the factor are of compatible shapes and types. |
 | `+` | Addition where the terms are of identical shapes and addable types. |
+| `+=` | Addition assignment, where the result keeps the types of the assigned matrix. |
+| `-=` | Subtraction assignment, where the result keeps the types of the assigned matrix. |
+| `*=` | Multiplication assignment by a matrix or a scalar, where the product keeps the shape and the types of the assigned matrix. |
 | `==` | Direct, strict equality comparison, with traditional floating-point comparison pitfalls. |
 | `add` | Element-wise add two matrices. |
 | `dot` | Sum of the products of the corresponding elements of two vectors. |
@@ -200,6 +203,8 @@ The following useful operations are supported. This library attempts to align it
 | `matrix_vector_product` | Matrix-vector product. |
 | `scale` | Multiply matrix elements by a scalar. |
 | `transposed` | Transpose the input matrix. |
+
+The compound assignments follow the aliasing rules of the backend: evaluate a right operand such as `transposed(a)` before `a += transposed(a)`.
 
 ### Aliases
 
@@ -338,7 +343,7 @@ Type safety cannot be guaranteed at compilation time without **index safety**. T
 
 The speed of the typed matrix product is compared to that of its backends in the [benchmarks](https://github.com/FrancoisCarouge/TypedLinearAlgebra/blob/master/benchmark/README.md).
 
-The [embedded footprint](https://francoiscarouge.github.io/TypedLinearAlgebra/footprint.xhtml) reports the flash, RAM, and worst-case stack sizes of the operations of the freestanding backend on a bare-metal Arm Cortex-M4 target, for the typed matrix and for its untyped storage. The typing costs zero bytes for the addition, the subtraction, the negation, the scaling, and the product, verified by the continuous integration.
+The [embedded footprint](https://francoiscarouge.github.io/TypedLinearAlgebra/footprint.xhtml) reports the flash, RAM, and worst-case stack sizes of the operations of the freestanding backend on a bare-metal Arm Cortex-M4 target, for the typed matrix and for its untyped storage. The typing costs zero bytes for the addition, the subtraction, the negation, the scaling, the product, and their compound assignments, verified by the continuous integration.
 
 ### Projects
 

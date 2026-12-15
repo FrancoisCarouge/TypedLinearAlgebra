@@ -32,7 +32,60 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_SUBTRACT_TPP
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_SUBTRACT_TPP
 
+#include <functional>
+
+#ifdef __cpp_lib_linalg
+
+#include <linalg>
+
+#endif
+
 namespace fcarouge {
+namespace typed_linear_algebra::internal {
+//! @brief Concept of a storage with the subtraction assignment of another.
+template <typename Lhs, typename Rhs>
+concept subtraction_assignable_storage =
+    requires(Lhs &lhs, const Rhs &rhs) { lhs -= rhs; };
+
+//! @brief Concept of a storage holding its own elements, which can be assigned
+//! its subtraction with another: a view assigned would view other elements.
+template <typename Lhs, typename Rhs>
+concept assignable_subtraction_storage =
+    owning_storage<Lhs> and
+    requires(Lhs &lhs, const Rhs &rhs) { lhs = lhs - rhs; };
+
+#ifdef __cpp_lib_linalg
+
+//! @brief Concept of a storage the standard linear algebra subtracts from in
+//! place.
+template <typename Lhs, typename Rhs>
+concept linalg_subtraction_assignable_storage = requires(Lhs &lhs,
+                                                         const Rhs &rhs) {
+  std::linalg::add(
+      lhs, std::linalg::scaled(std::declval<underlying_t<Lhs>>(), rhs), lhs);
+};
+
+#else
+
+template <typename Lhs, typename Rhs>
+concept linalg_subtraction_assignable_storage = false;
+
+#endif
+
+//! @brief Concept of typed matrices with a subtraction assignment.
+template <typename Lhs, typename Rhs>
+concept subtraction_assignable =
+    elementwise_assignable<std::minus<>, Lhs, Rhs> and
+    (subtraction_assignable_storage<
+         typename std::remove_cvref_t<Lhs>::matrix,
+         typename std::remove_cvref_t<Rhs>::matrix> or
+     assignable_subtraction_storage<
+         typename std::remove_cvref_t<Lhs>::matrix,
+         typename std::remove_cvref_t<Rhs>::matrix> or
+     linalg_subtraction_assignable_storage<
+         typename std::remove_cvref_t<Lhs>::matrix,
+         typename std::remove_cvref_t<Rhs>::matrix>);
+} // namespace typed_linear_algebra::internal
 
 //! @brief Element-wise subtraction of two typed matrices of the same shape.
 //!
@@ -157,6 +210,74 @@ namespace fcarouge {
                                        const other auto &rhs) {
   //! @todo Should there be constraints on the type?
   return lhs.template at<>() - rhs;
+}
+
+//! @brief Element-wise subtraction assignment of two typed matrices of the same
+//! shape.
+//!
+//! @details Computes `lhs = lhs - rhs` in place, through the backend's
+//! subtraction assignment, the standard linear algebra `add` of a view, or, for
+//! a backend without either, the assignment of the backend's subtraction.
+//! Available when each result element converts implicitly to that of `lhs`,
+//! without losing its fraction, the operands are of one scale and one storage
+//! type, and the storage of `lhs` can hold the result: the type of `lhs` cannot
+//! change. A singleton computes on typed elements instead, of any scale.
+//!
+//! @pre As for the backend's assignment, `rhs` does not read elements of `lhs`
+//! at other positions, as a transposition of `lhs` does: evaluate it first.
+//!
+//! @return The assigned matrix.
+//!
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+//! `O(1)`, for a backend operating in place. At compile time, linear in the
+//! counts of rows and columns, and in the count `d` of distinct element types,
+//! `O(r + c + d)` template instantiations.
+constexpr auto operator-=(same_as_typed_matrix auto &lhs,
+                          const same_as_typed_matrix auto &rhs) -> auto &
+  requires tla::subtraction_assignable<decltype(lhs), decltype(rhs)>
+{
+  using lhs_storage = typename std::remove_cvref_t<decltype(lhs)>::matrix;
+  using rhs_storage = typename std::remove_cvref_t<decltype(rhs)>::matrix;
+
+  if constexpr (tla::subtraction_assignable_storage<lhs_storage, rhs_storage>) {
+    lhs.data() -= rhs.data();
+  } else if constexpr (tla::assignable_subtraction_storage<lhs_storage,
+                                                           rhs_storage>) {
+    lhs.data() = lhs.data() - rhs.data();
+#ifdef __cpp_lib_linalg
+  } else {
+    using underlying = typename std::remove_cvref_t<decltype(lhs)>::underlying;
+
+    std::linalg::add(lhs.data(),
+                     std::linalg::scaled(underlying{-1}, rhs.data()),
+                     lhs.data());
+#endif
+  }
+
+  return lhs;
+}
+
+//! @see operator-=(same_as_typed_matrix auto &, const same_as_typed_matrix auto
+//! &)
+constexpr auto operator-=(rank_typed_matrix<0> auto &lhs,
+                          const rank_typed_matrix<0> auto &rhs) -> auto &
+  requires tla::singleton_assignable<std::minus<>, decltype(lhs),
+                                     tla::element_at<decltype(rhs), 0, 0>>
+{
+  tla::assign_singleton<std::minus<>>(lhs, rhs.template at<>());
+
+  return lhs;
+}
+
+//! @see operator-=(same_as_typed_matrix auto &, const same_as_typed_matrix auto
+//! &)
+constexpr auto operator-=(rank_typed_matrix<0> auto &lhs, const other auto &rhs)
+    -> auto &
+  requires tla::singleton_assignable<std::minus<>, decltype(lhs), decltype(rhs)>
+{
+  tla::assign_singleton<std::minus<>>(lhs, rhs);
+
+  return lhs;
 }
 } // namespace fcarouge
 
