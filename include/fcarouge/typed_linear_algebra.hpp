@@ -46,6 +46,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <concepts>
 #include <cstddef>
+#include <functional>
 #include <initializer_list>
 #include <tuple>
 #include <type_traits>
@@ -894,6 +895,44 @@ matrix_one_norm(const uniform_typed_matrix auto &value);
                                        const rank_typed_matrix<0> auto &rhs)
   requires scalable_by<decltype(lhs), typename std::remove_cvref_t<
                                           decltype(rhs)>::template element<>>;
+
+constexpr auto operator+=(same_as_typed_matrix auto &lhs,
+                          const same_as_typed_matrix auto &rhs) -> auto &
+  requires tla::addition_assignable<decltype(lhs), decltype(rhs)>;
+constexpr auto operator+=(rank_typed_matrix<0> auto &lhs,
+                          const rank_typed_matrix<0> auto &rhs) -> auto &
+  requires tla::singleton_assignable<std::plus<>, decltype(lhs),
+                                     tla::element_at<decltype(rhs), 0, 0>>;
+constexpr auto operator+=(rank_typed_matrix<0> auto &lhs, const other auto &rhs)
+    -> auto &
+  requires tla::singleton_assignable<std::plus<>, decltype(lhs), decltype(rhs)>;
+
+constexpr auto operator-=(same_as_typed_matrix auto &lhs,
+                          const same_as_typed_matrix auto &rhs) -> auto &
+  requires tla::subtraction_assignable<decltype(lhs), decltype(rhs)>;
+constexpr auto operator-=(rank_typed_matrix<0> auto &lhs,
+                          const rank_typed_matrix<0> auto &rhs) -> auto &
+  requires tla::singleton_assignable<std::minus<>, decltype(lhs),
+                                     tla::element_at<decltype(rhs), 0, 0>>;
+constexpr auto operator-=(rank_typed_matrix<0> auto &lhs, const other auto &rhs)
+    -> auto &
+  requires tla::singleton_assignable<std::minus<>, decltype(lhs), decltype(rhs)>
+;
+
+constexpr auto operator*=(same_as_typed_matrix auto &lhs,
+                          const same_as_typed_matrix auto &rhs) -> auto &
+  requires tla::multiplication_assignable<decltype(lhs), decltype(rhs)>;
+constexpr auto operator*=(same_as_typed_matrix auto &lhs, const other auto &rhs)
+    -> auto &
+  requires tla::scale_assignable<decltype(lhs), decltype(rhs)>;
+constexpr auto operator*=(rank_typed_matrix<0> auto &lhs,
+                          const rank_typed_matrix<0> auto &rhs) -> auto &
+  requires tla::singleton_assignable<std::multiplies<>, decltype(lhs),
+                                     tla::element_at<decltype(rhs), 0, 0>>;
+constexpr auto operator*=(rank_typed_matrix<0> auto &lhs, const other auto &rhs)
+    -> auto &
+  requires tla::singleton_assignable<std::multiplies<>, decltype(lhs),
+                                     decltype(rhs)>;
 
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs);

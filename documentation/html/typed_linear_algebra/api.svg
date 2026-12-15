@@ -118,7 +118,7 @@
   <text class="muted" x="44" y="835" font-size="11" font-weight="600" fill="#59636e">forward declarations: fcarouge/typed_linear_algebra_forward.hpp</text>
   <text class="ink" x="44" y="851" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">template &lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt; class typed_matrix;</text>
   <text class="ink" x="44" y="869" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">template &lt;typename To, typename From&gt; struct element_caster;</text>
-  <rect class="layer" x="32" y="934" width="400" height="412" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <rect class="layer" x="32" y="934" width="400" height="430" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
   <line class="rule" x1="32" y1="980" x2="432" y2="980" stroke="#d1d9e0"/>
   <text class="muted" x="44" y="953" font-size="11" fill="#59636e">«free functions, argument-dependent lookup»</text>
   <text class="ink" x="44" y="973" font-size="15" font-weight="600" fill="#1f2328">Operations</text>
@@ -133,27 +133,29 @@
   <text class="muted" x="200" y="1065" font-size="12" fill="#59636e">X solving X * rhs = lhs</text>
   <text class="ink" x="44" y="1083" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lhs == rhs</text>
   <text class="muted" x="200" y="1083" font-size="12" fill="#59636e">strict equality</text>
-  <line class="rule" x1="32" y1="1096" x2="432" y2="1096" stroke="#d1d9e0"/>
-  <text class="muted" x="44" y="1111" font-size="11" font-weight="600" fill="#59636e">algorithms</text>
-  <text class="ink" x="44" y="1127" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">transposed(value)</text>
-  <text class="muted" x="240" y="1127" font-size="12" fill="#59636e">indexes swapped</text>
-  <text class="ink" x="44" y="1145" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">dot(lhs, rhs)</text>
-  <text class="muted" x="240" y="1145" font-size="12" fill="#59636e">of two vectors</text>
-  <text class="ink" x="44" y="1163" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">magnitude(value)</text>
-  <text class="muted" x="240" y="1163" font-size="12" fill="#59636e">L2 norm of a vector</text>
-  <text class="ink" x="44" y="1181" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_frob_norm(value)</text>
-  <text class="muted" x="240" y="1181" font-size="12" fill="#59636e">Frobenius norm</text>
-  <text class="ink" x="44" y="1199" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_inf_norm(value)</text>
-  <text class="muted" x="240" y="1199" font-size="12" fill="#59636e">maximum row sum</text>
-  <text class="ink" x="44" y="1217" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_one_norm(value)</text>
-  <text class="muted" x="240" y="1217" font-size="12" fill="#59636e">maximum column sum</text>
-  <line class="rule" x1="32" y1="1230" x2="432" y2="1230" stroke="#d1d9e0"/>
-  <text class="muted" x="44" y="1245" font-size="11" font-weight="600" fill="#59636e">std::linalg out-parameter algorithms, with &lt;linalg&gt;</text>
-  <text class="ink" x="44" y="1261" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">add(lhs, rhs, result)</text>
-  <text class="ink" x="44" y="1279" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_product(lhs, rhs, result)</text>
-  <text class="ink" x="44" y="1297" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_rank_1_update(x, y, [e,] result)</text>
-  <text class="ink" x="44" y="1315" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_vector_product(a, x, result)</text>
-  <text class="ink" x="44" y="1333" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">scale(α, result)</text>
+  <text class="ink" x="44" y="1101" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lhs op= rhs</text>
+  <text class="muted" x="200" y="1101" font-size="12" fill="#59636e">+=, -=, *= of the same types</text>
+  <line class="rule" x1="32" y1="1114" x2="432" y2="1114" stroke="#d1d9e0"/>
+  <text class="muted" x="44" y="1129" font-size="11" font-weight="600" fill="#59636e">algorithms</text>
+  <text class="ink" x="44" y="1145" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">transposed(value)</text>
+  <text class="muted" x="240" y="1145" font-size="12" fill="#59636e">indexes swapped</text>
+  <text class="ink" x="44" y="1163" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">dot(lhs, rhs)</text>
+  <text class="muted" x="240" y="1163" font-size="12" fill="#59636e">of two vectors</text>
+  <text class="ink" x="44" y="1181" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">magnitude(value)</text>
+  <text class="muted" x="240" y="1181" font-size="12" fill="#59636e">L2 norm of a vector</text>
+  <text class="ink" x="44" y="1199" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_frob_norm(value)</text>
+  <text class="muted" x="240" y="1199" font-size="12" fill="#59636e">Frobenius norm</text>
+  <text class="ink" x="44" y="1217" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_inf_norm(value)</text>
+  <text class="muted" x="240" y="1217" font-size="12" fill="#59636e">maximum row sum</text>
+  <text class="ink" x="44" y="1235" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_one_norm(value)</text>
+  <text class="muted" x="240" y="1235" font-size="12" fill="#59636e">maximum column sum</text>
+  <line class="rule" x1="32" y1="1248" x2="432" y2="1248" stroke="#d1d9e0"/>
+  <text class="muted" x="44" y="1263" font-size="11" font-weight="600" fill="#59636e">std::linalg out-parameter algorithms, with &lt;linalg&gt;</text>
+  <text class="ink" x="44" y="1279" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">add(lhs, rhs, result)</text>
+  <text class="ink" x="44" y="1297" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_product(lhs, rhs, result)</text>
+  <text class="ink" x="44" y="1315" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_rank_1_update(x, y, [e,] result)</text>
+  <text class="ink" x="44" y="1333" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_vector_product(a, x, result)</text>
+  <text class="ink" x="44" y="1351" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">scale(α, result)</text>
   <rect class="layer" x="448" y="934" width="400" height="152" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
   <line class="rule" x1="448" y1="980" x2="848" y2="980" stroke="#d1d9e0"/>
   <text class="muted" x="460" y="953" font-size="11" fill="#59636e">«alias templates, function templates»</text>

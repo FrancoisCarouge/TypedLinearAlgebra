@@ -32,6 +32,14 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP
 
+#include <functional>
+
+#ifdef __cpp_lib_linalg
+
+#include <linalg>
+
+#endif
+
 namespace fcarouge {
 //! @brief Concept of typed matrix shapes admitting a matrix product.
 //!
@@ -257,6 +265,193 @@ concept matrix_scalable_by = requires {
 [[nodiscard]] constexpr auto operator*(const rank_typed_matrix<0> auto &lhs,
                                        const rank_typed_matrix<0> auto &rhs) {
   return lhs.template at<>() * rhs.template at<>();
+}
+
+namespace typed_linear_algebra::internal {
+//! @brief The type of a matrix product's indexes, over the storage of the left
+//! operand, which holds it in place.
+template <typename Lhs, typename Rhs>
+using product_in_place_t =
+    typed_matrix<typename Lhs::matrix,
+                 product<typename Lhs::row_indexes,
+                         std::tuple_element_t<0, typename Lhs::column_indexes>>,
+                 product<typename Rhs::column_indexes,
+                         std::tuple_element_t<0, typename Rhs::row_indexes>>>;
+
+//! @brief The type of a scaled matrix's indexes, over the storage of the
+//! matrix, which holds it in place.
+template <typename Matrix, typename Scale>
+using scaled_in_place_t =
+    typed_matrix<typename Matrix::matrix,
+                 product<typename Matrix::row_indexes, Scale>,
+                 typename Matrix::column_indexes>;
+
+//! @brief Concept of a storage with the multiplication assignment by another,
+//! or by a factor.
+template <typename Lhs, typename Rhs>
+concept multiplication_assignable_storage =
+    requires(Lhs &lhs, const Rhs &rhs) { lhs *= rhs; };
+
+//! @brief Concept of a storage holding its own elements, which can be assigned
+//! its product by another, or by a factor.
+template <typename Lhs, typename Rhs>
+concept assignable_multiplication_storage =
+    owning_storage<Lhs> and
+    requires(Lhs &lhs, const Rhs &rhs) { lhs = lhs * rhs; };
+
+#ifdef __cpp_lib_linalg
+
+//! @brief Concept of a storage the standard linear algebra scales in place.
+template <typename Matrix, typename Scale>
+concept linalg_scale_assignable_storage = requires(
+    Matrix &value, const Scale &factor) { std::linalg::scale(factor, value); };
+
+#else
+
+template <typename Matrix, typename Scale>
+concept linalg_scale_assignable_storage = false;
+
+#endif
+
+//! @brief Concept of typed matrices with a multiplication assignment: the
+//! product is of the shape and of the element types of the left operand.
+template <typename Lhs, typename Rhs>
+concept multiplication_assignable =
+    modifiable_typed_matrix<Lhs> and fcarouge::multipliable<Lhs, Rhs> and
+    (not rank_typed_matrix<Lhs, 0>) and
+    (std::remove_cvref_t<Rhs>::columns == std::remove_cvref_t<Lhs>::columns) and
+    std::same_as<typename std::remove_cvref_t<Rhs>::underlying,
+                 typename std::remove_cvref_t<Lhs>::underlying> and
+    is_result_assignable<
+        product_in_place_t<std::remove_cvref_t<Lhs>, std::remove_cvref_t<Rhs>>,
+        std::remove_cvref_t<Lhs>>() and
+    (multiplication_assignable_storage<
+         typename std::remove_cvref_t<Lhs>::matrix,
+         typename std::remove_cvref_t<Rhs>::matrix> or
+     assignable_multiplication_storage<
+         typename std::remove_cvref_t<Lhs>::matrix,
+         typename std::remove_cvref_t<Rhs>::matrix>);
+
+//! @brief Concept of a typed matrix with a scaling assignment by a type: the
+//! scaled matrix is of the element types of the matrix.
+template <typename Matrix, typename Scale>
+concept scale_assignable =
+    modifiable_typed_matrix<Matrix> and (not rank_typed_matrix<Matrix, 0>) and
+    fcarouge::matrix_scalable_by<Matrix, Scale> and
+    keeps_fraction<std::remove_cvref_t<Scale>,
+                   typename std::remove_cvref_t<Matrix>::underlying> and
+    is_result_assignable<scaled_in_place_t<std::remove_cvref_t<Matrix>,
+                                           std::remove_cvref_t<Scale>>,
+                         std::remove_cvref_t<Matrix>>() and
+    (multiplication_assignable_storage<
+         typename std::remove_cvref_t<Matrix>::matrix,
+         typename std::remove_cvref_t<Matrix>::underlying> or
+     assignable_multiplication_storage<
+         typename std::remove_cvref_t<Matrix>::matrix,
+         typename std::remove_cvref_t<Matrix>::underlying> or
+     linalg_scale_assignable_storage<
+         typename std::remove_cvref_t<Matrix>::matrix,
+         typename std::remove_cvref_t<Matrix>::underlying>);
+} // namespace typed_linear_algebra::internal
+
+//! @brief Multiplication assignment of a matrix, or a row vector, by a matrix.
+//!
+//! @details Computes `lhs = lhs * rhs`, through the backend's multiplication
+//! assignment or, for a backend without one, the assignment of the backend's
+//! product, which the standard linear algebra has not in place. Available when
+//! the product is of the shape of `lhs`, each of its elements converts
+//! implicitly to that of `lhs`, at the same scale, the storage types are one,
+//! and that of `lhs` can hold it: the type of `lhs` cannot change. The operands
+//! may be the same matrix where the backend's assignment permits it.
+//!
+//! @return The assigned matrix.
+//!
+//! @complexity Linear in the product of the counts of rows of `lhs`, and of
+//! columns squared, `O(rc²)`. Space of the backend's, at most that of the
+//! product, `O(rc)`. At compile time, linear in the counts of rows and columns,
+//! and in the count `d` of distinct element types, `O(r + c + d)` template
+//! instantiations.
+constexpr auto operator*=(same_as_typed_matrix auto &lhs,
+                          const same_as_typed_matrix auto &rhs) -> auto &
+  requires tla::multiplication_assignable<decltype(lhs), decltype(rhs)>
+{
+  using lhs_storage = typename std::remove_cvref_t<decltype(lhs)>::matrix;
+  using rhs_storage = typename std::remove_cvref_t<decltype(rhs)>::matrix;
+
+  if constexpr (tla::multiplication_assignable_storage<lhs_storage,
+                                                       rhs_storage>) {
+    lhs.data() *= rhs.data();
+  } else {
+    lhs.data() = lhs.data() * rhs.data();
+  }
+
+  return lhs;
+}
+
+//! @brief Scaling assignment of a vector or a matrix.
+//!
+//! @details Computes `lhs = lhs * rhs` in place, through the backend's scaling
+//! assignment, the standard linear algebra `scale` of a view, or, for a backend
+//! without either, the assignment of the backend's scaling. Available when each
+//! scaled element converts implicitly to that of `lhs`, at the same scale and
+//! without losing its fraction: a factor with a dimension does not compile. The
+//! factor may be an element of `lhs`.
+//!
+//! @return The assigned matrix.
+//!
+//! @complexity Linear in the count of elements, `O(rc)`. Constant space,
+//! `O(1)`, for a backend operating in place. At compile time, linear in the
+//! counts of rows and columns, and in the count `d` of distinct element types,
+//! `O(r + c + d)` template instantiations.
+constexpr auto operator*=(same_as_typed_matrix auto &lhs, const other auto &rhs)
+    -> auto &
+  requires tla::scale_assignable<decltype(lhs), decltype(rhs)>
+{
+  using type = std::remove_cvref_t<decltype(rhs)>;
+  using matrix = std::remove_cvref_t<decltype(lhs)>;
+  using storage = typename matrix::matrix;
+  using underlying = typename matrix::underlying;
+
+  // A copy, before the first element changes: the factor may be one of them.
+  const underlying factor{cast<underlying, type>(rhs)};
+
+  if constexpr (tla::multiplication_assignable_storage<storage, underlying>) {
+    lhs.data() *= factor;
+  } else if constexpr (tla::assignable_multiplication_storage<storage,
+                                                              underlying>) {
+    lhs.data() = lhs.data() * factor;
+#ifdef __cpp_lib_linalg
+  } else {
+    std::linalg::scale(factor, lhs.data());
+#endif
+  }
+
+  return lhs;
+}
+
+//! @brief Multiplication assignment of a singleton, computed on typed elements.
+//!
+//! @complexity Constant time and space, `O(1)`.
+constexpr auto operator*=(rank_typed_matrix<0> auto &lhs,
+                          const rank_typed_matrix<0> auto &rhs) -> auto &
+  requires tla::singleton_assignable<std::multiplies<>, decltype(lhs),
+                                     tla::element_at<decltype(rhs), 0, 0>>
+{
+  tla::assign_singleton<std::multiplies<>>(lhs, rhs.template at<>());
+
+  return lhs;
+}
+
+//! @see operator*=(rank_typed_matrix<0> auto &, const rank_typed_matrix<0> auto
+//! &)
+constexpr auto operator*=(rank_typed_matrix<0> auto &lhs, const other auto &rhs)
+    -> auto &
+  requires tla::singleton_assignable<std::multiplies<>, decltype(lhs),
+                                     decltype(rhs)>
+{
+  tla::assign_singleton<std::multiplies<>>(lhs, rhs);
+
+  return lhs;
 }
 } // namespace fcarouge
 
