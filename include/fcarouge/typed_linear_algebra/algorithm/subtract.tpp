@@ -248,9 +248,10 @@ constexpr auto operator-=(same_as_typed_matrix auto &lhs,
   } else {
     using underlying = typename std::remove_cvref_t<decltype(lhs)>::underlying;
 
-    std::linalg::add(lhs.data(),
-                     std::linalg::scaled(underlying{-1}, rhs.data()),
-                     lhs.data());
+    std::linalg::add(
+        lhs.data(),
+        std::linalg::scaled(static_cast<underlying>(-1), rhs.data()),
+        lhs.data());
 #endif
   }
 

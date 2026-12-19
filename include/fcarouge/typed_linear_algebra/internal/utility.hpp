@@ -129,6 +129,10 @@ template <typename Lhs, typename Rhs> struct multiplies {
 template <typename Lhs, typename Rhs>
 using product = std::invoke_result_t<multiplies<Lhs, Rhs>, Lhs, Rhs>;
 
+//! @brief Concept of types with a product, which a time point has not.
+template <typename Lhs, typename Rhs>
+concept has_product = requires { typename product<Lhs, Rhs>; };
+
 template <typename Lhs>
   requires(not std::same_as<Lhs, std::identity>)
 struct multiplies<Lhs, std::identity> {
@@ -1105,11 +1109,16 @@ concept elementwise_assignable =
 
 //! @brief Concept of elements an operation can be asked of without a hard
 //! error, which Au's addition of two dimensions is: those of a product, of a
-//! common type, or converting to the assigned one.
+//! common type, converting to the assigned one, or adding to it in place, as a
+//! duration to a time point.
 template <typename Operation, typename Lhs, typename Rhs>
 concept combinable = std::same_as<Operation, std::multiplies<>> or
                      std::is_convertible_v<Rhs, Lhs> or
-                     requires { typename std::common_type_t<Lhs, Rhs>; };
+                     requires { typename std::common_type_t<Lhs, Rhs>; } or
+                     (std::same_as<Operation, std::plus<>> and
+                      requires(Lhs &lhs, const Rhs &rhs) { lhs += rhs; }) or
+                     (std::same_as<Operation, std::minus<>> and
+                      requires(Lhs &lhs, const Rhs &rhs) { lhs -= rhs; });
 
 //! @brief Concept of a singleton whose operation with an element assigns to it.
 //!
@@ -1142,17 +1151,30 @@ constexpr void assign_singleton(auto &lhs, const auto &value) {
   lhs.template at<>(result);
 }
 
-//! @brief Whether each element of a result assigns in place to that of the
-//! typed matrix of the same shape.
+//! @brief The element types of a result, some of which may be absent, as the
+//! product of a time point, where a typed matrix would hard-error.
+template <typename Underlying, typename RowIndexes, typename ColumnIndexes>
+struct result_elements {
+  using underlying = Underlying;
+  using row_indexes = RowIndexes;
+  using column_indexes = ColumnIndexes;
+};
+
+//! @brief Whether each element of a result is present and assigns in place to
+//! that of the typed matrix of the same shape.
 //!
-//! @tparam From The result typed matrix type.
+//! @tparam From The result element types.
 //! @tparam To The assigned typed matrix type.
 template <typename From, typename To>
 [[nodiscard]] consteval auto is_result_assignable() -> bool {
   return all_of_distinct_positions<To, From>([](auto i, auto j) -> bool {
-    return is_assignable_in_place<element_at<From, i, j>, element_at<To, i, j>,
-                                  typename From::underlying,
-                                  typename To::underlying>();
+    if constexpr (requires { typename element_at<From, i, j>; }) {
+      return is_assignable_in_place<
+          element_at<From, i, j>, element_at<To, i, j>,
+          typename From::underlying, typename To::underlying>();
+    } else {
+      return false;
+    }
   });
 }
 

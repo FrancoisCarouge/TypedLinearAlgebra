@@ -6,7 +6,7 @@ All notable changes to TypedLinearAlgebra are documented here. The format follow
 
 ### Added
 
-- The compound assignments `+=`, `-=`, and `*=`, by a matrix or a scalar, delegating to the backend, where the result keeps the shape and the types of the assigned matrix.
+- The compound assignments `+=` and `-=` by a matrix, and `*=` by a matrix or a scalar, delegating to the backend, where the result keeps the shape and the types of the assigned matrix.
 
 ### Changed
 

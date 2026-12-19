@@ -110,8 +110,8 @@ The speedup is the time of the assignment, `lhs = lhs op rhs`, over that of the 
 | SparseLinearAlgebra | `a -= b` | GCC | 1.01 | 0.73 | 3.59 | 1.89 | 1.82 |
 | SparseLinearAlgebra | `a *= scalar` | Clang | 1.00 | 1.01 | 1.62 | 2.49 | 2.23 |
 | SparseLinearAlgebra | `a *= scalar` | GCC | 1.01 | 1.00 | 3.74 | 1.79 | 1.79 |
-| SparseLinearAlgebra | `a *= b` | Clang | 0.99 | 1.00 | 1.06 | 1.16 | 0.90 |
-| SparseLinearAlgebra | `a *= b` | GCC | 0.98 | 0.71 | 1.14 | 5.14 | 1.12 |
+| SparseLinearAlgebra | `a *= b` | Clang | 1.01 | 1.09 | 1.05 | 1.22 | 1.11 |
+| SparseLinearAlgebra | `a *= b` | GCC | 1.00 | 0.99 | 1.08 | 4.63 | 1.01 |
 | SparseLinearAlgebra | `p -= k * h` | Clang | 1.00 | 1.04 | 1.07 | 1.24 | 1.26 |
 | SparseLinearAlgebra | `p -= k * h` | GCC | 0.99 | 0.99 | 2.14 | 1.55 | 1.34 |
 
