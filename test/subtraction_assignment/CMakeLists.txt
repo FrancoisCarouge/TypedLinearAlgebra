@@ -74,6 +74,9 @@ pass(
 pass(
   "1x1_nholthaus_eigen"
   BACKENDS "nholthaus_eigen" "nholthaus_armadillo" "nholthaus_sparse")
+pass(
+  "1x1_time_point_chrono_eigen"
+  BACKENDS "chrono_eigen" "chrono_armadillo" "chrono_sparse")
 pass("1x2_au_eigen" BACKENDS "au_eigen" "au_armadillo" "au_sparse")
 pass("1x2_au_std" BACKENDS "au_std")
 pass(
@@ -92,5 +95,6 @@ pass(
   "1x2_nholthaus_eigen"
   BACKENDS "nholthaus_eigen" "nholthaus_armadillo" "nholthaus_sparse")
 pass("1x2_nholthaus_std" BACKENDS "nholthaus_std")
+pass("1x2_unsigned_chrono_std" BACKENDS "chrono_std")
 pass("2x2" BACKENDS "eigexed" "nested_typed_eigen" "armadilloxed" "sparse")
 pass("view" BACKENDS "eigexed")

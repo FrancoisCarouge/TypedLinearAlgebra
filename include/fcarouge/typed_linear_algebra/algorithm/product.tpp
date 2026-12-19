@@ -82,10 +82,15 @@ constexpr auto are_terms_multipliable() -> bool {
     bool convertible{true};
 
     tla::for_constexpr<lhs_matrix::columns>([&convertible](auto k) {
-      convertible &=
-          std::is_convertible_v<tla::product<tla::element_at<lhs_matrix, 0, k>,
-                                             tla::element_at<rhs_matrix, k, 0>>,
-                                first>;
+      if constexpr (tla::has_product<tla::element_at<lhs_matrix, 0, k>,
+                                     tla::element_at<rhs_matrix, k, 0>>) {
+        convertible &= std::is_convertible_v<
+            tla::product<tla::element_at<lhs_matrix, 0, k>,
+                         tla::element_at<rhs_matrix, k, 0>>,
+            first>;
+      } else {
+        convertible = false;
+      }
     });
 
     return convertible;
@@ -95,7 +100,9 @@ constexpr auto are_terms_multipliable() -> bool {
 //! @brief Concept of typed matrices whose per-term products can be summed
 //! into a matrix product result.
 template <typename Lhs, typename Rhs>
-concept multipliable_elements = are_terms_multipliable<Lhs, Rhs>();
+concept multipliable_elements =
+    tla::has_product<tla::element_at<Lhs, 0, 0>, tla::element_at<Rhs, 0, 0>> and
+    are_terms_multipliable<Lhs, Rhs>();
 
 //! @brief Whether every per-term product of the `Lhs * Rhs` matrix product is
 //! of the scale of its row-column's first term, as required to sum their stored
@@ -268,23 +275,23 @@ concept matrix_scalable_by = requires {
 }
 
 namespace typed_linear_algebra::internal {
-//! @brief The type of a matrix product's indexes, over the storage of the left
-//! operand, which holds it in place.
+//! @brief The element types of a matrix product held by the storage of the left
+//! operand.
 template <typename Lhs, typename Rhs>
-using product_in_place_t =
-    typed_matrix<typename Lhs::matrix,
-                 product<typename Lhs::row_indexes,
-                         std::tuple_element_t<0, typename Lhs::column_indexes>>,
-                 product<typename Rhs::column_indexes,
-                         std::tuple_element_t<0, typename Rhs::row_indexes>>>;
+using product_in_place_t = result_elements<
+    typename Lhs::underlying,
+    product<typename Lhs::row_indexes,
+            std::tuple_element_t<0, typename Lhs::column_indexes>>,
+    product<typename Rhs::column_indexes,
+            std::tuple_element_t<0, typename Rhs::row_indexes>>>;
 
-//! @brief The type of a scaled matrix's indexes, over the storage of the
-//! matrix, which holds it in place.
+//! @brief The element types of a scaled matrix held by the storage of the
+//! matrix.
 template <typename Matrix, typename Scale>
 using scaled_in_place_t =
-    typed_matrix<typename Matrix::matrix,
-                 product<typename Matrix::row_indexes, Scale>,
-                 typename Matrix::column_indexes>;
+    result_elements<typename Matrix::underlying,
+                    product<typename Matrix::row_indexes, Scale>,
+                    typename Matrix::column_indexes>;
 
 //! @brief Concept of a storage with the multiplication assignment by another,
 //! or by a factor.

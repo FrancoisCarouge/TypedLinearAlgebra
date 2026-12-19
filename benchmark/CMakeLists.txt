@@ -68,10 +68,13 @@ if(BUILD_BENCHMARKING)
   bench("compound_assignment" "2" BACKENDS "eigexed" "armadilloxed" "sparse")
   bench("compound_assignment" "4" BACKENDS "eigexed" "armadilloxed" "sparse")
   bench("compound_assignment" "8" BACKENDS "eigexed" "armadilloxed" "sparse")
-  bench("compound_assignment" "16" BACKENDS "eigexed" "armadilloxed" "sparse")
+  bench("compound_assignment" "16" BACKENDS "eigexed" "armadilloxed")
+  bench("compound_assignment" "32" BACKENDS "sparse")
 endif()
 
-bench("compound_assignment" "32" BACKENDS "eigexed" "armadilloxed" "sparse")
+# The type sanitizer exceeds the test time limit on the 32x32 sparse matrices.
+bench("compound_assignment" "16" BACKENDS "sparse")
+bench("compound_assignment" "32" BACKENDS "eigexed" "armadilloxed")
 
 if(BUILD_BENCHMARKING)
   bench("eigen_product" "1" BACKENDS "eigen")
