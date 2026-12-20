@@ -32,6 +32,8 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_SUBTRACT_TPP
 #define FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_SUBTRACT_TPP
 
+#include <concepts>
+#include <cstddef>
 #include <functional>
 
 #ifdef __cpp_lib_linalg
@@ -217,7 +219,8 @@ concept subtraction_assignable =
 //!
 //! @details Computes `lhs = lhs - rhs` in place, through the backend's
 //! subtraction assignment, the standard linear algebra `add` of a view, or, for
-//! a backend without either, the assignment of the backend's subtraction.
+//! a backend without either, the assignment of the backend's subtraction. The
+//! unsigned elements of a view, without a negative scale, subtract one by one.
 //! Available when each result element converts implicitly to that of `lhs`,
 //! without losing its fraction, the operands are of one scale and one storage
 //! type, and the storage of `lhs` can hold the result: the type of `lhs` cannot
@@ -245,6 +248,20 @@ constexpr auto operator-=(same_as_typed_matrix auto &lhs,
                                                            rhs_storage>) {
     lhs.data() = lhs.data() - rhs.data();
 #ifdef __cpp_lib_linalg
+  } else if constexpr (std::unsigned_integral<tla::underlying_t<lhs_storage>>) {
+    // Unsigned elements have no negative scale: scaling by the wrapped -1
+    // overflows, so subtract the elements themselves.
+    using lhs_matrix = std::remove_cvref_t<decltype(lhs)>;
+    using underlying = typename lhs_matrix::underlying;
+
+    for (std::size_t i{0}; i < lhs_matrix::rows; ++i) {
+      for (std::size_t j{0}; j < lhs_matrix::columns; ++j) {
+        auto &&element{
+            tla::read_element<lhs_matrix::columns>(lhs.data(), i, j)};
+        element = static_cast<underlying>(
+            element - tla::read_element<lhs_matrix::columns>(rhs.data(), i, j));
+      }
+    }
   } else {
     using underlying = typename std::remove_cvref_t<decltype(lhs)>::underlying;
 
