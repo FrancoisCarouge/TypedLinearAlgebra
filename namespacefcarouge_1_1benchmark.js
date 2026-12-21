@@ -1,5 +1,23 @@
 var namespacefcarouge_1_1benchmark =
 [
+    [ "anonymous_namespace{compound_assignment.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml", [
+      [ "backend_name", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a6b678ae3e66fbbed90723a2965d0d0e8", null ],
+      [ "bench", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a0a2a079b472beb3ef9d17d01b01aefbf", null ],
+      [ "elements", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a8a62784bfad42c7e46889f76e16d348b", null ],
+      [ "generate", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a420b391f8befeafd959a27eeeadd7423", null ],
+      [ "measure", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a22a75af8c6dbe8a51334417e05d32fff", null ],
+      [ "add", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a86f3e3b6c74db8ddf28bd956e6aa2044", null ],
+      [ "add_assign", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a4a0941c86e35abf811c2274029594676", null ],
+      [ "correct", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a6968dfbf666da301422c590223868c96", null ],
+      [ "correct_assign", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#aaa0fe612dfe6e220fd66376d9eda6727", null ],
+      [ "multiply", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a7d432bcb53a809fce55236a846987ff6", null ],
+      [ "multiply_assign", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#aa10eb69ec47d5e7b595fe565f9d89879", null ],
+      [ "nanoseconds_per_second", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#ada6a7fdaa40a0c401ae41622f250a8a9", null ],
+      [ "opt_out", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a83711a677a2fe5ba1695f3f729e48380", null ],
+      [ "percent_per_ratio", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a92baec98a9b67184cad05229d8fb57c0", null ],
+      [ "subtract", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a4a96ebe812e14562c49a908e3ec9dd26", null ],
+      [ "subtract_assign", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a93d7a0402275d602f8040cd9cedfe2ce", null ]
+    ] ],
     [ "anonymous_namespace{eigen_product.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02eigen__product_8cpp_03.xhtml", [
       [ "bench", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02eigen__product_8cpp_03.xhtml#ab49bbbd5b834f012d21908bd9edfd062", null ],
       [ "nanoseconds_per_second", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02eigen__product_8cpp_03.xhtml#a497fca535c910e76c4b0bb295169fc09", null ],
@@ -28,8 +46,10 @@ var namespacefcarouge_1_1benchmark =
     [ "anonymous_namespace{typed_mdspan_tupled_product.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02typed__mdspan__tupled__product_8cpp_03.xhtml", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02typed__mdspan__tupled__product_8cpp_03" ],
     [ "storage", "namespacefcarouge_1_1benchmark.xhtml#a7d2a468c8303d74eee49b53932c4c569", null ],
     [ "storage_factor", "namespacefcarouge_1_1benchmark.xhtml#a52c4842a109d9c121084177d15b8afbe", null ],
+    [ "storage_square", "namespacefcarouge_1_1benchmark.xhtml#a4dc78361b37fd2f2621a67ea2079d1f1", null ],
     [ "typed", "namespacefcarouge_1_1benchmark.xhtml#ad3e8a4c50c0a2844ec69f571225b03a0", null ],
     [ "typed_factor", "namespacefcarouge_1_1benchmark.xhtml#a8e01150776a1154ce1699518976abf20", null ],
+    [ "typed_square", "namespacefcarouge_1_1benchmark.xhtml#aa5d776fcc35a9ccba3fe8e4bad874da5", null ],
     [ "columns", "namespacefcarouge_1_1benchmark.xhtml#ad98bba5ac4a99247f59c8e619a680870", null ],
     [ "rows", "namespacefcarouge_1_1benchmark.xhtml#a5d432f4b82e803aeb6a4c33c64549fa6", null ]
 ];

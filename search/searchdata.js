@@ -4,12 +4,12 @@ var indexSectionsWithContent =
   1: "abcdeflpstuv",
   2: "af",
   3: "123456acdefilmnoprstuv",
-  4: "abcdfgiklmoprstw~",
-  5: "!cdefilmnoprstv",
+  4: "abcdefgiklmoprstw~",
+  5: "!acdefilmnoprstv",
   6: "abcdefghilmopqrstuvz",
   7: "f",
   8: "01234abcdefhilmnopqrstuvw",
-  9: "cfiklmorsu"
+  9: "acfiklmorsu"
 };
 
 var indexSectionNames =

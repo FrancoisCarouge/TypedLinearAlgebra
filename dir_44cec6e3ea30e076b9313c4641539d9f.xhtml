@@ -129,6 +129,7 @@ Directories</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
+<tr class="memitem:compound_5Fassignment_2Ecpp" id="r_compound_5Fassignment_2Ecpp"><td class="memItemLeft"><a href="compound__assignment_8cpp_source.xhtml"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="compound__assignment_8cpp.xhtml">compound_assignment.cpp</a></td></tr>
 <tr class="memitem:eigen_5Fproduct_2Ecpp" id="r_eigen_5Fproduct_2Ecpp"><td class="memItemLeft"><a href="eigen__product_8cpp_source.xhtml"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="eigen__product_8cpp.xhtml">eigen_product.cpp</a></td></tr>
 <tr class="memitem:mdspan_5Fproduct_2Ecpp" id="r_mdspan_5Fproduct_2Ecpp"><td class="memItemLeft"><a href="mdspan__product_8cpp_source.xhtml"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="mdspan__product_8cpp.xhtml">mdspan_product.cpp</a></td></tr>
 <tr class="memitem:mdspan_5Ftuple_5Fproduct_2Ecpp" id="r_mdspan_5Ftuple_5Fproduct_2Ecpp"><td class="memItemLeft"><a href="mdspan__tuple__product_8cpp_source.xhtml"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="mdspan__tuple__product_8cpp.xhtml">mdspan_tuple_product.cpp</a></td></tr>
@@ -158,7 +159,8 @@ Speed</h1>
 <div class="line">cmake -S &quot;linalg&quot; -B &quot;build&quot; -G &quot;Visual Studio 18 2026&quot; -DBUILD_BENCHMARKING=ON</div>
 <div class="line">cmake --build &quot;build&quot; --config &quot;Release&quot; --parallel 1</div>
 <div class="line">ctest --test-dir &quot;build&quot; --build-config &quot;Release&quot; --tests-regex &quot;bench&quot; --parallel 1</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="results"></a>
+</div><!-- fragment --><p>The <span class="tt">compound_assignment</span> benchmarks measure each compound assignment, <span class="tt">lhs op= rhs</span>, against the assignment of its operation, <span class="tt">lhs = lhs op rhs</span>, on the Eigen, Armadillo, and SparseLinearAlgebra backends, and append to <span class="tt">build/benchmark/compound_assignment.txt</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="results"></a>
 Results</h1>
 <p>Disclaimer: naive benchmark results for illustration purposes only.</p>
 <p>MSVC 19.50.35728.0</p>
@@ -243,6 +245,84 @@ Results</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">typed matrix from std::mdspan from std::tuple  </td><td class="markdownTableBodyNone">16x16  </td><td class="markdownTableBodyNone">48885.71  </td><td class="markdownTableBodyNone">0.25  </td></tr>
 </table>
+<h2 class="doxsection"><a class="anchor" id="compound-assignments"></a>
+Compound Assignments</h2>
+<p>The speedup is the time of the assignment, <span class="tt">lhs = lhs op rhs</span>, over that of the compound assignment, <span class="tt">lhs op= rhs</span>: higher is better. The typed times are those of the backend, within 4%: <span class="tt">p -= k * h</span> is the most consistent gain, and Armadillo often loses on the others. SparseLinearAlgebra gains only from a version with compound assignments.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Backend  </th><th class="markdownTableHeadNone">Operation  </th><th class="markdownTableHeadNone">Compiler  </th><th class="markdownTableHeadRight">2x2 Speedup  </th><th class="markdownTableHeadRight">4x4 Speedup  </th><th class="markdownTableHeadRight">8x8 Speedup  </th><th class="markdownTableHeadRight">16x16 Speedup  </th><th class="markdownTableHeadRight">32x32 Speedup  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">a += b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.02  </td><td class="markdownTableBodyRight">1.04  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">3.74  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">a += b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.03  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">a -= b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">3.61  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">a -= b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">a *= scalar</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">a *= scalar</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.09  </td><td class="markdownTableBodyRight">1.00  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">a *= b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.00  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">a *= b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.00  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">p -= k * h</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">3.79  </td><td class="markdownTableBodyRight">1.49  </td><td class="markdownTableBodyRight">1.43  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyNone"><span class="tt">p -= k * h</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.30  </td><td class="markdownTableBodyRight">1.54  </td><td class="markdownTableBodyRight">1.47  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">a += b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.46  </td><td class="markdownTableBodyRight">0.81  </td><td class="markdownTableBodyRight">0.80  </td><td class="markdownTableBodyRight">0.98  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">a += b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.02  </td><td class="markdownTableBodyRight">1.19  </td><td class="markdownTableBodyRight">0.92  </td><td class="markdownTableBodyRight">0.89  </td><td class="markdownTableBodyRight">0.88  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">a -= b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.42  </td><td class="markdownTableBodyRight">0.81  </td><td class="markdownTableBodyRight">0.78  </td><td class="markdownTableBodyRight">0.98  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">a -= b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">1.22  </td><td class="markdownTableBodyRight">1.28  </td><td class="markdownTableBodyRight">0.89  </td><td class="markdownTableBodyRight">0.87  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">a *= scalar</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">0.67  </td><td class="markdownTableBodyRight">0.61  </td><td class="markdownTableBodyRight">0.97  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">a *= scalar</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.20  </td><td class="markdownTableBodyRight">0.92  </td><td class="markdownTableBodyRight">0.90  </td><td class="markdownTableBodyRight">0.85  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">a *= b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">0.95  </td><td class="markdownTableBodyRight">0.90  </td><td class="markdownTableBodyRight">0.79  </td><td class="markdownTableBodyRight">0.86  </td><td class="markdownTableBodyRight">0.90  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">a *= b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">0.60  </td><td class="markdownTableBodyRight">0.88  </td><td class="markdownTableBodyRight">1.16  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">p -= k * h</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.81  </td><td class="markdownTableBodyRight">1.61  </td><td class="markdownTableBodyRight">1.57  </td><td class="markdownTableBodyRight">1.63  </td><td class="markdownTableBodyRight">1.16  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Armadillo  </td><td class="markdownTableBodyNone"><span class="tt">p -= k * h</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">2.29  </td><td class="markdownTableBodyRight">1.65  </td><td class="markdownTableBodyRight">1.57  </td><td class="markdownTableBodyRight">1.69  </td><td class="markdownTableBodyRight">1.36  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">a += b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.03  </td><td class="markdownTableBodyRight">0.64  </td><td class="markdownTableBodyRight">1.33  </td><td class="markdownTableBodyRight">1.76  </td><td class="markdownTableBodyRight">1.80  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">a += b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.02  </td><td class="markdownTableBodyRight">0.80  </td><td class="markdownTableBodyRight">3.65  </td><td class="markdownTableBodyRight">1.92  </td><td class="markdownTableBodyRight">1.85  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">a -= b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">0.63  </td><td class="markdownTableBodyRight">1.30  </td><td class="markdownTableBodyRight">1.74  </td><td class="markdownTableBodyRight">1.80  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">a -= b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">0.73  </td><td class="markdownTableBodyRight">3.59  </td><td class="markdownTableBodyRight">1.89  </td><td class="markdownTableBodyRight">1.82  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">a *= scalar</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.62  </td><td class="markdownTableBodyRight">2.49  </td><td class="markdownTableBodyRight">2.23  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">a *= scalar</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">3.74  </td><td class="markdownTableBodyRight">1.79  </td><td class="markdownTableBodyRight">1.79  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">a *= b</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.01  </td><td class="markdownTableBodyRight">1.09  </td><td class="markdownTableBodyRight">1.05  </td><td class="markdownTableBodyRight">1.22  </td><td class="markdownTableBodyRight">1.11  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">a *= b</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">1.08  </td><td class="markdownTableBodyRight">4.63  </td><td class="markdownTableBodyRight">1.01  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">p -= k * h</span>  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyRight">1.00  </td><td class="markdownTableBodyRight">1.04  </td><td class="markdownTableBodyRight">1.07  </td><td class="markdownTableBodyRight">1.24  </td><td class="markdownTableBodyRight">1.26  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">SparseLinearAlgebra  </td><td class="markdownTableBodyNone"><span class="tt">p -= k * h</span>  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">0.99  </td><td class="markdownTableBodyRight">2.14  </td><td class="markdownTableBodyRight">1.55  </td><td class="markdownTableBodyRight">1.34  </td></tr>
+</table>
+<p>Intel Core Ultra 9 275HX, x86-64, WSL2, pinned to one processor, Release, the fastest of ten runs. Clang 21 with libc++, GCC 15 with libstdc++.</p>
+<p>The stack of the correction of a 24x24 <span class="tt">float</span> covariance, in bytes, Cortex-M7, Arm GCC 14.2 <span class="tt">-O2</span>:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Backend  </th><th class="markdownTableHeadRight">Assignment, <span class="tt">p = p - k * h</span>  </th><th class="markdownTableHeadRight">Compound Assignment, <span class="tt">p -= k * h</span>  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Eigen  </td><td class="markdownTableBodyRight">2360  </td><td class="markdownTableBodyRight">2408  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">freestanding  </td><td class="markdownTableBodyRight">5824  </td><td class="markdownTableBodyRight">2320  </td></tr>
+</table>
+<p>The product is still evaluated into a temporary of the size of <span class="tt">p</span>. With Eigen, <span class="tt">p.data().noalias() -= k.data() * h.data()</span> avoids it, without the type safety. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

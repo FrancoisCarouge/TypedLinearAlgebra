@@ -22,6 +22,9 @@ var annotated_dup =
         [ "anonymous_namespace{2x2_compile_time_read.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_022x2__compile__time__read_8cpp_03.xhtml", [
           [ "positioned_storage", "classfcarouge_1_1test_1_1anonymous__namespace_022x2__compile__time__read_8cpp_03_1_1positioned__storage.xhtml", "classfcarouge_1_1test_1_1anonymous__namespace_022x2__compile__time__read_8cpp_03_1_1positioned__storage" ]
         ] ],
+        [ "anonymous_namespace{constraint.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03.xhtml", [
+          [ "unrelated", "structfcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03_1_1unrelated.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{reentrant_tuple_size.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02reentrant__tuple__size_8cpp_03.xhtml", [
           [ "self_sized", "structfcarouge_1_1test_1_1anonymous__namespace_02reentrant__tuple__size_8cpp_03_1_1self__sized.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02reentrant__tuple__size_8cpp_03_1_1self__sized" ]
         ] ],

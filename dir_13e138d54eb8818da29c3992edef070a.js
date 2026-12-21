@@ -2,6 +2,7 @@ var dir_13e138d54eb8818da29c3992edef070a =
 [
     [ "add", "dir_e63a96e5306ed2401e4f4403334a8083.xhtml", "dir_e63a96e5306ed2401e4f4403334a8083" ],
     [ "addition", "dir_7f3a6c91f339432c06d7f9ff2ee1de32.xhtml", "dir_7f3a6c91f339432c06d7f9ff2ee1de32" ],
+    [ "addition_assignment", "dir_b719cc24d8171b7ad78d1fd490053f23.xhtml", "dir_b719cc24d8171b7ad78d1fd490053f23" ],
     [ "amalgamate", "dir_17fe3c0cc77a147809ce78812d28f980.xhtml", "dir_17fe3c0cc77a147809ce78812d28f980" ],
     [ "assign", "dir_0e0710f50cc64881006e62ab338f5134.xhtml", "dir_0e0710f50cc64881006e62ab338f5134" ],
     [ "at", "dir_5dcc120ce88763492754ea9f01fb177a.xhtml", "dir_5dcc120ce88763492754ea9f01fb177a" ],
@@ -27,6 +28,7 @@ var dir_13e138d54eb8818da29c3992edef070a =
     [ "minus", "dir_c2689131500af98a26694fed65bbca21.xhtml", "dir_c2689131500af98a26694fed65bbca21" ],
     [ "mp_units", "dir_f408fcf1297947454c84a3486bce03f6.xhtml", "dir_f408fcf1297947454c84a3486bce03f6" ],
     [ "multiplication", "dir_ee1764ef7e89f8bab90de731673224c8.xhtml", "dir_ee1764ef7e89f8bab90de731673224c8" ],
+    [ "multiplication_assignment", "dir_8b5474d35c455f67931208bff04c6386.xhtml", "dir_8b5474d35c455f67931208bff04c6386" ],
     [ "nested", "dir_76b960905236d2ae15f7ae4b075f2e42.xhtml", "dir_76b960905236d2ae15f7ae4b075f2e42" ],
     [ "operator", "dir_ad90eb67f5c466639c693c5233f213d0.xhtml", "dir_ad90eb67f5c466639c693c5233f213d0" ],
     [ "rank_typed_matrix", "dir_34f9bef5dae5bb76e30ae784d785526f.xhtml", "dir_34f9bef5dae5bb76e30ae784d785526f" ],
@@ -37,6 +39,7 @@ var dir_13e138d54eb8818da29c3992edef070a =
     [ "std_array", "dir_fe32dd00d0b128382030f1631f05509c.xhtml", "dir_fe32dd00d0b128382030f1631f05509c" ],
     [ "structured_bindings", "dir_bb833da45de611d79770d70c20939231.xhtml", "dir_bb833da45de611d79770d70c20939231" ],
     [ "subtraction", "dir_4f3678926883fd205cbee147b4936add.xhtml", "dir_4f3678926883fd205cbee147b4936add" ],
+    [ "subtraction_assignment", "dir_10dee592b43eb5c8ce94781e54e7076f.xhtml", "dir_10dee592b43eb5c8ce94781e54e7076f" ],
     [ "transposed", "dir_1a6ddf7e0d22624ef70b722ca0f63316.xhtml", "dir_1a6ddf7e0d22624ef70b722ca0f63316" ],
     [ "underlying", "dir_5808b4da18f227130090ece718c34e46.xhtml", "dir_5808b4da18f227130090ece718c34e46" ],
     [ "uniform_typed_matrix", "dir_1bc3a1532d89e79438cdb32fd118cac5.xhtml", "dir_1bc3a1532d89e79438cdb32fd118cac5" ],

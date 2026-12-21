@@ -134,31 +134,30 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{[] -&gt; <span class="keywordtype">int</span> {</div>
-<div class="line">  matrix&lt;&gt; m{42.};</div>
+<div class="line">  matrix&lt;double, 1, 1&gt; a{1.};</div>
+<div class="line">  <span class="keyword">const</span> matrix&lt;double, 1, 1&gt; b{3.};</div>
 <div class="line"> </div>
-<div class="line">  assert(m.at() == 42.);</div>
-<div class="line">  assert(m.at&lt;&gt;() == 42.);</div>
-<div class="line">  assert(m.at&lt;<span class="keywordtype">double</span>&gt;() == 42.);</div>
+<div class="line">  a += b;</div>
+<div class="line">  assert(4. == a.at&lt;&gt;());</div>
 <div class="line"> </div>
-<div class="line">  m.at(43.);</div>
+<div class="line">  a += 1.;</div>
+<div class="line">  assert(5. == a.at&lt;&gt;());</div>
 <div class="line"> </div>
-<div class="line">  assert(m.at() == 43.);</div>
-<div class="line">  assert(m.at&lt;&gt;() == 43.);</div>
-<div class="line">  assert(m.at&lt;<span class="keywordtype">double</span>&gt;() == 43.);</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">static_assert</span>(std::same_as&lt;<span class="keyword">decltype</span>(m.at()), <span class="keywordtype">double</span> &amp;&gt;);</div>
-<div class="line">  <span class="keyword">static_assert</span>(std::same_as&lt;<span class="keyword">decltype</span>(m.at&lt;&gt;()), <span class="keywordtype">double</span> &amp;&gt;);</div>
-<div class="line">  <span class="keyword">static_assert</span>(std::same_as&lt;<span class="keyword">decltype</span>(m.at&lt;<span class="keywordtype">double</span>&gt;()), <span class="keywordtype">double</span> &amp;&gt;);</div>
+<div class="line">  a += a;</div>
+<div class="line">  assert(10. == a.at&lt;&gt;());</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}()}</div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000046">Test</a></b></dt><dd>Verifies the at member accessor. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000101">Test</a></b></dt><dd>Verifies the initializer lists constructor. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000196">Test</a></b></dt><dd>Verifies the initializer lists constructor. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000355">Test</a></b></dt><dd>Verifies the singleton by singleton matrix multiplication operator. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000433">Test</a></b></dt><dd>Verifies the structured bindings. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000034">Test</a></b></dt><dd>Verifies the addition assignment operator of a singleton, by a singleton, a scalar, and itself. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000074">Test</a></b></dt><dd>Verifies the at member accessor. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000130">Test</a></b></dt><dd>Verifies the initializer lists constructor. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000225">Test</a></b></dt><dd>Verifies the initializer lists constructor. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000387">Test</a></b></dt><dd>Verifies the singleton by singleton matrix multiplication operator. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000410">Test</a></b></dt><dd>Verifies the multiplication assignment operator of a singleton, by a singleton, a scalar, and itself. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000495">Test</a></b></dt><dd>Verifies the structured bindings. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000528">Test</a></b></dt><dd>Verifies the subtraction assignment operator of a singleton, by a singleton, a scalar, and itself. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="at_21x1_8cpp_source.xhtml#l00040">40</a> of file <a class="el" href="at_21x1_8cpp_source.xhtml">1x1.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="addition__assignment_21x1_8cpp_source.xhtml#l00040">40</a> of file <a class="el" href="addition__assignment_21x1_8cpp_source.xhtml">1x1.cpp</a>.</p>
 
 </div>
 </div>

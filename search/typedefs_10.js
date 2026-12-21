@@ -8,5 +8,6 @@ var searchData=
   ['typed_5',['typed',['../namespacefcarouge_1_1benchmark.xhtml#ad3e8a4c50c0a2844ec69f571225b03a0',1,'fcarouge::benchmark::typed'],['../configuration_8cpp.xhtml#ad3e8a4c50c0a2844ec69f571225b03a0',1,'typed:&#160;configuration.cpp']]],
   ['typed_5fcolumn_5fvector_6',['typed_column_vector',['../namespacefcarouge.xhtml#a32db71004cc93275418f89c64e2a852a',1,'fcarouge']]],
   ['typed_5ffactor_7',['typed_factor',['../namespacefcarouge_1_1benchmark.xhtml#a8e01150776a1154ce1699518976abf20',1,'fcarouge::benchmark::typed_factor'],['../configuration_8cpp.xhtml#a8e01150776a1154ce1699518976abf20',1,'typed_factor:&#160;configuration.cpp']]],
-  ['typed_5frow_5fvector_8',['typed_row_vector',['../namespacefcarouge.xhtml#a665f6cfb183bfd7ed6cc59e4a5acc56a',1,'fcarouge']]]
+  ['typed_5frow_5fvector_8',['typed_row_vector',['../namespacefcarouge.xhtml#a665f6cfb183bfd7ed6cc59e4a5acc56a',1,'fcarouge']]],
+  ['typed_5fsquare_9',['typed_square',['../namespacefcarouge_1_1benchmark.xhtml#aa5d776fcc35a9ccba3fe8e4bad874da5',1,'fcarouge::benchmark::typed_square'],['../configuration_8cpp.xhtml#aa5d776fcc35a9ccba3fe8e4bad874da5',1,'typed_square:&#160;configuration.cpp']]]
 ];

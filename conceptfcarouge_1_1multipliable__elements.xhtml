@@ -121,13 +121,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptfcaroug
 <a href="#details">More...</a></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
-<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptfcarouge_1_1multipliable__elements.xhtml">multipliable_elements</a> = <a class="code hl_function" href="namespacefcarouge.xhtml#a09164269dac3324dcdda78393657933d">are_terms_multipliable&lt;Lhs, Rhs&gt;</a>()</div>
-<div class="ttc" id="aconceptfcarouge_1_1multipliable__elements_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1multipliable__elements.xhtml">fcarouge::multipliable_elements</a></div><div class="ttdoc">Concept of typed matrices whose per-term products can be summed into a matrix product result.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00090">product.tpp:90</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_a09164269dac3324dcdda78393657933d"><div class="ttname"><a href="namespacefcarouge.xhtml#a09164269dac3324dcdda78393657933d">fcarouge::are_terms_multipliable</a></div><div class="ttdeci">constexpr auto are_terms_multipliable() -&gt; bool</div><div class="ttdoc">Whether every per-term product of the Lhs * Rhs matrix product converts to the type of its row-column...</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00063">product.tpp:63</a></div></div>
+<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptfcarouge_1_1multipliable__elements.xhtml">multipliable_elements</a> =</div>
+<div class="line">    tla::has_product&lt;tla::element_at&lt;Lhs, 0, 0&gt;, tla::element_at&lt;Rhs, 0, 0&gt;&gt; &amp;&amp;</div>
+<div class="line">    <a class="code hl_function" href="namespacefcarouge.xhtml#a09164269dac3324dcdda78393657933d">are_terms_multipliable&lt;Lhs, Rhs&gt;</a>()</div>
+<div class="ttc" id="aconceptfcarouge_1_1multipliable__elements_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1multipliable__elements.xhtml">fcarouge::multipliable_elements</a></div><div class="ttdoc">Concept of typed matrices whose per-term products can be summed into a matrix product result.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00103">product.tpp:103</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_a09164269dac3324dcdda78393657933d"><div class="ttname"><a href="namespacefcarouge.xhtml#a09164269dac3324dcdda78393657933d">fcarouge::are_terms_multipliable</a></div><div class="ttdeci">constexpr auto are_terms_multipliable() -&gt; bool</div><div class="ttdoc">Whether every per-term product of the Lhs * Rhs matrix product converts to the type of its row-column...</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00071">product.tpp:71</a></div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Concept of typed matrices whose per-term products can be summed into a matrix product result. </p>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00090">90</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00103">103</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

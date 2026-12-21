@@ -120,6 +120,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md__2home_2run
 <p>All notable changes to TypedLinearAlgebra are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and versions follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
 <h1 class="doxsection"><a class="anchor" id="unreleased"></a>
 <a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.4.0...HEAD">Unreleased</a></h1>
+<h2 class="doxsection"><a class="anchor" id="added"></a>
+Added</h2>
+<ul>
+<li>The compound assignments <span class="tt">+=</span> and <span class="tt">-=</span> by a matrix, and <span class="tt">*=</span> by a matrix or a scalar, delegating to the backend, where the result keeps the shape and the types of the assigned matrix.</li>
+</ul>
 <h2 class="doxsection"><a class="anchor" id="changed"></a>
 Changed</h2>
 <ul>
@@ -132,7 +137,7 @@ Fixed</h2>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md040---2026-11-27"></a>
 <a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.3.0...0.4.0">0.4.0</a> - 2026-11-27</h1>
-<h2 class="doxsection"><a class="anchor" id="added"></a>
+<h2 class="doxsection"><a class="anchor" id="added-1"></a>
 Added</h2>
 <ul>
 <li>Algorithms: <span class="tt">dot</span>, <span class="tt">matrix_frob_norm</span>, <span class="tt">matrix_one_norm</span>, <span class="tt">matrix_inf_norm</span>, and <span class="tt">matrix_rank_1_update</span>.</li>
@@ -169,7 +174,7 @@ Fixed</h2>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md030---2026-09-12"></a>
 <a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.2.0...0.3.0">0.3.0</a> - 2026-09-12</h1>
-<h2 class="doxsection"><a class="anchor" id="added-1"></a>
+<h2 class="doxsection"><a class="anchor" id="added-2"></a>
 Added</h2>
 <ul>
 <li>Operations: unary <span class="tt">minus</span> (with rank-0 support), <span class="tt">magnitude</span>, a generalized <span class="tt">transposed</span>, <span class="tt">equal_to</span>, and <span class="tt">matrix_vector_product</span>.</li>
@@ -201,7 +206,7 @@ Dependencies</h2>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md020---2026-06-30"></a>
 <a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/compare/0.1.0...0.2.0">0.2.0</a> - 2026-06-30</h1>
-<h2 class="doxsection"><a class="anchor" id="added-2"></a>
+<h2 class="doxsection"><a class="anchor" id="added-3"></a>
 Added</h2>
 <ul>
 <li>Safe write interface and <span class="tt">at&lt;i,j&gt;()</span> compile-time element accessors.</li>
@@ -236,7 +241,7 @@ Dependencies</h2>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md010---2026-03-16"></a>
 <a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra/releases/tag/0.1.0">0.1.0</a> - 2026-03-16</h1>
-<h2 class="doxsection"><a class="anchor" id="added-3"></a>
+<h2 class="doxsection"><a class="anchor" id="added-4"></a>
 Added</h2>
 <ul>
 <li>Initial release: the <span class="tt"><a class="el" href="classfcarouge_1_1typed__matrix.xhtml" title="Strongly typed matrix.">fcarouge::typed_matrix</a></span> strongly-typed facade over a linear algebra backend, composing (not inheriting) the underlying matrix representation.</li>

@@ -261,7 +261,7 @@ Variables</h2></td></tr>
 <div class="line"><span class="lineno">  144</span>  std::vector&lt;std::string&gt; methods;</div>
 <div class="line"><span class="lineno">  145</span>  methods.reserve(series_data.size());</div>
 <div class="line"><span class="lineno">  146</span>  std::ranges::transform(series_data, std::back_inserter(methods),</div>
-<div class="line"><span class="lineno">  147</span>                         [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;point) { <span class="keywordflow">return</span> point.first; });</div>
+<div class="line"><span class="lineno">  147</span>                         [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;point) { <span class="keywordflow">return</span> <a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02constraint__chrono__eigen_8cpp_03.xhtml#a5326ca30c0731a08c1d51400c499470f">point</a>.first; });</div>
 <div class="line"><span class="lineno">  148</span> </div>
 <div class="line"><span class="lineno">  149</span>  std::sort(methods.begin(), methods.end());</div>
 <div class="line"><span class="lineno">  150</span> </div>
@@ -274,9 +274,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="lineno">  157</span>    sorted_sizes.reserve(points.size());</div>
 <div class="line"><span class="lineno">  158</span>    sorted_times.reserve(points.size());</div>
 <div class="line"><span class="lineno">  159</span>    std::ranges::transform(points, std::back_inserter(sorted_sizes),</div>
-<div class="line"><span class="lineno">  160</span>                           [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;point) { <span class="keywordflow">return</span> point.first; });</div>
+<div class="line"><span class="lineno">  160</span>                           [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;point) { <span class="keywordflow">return</span> <a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02constraint__chrono__eigen_8cpp_03.xhtml#a5326ca30c0731a08c1d51400c499470f">point</a>.first; });</div>
 <div class="line"><span class="lineno">  161</span>    std::ranges::transform(points, std::back_inserter(sorted_times),</div>
-<div class="line"><span class="lineno">  162</span>                           [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;point) { <span class="keywordflow">return</span> point.second; });</div>
+<div class="line"><span class="lineno">  162</span>                           [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;point) { <span class="keywordflow">return</span> <a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02constraint__chrono__eigen_8cpp_03.xhtml#a5326ca30c0731a08c1d51400c499470f">point</a>.second; });</div>
 <div class="line"><span class="lineno">  163</span> </div>
 <div class="line"><span class="lineno">  164</span>    <span class="keyword">auto</span> line_plot{matplot::plot(sorted_sizes, sorted_times, <span class="stringliteral">&quot;o-&quot;</span>)};</div>
 <div class="line"><span class="lineno">  165</span>    line_plot-&gt;display_name(method);</div>
@@ -300,8 +300,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="lineno">  183</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_022x3__ambiguous__fail_8cpp_03_xhtml_a486d8c55bdf44839d2b220ea372e8179"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_022x3__ambiguous__fail_8cpp_03.xhtml#a486d8c55bdf44839d2b220ea372e8179">fcarouge::test::anonymous_namespace{2x3_ambiguous_fail.cpp}::time</a></div><div class="ttdeci">quantity&lt; mp_units::isq::time[s]&gt; time</div><div class="ttdef"><b>Definition</b> <a href="2x3__ambiguous__fail_8cpp_source.xhtml#l00050">2x3_ambiguous_fail.cpp:50</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_0264x64__mp__units__std_8cpp_03_xhtml_ac6b254e690493356df1645ac71421ee2"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_0264x64__mp__units__std_8cpp_03.xhtml#ac6b254e690493356df1645ac71421ee2">fcarouge::test::anonymous_namespace{64x64_mp_units_std.cpp}::size</a></div><div class="ttdeci">constexpr std::size_t size</div><div class="ttdoc">The count of rows and columns of the square matrices, the product of which has as many terms to check...</div><div class="ttdef"><b>Definition</b> <a href="64x64__mp__units__std_8cpp_source.xhtml#l00052">64x64_mp_units_std.cpp:52</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02constraint__chrono__eigen_8cpp_03_xhtml_a5326ca30c0731a08c1d51400c499470f"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02constraint__chrono__eigen_8cpp_03.xhtml#a5326ca30c0731a08c1d51400c499470f">fcarouge::test::anonymous_namespace{constraint_chrono_eigen.cpp}::point</a></div><div class="ttdeci">std::chrono::time_point&lt; std::chrono::system_clock, duration &gt; point</div><div class="ttdef"><b>Definition</b> <a href="constraint__chrono__eigen_8cpp_source.xhtml#l00047">constraint_chrono_eigen.cpp:47</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="eigen__product_8cpp_source.xhtml#l00089">main()</a>.</p>
+<p class="reference">References <a class="el" href="compound__assignment_8cpp_source.xhtml#l00177">main()</a>.</p>
 <div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary">
 </div>

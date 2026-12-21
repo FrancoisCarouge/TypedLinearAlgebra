@@ -39,5 +39,6 @@ var searchData=
   ['mp_5funits_5fstd_5fboost_5fmulti_2ecpp_36',['mp_units_std_boost_multi.cpp',['../mp__units__std__boost__multi_8cpp.xhtml',1,'']]],
   ['multiplication_5f2x3_5f3x2_2ecpp_37',['multiplication_2x3_3x2.cpp',['../multiplication__2x3__3x2_8cpp.xhtml',1,'']]],
   ['multiplication_5f3x2_5f2x3_2ecpp_38',['multiplication_3x2_2x3.cpp',['../multiplication__3x2__2x3_8cpp.xhtml',1,'']]],
-  ['multiplication_5fscalar_2ecpp_39',['multiplication_scalar.cpp',['../multiplication__scalar_8cpp.xhtml',1,'']]]
+  ['multiplication_5fassignment_5f2x2_2ecpp_39',['multiplication_assignment_2x2.cpp',['../multiplication__assignment__2x2_8cpp.xhtml',1,'']]],
+  ['multiplication_5fscalar_2ecpp_40',['multiplication_scalar.cpp',['../multiplication__scalar_8cpp.xhtml',1,'']]]
 ];

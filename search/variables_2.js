@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['distinct_5fcolumns_0',['distinct_columns',['../namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ae0167a64e0b4b4d676624547165cb54a',1,'fcarouge::typed_linear_algebra::internal']]],
-  ['distinct_5frows_1',['distinct_rows',['../namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a5d2dbce712efb6360a9a86d2c84e4963',1,'fcarouge::typed_linear_algebra::internal']]],
-  ['distinct_5fterm_5fcolumns_2',['distinct_term_columns',['../namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ad3fff4f522a5854aaa83d3bdf254e3bc',1,'fcarouge::typed_linear_algebra::internal']]],
-  ['distinct_5fterm_5finners_3',['distinct_term_inners',['../namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a8b8c2c5d9817e515a936f2c60c34bf52',1,'fcarouge::typed_linear_algebra::internal']]],
-  ['distinct_5fterm_5frows_4',['distinct_term_rows',['../namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a44b5c49f8b7b0f8c6dbb35d60754f46e',1,'fcarouge::typed_linear_algebra::internal']]]
+  ['cast_0',['cast',['../namespacefcarouge.xhtml#aa6f7f6a8d1b65520e70b3e1330e880d2',1,'fcarouge']]],
+  ['columns_1',['columns',['../classfcarouge_1_1typed__matrix.xhtml#ac58c4338ccd368b56b8dcf8d5c189769',1,'fcarouge::typed_matrix::columns'],['../namespacefcarouge_1_1benchmark.xhtml#ad98bba5ac4a99247f59c8e619a680870',1,'fcarouge::benchmark::columns']]],
+  ['copy_5fcount_2',['copy_count',['../classfcarouge_1_1test_1_1anonymous__namespace_02underlying__count_8cpp_03_1_1counted__storage.xhtml#aaae1731568bf65012fd78044e8e69d3b',1,'fcarouge::test::anonymous_namespace{underlying_count.cpp}::counted_storage']]],
+  ['correct_3',['correct',['../namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a6968dfbf666da301422c590223868c96',1,'fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}']]],
+  ['correct_5fassign_4',['correct_assign',['../namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#aaa0fe612dfe6e220fd66376d9eda6727',1,'fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}']]]
 ];
