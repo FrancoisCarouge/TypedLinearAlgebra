@@ -50,11 +50,11 @@ static_assert(same_as_typed_matrix<innermost>);
 // nesting is real rather than the aliases collapsing to one type.
 static_assert(std::same_as<outer::matrix, middle>);
 static_assert(std::same_as<middle::matrix, innermost>);
-static_assert(same_as_typed_matrix<typename outer::matrix>);
-static_assert(same_as_typed_matrix<typename middle::matrix>);
+static_assert(same_as_typed_matrix<outer::matrix>);
+static_assert(same_as_typed_matrix<middle::matrix>);
 
 // The innermost `Matrix` parameter is the plain Eigen storage, not a typed
 // matrix: nesting bottoms out.
-static_assert(not same_as_typed_matrix<typename innermost::matrix>);
+static_assert(not same_as_typed_matrix<innermost::matrix>);
 } // namespace
 } // namespace fcarouge::test
