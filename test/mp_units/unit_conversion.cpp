@@ -39,6 +39,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <tuple>
 #include <type_traits>
 
+namespace {
 inline constexpr struct flight_velocity
     : mp_units::quantity_spec<mp_units::isq::velocity> {
 } flight_velocity;
@@ -51,6 +52,7 @@ inline constexpr struct lateral_velocity
 inline constexpr struct vertical_velocity
     : mp_units::quantity_spec<mp_units::isq::velocity, mp_units::strict_kind> {
 } vertical_velocity;
+} // namespace
 
 template <>
 struct mp_units::component_vectors<flight_velocity>
