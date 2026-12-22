@@ -40,8 +40,8 @@ For more information, please refer to <https://unlicense.org> */
 //! @details The storage, its patterns, and its operations are those of
 //! <https://github.com/FrancoisCarouge/SparseLinearAlgebra>. This plug-in only
 //! names the typed matrices over it and constructs them from typed values. It
-//! is included before the core, so that the core's qualified calls find its
-//! norms.
+//! includes the storage before the core, so that the core's qualified calls
+//! find the storage's dot product and norms.
 
 #include "fcarouge/sparse_linear_algebra.hpp"
 
