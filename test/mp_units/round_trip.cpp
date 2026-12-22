@@ -121,7 +121,19 @@ static_assert(
   const flight_velocity_kmph round_trip{state};
   const flight_velocity_mps converted{state};
 
+  // The swapped axes' order holds its elements by value.
+  const swapped_velocities swapped{
+      mp_units::quantity<lateral_velocity[km / h]>{-72. * km / h},
+      mp_units::quantity<forward_velocity[km / h]>{36. * km / h},
+      mp_units::quantity<vertical_velocity[km / h]>{18. * km / h}};
+
   assert(std::format("{}", state) == "[[36 km/h], [-72 km/h], [18 km/h]]");
+  const auto &[lateral, forward, vertical]{swapped};
+  assert(lateral == swapped.at<0>());
+  assert(forward == swapped.at<1>());
+  assert(vertical == swapped.at<2>());
+
+  assert(std::format("{}", swapped) == "[[-72 km/h], [36 km/h], [18 km/h]]");
   assert(round_trip == velocity);
   assert(std::format("{}", round_trip) == "[[36], [-72], [18]] km/h");
   assert(converted == velocity);
