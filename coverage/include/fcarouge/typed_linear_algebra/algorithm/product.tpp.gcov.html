@@ -1,0 +1,560 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - FrancoisCarouge/TypedLinearAlgebra - include/fcarouge/typed_linear_algebra/algorithm/product.tpp</title>
+  <link rel="stylesheet" type="text/css" href="../../../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory include/fcarouge/typed_linear_algebra/algorithm">include/fcarouge/typed_linear_algebra/algorithm</a> - product.tpp<span style="font-size: 80%;"> (source / <a href="product.tpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">FrancoisCarouge/TypedLinearAlgebra</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">31</td>
+            <td class="headerCovTableEntry">31</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-22 17:49:48</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">332</td>
+            <td class="headerCovTableEntry">332</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+            <br>Branches:
+            <span class="coverLegendCov">+</span> taken
+            <span class="coverLegendNoCov">-</span> not taken
+            <span class="coverLegendNoCov">#</span> not executed
+</td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
+            <td class="headerCovTableEntry">40</td>
+            <td class="headerCovTableEntry">20</td>
+          </tr>
+                  <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 :             : /* Typed Linear Algebra</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : Version 0.5.0</span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : https://github.com/FrancoisCarouge/TypedLinearAlgebra</span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : SPDX-License-Identifier: Unlicense</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : This is free and unencumbered software released into the public domain.</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : Anyone is free to copy, modify, publish, use, compile, sell, or</span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : distribute this software, either in source code form or as a compiled</span>
+<span id="L11"><span class="lineNum">      11</span>                 :             : binary, for any purpose, commercial or non-commercial, and by any</span>
+<span id="L12"><span class="lineNum">      12</span>                 :             : means.</span>
+<span id="L13"><span class="lineNum">      13</span>                 :             : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :             : In jurisdictions that recognize copyright laws, the author or authors</span>
+<span id="L15"><span class="lineNum">      15</span>                 :             : of this software dedicate any and all copyright interest in the</span>
+<span id="L16"><span class="lineNum">      16</span>                 :             : software to the public domain. We make this dedication for the benefit</span>
+<span id="L17"><span class="lineNum">      17</span>                 :             : of the public at large and to the detriment of our heirs and</span>
+<span id="L18"><span class="lineNum">      18</span>                 :             : successors. We intend this dedication to be an overt act of</span>
+<span id="L19"><span class="lineNum">      19</span>                 :             : relinquishment in perpetuity of all present and future rights to this</span>
+<span id="L20"><span class="lineNum">      20</span>                 :             : software under copyright law.</span>
+<span id="L21"><span class="lineNum">      21</span>                 :             : </span>
+<span id="L22"><span class="lineNum">      22</span>                 :             : THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,</span>
+<span id="L23"><span class="lineNum">      23</span>                 :             : EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF</span>
+<span id="L24"><span class="lineNum">      24</span>                 :             : MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</span>
+<span id="L25"><span class="lineNum">      25</span>                 :             : IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR</span>
+<span id="L26"><span class="lineNum">      26</span>                 :             : OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,</span>
+<span id="L27"><span class="lineNum">      27</span>                 :             : ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR</span>
+<span id="L28"><span class="lineNum">      28</span>                 :             : OTHER DEALINGS IN THE SOFTWARE.</span>
+<span id="L29"><span class="lineNum">      29</span>                 :             : </span>
+<span id="L30"><span class="lineNum">      30</span>                 :             : For more information, please refer to &lt;https://unlicense.org&gt; */</span>
+<span id="L31"><span class="lineNum">      31</span>                 :             : </span>
+<span id="L32"><span class="lineNum">      32</span>                 :             : #ifndef FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP</span>
+<span id="L33"><span class="lineNum">      33</span>                 :             : #define FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP</span>
+<span id="L34"><span class="lineNum">      34</span>                 :             : </span>
+<span id="L35"><span class="lineNum">      35</span>                 :             : #include &lt;functional&gt;</span>
+<span id="L36"><span class="lineNum">      36</span>                 :             : </span>
+<span id="L37"><span class="lineNum">      37</span>                 :             : #ifdef __cpp_lib_linalg</span>
+<span id="L38"><span class="lineNum">      38</span>                 :             : </span>
+<span id="L39"><span class="lineNum">      39</span>                 :             : #include &lt;linalg&gt;</span>
+<span id="L40"><span class="lineNum">      40</span>                 :             : </span>
+<span id="L41"><span class="lineNum">      41</span>                 :             : #endif</span>
+<span id="L42"><span class="lineNum">      42</span>                 :             : </span>
+<span id="L43"><span class="lineNum">      43</span>                 :             : namespace fcarouge {</span>
+<span id="L44"><span class="lineNum">      44</span>                 :             : //! @brief Concept of typed matrix shapes admitting a matrix product.</span>
+<span id="L45"><span class="lineNum">      45</span>                 :             : //!</span>
+<span id="L46"><span class="lineNum">      46</span>                 :             : //! @details Excludes singleton by singleton, an ordinary scalar product</span>
+<span id="L47"><span class="lineNum">      47</span>                 :             : //! served by a dedicated, simpler overload.</span>
+<span id="L48"><span class="lineNum">      48</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L49"><span class="lineNum">      49</span>                 :             : concept multipliable_shape =</span>
+<span id="L50"><span class="lineNum">      50</span>                 :             :     same_as_typed_matrix&lt;Lhs&gt; and same_as_typed_matrix&lt;Rhs&gt; and</span>
+<span id="L51"><span class="lineNum">      51</span>                 :             :     (std::remove_cvref_t&lt;Lhs&gt;::columns == std::remove_cvref_t&lt;Rhs&gt;::rows) and</span>
+<span id="L52"><span class="lineNum">      52</span>                 :             :     (std::remove_cvref_t&lt;Lhs&gt;::columns &gt; 1 or</span>
+<span id="L53"><span class="lineNum">      53</span>                 :             :      std::remove_cvref_t&lt;Lhs&gt;::rows &gt; 1 or</span>
+<span id="L54"><span class="lineNum">      54</span>                 :             :      std::remove_cvref_t&lt;Rhs&gt;::columns &gt; 1);</span>
+<span id="L55"><span class="lineNum">      55</span>                 :             : </span>
+<span id="L56"><span class="lineNum">      56</span>                 :             : //! @brief Whether every per-term product of the `Lhs * Rhs` matrix product</span>
+<span id="L57"><span class="lineNum">      57</span>                 :             : //! converts to the type of its row-column's first term, as required to sum</span>
+<span id="L58"><span class="lineNum">      58</span>                 :             : //! them.</span>
+<span id="L59"><span class="lineNum">      59</span>                 :             : //!</span>
+<span id="L60"><span class="lineNum">      60</span>                 :             : //! @details The terms of the first row-column are verified, at a cost linear in</span>
+<span id="L61"><span class="lineNum">      61</span>                 :             : //! the inner dimension rather than cubic in the size of the matrices: an</span>
+<span id="L62"><span class="lineNum">      62</span>                 :             : //! element type is the product of its row and column indexes, so each term of</span>
+<span id="L63"><span class="lineNum">      63</span>                 :             : //! another row-column is the corresponding term of the first row-column times</span>
+<span id="L64"><span class="lineNum">      64</span>                 :             : //! the same row and column index factors. This holds for element types whose</span>
+<span id="L65"><span class="lineNum">      65</span>                 :             : //! product is associative and commutative, as the result indexes, formed from</span>
+<span id="L66"><span class="lineNum">      66</span>                 :             : //! the first column and row of the operands, already require. Matrices of</span>
+<span id="L67"><span class="lineNum">      67</span>                 :             : //! `std::identity` indexes only have no terms to verify.</span>
+<span id="L68"><span class="lineNum">      68</span>                 :             : //!</span>
+<span id="L69"><span class="lineNum">      69</span>                 :             : //! @pre `Lhs` and `Rhs` are `multipliable_shape`.</span>
+<span id="L70"><span class="lineNum">      70</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L71"><span class="lineNum">      71</span>                 :             : constexpr auto are_terms_multipliable() -&gt; bool {</span>
+<span id="L72"><span class="lineNum">      72</span>                 :             :   using lhs_matrix = std::remove_cvref_t&lt;Lhs&gt;;</span>
+<span id="L73"><span class="lineNum">      73</span>                 :             :   using rhs_matrix = std::remove_cvref_t&lt;Rhs&gt;;</span>
+<span id="L74"><span class="lineNum">      74</span>                 :             : </span>
+<span id="L75"><span class="lineNum">      75</span>                 :             :   if constexpr (tla::identity_typed_matrix&lt;lhs_matrix&gt; and</span>
+<span id="L76"><span class="lineNum">      76</span>                 :             :                 tla::identity_typed_matrix&lt;rhs_matrix&gt;) {</span>
+<span id="L77"><span class="lineNum">      77</span>                 :             :     return true;</span>
+<span id="L78"><span class="lineNum">      78</span>                 :             :   } else {</span>
+<span id="L79"><span class="lineNum">      79</span>                 :             :     using first = tla::product&lt;tla::element_at&lt;lhs_matrix, 0, 0&gt;,</span>
+<span id="L80"><span class="lineNum">      80</span>                 :             :                                tla::element_at&lt;rhs_matrix, 0, 0&gt;&gt;;</span>
+<span id="L81"><span class="lineNum">      81</span>                 :             : </span>
+<span id="L82"><span class="lineNum">      82</span>                 :             :     bool convertible{true};</span>
+<span id="L83"><span class="lineNum">      83</span>                 :             : </span>
+<span id="L84"><span class="lineNum">      84</span>                 :             :     tla::for_constexpr&lt;lhs_matrix::columns&gt;([&amp;convertible](auto k) {</span>
+<span id="L85"><span class="lineNum">      85</span>                 :             :       if constexpr (tla::has_product&lt;tla::element_at&lt;lhs_matrix, 0, k&gt;,</span>
+<span id="L86"><span class="lineNum">      86</span>                 :             :                                      tla::element_at&lt;rhs_matrix, k, 0&gt;&gt;) {</span>
+<span id="L87"><span class="lineNum">      87</span>                 :             :         convertible &amp;= std::is_convertible_v&lt;</span>
+<span id="L88"><span class="lineNum">      88</span>                 :             :             tla::product&lt;tla::element_at&lt;lhs_matrix, 0, k&gt;,</span>
+<span id="L89"><span class="lineNum">      89</span>                 :             :                          tla::element_at&lt;rhs_matrix, k, 0&gt;&gt;,</span>
+<span id="L90"><span class="lineNum">      90</span>                 :             :             first&gt;;</span>
+<span id="L91"><span class="lineNum">      91</span>                 :             :       } else {</span>
+<span id="L92"><span class="lineNum">      92</span>                 :             :         convertible = false;</span>
+<span id="L93"><span class="lineNum">      93</span>                 :             :       }</span>
+<span id="L94"><span class="lineNum">      94</span>                 :             :     });</span>
+<span id="L95"><span class="lineNum">      95</span>                 :             : </span>
+<span id="L96"><span class="lineNum">      96</span>                 :             :     return convertible;</span>
+<span id="L97"><span class="lineNum">      97</span>                 :             :   }</span>
+<span id="L98"><span class="lineNum">      98</span>                 :             : }</span>
+<span id="L99"><span class="lineNum">      99</span>                 :             : </span>
+<span id="L100"><span class="lineNum">     100</span>                 :             : //! @brief Concept of typed matrices whose per-term products can be summed</span>
+<span id="L101"><span class="lineNum">     101</span>                 :             : //! into a matrix product result.</span>
+<span id="L102"><span class="lineNum">     102</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L103"><span class="lineNum">     103</span>                 :             : concept multipliable_elements =</span>
+<span id="L104"><span class="lineNum">     104</span>                 :             :     tla::has_product&lt;tla::element_at&lt;Lhs, 0, 0&gt;, tla::element_at&lt;Rhs, 0, 0&gt;&gt; and</span>
+<span id="L105"><span class="lineNum">     105</span>                 :             :     are_terms_multipliable&lt;Lhs, Rhs&gt;();</span>
+<span id="L106"><span class="lineNum">     106</span>                 :             : </span>
+<span id="L107"><span class="lineNum">     107</span>                 :             : //! @brief Whether every per-term product of the `Lhs * Rhs` matrix product is</span>
+<span id="L108"><span class="lineNum">     108</span>                 :             : //! of the scale of its row-column's first term, as required to sum their stored</span>
+<span id="L109"><span class="lineNum">     109</span>                 :             : //! numbers.</span>
+<span id="L110"><span class="lineNum">     110</span>                 :             : //!</span>
+<span id="L111"><span class="lineNum">     111</span>                 :             : //! @details The terms of the first row-column are verified, for the reasons</span>
+<span id="L112"><span class="lineNum">     112</span>                 :             : //! of `are_terms_multipliable`: the scale of a product is the product of the</span>
+<span id="L113"><span class="lineNum">     113</span>                 :             : //! scales of its factors.</span>
+<span id="L114"><span class="lineNum">     114</span>                 :             : //!</span>
+<span id="L115"><span class="lineNum">     115</span>                 :             : //! @pre `Lhs` and `Rhs` are `multipliable_shape`.</span>
+<span id="L116"><span class="lineNum">     116</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L117"><span class="lineNum">     117</span>                 :             : constexpr auto are_terms_same_scale() -&gt; bool {</span>
+<span id="L118"><span class="lineNum">     118</span>                 :             :   using lhs_matrix = std::remove_cvref_t&lt;Lhs&gt;;</span>
+<span id="L119"><span class="lineNum">     119</span>                 :             :   using rhs_matrix = std::remove_cvref_t&lt;Rhs&gt;;</span>
+<span id="L120"><span class="lineNum">     120</span>                 :             : </span>
+<span id="L121"><span class="lineNum">     121</span>                 :             :   if constexpr (tla::identity_typed_matrix&lt;lhs_matrix&gt; and</span>
+<span id="L122"><span class="lineNum">     122</span>                 :             :                 tla::identity_typed_matrix&lt;rhs_matrix&gt;) {</span>
+<span id="L123"><span class="lineNum">     123</span>                 :             :     return true;</span>
+<span id="L124"><span class="lineNum">     124</span>                 :             :   } else {</span>
+<span id="L125"><span class="lineNum">     125</span>                 :             :     using underlying = typename lhs_matrix::underlying;</span>
+<span id="L126"><span class="lineNum">     126</span>                 :             :     using first = tla::product&lt;tla::element_at&lt;lhs_matrix, 0, 0&gt;,</span>
+<span id="L127"><span class="lineNum">     127</span>                 :             :                                tla::element_at&lt;rhs_matrix, 0, 0&gt;&gt;;</span>
+<span id="L128"><span class="lineNum">     128</span>                 :             : </span>
+<span id="L129"><span class="lineNum">     129</span>                 :             :     bool same_scale{true};</span>
+<span id="L130"><span class="lineNum">     130</span>                 :             : </span>
+<span id="L131"><span class="lineNum">     131</span>                 :             :     tla::for_constexpr&lt;lhs_matrix::columns&gt;([&amp;same_scale](auto k) {</span>
+<span id="L132"><span class="lineNum">     132</span>                 :             :       same_scale &amp;=</span>
+<span id="L133"><span class="lineNum">     133</span>                 :             :           tla::is_same_scale&lt;tla::product&lt;tla::element_at&lt;lhs_matrix, 0, k&gt;,</span>
+<span id="L134"><span class="lineNum">     134</span>                 :             :                                           tla::element_at&lt;rhs_matrix, k, 0&gt;&gt;,</span>
+<span id="L135"><span class="lineNum">     135</span>                 :             :                              first, underlying&gt;();</span>
+<span id="L136"><span class="lineNum">     136</span>                 :             :     });</span>
+<span id="L137"><span class="lineNum">     137</span>                 :             : </span>
+<span id="L138"><span class="lineNum">     138</span>                 :             :     return same_scale;</span>
+<span id="L139"><span class="lineNum">     139</span>                 :             :   }</span>
+<span id="L140"><span class="lineNum">     140</span>                 :             : }</span>
+<span id="L141"><span class="lineNum">     141</span>                 :             : </span>
+<span id="L142"><span class="lineNum">     142</span>                 :             : //! @brief Concept of typed matrices whose per-term products can be summed from</span>
+<span id="L143"><span class="lineNum">     143</span>                 :             : //! their stored numbers: convert the operands first otherwise.</span>
+<span id="L144"><span class="lineNum">     144</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L145"><span class="lineNum">     145</span>                 :             : concept same_scale_terms = are_terms_same_scale&lt;Lhs, Rhs&gt;();</span>
+<span id="L146"><span class="lineNum">     146</span>                 :             : </span>
+<span id="L147"><span class="lineNum">     147</span>                 :             : //! @brief Concept of typed matrices that can be multiplied together.</span>
+<span id="L148"><span class="lineNum">     148</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L149"><span class="lineNum">     149</span>                 :             : concept multipliable =</span>
+<span id="L150"><span class="lineNum">     150</span>                 :             :     multipliable_shape&lt;Lhs, Rhs&gt; and multipliable_elements&lt;Lhs, Rhs&gt; and</span>
+<span id="L151"><span class="lineNum">     151</span>                 :             :     same_scale_terms&lt;Lhs, Rhs&gt;;</span>
+<span id="L152"><span class="lineNum">     152</span>                 :             : </span>
+<span id="L153"><span class="lineNum">     153</span>                 :             : //! @brief Concept of a type scalable by another.</span>
+<span id="L154"><span class="lineNum">     154</span>                 :             : //!</span>
+<span id="L155"><span class="lineNum">     155</span>                 :             : //! @details Named so the deduced-return-type overloads below can constrain</span>
+<span id="L156"><span class="lineNum">     156</span>                 :             : //! themselves on it, rather than leaving the multiplication unconstrained: an</span>
+<span id="L157"><span class="lineNum">     157</span>                 :             : //! unconstrained, deduced return type forces the compiler to instantiate the</span>
+<span id="L158"><span class="lineNum">     158</span>                 :             : //! function body, and thus fail hard, merely to probe whether the</span>
+<span id="L159"><span class="lineNum">     159</span>                 :             : //! multiplication is well-formed, for example when third party code, such as</span>
+<span id="L160"><span class="lineNum">     160</span>                 :             : //! `mp-units`, uses a `requires` expression to check whether some unrelated</span>
+<span id="L161"><span class="lineNum">     161</span>                 :             : //! type supports multiplication by a rank zero typed matrix's element type.</span>
+<span id="L162"><span class="lineNum">     162</span>                 :             : template &lt;typename Scaled, typename Scale&gt;</span>
+<span id="L163"><span class="lineNum">     163</span>                 :             : concept scalable_by = requires {</span>
+<span id="L164"><span class="lineNum">     164</span>                 :             :   std::declval&lt;const Scaled &amp;&gt;() * std::declval&lt;const Scale &amp;&gt;();</span>
+<span id="L165"><span class="lineNum">     165</span>                 :             : };</span>
+<span id="L166"><span class="lineNum">     166</span>                 :             : </span>
+<span id="L167"><span class="lineNum">     167</span>                 :             : //! @brief Multiplies two matrices, or a matrix and a vector, of multipliable</span>
+<span id="L168"><span class="lineNum">     168</span>                 :             : //! shapes and element types.</span>
+<span id="L169"><span class="lineNum">     169</span>                 :             : //!</span>
+<span id="L170"><span class="lineNum">     170</span>                 :             : //! @complexity Linear in the product of the counts of rows of `lhs`, of columns</span>
+<span id="L171"><span class="lineNum">     171</span>                 :             : //! of `lhs`, and of columns of `rhs`, `O(rkc)`. Constant space, `O(1)`. At</span>
+<span id="L172"><span class="lineNum">     172</span>                 :             : //! compile time, linear in the counts of rows, of inner indexes, and of</span>
+<span id="L173"><span class="lineNum">     173</span>                 :             : //! columns, `O(r + k + c)` template instantiations.</span>
+<span id="L174"><span class="lineNum">     174</span>                 :<span class="tlaGNC">        3294 : [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &amp;lhs,</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :             :                                        const same_as_typed_matrix auto &amp;rhs)</span>
+<span id="L176"><span class="lineNum">     176</span>                 :             :   requires multipliable&lt;decltype(lhs), decltype(rhs)&gt;</span>
+<span id="L177"><span class="lineNum">     177</span>                 :             : {</span>
+<span id="L178"><span class="lineNum">     178</span>                 :             :   using lhs_matrix = std::remove_cvref_t&lt;decltype(lhs)&gt;;</span>
+<span id="L179"><span class="lineNum">     179</span>                 :             :   using rhs_matrix = std::remove_cvref_t&lt;decltype(rhs)&gt;;</span>
+<span id="L180"><span class="lineNum">     180</span>                 :             :   using lhs_column_indexes = typename lhs_matrix::column_indexes;</span>
+<span id="L181"><span class="lineNum">     181</span>                 :             :   using rhs_row_indexes = typename rhs_matrix::row_indexes;</span>
+<span id="L182"><span class="lineNum">     182</span>                 :             :   using row_indexes = tla::product&lt;typename lhs_matrix::row_indexes,</span>
+<span id="L183"><span class="lineNum">     183</span>                 :             :                                    std::tuple_element_t&lt;0, lhs_column_indexes&gt;&gt;;</span>
+<span id="L184"><span class="lineNum">     184</span>                 :             :   using column_indexes = tla::product&lt;typename rhs_matrix::column_indexes,</span>
+<span id="L185"><span class="lineNum">     185</span>                 :             :                                       std::tuple_element_t&lt;0, rhs_row_indexes&gt;&gt;;</span>
+<span id="L186"><span class="lineNum">     186</span>                 :             : </span>
+<span id="L187"><span class="lineNum">     187</span>                 :<span class="tlaGNC">        6551 :   const auto product{[&amp;] -&gt; auto { return lhs.data() * rhs.data(); }};</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 :             : </span>
+<span id="L189"><span class="lineNum">     189</span>                 :             :   return typed_matrix&lt;std::invoke_result_t&lt;decltype(product)&gt;, row_indexes,</span>
+<span id="L190"><span class="lineNum">     190</span>         [<span class="tlaGBC" title="Branch 0 was taken 3294 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        5620 :                       column_indexes&gt;{std::in_place, product};</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :             : }</span>
+<span id="L192"><span class="lineNum">     192</span>                 :             : </span>
+<span id="L193"><span class="lineNum">     193</span>                 :             : //! @brief Concept of a typed matrix scalable by a type.</span>
+<span id="L194"><span class="lineNum">     194</span>                 :             : //!</span>
+<span id="L195"><span class="lineNum">     195</span>                 :             : //! @details The scaled matrix's row indexes are those of the typed matrix</span>
+<span id="L196"><span class="lineNum">     196</span>                 :             : //! times the scale, column indexes unchanged, so each row index must multiply</span>
+<span id="L197"><span class="lineNum">     197</span>                 :             : //! by the scale. Named for the reasons of `scalable_by`: `mp-units` probes</span>
+<span id="L198"><span class="lineNum">     198</span>                 :             : //! whether a typed matrix multiplies by one of its unit magnitudes, which an</span>
+<span id="L199"><span class="lineNum">     199</span>                 :             : //! unconstrained overload would answer with a hard error rather than `false`.</span>
+<span id="L200"><span class="lineNum">     200</span>                 :             : template &lt;typename Matrix, typename Scale&gt;</span>
+<span id="L201"><span class="lineNum">     201</span>                 :             : concept matrix_scalable_by = requires {</span>
+<span id="L202"><span class="lineNum">     202</span>                 :             :   typename tla::product&lt;typename std::remove_cvref_t&lt;Matrix&gt;::row_indexes,</span>
+<span id="L203"><span class="lineNum">     203</span>                 :             :                         std::remove_cvref_t&lt;Scale&gt;&gt;;</span>
+<span id="L204"><span class="lineNum">     204</span>                 :             : };</span>
+<span id="L205"><span class="lineNum">     205</span>                 :             : </span>
+<span id="L206"><span class="lineNum">     206</span>                 :             : //! @brief Scales a vector or a matrix.</span>
+<span id="L207"><span class="lineNum">     207</span>                 :             : //!</span>
+<span id="L208"><span class="lineNum">     208</span>                 :             : //! @details A singleton is scaled by its own overloads instead, into an</span>
+<span id="L209"><span class="lineNum">     209</span>                 :             : //! element. The two sets are disjoint rather than ordered by constraint</span>
+<span id="L210"><span class="lineNum">     210</span>                 :             : //! subsumption, which compilers do not agree on across these constraints.</span>
+<span id="L211"><span class="lineNum">     211</span>                 :             : //!</span>
+<span id="L212"><span class="lineNum">     212</span>                 :             : //! @complexity Linear in the count of elements, `O(rc)`. Constant space,</span>
+<span id="L213"><span class="lineNum">     213</span>                 :             : //! `O(1)`. At compile time, linear in the count of rows, `O(r)` template</span>
+<span id="L214"><span class="lineNum">     214</span>                 :             : //! instantiations.</span>
+<span id="L215"><span class="lineNum">     215</span>                 :<span class="tlaGNC">       21458 : [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &amp;lhs,</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 :             :                                        const other auto &amp;rhs)</span>
+<span id="L217"><span class="lineNum">     217</span>                 :             :   requires(not rank_typed_matrix&lt;decltype(lhs), 0&gt;) and</span>
+<span id="L218"><span class="lineNum">     218</span>                 :             :           matrix_scalable_by&lt;decltype(lhs), decltype(rhs)&gt;</span>
+<span id="L219"><span class="lineNum">     219</span>                 :             : {</span>
+<span id="L220"><span class="lineNum">     220</span>                 :             :   using type = std::remove_cvref_t&lt;decltype(rhs)&gt;;</span>
+<span id="L221"><span class="lineNum">     221</span>                 :             :   using matrix = std::remove_cvref_t&lt;decltype(lhs)&gt;;</span>
+<span id="L222"><span class="lineNum">     222</span>                 :             :   using row_indexes = typename matrix::row_indexes;</span>
+<span id="L223"><span class="lineNum">     223</span>                 :             :   using column_indexes = typename matrix::column_indexes;</span>
+<span id="L224"><span class="lineNum">     224</span>                 :             :   using underlying = typename matrix::underlying;</span>
+<span id="L225"><span class="lineNum">     225</span>                 :             : </span>
+<span id="L226"><span class="lineNum">     226</span>                 :<span class="tlaGNC">       21458 :   const auto product{</span></span>
+<span id="L227"><span class="lineNum">     227</span>         [<span class="tlaGBC" title="Branch 0 was taken 929 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">       21458 :       [&amp;] -&gt; auto { return lhs.data() * cast&lt;underlying, type&gt;(rhs); }};</span></span>
+<span class="lineNum">        </span>   [<span class="tlaGBC" title="Branch 0 was taken 17 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 11 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]
+<span id="L228"><span class="lineNum">     228</span>                 :             : </span>
+<span id="L229"><span class="lineNum">     229</span>                 :             :   return typed_matrix&lt;std::invoke_result_t&lt;decltype(product)&gt;,</span>
+<span id="L230"><span class="lineNum">     230</span>                 :             :                       tla::product&lt;row_indexes, type&gt;, column_indexes&gt;{</span>
+<span id="L231"><span class="lineNum">     231</span>         [<span class="tlaGBC" title="Branch 0 was taken 21458 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">       42916 :       std::in_place, product};</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :             : }</span>
+<span id="L233"><span class="lineNum">     233</span>                 :             : </span>
+<span id="L234"><span class="lineNum">     234</span>                 :             : //! @see operator*(const same_as_typed_matrix auto &amp;, const other auto &amp;)</span>
+<span id="L235"><span class="lineNum">     235</span>                 :<span class="tlaGNC">          12 : [[nodiscard]] constexpr auto operator*(const other auto &amp;lhs,</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :             :                                        const same_as_typed_matrix auto &amp;rhs)</span>
+<span id="L237"><span class="lineNum">     237</span>                 :             :   requires(not rank_typed_matrix&lt;decltype(rhs), 0&gt;) and</span>
+<span id="L238"><span class="lineNum">     238</span>                 :             :           matrix_scalable_by&lt;decltype(rhs), decltype(lhs)&gt;</span>
+<span id="L239"><span class="lineNum">     239</span>                 :             : {</span>
+<span id="L240"><span class="lineNum">     240</span>                 :             :   using type = std::remove_cvref_t&lt;decltype(lhs)&gt;;</span>
+<span id="L241"><span class="lineNum">     241</span>                 :             :   using matrix = std::remove_cvref_t&lt;decltype(rhs)&gt;;</span>
+<span id="L242"><span class="lineNum">     242</span>                 :             :   using row_indexes = typename matrix::row_indexes;</span>
+<span id="L243"><span class="lineNum">     243</span>                 :             :   using column_indexes = typename matrix::column_indexes;</span>
+<span id="L244"><span class="lineNum">     244</span>                 :             :   using underlying = typename matrix::underlying;</span>
+<span id="L245"><span class="lineNum">     245</span>                 :             : </span>
+<span id="L246"><span class="lineNum">     246</span>                 :<span class="tlaGNC">          12 :   const auto product{</span></span>
+<span id="L247"><span class="lineNum">     247</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          12 :       [&amp;] -&gt; auto { return cast&lt;underlying, type&gt;(lhs) * rhs.data(); }};</span></span>
+<span id="L248"><span class="lineNum">     248</span>                 :             : </span>
+<span id="L249"><span class="lineNum">     249</span>                 :             :   return typed_matrix&lt;std::invoke_result_t&lt;decltype(product)&gt;,</span>
+<span id="L250"><span class="lineNum">     250</span>                 :             :                       tla::product&lt;row_indexes, type&gt;, column_indexes&gt;{</span>
+<span id="L251"><span class="lineNum">     251</span>         [<span class="tlaGBC" title="Branch 0 was taken 12 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          24 :       std::in_place, product};</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :             : }</span>
+<span id="L253"><span class="lineNum">     253</span>                 :             : </span>
+<span id="L254"><span class="lineNum">     254</span>                 :<span class="tlaGNC">           1 : [[nodiscard]] constexpr auto operator*(const other auto &amp;lhs,</span></span>
+<span id="L255"><span class="lineNum">     255</span>                 :             :                                        const rank_typed_matrix&lt;0&gt; auto &amp;rhs)</span>
+<span id="L256"><span class="lineNum">     256</span>                 :             :   requires scalable_by&lt;decltype(lhs), typename std::remove_cvref_t&lt;</span>
+<span id="L257"><span class="lineNum">     257</span>                 :             :                                           decltype(rhs)&gt;::template element&lt;&gt;&gt;</span>
+<span id="L258"><span class="lineNum">     258</span>                 :             : {</span>
+<span id="L259"><span class="lineNum">     259</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           1 :   return lhs * rhs.template at&lt;&gt;();</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :             : }</span>
+<span id="L261"><span class="lineNum">     261</span>                 :             : </span>
+<span id="L262"><span class="lineNum">     262</span>                 :             : //! @see operator*(const other auto &amp;, const rank_typed_matrix&lt;0&gt; auto &amp;)</span>
+<span id="L263"><span class="lineNum">     263</span>                 :<span class="tlaGNC">           1 : [[nodiscard]] constexpr auto operator*(const rank_typed_matrix&lt;0&gt; auto &amp;lhs,</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :             :                                        const other auto &amp;rhs)</span>
+<span id="L265"><span class="lineNum">     265</span>                 :             :   requires scalable_by&lt;</span>
+<span id="L266"><span class="lineNum">     266</span>                 :             :       typename std::remove_cvref_t&lt;decltype(lhs)&gt;::template element&lt;&gt;,</span>
+<span id="L267"><span class="lineNum">     267</span>                 :             :       decltype(rhs)&gt;</span>
+<span id="L268"><span class="lineNum">     268</span>                 :             : {</span>
+<span id="L269"><span class="lineNum">     269</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           1 :   return lhs.template at&lt;&gt;() * rhs;</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 :             : }</span>
+<span id="L271"><span class="lineNum">     271</span>                 :             : </span>
+<span id="L272"><span class="lineNum">     272</span>                 :<span class="tlaGNC">           6 : [[nodiscard]] constexpr auto operator*(const rank_typed_matrix&lt;0&gt; auto &amp;lhs,</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :             :                                        const rank_typed_matrix&lt;0&gt; auto &amp;rhs) {</span>
+<span id="L274"><span class="lineNum">     274</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           6 :   return lhs.template at&lt;&gt;() * rhs.template at&lt;&gt;();</span></span>
+<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
+<span class="lineNum">        </span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]
+<span id="L275"><span class="lineNum">     275</span>                 :             : }</span>
+<span id="L276"><span class="lineNum">     276</span>                 :             : </span>
+<span id="L277"><span class="lineNum">     277</span>                 :             : namespace typed_linear_algebra::internal {</span>
+<span id="L278"><span class="lineNum">     278</span>                 :             : //! @brief The element types of a matrix product held by the storage of the left</span>
+<span id="L279"><span class="lineNum">     279</span>                 :             : //! operand.</span>
+<span id="L280"><span class="lineNum">     280</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L281"><span class="lineNum">     281</span>                 :             : using product_in_place_t = result_elements&lt;</span>
+<span id="L282"><span class="lineNum">     282</span>                 :             :     typename Lhs::underlying,</span>
+<span id="L283"><span class="lineNum">     283</span>                 :             :     product&lt;typename Lhs::row_indexes,</span>
+<span id="L284"><span class="lineNum">     284</span>                 :             :             std::tuple_element_t&lt;0, typename Lhs::column_indexes&gt;&gt;,</span>
+<span id="L285"><span class="lineNum">     285</span>                 :             :     product&lt;typename Rhs::column_indexes,</span>
+<span id="L286"><span class="lineNum">     286</span>                 :             :             std::tuple_element_t&lt;0, typename Rhs::row_indexes&gt;&gt;&gt;;</span>
+<span id="L287"><span class="lineNum">     287</span>                 :             : </span>
+<span id="L288"><span class="lineNum">     288</span>                 :             : //! @brief The element types of a scaled matrix held by the storage of the</span>
+<span id="L289"><span class="lineNum">     289</span>                 :             : //! matrix.</span>
+<span id="L290"><span class="lineNum">     290</span>                 :             : template &lt;typename Matrix, typename Scale&gt;</span>
+<span id="L291"><span class="lineNum">     291</span>                 :             : using scaled_in_place_t =</span>
+<span id="L292"><span class="lineNum">     292</span>                 :             :     result_elements&lt;typename Matrix::underlying,</span>
+<span id="L293"><span class="lineNum">     293</span>                 :             :                     product&lt;typename Matrix::row_indexes, Scale&gt;,</span>
+<span id="L294"><span class="lineNum">     294</span>                 :             :                     typename Matrix::column_indexes&gt;;</span>
+<span id="L295"><span class="lineNum">     295</span>                 :             : </span>
+<span id="L296"><span class="lineNum">     296</span>                 :             : //! @brief Concept of a storage with the multiplication assignment by another,</span>
+<span id="L297"><span class="lineNum">     297</span>                 :             : //! or by a factor.</span>
+<span id="L298"><span class="lineNum">     298</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L299"><span class="lineNum">     299</span>                 :             : concept multiplication_assignable_storage =</span>
+<span id="L300"><span class="lineNum">     300</span>                 :             :     requires(Lhs &amp;lhs, const Rhs &amp;rhs) { lhs *= rhs; };</span>
+<span id="L301"><span class="lineNum">     301</span>                 :             : </span>
+<span id="L302"><span class="lineNum">     302</span>                 :             : //! @brief Concept of a storage holding its own elements, which can be assigned</span>
+<span id="L303"><span class="lineNum">     303</span>                 :             : //! its product by another, or by a factor.</span>
+<span id="L304"><span class="lineNum">     304</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L305"><span class="lineNum">     305</span>                 :             : concept assignable_multiplication_storage =</span>
+<span id="L306"><span class="lineNum">     306</span>                 :             :     owning_storage&lt;Lhs&gt; and</span>
+<span id="L307"><span class="lineNum">     307</span>                 :             :     requires(Lhs &amp;lhs, const Rhs &amp;rhs) { lhs = lhs * rhs; };</span>
+<span id="L308"><span class="lineNum">     308</span>                 :             : </span>
+<span id="L309"><span class="lineNum">     309</span>                 :             : #ifdef __cpp_lib_linalg</span>
+<span id="L310"><span class="lineNum">     310</span>                 :             : </span>
+<span id="L311"><span class="lineNum">     311</span>                 :             : //! @brief Concept of a storage the standard linear algebra scales in place.</span>
+<span id="L312"><span class="lineNum">     312</span>                 :             : template &lt;typename Matrix, typename Scale&gt;</span>
+<span id="L313"><span class="lineNum">     313</span>                 :             : concept linalg_scale_assignable_storage = requires(</span>
+<span id="L314"><span class="lineNum">     314</span>                 :             :     Matrix &amp;value, const Scale &amp;factor) { std::linalg::scale(factor, value); };</span>
+<span id="L315"><span class="lineNum">     315</span>                 :             : </span>
+<span id="L316"><span class="lineNum">     316</span>                 :             : #else</span>
+<span id="L317"><span class="lineNum">     317</span>                 :             : </span>
+<span id="L318"><span class="lineNum">     318</span>                 :             : template &lt;typename Matrix, typename Scale&gt;</span>
+<span id="L319"><span class="lineNum">     319</span>                 :             : concept linalg_scale_assignable_storage = false;</span>
+<span id="L320"><span class="lineNum">     320</span>                 :             : </span>
+<span id="L321"><span class="lineNum">     321</span>                 :             : #endif</span>
+<span id="L322"><span class="lineNum">     322</span>                 :             : </span>
+<span id="L323"><span class="lineNum">     323</span>                 :             : //! @brief Concept of typed matrices with a multiplication assignment: the</span>
+<span id="L324"><span class="lineNum">     324</span>                 :             : //! product is of the shape and of the element types of the left operand.</span>
+<span id="L325"><span class="lineNum">     325</span>                 :             : template &lt;typename Lhs, typename Rhs&gt;</span>
+<span id="L326"><span class="lineNum">     326</span>                 :             : concept multiplication_assignable =</span>
+<span id="L327"><span class="lineNum">     327</span>                 :             :     modifiable_typed_matrix&lt;Lhs&gt; and fcarouge::multipliable&lt;Lhs, Rhs&gt; and</span>
+<span id="L328"><span class="lineNum">     328</span>                 :             :     (not rank_typed_matrix&lt;Lhs, 0&gt;) and</span>
+<span id="L329"><span class="lineNum">     329</span>                 :             :     (std::remove_cvref_t&lt;Rhs&gt;::columns == std::remove_cvref_t&lt;Lhs&gt;::columns) and</span>
+<span id="L330"><span class="lineNum">     330</span>                 :             :     std::same_as&lt;typename std::remove_cvref_t&lt;Rhs&gt;::underlying,</span>
+<span id="L331"><span class="lineNum">     331</span>                 :             :                  typename std::remove_cvref_t&lt;Lhs&gt;::underlying&gt; and</span>
+<span id="L332"><span class="lineNum">     332</span>                 :             :     is_result_assignable&lt;</span>
+<span id="L333"><span class="lineNum">     333</span>                 :             :         product_in_place_t&lt;std::remove_cvref_t&lt;Lhs&gt;, std::remove_cvref_t&lt;Rhs&gt;&gt;,</span>
+<span id="L334"><span class="lineNum">     334</span>                 :             :         std::remove_cvref_t&lt;Lhs&gt;&gt;() and</span>
+<span id="L335"><span class="lineNum">     335</span>                 :             :     (multiplication_assignable_storage&lt;</span>
+<span id="L336"><span class="lineNum">     336</span>                 :             :          typename std::remove_cvref_t&lt;Lhs&gt;::matrix,</span>
+<span id="L337"><span class="lineNum">     337</span>                 :             :          typename std::remove_cvref_t&lt;Rhs&gt;::matrix&gt; or</span>
+<span id="L338"><span class="lineNum">     338</span>                 :             :      assignable_multiplication_storage&lt;</span>
+<span id="L339"><span class="lineNum">     339</span>                 :             :          typename std::remove_cvref_t&lt;Lhs&gt;::matrix,</span>
+<span id="L340"><span class="lineNum">     340</span>                 :             :          typename std::remove_cvref_t&lt;Rhs&gt;::matrix&gt;);</span>
+<span id="L341"><span class="lineNum">     341</span>                 :             : </span>
+<span id="L342"><span class="lineNum">     342</span>                 :             : //! @brief Concept of a typed matrix with a scaling assignment by a type: the</span>
+<span id="L343"><span class="lineNum">     343</span>                 :             : //! scaled matrix is of the element types of the matrix.</span>
+<span id="L344"><span class="lineNum">     344</span>                 :             : template &lt;typename Matrix, typename Scale&gt;</span>
+<span id="L345"><span class="lineNum">     345</span>                 :             : concept scale_assignable =</span>
+<span id="L346"><span class="lineNum">     346</span>                 :             :     modifiable_typed_matrix&lt;Matrix&gt; and (not rank_typed_matrix&lt;Matrix, 0&gt;) and</span>
+<span id="L347"><span class="lineNum">     347</span>                 :             :     fcarouge::matrix_scalable_by&lt;Matrix, Scale&gt; and</span>
+<span id="L348"><span class="lineNum">     348</span>                 :             :     keeps_fraction&lt;std::remove_cvref_t&lt;Scale&gt;,</span>
+<span id="L349"><span class="lineNum">     349</span>                 :             :                    typename std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; and</span>
+<span id="L350"><span class="lineNum">     350</span>                 :             :     is_result_assignable&lt;scaled_in_place_t&lt;std::remove_cvref_t&lt;Matrix&gt;,</span>
+<span id="L351"><span class="lineNum">     351</span>                 :             :                                            std::remove_cvref_t&lt;Scale&gt;&gt;,</span>
+<span id="L352"><span class="lineNum">     352</span>                 :             :                          std::remove_cvref_t&lt;Matrix&gt;&gt;() and</span>
+<span id="L353"><span class="lineNum">     353</span>                 :             :     (multiplication_assignable_storage&lt;</span>
+<span id="L354"><span class="lineNum">     354</span>                 :             :          typename std::remove_cvref_t&lt;Matrix&gt;::matrix,</span>
+<span id="L355"><span class="lineNum">     355</span>                 :             :          typename std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; or</span>
+<span id="L356"><span class="lineNum">     356</span>                 :             :      assignable_multiplication_storage&lt;</span>
+<span id="L357"><span class="lineNum">     357</span>                 :             :          typename std::remove_cvref_t&lt;Matrix&gt;::matrix,</span>
+<span id="L358"><span class="lineNum">     358</span>                 :             :          typename std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; or</span>
+<span id="L359"><span class="lineNum">     359</span>                 :             :      linalg_scale_assignable_storage&lt;</span>
+<span id="L360"><span class="lineNum">     360</span>                 :             :          typename std::remove_cvref_t&lt;Matrix&gt;::matrix,</span>
+<span id="L361"><span class="lineNum">     361</span>                 :             :          typename std::remove_cvref_t&lt;Matrix&gt;::underlying&gt;);</span>
+<span id="L362"><span class="lineNum">     362</span>                 :             : } // namespace typed_linear_algebra::internal</span>
+<span id="L363"><span class="lineNum">     363</span>                 :             : </span>
+<span id="L364"><span class="lineNum">     364</span>                 :             : //! @brief Multiplication assignment of a matrix, or a row vector, by a matrix.</span>
+<span id="L365"><span class="lineNum">     365</span>                 :             : //!</span>
+<span id="L366"><span class="lineNum">     366</span>                 :             : //! @details Computes `lhs = lhs * rhs`, through the backend's multiplication</span>
+<span id="L367"><span class="lineNum">     367</span>                 :             : //! assignment or, for a backend without one, the assignment of the backend's</span>
+<span id="L368"><span class="lineNum">     368</span>                 :             : //! product, which the standard linear algebra has not in place. Available when</span>
+<span id="L369"><span class="lineNum">     369</span>                 :             : //! the product is of the shape of `lhs`, each of its elements converts</span>
+<span id="L370"><span class="lineNum">     370</span>                 :             : //! implicitly to that of `lhs`, at the same scale, the storage types are one,</span>
+<span id="L371"><span class="lineNum">     371</span>                 :             : //! and that of `lhs` can hold it: the type of `lhs` cannot change. The operands</span>
+<span id="L372"><span class="lineNum">     372</span>                 :             : //! may be the same matrix where the backend's assignment permits it.</span>
+<span id="L373"><span class="lineNum">     373</span>                 :             : //!</span>
+<span id="L374"><span class="lineNum">     374</span>                 :             : //! @return The assigned matrix.</span>
+<span id="L375"><span class="lineNum">     375</span>                 :             : //!</span>
+<span id="L376"><span class="lineNum">     376</span>                 :             : //! @complexity Linear in the product of the counts of rows of `lhs`, and of</span>
+<span id="L377"><span class="lineNum">     377</span>                 :             : //! columns squared, `O(rc²)`. Space of the backend's, at most that of the</span>
+<span id="L378"><span class="lineNum">     378</span>                 :             : //! product, `O(rc)`. At compile time, linear in the counts of rows and columns,</span>
+<span id="L379"><span class="lineNum">     379</span>                 :             : //! and in the count `d` of distinct element types, `O(r + c + d)` template</span>
+<span id="L380"><span class="lineNum">     380</span>                 :             : //! instantiations.</span>
+<span id="L381"><span class="lineNum">     381</span>                 :<span class="tlaGNC">         333 : constexpr auto operator*=(same_as_typed_matrix auto &amp;lhs,</span></span>
+<span id="L382"><span class="lineNum">     382</span>                 :             :                           const same_as_typed_matrix auto &amp;rhs) -&gt; auto &amp;</span>
+<span id="L383"><span class="lineNum">     383</span>                 :             :   requires tla::multiplication_assignable&lt;decltype(lhs), decltype(rhs)&gt;</span>
+<span id="L384"><span class="lineNum">     384</span>                 :             : {</span>
+<span id="L385"><span class="lineNum">     385</span>                 :             :   using lhs_storage = typename std::remove_cvref_t&lt;decltype(lhs)&gt;::matrix;</span>
+<span id="L386"><span class="lineNum">     386</span>                 :             :   using rhs_storage = typename std::remove_cvref_t&lt;decltype(rhs)&gt;::matrix;</span>
+<span id="L387"><span class="lineNum">     387</span>                 :             : </span>
+<span id="L388"><span class="lineNum">     388</span>                 :             :   if constexpr (tla::multiplication_assignable_storage&lt;lhs_storage,</span>
+<span id="L389"><span class="lineNum">     389</span>                 :             :                                                        rhs_storage&gt;) {</span>
+<span id="L390"><span class="lineNum">     390</span>                 :<span class="tlaGNC">         333 :     lhs.data() *= rhs.data();</span></span>
+<span id="L391"><span class="lineNum">     391</span>                 :             :   } else {</span>
+<span id="L392"><span class="lineNum">     392</span>                 :             :     lhs.data() = lhs.data() * rhs.data();</span>
+<span id="L393"><span class="lineNum">     393</span>                 :             :   }</span>
+<span id="L394"><span class="lineNum">     394</span>                 :             : </span>
+<span id="L395"><span class="lineNum">     395</span>                 :<span class="tlaGNC">         333 :   return lhs;</span></span>
+<span id="L396"><span class="lineNum">     396</span>                 :             : }</span>
+<span id="L397"><span class="lineNum">     397</span>                 :             : </span>
+<span id="L398"><span class="lineNum">     398</span>                 :             : //! @brief Scaling assignment of a vector or a matrix.</span>
+<span id="L399"><span class="lineNum">     399</span>                 :             : //!</span>
+<span id="L400"><span class="lineNum">     400</span>                 :             : //! @details Computes `lhs = lhs * rhs` in place, through the backend's scaling</span>
+<span id="L401"><span class="lineNum">     401</span>                 :             : //! assignment, the standard linear algebra `scale` of a view, or, for a backend</span>
+<span id="L402"><span class="lineNum">     402</span>                 :             : //! without either, the assignment of the backend's scaling. Available when each</span>
+<span id="L403"><span class="lineNum">     403</span>                 :             : //! scaled element converts implicitly to that of `lhs`, at the same scale and</span>
+<span id="L404"><span class="lineNum">     404</span>                 :             : //! without losing its fraction: a factor with a dimension does not compile. The</span>
+<span id="L405"><span class="lineNum">     405</span>                 :             : //! factor may be an element of `lhs`.</span>
+<span id="L406"><span class="lineNum">     406</span>                 :             : //!</span>
+<span id="L407"><span class="lineNum">     407</span>                 :             : //! @return The assigned matrix.</span>
+<span id="L408"><span class="lineNum">     408</span>                 :             : //!</span>
+<span id="L409"><span class="lineNum">     409</span>                 :             : //! @complexity Linear in the count of elements, `O(rc)`. Constant space,</span>
+<span id="L410"><span class="lineNum">     410</span>                 :             : //! `O(1)`, for a backend operating in place. At compile time, linear in the</span>
+<span id="L411"><span class="lineNum">     411</span>                 :             : //! counts of rows and columns, and in the count `d` of distinct element types,</span>
+<span id="L412"><span class="lineNum">     412</span>                 :             : //! `O(r + c + d)` template instantiations.</span>
+<span id="L413"><span class="lineNum">     413</span>                 :<span class="tlaGNC">       19116 : constexpr auto operator*=(same_as_typed_matrix auto &amp;lhs, const other auto &amp;rhs)</span></span>
+<span id="L414"><span class="lineNum">     414</span>                 :             :     -&gt; auto &amp;</span>
+<span id="L415"><span class="lineNum">     415</span>                 :             :   requires tla::scale_assignable&lt;decltype(lhs), decltype(rhs)&gt;</span>
+<span id="L416"><span class="lineNum">     416</span>                 :             : {</span>
+<span id="L417"><span class="lineNum">     417</span>                 :             :   using type = std::remove_cvref_t&lt;decltype(rhs)&gt;;</span>
+<span id="L418"><span class="lineNum">     418</span>                 :             :   using matrix = std::remove_cvref_t&lt;decltype(lhs)&gt;;</span>
+<span id="L419"><span class="lineNum">     419</span>                 :             :   using storage = typename matrix::matrix;</span>
+<span id="L420"><span class="lineNum">     420</span>                 :             :   using underlying = typename matrix::underlying;</span>
+<span id="L421"><span class="lineNum">     421</span>                 :             : </span>
+<span id="L422"><span class="lineNum">     422</span>                 :             :   // A copy, before the first element changes: the factor may be one of them.</span>
+<span id="L423"><span class="lineNum">     423</span>                 :<span class="tlaGNC">       19116 :   const underlying factor{cast&lt;underlying, type&gt;(rhs)};</span></span>
+<span id="L424"><span class="lineNum">     424</span>                 :             : </span>
+<span id="L425"><span class="lineNum">     425</span>                 :             :   if constexpr (tla::multiplication_assignable_storage&lt;storage, underlying&gt;) {</span>
+<span id="L426"><span class="lineNum">     426</span>         [<span class="tlaGBC" title="Branch 0 was taken 1125 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">       19112 :     lhs.data() *= factor;</span></span>
+<span id="L427"><span class="lineNum">     427</span>                 :             :   } else if constexpr (tla::assignable_multiplication_storage&lt;storage,</span>
+<span id="L428"><span class="lineNum">     428</span>                 :             :                                                               underlying&gt;) {</span>
+<span id="L429"><span class="lineNum">     429</span>                 :             :     lhs.data() = lhs.data() * factor;</span>
+<span id="L430"><span class="lineNum">     430</span>                 :             : #ifdef __cpp_lib_linalg</span>
+<span id="L431"><span class="lineNum">     431</span>                 :             :   } else {</span>
+<span id="L432"><span class="lineNum">     432</span>                 :<span class="tlaGNC">           4 :     std::linalg::scale(factor, lhs.data());</span></span>
+<span id="L433"><span class="lineNum">     433</span>                 :             : #endif</span>
+<span id="L434"><span class="lineNum">     434</span>                 :             :   }</span>
+<span id="L435"><span class="lineNum">     435</span>                 :             : </span>
+<span id="L436"><span class="lineNum">     436</span>                 :<span class="tlaGNC">       19116 :   return lhs;</span></span>
+<span id="L437"><span class="lineNum">     437</span>                 :             : }</span>
+<span id="L438"><span class="lineNum">     438</span>                 :             : </span>
+<span id="L439"><span class="lineNum">     439</span>                 :             : //! @brief Multiplication assignment of a singleton, computed on typed elements.</span>
+<span id="L440"><span class="lineNum">     440</span>                 :             : //!</span>
+<span id="L441"><span class="lineNum">     441</span>                 :             : //! @complexity Constant time and space, `O(1)`.</span>
+<span id="L442"><span class="lineNum">     442</span>                 :<span class="tlaGNC">           4 : constexpr auto operator*=(rank_typed_matrix&lt;0&gt; auto &amp;lhs,</span></span>
+<span id="L443"><span class="lineNum">     443</span>                 :             :                           const rank_typed_matrix&lt;0&gt; auto &amp;rhs) -&gt; auto &amp;</span>
+<span id="L444"><span class="lineNum">     444</span>                 :             :   requires tla::singleton_assignable&lt;std::multiplies&lt;&gt;, decltype(lhs),</span>
+<span id="L445"><span class="lineNum">     445</span>                 :             :                                      tla::element_at&lt;decltype(rhs), 0, 0&gt;&gt;</span>
+<span id="L446"><span class="lineNum">     446</span>                 :             : {</span>
+<span id="L447"><span class="lineNum">     447</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :   tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</span></span>
+<span id="L448"><span class="lineNum">     448</span>                 :             : </span>
+<span id="L449"><span class="lineNum">     449</span>                 :<span class="tlaGNC">           4 :   return lhs;</span></span>
+<span id="L450"><span class="lineNum">     450</span>                 :             : }</span>
+<span id="L451"><span class="lineNum">     451</span>                 :             : </span>
+<span id="L452"><span class="lineNum">     452</span>                 :             : //! @see operator*=(rank_typed_matrix&lt;0&gt; auto &amp;, const rank_typed_matrix&lt;0&gt; auto</span>
+<span id="L453"><span class="lineNum">     453</span>                 :             : //! &amp;)</span>
+<span id="L454"><span class="lineNum">     454</span>                 :<span class="tlaGNC">           6 : constexpr auto operator*=(rank_typed_matrix&lt;0&gt; auto &amp;lhs, const other auto &amp;rhs)</span></span>
+<span id="L455"><span class="lineNum">     455</span>                 :             :     -&gt; auto &amp;</span>
+<span id="L456"><span class="lineNum">     456</span>                 :             :   requires tla::singleton_assignable&lt;std::multiplies&lt;&gt;, decltype(lhs),</span>
+<span id="L457"><span class="lineNum">     457</span>                 :             :                                      decltype(rhs)&gt;</span>
+<span id="L458"><span class="lineNum">     458</span>                 :             : {</span>
+<span id="L459"><span class="lineNum">     459</span>                 :<span class="tlaGNC">           6 :   tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs);</span></span>
+<span id="L460"><span class="lineNum">     460</span>                 :             : </span>
+<span id="L461"><span class="lineNum">     461</span>                 :<span class="tlaGNC">           6 :   return lhs;</span></span>
+<span id="L462"><span class="lineNum">     462</span>                 :             : }</span>
+<span id="L463"><span class="lineNum">     463</span>                 :             : } // namespace fcarouge</span>
+<span id="L464"><span class="lineNum">     464</span>                 :             : </span>
+<span id="L465"><span class="lineNum">     465</span>                 :             : #endif // FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
