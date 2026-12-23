@@ -38,6 +38,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <concepts>
 #include <cstddef>
 #include <functional>
+#include <limits>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -1043,6 +1044,44 @@ concept modifiable_typed_matrix =
 //! implicit conversion of a floating-point number to an integer loses.
 template <typename From, typename To>
 concept keeps_fraction = not(std::floating_point<From> and std::integral<To>);
+
+//! @brief Whether every value of an arithmetic type is exactly a value of
+//! another arithmetic type.
+//!
+//! @details A floating-point type holds every value of a floating-point type of
+//! no more digits and no wider exponent range, and of an integer type of no
+//! more digits. An integer type holds every value of an integer type of no more
+//! digits, unless only the source is signed, and of no floating-point type.
+template <typename From, typename To>
+[[nodiscard]] consteval auto is_exact_arithmetic() -> bool {
+  using from = std::numeric_limits<From>;
+  using to = std::numeric_limits<To>;
+
+  if constexpr (std::floating_point<To>) {
+    if constexpr (std::floating_point<From>) {
+      return from::radix == to::radix and from::digits <= to::digits and
+             from::max_exponent <= to::max_exponent and
+             from::min_exponent >= to::min_exponent;
+    } else {
+      return to::radix == 2 and from::digits <= to::digits;
+    }
+  } else if constexpr (std::floating_point<From>) {
+    return false;
+  } else {
+    return (to::is_signed or not from::is_signed) and
+           from::digits <= to::digits;
+  }
+}
+
+//! @brief Concept of a conversion keeping every value.
+//!
+//! @details Between arithmetic types, when the type holds every value of the
+//! other exactly. The conversion of a class type, such as a quantity, is that
+//! of its element caster.
+template <typename From, typename To>
+concept keeps_value =
+    not(std::is_arithmetic_v<From> and std::is_arithmetic_v<To>) or
+    is_exact_arithmetic<From, To>();
 
 //! @brief Whether a result of the stored numbers of elements of type `From`
 //! assigns as is to elements of type `To`.

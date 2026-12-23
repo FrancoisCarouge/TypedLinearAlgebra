@@ -209,13 +209,20 @@ concept matrix_scalable_by = requires {
 //! element. The two sets are disjoint rather than ordered by constraint
 //! subsumption, which compilers do not agree on across these constraints.
 //!
+//! The scale converts to the stored numbers' type without a loss: the stored
+//! numbers are scaled as they are, so a fraction scaling integers would first
+//! become a zero. Scale by an exact value, or convert the matrix first.
+//!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
 //! `O(1)`. At compile time, linear in the count of rows, `O(r)` template
 //! instantiations.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs)
   requires(not rank_typed_matrix<decltype(lhs), 0>) and
-          matrix_scalable_by<decltype(lhs), decltype(rhs)>
+          matrix_scalable_by<decltype(lhs), decltype(rhs)> and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(rhs)>,
+              typename std::remove_cvref_t<decltype(lhs)>::underlying>
 {
   using type = std::remove_cvref_t<decltype(rhs)>;
   using matrix = std::remove_cvref_t<decltype(lhs)>;
@@ -235,7 +242,10 @@ concept matrix_scalable_by = requires {
 [[nodiscard]] constexpr auto operator*(const other auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
   requires(not rank_typed_matrix<decltype(rhs), 0>) and
-          matrix_scalable_by<decltype(rhs), decltype(lhs)>
+          matrix_scalable_by<decltype(rhs), decltype(lhs)> and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(lhs)>,
+              typename std::remove_cvref_t<decltype(rhs)>::underlying>
 {
   using type = std::remove_cvref_t<decltype(lhs)>;
   using matrix = std::remove_cvref_t<decltype(rhs)>;
