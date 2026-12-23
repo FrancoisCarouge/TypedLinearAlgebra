@@ -185,8 +185,8 @@ The following useful operations are supported. This library attempts to align it
 | Operation | Definition |
 | --- | --- |
 | `-` | Subtraction where the terms are of identical shapes and subtractable types. Unary negation of a singleton, row, column, or regular matrix. |
-| `*` | Multiplication where the factors are of multipliable shapes and multipliable types. |
-| `/` | Solution, if there exists one, to the inverse multiplication, where the factor are of compatible shapes and types. |
+| `*` | Multiplication where the factors are of multipliable shapes and multipliable types. A scalar factor converts to the stored numbers' type without a loss: `0.5` does not scale an `int` matrix, nor `2` a `float` one. |
+| `/` | Solution, if there exists one, to the inverse multiplication, where the factor are of compatible shapes and types. A scalar converts to the stored numbers' type without a loss. |
 | `+` | Addition where the terms are of identical shapes and addable types. |
 | `+=` | Addition assignment, where the result keeps the types of the assigned matrix. |
 | `-=` | Subtraction assignment, where the result keeps the types of the assigned matrix. |

@@ -31,6 +31,8 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/linalg.hpp"
 
+#include <cstdint>
+
 namespace fcarouge::test {
 namespace {
 //! @brief A type without multiplication.
@@ -38,6 +40,8 @@ struct unrelated {};
 
 using matrix1x1 = matrix<double, 1, 1>;
 using matrix2x2 = matrix<double, 2, 2>;
+using float_matrix2x2 = matrix<float, 2, 2>;
+using int_matrix2x2 = matrix<int, 2, 2>;
 
 //! @brief A requires-expression only yields `false` on substitution failure
 //! within a template, hence the concept.
@@ -56,5 +60,17 @@ static_assert(multipliable_by<matrix2x2, double>);
 static_assert(multipliable_by<double, matrix2x2>);
 static_assert(not multipliable_by<matrix2x2, unrelated>);
 static_assert(not multipliable_by<unrelated, matrix2x2>);
+
+//! @test Verifies a scale converting with a loss to the stored numbers' type is
+//! excluded, on either side: `0.5` would scale integers as `0`.
+static_assert(multipliable_by<int_matrix2x2, int>);
+static_assert(not multipliable_by<int_matrix2x2, double>);
+static_assert(not multipliable_by<double, int_matrix2x2>);
+static_assert(multipliable_by<float_matrix2x2, float>);
+static_assert(not multipliable_by<float_matrix2x2, double>);
+static_assert(not multipliable_by<float_matrix2x2, int>);
+static_assert(not multipliable_by<int, float_matrix2x2>);
+static_assert(multipliable_by<matrix2x2, int>);
+static_assert(not multipliable_by<matrix2x2, std::int64_t>);
 } // namespace
 } // namespace fcarouge::test

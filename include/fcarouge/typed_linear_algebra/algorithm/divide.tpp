@@ -135,7 +135,11 @@ namespace fcarouge {
 }
 
 [[nodiscard]] constexpr auto operator/(const other auto &lhs,
-                                       const rank_typed_matrix<1> auto &rhs) {
+                                       const rank_typed_matrix<1> auto &rhs)
+  requires tla::keeps_value<
+      std::remove_cvref_t<decltype(lhs)>,
+      typename std::remove_cvref_t<decltype(rhs)>::underlying>
+{
   static_assert(column_typed_matrix<decltype(rhs)>,
                 "Division of an element is only valid for a column vector.");
 
@@ -158,11 +162,21 @@ namespace fcarouge {
 
 //! @brief Divides each element of a typed matrix by a scalar.
 //!
+//! @details The divisor converts to the stored numbers' type without a loss:
+//! the stored numbers are divided as they are, so a fraction dividing integers
+//! would first become a zero. A singleton is divided by its own overload
+//! instead, into an element.
+//!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
 //! `O(1)`. At compile time, linear in the count of rows, `O(r)` template
 //! instantiations.
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
-                                       const other auto &rhs) {
+                                       const other auto &rhs)
+  requires(not rank_typed_matrix<decltype(lhs), 0>) and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(rhs)>,
+              typename std::remove_cvref_t<decltype(lhs)>::underlying>
+{
   //! @todo Should there be constraints on the type?
   using type = std::remove_cvref_t<decltype(rhs)>;
   using matrix = std::remove_cvref_t<decltype(lhs)>;
