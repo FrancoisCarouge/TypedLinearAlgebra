@@ -95,7 +95,7 @@ namespace fcarouge::sparse {
 //! @{
 
 //! @brief The type of the structural zero literal, `0_o`.
-using structural_zero_t = decltype(literals::operator""_o < '0'>());
+using structural_zero = decltype(literals::operator""_o < '0'>());
 
 //! @brief Whether a value may be given at a linear position of a typed matrix:
 //! a structural zero only takes the `0_o` literal, a stored element only takes
@@ -112,7 +112,7 @@ inline constexpr bool is_given_at{std::is_convertible_v<
 
 template <typename Value, typename TypedMatrix, std::size_t Position>
 inline constexpr bool is_given_at<Value, TypedMatrix, Position, false>{
-    std::same_as<Value, structural_zero_t>};
+    std::same_as<Value, structural_zero>};
 
 template <typename TypedMatrix, typename Positions, typename... Values>
 inline constexpr bool are_given_at{false};
@@ -146,7 +146,7 @@ template <typename TypedMatrix, typename... Values>
     const auto write{[&result]<std::size_t Position>(
                          const auto &value) -> void {
       if constexpr (not std::same_as<std::remove_cvref_t<decltype(value)>,
-                                     structural_zero_t>) {
+                                     structural_zero>) {
         static constexpr std::size_t row{Position / TypedMatrix::columns};
         static constexpr std::size_t column{Position % TypedMatrix::columns};
 
