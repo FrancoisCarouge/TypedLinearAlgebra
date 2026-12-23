@@ -247,14 +247,14 @@ typed_matrix<Matrix, RowIndexes, ColumnIndexes>::operator()(this auto &&self,
     return self.template at<indexes...>();
   } else {
     // A uniform typed matrix: every element is of the first element's type.
-    using self_t = std::remove_reference_t<decltype(self)>;
     using storage_access =
         decltype(tla::read_element<columns>(self.storage, indexes...));
 
     // An unevaluated expression template has nothing to reference, so read it
     // by value even through a non-const `self`.
-    static constexpr bool by_value{std::is_const_v<self_t> ||
-                                   not std::is_reference_v<storage_access>};
+    static constexpr bool by_value{
+        std::is_const_v<std::remove_reference_t<decltype(self)>> ||
+        not std::is_reference_v<storage_access>};
 
     using qualified_underlying =
         std::conditional_t<by_value, underlying, underlying &>;
@@ -285,14 +285,14 @@ typed_matrix<Matrix, RowIndexes, ColumnIndexes>::at(this auto &&self)
     -> decltype(auto)
   requires(sizeof...(Indexes) == rank)
 {
-  using self_t = std::remove_reference_t<decltype(self)>;
   using storage_access =
       decltype(tla::read_element_at<columns, Indexes...>(self.storage));
 
   // An unevaluated expression template has nothing to reference, so read it
   // by value even through a non-const `self`.
-  static constexpr bool by_value{std::is_const_v<self_t> ||
-                                 not std::is_reference_v<storage_access>};
+  static constexpr bool by_value{
+      std::is_const_v<std::remove_reference_t<decltype(self)>> ||
+      not std::is_reference_v<storage_access>};
 
   using qualified_underlying =
       std::conditional_t<by_value, underlying, underlying &>;
