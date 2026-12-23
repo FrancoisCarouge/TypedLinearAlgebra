@@ -207,7 +207,8 @@ concept addition_assignable =
 //! Available when each result element converts implicitly to that of `lhs`,
 //! without losing its fraction, the operands are of one scale and one storage
 //! type, and the storage of `lhs` can hold the result: the type of `lhs` cannot
-//! change. A singleton computes on typed elements instead, of any scale.
+//! change. A singleton computes on typed elements instead, of any scale, with
+//! an operand converting to its element without a loss.
 //!
 //! @pre As for the backend's assignment, `rhs` does not read elements of `lhs`
 //! at other positions, as a transposition of `lhs` does: evaluate it first.

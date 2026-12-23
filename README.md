@@ -190,7 +190,7 @@ The following useful operations are supported. This library attempts to align it
 | `+` | Addition where the terms are of identical shapes and addable types. |
 | `+=` | Addition assignment, where the result keeps the types of the assigned matrix. |
 | `-=` | Subtraction assignment, where the result keeps the types of the assigned matrix. |
-| `*=` | Multiplication assignment by a matrix or a scalar, where the product keeps the shape and the types of the assigned matrix. |
+| `*=` | Multiplication assignment by a matrix or a scalar, where the product keeps the shape and the types of the assigned matrix, and a scalar converts to the stored numbers' type without a loss. |
 | `==` | Direct, strict equality comparison, with traditional floating-point comparison pitfalls. |
 | `add` | Element-wise add two matrices. |
 | `dot` | Sum of the products of the corresponding elements of two vectors. |

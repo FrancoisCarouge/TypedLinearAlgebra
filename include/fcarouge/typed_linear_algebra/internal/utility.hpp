@@ -1162,10 +1162,12 @@ concept combinable = std::same_as<Operation, std::multiplies<>> or
 //! @brief Concept of a singleton whose operation with an element assigns to it.
 //!
 //! @details Computed on the typed elements, the scales of which may then
-//! differ, as for the binary operators of a singleton.
+//! differ, as for the binary operators of a singleton. The element converts to
+//! that of the singleton without a loss.
 template <typename Operation, typename Lhs, typename Element>
 concept singleton_assignable =
     modifiable_typed_matrix<Lhs> and rank_typed_matrix<Lhs, 0> and
+    keeps_value<std::remove_cvref_t<Element>, element_at<Lhs, 0, 0>> and
     combinable<Operation, element_at<Lhs, 0, 0>,
                std::remove_cvref_t<Element>> and
     std::invocable<Operation, const element_at<Lhs, 0, 0> &,

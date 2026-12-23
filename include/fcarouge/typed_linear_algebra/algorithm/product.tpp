@@ -355,8 +355,8 @@ template <typename Matrix, typename Scale>
 concept scale_assignable =
     modifiable_typed_matrix<Matrix> and (not rank_typed_matrix<Matrix, 0>) and
     fcarouge::matrix_scalable_by<Matrix, Scale> and
-    keeps_fraction<std::remove_cvref_t<Scale>,
-                   typename std::remove_cvref_t<Matrix>::underlying> and
+    keeps_value<std::remove_cvref_t<Scale>,
+                typename std::remove_cvref_t<Matrix>::underlying> and
     is_result_assignable<scaled_in_place_t<std::remove_cvref_t<Matrix>,
                                            std::remove_cvref_t<Scale>>,
                          std::remove_cvref_t<Matrix>>() and
@@ -411,8 +411,9 @@ constexpr auto operator*=(same_as_typed_matrix auto &lhs,
 //! assignment, the standard linear algebra `scale` of a view, or, for a backend
 //! without either, the assignment of the backend's scaling. Available when each
 //! scaled element converts implicitly to that of `lhs`, at the same scale and
-//! without losing its fraction: a factor with a dimension does not compile. The
-//! factor may be an element of `lhs`.
+//! without losing its fraction, and the factor converts to the stored numbers'
+//! type without a loss: a factor with a dimension, or `0.5` scaling a `float`
+//! matrix, does not compile. The factor may be an element of `lhs`.
 //!
 //! @return The assigned matrix.
 //!
@@ -447,6 +448,8 @@ constexpr auto operator*=(same_as_typed_matrix auto &lhs, const other auto &rhs)
 }
 
 //! @brief Multiplication assignment of a singleton, computed on typed elements.
+//!
+//! @details Available when the factor converts to the element without a loss.
 //!
 //! @complexity Constant time and space, `O(1)`.
 constexpr auto operator*=(rank_typed_matrix<0> auto &lhs,
