@@ -31,6 +31,10 @@ For more information, please refer to <https://unlicense.org> ]]
 
 fail("2x2_mp_units_eigen_fail" BACKENDS "mp_units_eigen")
 
+build(
+  "1x1_constraint"
+  BACKENDS "eigexed" "nested_typed_eigen" "armadilloxed" "sparse")
+
 pass(
   "5x5"
   BACKENDS "eigen" "eigexed" "nested_typed_eigen" "armadilloxed" "sparse")

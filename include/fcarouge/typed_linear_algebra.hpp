@@ -326,6 +326,17 @@ public:
   constexpr explicit typed_matrix(const element<> &value)
     requires rank_typed_matrix<typed_matrix, 0>;
 
+  //! @brief A singleton typed matrix does not construct from a value its
+  //! element does not hold exactly.
+  //!
+  //! @details Deleted, rather than left to the implicit conversion of the
+  //! value to the element, which would store `0.5` as `0` in an `int` element.
+  //! Convert the value explicitly first.
+  template <typename Value>
+    requires rank_typed_matrix<typed_matrix, 0> and
+                 (not tla::keeps_value<Value, element<>>)
+  constexpr explicit typed_matrix(const Value &value) = delete;
+
   //! @brief Convert copy assign a singleton typed matrix from a single value.
   //!
   //! @details Applicable to singleton matrix: one element.
@@ -335,6 +346,15 @@ public:
   //! @complexity Constant time and space, `O(1)`.
   constexpr auto operator=(const element<> &value) -> typed_matrix &
     requires rank_typed_matrix<typed_matrix, 0>;
+
+  //! @brief A singleton typed matrix is not assigned a value its element does
+  //! not hold exactly.
+  //!
+  //! @details Deleted, for the reason of the deleted constructor.
+  template <typename Value>
+    requires rank_typed_matrix<typed_matrix, 0> and
+                 (not tla::keeps_value<Value, element<>>)
+  constexpr auto operator=(const Value &value) -> typed_matrix & = delete;
 
   //! @brief Convert construct a singleton typed matrix from a one-element
   //! array.
@@ -654,6 +674,16 @@ public:
   template <auto... Indexes>
   constexpr void at(this auto &&self, const element<Indexes...> &value)
     requires(sizeof...(Indexes) == rank);
+
+  //! @brief An element is not written a value it does not hold exactly.
+  //!
+  //! @details Deleted, rather than left to the implicit conversion of the
+  //! value to the element, which would write `0.5` as `0` in an `int` element.
+  //! Convert the value explicitly first.
+  template <auto... Indexes, typename Value>
+    requires(sizeof...(Indexes) == rank) and
+                (not tla::keeps_value<Value, element<Indexes...>>)
+  constexpr void at(this auto &&self, const Value &value) = delete;
 
   //! @brief Direct access to the underlying storage.
   //!
