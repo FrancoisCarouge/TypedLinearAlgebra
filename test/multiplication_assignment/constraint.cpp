@@ -31,6 +31,8 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/linalg.hpp"
 
+#include <cstdint>
+
 namespace fcarouge::test {
 namespace {
 //! @brief A type without multiplication.
@@ -56,5 +58,15 @@ static_assert(not assignable_by<matrix<float, 2, 2>, matrix<double, 2, 2>>);
 static_assert(assignable_by<matrix<double, 1, 1>, double>);
 static_assert(not assignable_by<matrix<int, 1, 1>, double>);
 static_assert(not assignable_by<matrix<double, 1, 1>, unrelated>);
+
+//! @test Verifies a factor converting with a loss to the stored numbers' type,
+//! or to the element of a singleton, is excluded.
+static_assert(assignable_by<matrix<float, 2, 2>, float>);
+static_assert(not assignable_by<matrix<float, 2, 2>, double>);
+static_assert(not assignable_by<matrix<float, 2, 2>, int>);
+static_assert(not assignable_by<matrix<int, 2, 2>, std::int64_t>);
+static_assert(assignable_by<matrix<float, 1, 1>, float>);
+static_assert(not assignable_by<matrix<float, 1, 1>, double>);
+static_assert(not assignable_by<matrix<float, 1, 1>, matrix<double, 1, 1>>);
 } // namespace
 } // namespace fcarouge::test
