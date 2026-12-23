@@ -1,6 +1,5 @@
 var NAVTREEINDEX4 =
 {
-"magnitude_22x1__au__std_8cpp_source.xhtml":[16,0,3,18,6],
 "magnitude_22x1__au__std__fail_8cpp.xhtml":[16,0,3,18,7],
 "magnitude_22x1__au__std__fail_8cpp_source.xhtml":[16,0,3,18,7],
 "magnitude_22x1__mp__units__eigen__fail_8cpp.xhtml":[16,0,3,18,9],
@@ -249,5 +248,6 @@ var NAVTREEINDEX4 =
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#code-of-conduct":[3,0],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pre-commit-hooks":[3,5],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist":[3,6],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#questions--ideas":[3,4]
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#questions--ideas":[3,4],
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#reporting-bugs":[3,1]
 };

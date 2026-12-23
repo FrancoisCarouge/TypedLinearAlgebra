@@ -187,10 +187,9 @@ var NAVTREEINDEX3 =
 "functions_type.xhtml":[15,3,3],
 "functions_vars.xhtml":[15,3,2],
 "globals.xhtml":[16,1,0],
-"globals_defs.xhtml":[16,1,4],
+"globals_defs.xhtml":[16,1,3],
 "globals_func.xhtml":[16,1,1],
-"globals_type.xhtml":[16,1,3],
-"globals_vars.xhtml":[16,1,2],
+"globals_type.xhtml":[16,1,2],
 "hierarchy.xhtml":[15,2],
 "in__place__mp__units__std_8cpp.xhtml":[16,0,3,23,6],
 "in__place__mp__units__std_8cpp_source.xhtml":[16,0,3,23,6],
@@ -249,5 +248,6 @@ var NAVTREEINDEX3 =
 "magnitude_21x2__mp__units__std_8cpp_source.xhtml":[16,0,3,18,4],
 "magnitude_21x2__nholthaus__eigen_8cpp.xhtml":[16,0,3,18,5],
 "magnitude_21x2__nholthaus__eigen_8cpp_source.xhtml":[16,0,3,18,5],
-"magnitude_22x1__au__std_8cpp.xhtml":[16,0,3,18,6]
+"magnitude_22x1__au__std_8cpp.xhtml":[16,0,3,18,6],
+"magnitude_22x1__au__std_8cpp_source.xhtml":[16,0,3,18,6]
 };

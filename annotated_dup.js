@@ -1,5 +1,23 @@
 var annotated_dup =
 [
+    [ "anonymous_namespace{round_trip.cpp}", "namespaceanonymous__namespace_02round__trip_8cpp_03.xhtml", [
+      [ "flight_velocity", "structanonymous__namespace_02round__trip_8cpp_03_1_1flight__velocity.xhtml", null ],
+      [ "forward_velocity", "structanonymous__namespace_02round__trip_8cpp_03_1_1forward__velocity.xhtml", null ],
+      [ "lateral_velocity", "structanonymous__namespace_02round__trip_8cpp_03_1_1lateral__velocity.xhtml", null ],
+      [ "vertical_velocity", "structanonymous__namespace_02round__trip_8cpp_03_1_1vertical__velocity.xhtml", null ]
+    ] ],
+    [ "anonymous_namespace{typed_vector_as_quantity.cpp}", "namespaceanonymous__namespace_02typed__vector__as__quantity_8cpp_03.xhtml", [
+      [ "flight_velocity", "structanonymous__namespace_02typed__vector__as__quantity_8cpp_03_1_1flight__velocity.xhtml", null ],
+      [ "forward_velocity", "structanonymous__namespace_02typed__vector__as__quantity_8cpp_03_1_1forward__velocity.xhtml", null ],
+      [ "lateral_velocity", "structanonymous__namespace_02typed__vector__as__quantity_8cpp_03_1_1lateral__velocity.xhtml", null ],
+      [ "vertical_velocity", "structanonymous__namespace_02typed__vector__as__quantity_8cpp_03_1_1vertical__velocity.xhtml", null ]
+    ] ],
+    [ "anonymous_namespace{unit_conversion.cpp}", "namespaceanonymous__namespace_02unit__conversion_8cpp_03.xhtml", [
+      [ "flight_velocity", "structanonymous__namespace_02unit__conversion_8cpp_03_1_1flight__velocity.xhtml", null ],
+      [ "forward_velocity", "structanonymous__namespace_02unit__conversion_8cpp_03_1_1forward__velocity.xhtml", null ],
+      [ "lateral_velocity", "structanonymous__namespace_02unit__conversion_8cpp_03_1_1lateral__velocity.xhtml", null ],
+      [ "vertical_velocity", "structanonymous__namespace_02unit__conversion_8cpp_03_1_1vertical__velocity.xhtml", null ]
+    ] ],
     [ "fcarouge", "namespacefcarouge.xhtml", [
       [ "benchmark", "namespacefcarouge_1_1benchmark.xhtml", [
         [ "anonymous_namespace{mdspan_tuple_product.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02mdspan__tuple__product_8cpp_03.xhtml", [
@@ -55,9 +73,5 @@ var annotated_dup =
       [ "tuple_size&lt; fcarouge::test::self_sized&lt; Types... &gt; &gt;", "structstd_1_1tuple__size_3_01fcarouge_1_1test_1_1self__sized_3_01_types_8_8_8_01_4_01_4.xhtml", null ],
       [ "tuple_size&lt; fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt; &gt;", "structstd_1_1tuple__size_3_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indexes_00_01_column_indexes_01_4_01_4.xhtml", null ]
     ] ],
-    [ "base", "classbase.xhtml", null ],
-    [ "flight_velocity", "structflight__velocity.xhtml", null ],
-    [ "forward_velocity", "structforward__velocity.xhtml", null ],
-    [ "lateral_velocity", "structlateral__velocity.xhtml", null ],
-    [ "vertical_velocity", "structvertical__velocity.xhtml", null ]
+    [ "base", "classbase.xhtml", null ]
 ];

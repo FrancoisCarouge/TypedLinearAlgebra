@@ -76,14 +76,17 @@ var menudata={children:[
 {text:"c",url:"namespacemembers_vars_c.xhtml#index_c"},
 {text:"d",url:"namespacemembers_vars_d.xhtml#index_d"},
 {text:"e",url:"namespacemembers_vars_e.xhtml#index_e"},
+{text:"f",url:"namespacemembers_vars_f.xhtml#index_f"},
 {text:"i",url:"namespacemembers_vars_i.xhtml#index_i"},
+{text:"l",url:"namespacemembers_vars_l.xhtml#index_l"},
 {text:"m",url:"namespacemembers_vars_m.xhtml#index_m"},
 {text:"n",url:"namespacemembers_vars_n.xhtml#index_n"},
 {text:"o",url:"namespacemembers_vars_o.xhtml#index_o"},
 {text:"p",url:"namespacemembers_vars_p.xhtml#index_p"},
 {text:"r",url:"namespacemembers_vars_r.xhtml#index_r"},
 {text:"s",url:"namespacemembers_vars_s.xhtml#index_s"},
-{text:"t",url:"namespacemembers_vars_t.xhtml#index_t"}]},
+{text:"t",url:"namespacemembers_vars_t.xhtml#index_t"},
+{text:"v",url:"namespacemembers_vars_v.xhtml#index_v"}]},
 {text:"Typedefs",url:"namespacemembers_type.xhtml",children:[
 {text:"a",url:"namespacemembers_type.xhtml#index_a"},
 {text:"b",url:"namespacemembers_type_b.xhtml#index_b"},
@@ -142,17 +145,14 @@ var menudata={children:[
 {text:"File Members",url:"globals.xhtml",children:[
 {text:"All",url:"globals.xhtml",children:[
 {text:"f",url:"globals.xhtml#index_f"},
-{text:"l",url:"globals.xhtml#index_l"},
 {text:"m",url:"globals.xhtml#index_m"},
 {text:"s",url:"globals.xhtml#index_s"},
-{text:"t",url:"globals.xhtml#index_t"},
-{text:"v",url:"globals.xhtml#index_v"}]},
+{text:"t",url:"globals.xhtml#index_t"}]},
 {text:"Functions",url:"globals_func.xhtml",children:[
 {text:"f",url:"globals_func.xhtml#index_f"},
 {text:"m",url:"globals_func.xhtml#index_m"},
 {text:"s",url:"globals_func.xhtml#index_s"},
 {text:"t",url:"globals_func.xhtml#index_t"}]},
-{text:"Variables",url:"globals_vars.xhtml"},
 {text:"Typedefs",url:"globals_type.xhtml"},
 {text:"Macros",url:"globals_defs.xhtml"}]}]},
 {text:"Examples",url:"examples.xhtml"}]}
