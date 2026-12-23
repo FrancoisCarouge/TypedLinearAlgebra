@@ -170,10 +170,10 @@ class typed_matrix
 | `(conversion copy constructor)` | Convert construct a one-dimension uniformly typed matrix from array. |
 | `(conversion copy constructor)` | Convert construct a uniformly typed matrix from list-initializers. |
 | `(conversion copy constructor)` | Convert construct a row or column typed vector from elements. |
-| `(conversion copy constructor)` | Convert construct a singleton typed matrix from a single value. |
+| `(conversion copy constructor)` | Convert construct a singleton typed matrix from a single value its element holds exactly. |
 | `operator[i, j]` | Read the specified element. |
 | `operator(i, j)` | Read the specified element. |
-| `at<i, j>()` | Read, write the specified element. |
+| `at<i, j>()` | Read, write the specified element. A written value converts to the element without a loss: `0.5` is not written to an `int` element. |
 | `at<Type>()` | Read the one element whose type is implicitly convertible to `Type`. |
 | `(conversion operator)` | Access the singleton typed matrix element. |
 | `(destructor)` | Destruct a default typed matrix. |

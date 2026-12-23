@@ -44,6 +44,9 @@ build(
   BACKENDS
     "nholthaus_eigen" "nholthaus_armadillo" "nholthaus_sparse" "nholthaus_std")
 build("2x2_compile_time_read" BACKENDS "eigexed" "sparse")
+build(
+  "write_constraint"
+  BACKENDS "eigexed" "nested_typed_eigen" "armadilloxed" "sparse")
 
 pass(
   "1x1_const"
