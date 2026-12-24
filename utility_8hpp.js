@@ -33,6 +33,7 @@ var utility_8hpp =
     [ "fcarouge::typed_linear_algebra::internal::is_convertible_tuple_like", "namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ac9dee384412cd40e94627a95061691a9", null ],
     [ "fcarouge::typed_linear_algebra::internal::is_convertible_typed_matrix", "namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a19891acc4dc45bd42753c68d70251411", null ],
     [ "fcarouge::typed_linear_algebra::internal::is_elementwise_assignable", "namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ab9150a654bc4449265436dd9afb82b47", null ],
+    [ "fcarouge::typed_linear_algebra::internal::is_exact_arithmetic", "namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a084db1eaaac07ee23575e5434ee8d724", null ],
     [ "fcarouge::typed_linear_algebra::internal::is_result_assignable", "namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aad4cf401e7d969448a5883e5148ee48b", null ],
     [ "fcarouge::typed_linear_algebra::internal::is_same_scale", "namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a2473932eaa72753d9b4a44a75b715bc2", null ],
     [ "fcarouge::typed_linear_algebra::internal::is_same_scale_typed_matrix", "namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a96df1bb0530f2d566558ee2f626386f3", null ],

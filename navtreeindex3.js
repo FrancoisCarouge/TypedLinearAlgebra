@@ -1,7 +1,11 @@
 var NAVTREEINDEX3 =
 {
+"division_22x1__au__eigen_8cpp.xhtml":[16,0,3,11,5],
+"division_22x1__au__eigen_8cpp_source.xhtml":[16,0,3,11,5],
 "division_22x1__mp__units__eigen_8cpp.xhtml":[16,0,3,11,6],
 "division_22x1__mp__units__eigen_8cpp_source.xhtml":[16,0,3,11,6],
+"division_2scalar__constraint_8cpp.xhtml":[16,0,3,11,9],
+"division_2scalar__constraint_8cpp_source.xhtml":[16,0,3,11,9],
 "division__au_8cpp.xhtml":[16,0,3,43,30],
 "division__au_8cpp_source.xhtml":[16,0,3,43,30],
 "division__au__fail_8cpp.xhtml":[16,0,3,43,31],
@@ -245,9 +249,5 @@ var NAVTREEINDEX3 =
 "magnitude_21x2__mp__units__eigen_8cpp.xhtml":[16,0,3,18,3],
 "magnitude_21x2__mp__units__eigen_8cpp_source.xhtml":[16,0,3,18,3],
 "magnitude_21x2__mp__units__std_8cpp.xhtml":[16,0,3,18,4],
-"magnitude_21x2__mp__units__std_8cpp_source.xhtml":[16,0,3,18,4],
-"magnitude_21x2__nholthaus__eigen_8cpp.xhtml":[16,0,3,18,5],
-"magnitude_21x2__nholthaus__eigen_8cpp_source.xhtml":[16,0,3,18,5],
-"magnitude_22x1__au__std_8cpp.xhtml":[16,0,3,18,6],
-"magnitude_22x1__au__std_8cpp_source.xhtml":[16,0,3,18,6]
+"magnitude_21x2__mp__units__std_8cpp_source.xhtml":[16,0,3,18,4]
 };

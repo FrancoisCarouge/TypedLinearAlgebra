@@ -1,5 +1,9 @@
 var NAVTREEINDEX4 =
 {
+"magnitude_21x2__nholthaus__eigen_8cpp.xhtml":[16,0,3,18,5],
+"magnitude_21x2__nholthaus__eigen_8cpp_source.xhtml":[16,0,3,18,5],
+"magnitude_22x1__au__std_8cpp.xhtml":[16,0,3,18,6],
+"magnitude_22x1__au__std_8cpp_source.xhtml":[16,0,3,18,6],
 "magnitude_22x1__au__std__fail_8cpp.xhtml":[16,0,3,18,7],
 "magnitude_22x1__au__std__fail_8cpp_source.xhtml":[16,0,3,18,7],
 "magnitude_22x1__mp__units__eigen__fail_8cpp.xhtml":[16,0,3,18,9],
@@ -245,9 +249,5 @@ var NAVTREEINDEX4 =
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#our-standards":[2,1],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#scope":[2,3],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml":[3],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#code-of-conduct":[3,0],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pre-commit-hooks":[3,5],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist":[3,6],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#questions--ideas":[3,4],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#reporting-bugs":[3,1]
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#code-of-conduct":[3,0]
 };

@@ -276,223 +276,229 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('product_8tpp_s
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>};</div>
 </div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
-<div class="foldopen" id="foldopen00215" data-start="{" data-end="}">
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a8013b3b6d3d02c1caeae7afe29a3fe9b">  215</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;lhs,</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;rhs)</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>  <span class="keyword">requires</span>(not <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix</a>&lt;<span class="keyword">decltype</span>(lhs), 0&gt;) and</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>          <a class="code hl_concept" href="conceptfcarouge_1_1matrix__scalable__by.xhtml">matrix_scalable_by</a>&lt;<span class="keyword">decltype</span>(lhs), <span class="keyword">decltype</span>(rhs)&gt;</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>{</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>  <span class="keyword">const</span> <span class="keyword">auto</span> product{</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() * cast&lt;underlying, type&gt;(rhs); }};</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span> </div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(product)&gt;,</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>                      tla::product&lt;row_indexes, type&gt;, column_indexes&gt;{</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>      std::in_place, product};</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>}</div>
+<div class="foldopen" id="foldopen00219" data-start="{" data-end="}">
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#ab00ffe953d3b87849845c920f8623ad1">  219</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;lhs,</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;rhs)</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>  <span class="keyword">requires</span>(not <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix</a>&lt;<span class="keyword">decltype</span>(lhs), 0&gt;) and</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>          <a class="code hl_concept" href="conceptfcarouge_1_1matrix__scalable__by.xhtml">matrix_scalable_by</a>&lt;<span class="keyword">decltype</span>(lhs), <span class="keyword">decltype</span>(rhs)&gt; and</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>          tla::keeps_value&lt;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>              std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;,</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>              <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::underlying&gt;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>{</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span> </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>  <span class="keyword">const</span> <span class="keyword">auto</span> product{</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> lhs.data() * <a class="code hl_variable" href="namespacefcarouge.xhtml#aa6f7f6a8d1b65520e70b3e1330e880d2">cast&lt;underlying, type&gt;</a>(rhs); }};</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(product)&gt;,</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>                      tla::product&lt;row_indexes, type&gt;, column_indexes&gt;{</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>      std::in_place, product};</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>}</div>
 </div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
-<div class="foldopen" id="foldopen00235" data-start="{" data-end="}">
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a61045dda563d6f4e4e5d11fb1fd5c2d9">  235</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;lhs,</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;rhs)</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>  <span class="keyword">requires</span>(not <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix</a>&lt;<span class="keyword">decltype</span>(rhs), 0&gt;) and</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>          <a class="code hl_concept" href="conceptfcarouge_1_1matrix__scalable__by.xhtml">matrix_scalable_by</a>&lt;<span class="keyword">decltype</span>(rhs), <span class="keyword">decltype</span>(lhs)&gt;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>{</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>  <span class="keyword">const</span> <span class="keyword">auto</span> product{</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> cast&lt;underlying, type&gt;(lhs) * rhs.data(); }};</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(product)&gt;,</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>                      tla::product&lt;row_indexes, type&gt;, column_indexes&gt;{</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>      std::in_place, product};</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>}</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
+<div class="foldopen" id="foldopen00242" data-start="{" data-end="}">
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a2b93d47f9d5324af5458a546ad1e6cac">  242</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;lhs,</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;rhs)</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>  <span class="keyword">requires</span>(not <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix</a>&lt;<span class="keyword">decltype</span>(rhs), 0&gt;) and</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>          <a class="code hl_concept" href="conceptfcarouge_1_1matrix__scalable__by.xhtml">matrix_scalable_by</a>&lt;<span class="keyword">decltype</span>(rhs), <span class="keyword">decltype</span>(lhs)&gt; and</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>          tla::keeps_value&lt;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>              std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;,</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>              <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;::underlying&gt;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>{</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>  <span class="keyword">using </span>row_indexes = <span class="keyword">typename</span> matrix::row_indexes;</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>  <span class="keyword">using </span>column_indexes = <span class="keyword">typename</span> matrix::column_indexes;</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>  <span class="keyword">const</span> <span class="keyword">auto</span> product{</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>      [&amp;] -&gt; <span class="keyword">auto</span> { <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacefcarouge.xhtml#aa6f7f6a8d1b65520e70b3e1330e880d2">cast&lt;underlying, type&gt;</a>(lhs) * rhs.data(); }};</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1typed__matrix.xhtml">typed_matrix</a>&lt;std::invoke_result_t&lt;<span class="keyword">decltype</span>(product)&gt;,</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>                      tla::product&lt;row_indexes, type&gt;, column_indexes&gt;{</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>      std::in_place, product};</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>}</div>
 </div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span> </div>
-<div class="foldopen" id="foldopen00254" data-start="{" data-end="}">
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#ad99a5a334fa58d66e27f25c909c55154">  254</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;lhs,</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;rhs)</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>  <span class="keyword">requires</span> <a class="code hl_concept" href="conceptfcarouge_1_1scalable__by.xhtml">scalable_by</a>&lt;<span class="keyword">decltype</span>(lhs), <span class="keyword">typename</span> std::remove_cvref_t&lt;</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>                                          <span class="keyword">decltype</span>(rhs)&gt;::template element&lt;&gt;&gt;</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>{</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>  <span class="keywordflow">return</span> lhs * rhs.template at&lt;&gt;();</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>}</div>
-</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
-<div class="foldopen" id="foldopen00263" data-start="{" data-end="}">
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#ad052a320f0080e84808a7819f5180ccd">  263</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;lhs,</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;rhs)</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>  <span class="keyword">requires</span> <a class="code hl_concept" href="conceptfcarouge_1_1scalable__by.xhtml">scalable_by</a>&lt;</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>      <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::template element&lt;&gt;,</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>      <span class="keyword">decltype</span>(rhs)&gt;</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> </div>
+<div class="foldopen" id="foldopen00264" data-start="{" data-end="}">
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#ad99a5a334fa58d66e27f25c909c55154">  264</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;lhs,</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;rhs)</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>  <span class="keyword">requires</span> <a class="code hl_concept" href="conceptfcarouge_1_1scalable__by.xhtml">scalable_by</a>&lt;<span class="keyword">decltype</span>(lhs), <span class="keyword">typename</span> std::remove_cvref_t&lt;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>                                          <span class="keyword">decltype</span>(rhs)&gt;::template element&lt;&gt;&gt;</div>
 <div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>{</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() * rhs;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>  <span class="keywordflow">return</span> lhs * rhs.template at&lt;&gt;();</div>
 <div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>}</div>
 </div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
-<div class="foldopen" id="foldopen00272" data-start="{" data-end="}">
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a6da3918f25b928681a6a9c691487986f">  272</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;lhs,</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;rhs) {</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() * rhs.template at&lt;&gt;();</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>}</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span></div>
+<div class="foldopen" id="foldopen00273" data-start="{" data-end="}">
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#ad052a320f0080e84808a7819f5180ccd">  273</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;lhs,</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;rhs)</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>  <span class="keyword">requires</span> <a class="code hl_concept" href="conceptfcarouge_1_1scalable__by.xhtml">scalable_by</a>&lt;</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>      <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::template element&lt;&gt;,</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>      <span class="keyword">decltype</span>(rhs)&gt;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>{</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() * rhs;</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>}</div>
 </div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="keyword">namespace </span>typed_linear_algebra::internal {</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a6434539dd779925236870e0e78ad0341">  281</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a6434539dd779925236870e0e78ad0341">product_in_place_t</a> = result_elements&lt;</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <span class="keyword">typename</span> Lhs::underlying,</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>&lt;<span class="keyword">typename</span> Lhs::row_indexes,</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>            std::tuple_element_t&lt;0, typename Lhs::column_indexes&gt;&gt;,</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>&lt;<span class="keyword">typename</span> Rhs::column_indexes,</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>            std::tuple_element_t&lt;0, typename Rhs::row_indexes&gt;&gt;&gt;;</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span></div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span> Scale&gt;</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a42e0e2614ab94a1c975e506bd556f58e">  291</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a42e0e2614ab94a1c975e506bd556f58e">scaled_in_place_t</a> =</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    result_elements&lt;<span class="keyword">typename</span> Matrix::underlying,</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>                    <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product&lt;typename Matrix::row_indexes, Scale&gt;</a>,</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>                    <span class="keyword">typename</span> Matrix::column_indexes&gt;;</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span></div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="keyword">concept </span>multiplication_assignable_storage =</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keyword">requires</span>(Lhs &amp;lhs, <span class="keyword">const</span> Rhs &amp;rhs) { lhs *= rhs; };</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span></div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><span class="keyword">concept </span>assignable_multiplication_storage =</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    owning_storage&lt;Lhs&gt; and</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keyword">requires</span>(Lhs &amp;lhs, <span class="keyword">const</span> Rhs &amp;rhs) { lhs = lhs * rhs; };</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span></div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span> Scale&gt;</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="keyword">concept </span>linalg_scale_assignable_storage = <span class="keyword">requires</span>(</div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    Matrix &amp;value, <span class="keyword">const</span> Scale &amp;factor) { std::linalg::scale(factor, value); };</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span> Scale&gt;</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="keyword">concept </span>linalg_scale_assignable_storage = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span> </div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span></div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="keyword">concept </span>multiplication_assignable =</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    modifiable_typed_matrix&lt;Lhs&gt; and <a class="code hl_concept" href="conceptfcarouge_1_1multipliable.xhtml">fcarouge::multipliable&lt;Lhs, Rhs&gt;</a> and</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    (not rank_typed_matrix&lt;Lhs, 0&gt;) and</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    (std::remove_cvref_t&lt;Rhs&gt;::columns == std::remove_cvref_t&lt;Lhs&gt;::columns) and</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    std::same_as&lt;typename std::remove_cvref_t&lt;Rhs&gt;::underlying,</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>                 <span class="keyword">typename</span> std::remove_cvref_t&lt;Lhs&gt;::underlying&gt; and</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aad4cf401e7d969448a5883e5148ee48b">is_result_assignable</a>&lt;</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a6434539dd779925236870e0e78ad0341">product_in_place_t&lt;std::remove_cvref_t&lt;Lhs&gt;</a>, std::remove_cvref_t&lt;Rhs&gt;&gt;,</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        std::remove_cvref_t&lt;Lhs&gt;&gt;() and</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    (multiplication_assignable_storage&lt;</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Lhs&gt;::matrix,</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Rhs&gt;::matrix&gt; or</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>     assignable_multiplication_storage&lt;</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Lhs&gt;::matrix,</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Rhs&gt;::matrix&gt;);</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span></div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span> Scale&gt;</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="keyword">concept </span>scale_assignable =</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    modifiable_typed_matrix&lt;Matrix&gt; and (not rank_typed_matrix&lt;Matrix, 0&gt;) and</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <a class="code hl_concept" href="conceptfcarouge_1_1matrix__scalable__by.xhtml">fcarouge::matrix_scalable_by&lt;Matrix, Scale&gt;</a> and</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    keeps_fraction&lt;std::remove_cvref_t&lt;Scale&gt;,</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>                   <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; and</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aad4cf401e7d969448a5883e5148ee48b">is_result_assignable&lt;scaled_in_place_t&lt;std::remove_cvref_t&lt;Matrix&gt;</a>,</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>                                           std::remove_cvref_t&lt;Scale&gt;&gt;,</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>                         std::remove_cvref_t&lt;Matrix&gt;&gt;() and</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    (multiplication_assignable_storage&lt;</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::matrix,</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; or</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>     assignable_multiplication_storage&lt;</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::matrix,</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; or</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>     linalg_scale_assignable_storage&lt;</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::matrix,</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::underlying&gt;);</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>} <span class="comment">// namespace typed_linear_algebra::internal</span></div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span></div>
-<div class="foldopen" id="foldopen00381" data-start="{" data-end="}">
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">  381</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">operator*=</a>(<a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;lhs,</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>                          <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keyword">auto</span> &amp;</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>  <span class="keyword">requires</span> tla::multiplication_assignable&lt;<span class="keyword">decltype</span>(lhs), <span class="keyword">decltype</span>(rhs)&gt;</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>{</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>  <span class="keyword">using </span>lhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::matrix;</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>  <span class="keyword">using </span>rhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;::matrix;</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span> </div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::multiplication_assignable_storage&lt;lhs_storage,</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>                                                       rhs_storage&gt;) {</div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    lhs.data() *= rhs.data();</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    lhs.data() = lhs.data() * rhs.data();</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>  }</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span> </div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>}</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
+<div class="foldopen" id="foldopen00282" data-start="{" data-end="}">
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a6da3918f25b928681a6a9c691487986f">  282</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">operator*</a>(<span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;lhs,</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>                                       <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;rhs) {</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>  <span class="keywordflow">return</span> lhs.template at&lt;&gt;() * rhs.template at&lt;&gt;();</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>}</div>
 </div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span></div>
-<div class="foldopen" id="foldopen00413" data-start="{" data-end="}">
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#af0b7c82dc1ef616ec1b1ec9f6e50406e">  413</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">operator*=</a>(<a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;rhs)</div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    -&gt; <span class="keyword">auto</span> &amp;</div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>  <span class="keyword">requires</span> tla::scale_assignable&lt;<span class="keyword">decltype</span>(lhs), <span class="keyword">decltype</span>(rhs)&gt;</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>{</div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>  <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> = <span class="keyword">typename</span> matrix::matrix;</div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span> </div>
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>  <span class="comment">// A copy, before the first element changes: the factor may be one of them.</span></div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>  <span class="keyword">const</span> underlying factor{cast&lt;underlying, type&gt;(rhs)};</div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span> </div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::multiplication_assignable_storage&lt;storage, underlying&gt;) {</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    lhs.data() *= factor;</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::assignable_multiplication_storage&lt;<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>,</div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>                                                              underlying&gt;) {</div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    lhs.data() = lhs.data() * factor;</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    std::linalg::scale(factor, lhs.data());</div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>  }</div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span> </div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>}</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span><span class="keyword">namespace </span>typed_linear_algebra::internal {</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a6434539dd779925236870e0e78ad0341">  291</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a6434539dd779925236870e0e78ad0341">product_in_place_t</a> = result_elements&lt;</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keyword">typename</span> Lhs::underlying,</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>&lt;<span class="keyword">typename</span> Lhs::row_indexes,</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            std::tuple_element_t&lt;0, typename Lhs::column_indexes&gt;&gt;,</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product</a>&lt;<span class="keyword">typename</span> Rhs::column_indexes,</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>            std::tuple_element_t&lt;0, typename Rhs::row_indexes&gt;&gt;&gt;;</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span></div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span> Scale&gt;</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a42e0e2614ab94a1c975e506bd556f58e">  301</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a42e0e2614ab94a1c975e506bd556f58e">scaled_in_place_t</a> =</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    result_elements&lt;<span class="keyword">typename</span> Matrix::underlying,</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>                    <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">product&lt;typename Matrix::row_indexes, Scale&gt;</a>,</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>                    <span class="keyword">typename</span> Matrix::column_indexes&gt;;</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="keyword">concept </span>multiplication_assignable_storage =</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keyword">requires</span>(Lhs &amp;lhs, <span class="keyword">const</span> Rhs &amp;rhs) { lhs *= rhs; };</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span></div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="keyword">concept </span>assignable_multiplication_storage =</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    owning_storage&lt;Lhs&gt; and</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keyword">requires</span>(Lhs &amp;lhs, <span class="keyword">const</span> Rhs &amp;rhs) { lhs = lhs * rhs; };</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span></div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span> Scale&gt;</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span><span class="keyword">concept </span>linalg_scale_assignable_storage = <span class="keyword">requires</span>(</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    Matrix &amp;value, <span class="keyword">const</span> Scale &amp;factor) { std::linalg::scale(factor, value); };</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span> </div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span> </div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span> Scale&gt;</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span><span class="keyword">concept </span>linalg_scale_assignable_storage = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span> </div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span></div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Lhs, <span class="keyword">typename</span> Rhs&gt;</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span><span class="keyword">concept </span>multiplication_assignable =</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    modifiable_typed_matrix&lt;Lhs&gt; and <a class="code hl_concept" href="conceptfcarouge_1_1multipliable.xhtml">fcarouge::multipliable&lt;Lhs, Rhs&gt;</a> and</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    (not rank_typed_matrix&lt;Lhs, 0&gt;) and</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    (std::remove_cvref_t&lt;Rhs&gt;::columns == std::remove_cvref_t&lt;Lhs&gt;::columns) and</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    std::same_as&lt;typename std::remove_cvref_t&lt;Rhs&gt;::underlying,</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                 <span class="keyword">typename</span> std::remove_cvref_t&lt;Lhs&gt;::underlying&gt; and</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aad4cf401e7d969448a5883e5148ee48b">is_result_assignable</a>&lt;</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a6434539dd779925236870e0e78ad0341">product_in_place_t&lt;std::remove_cvref_t&lt;Lhs&gt;</a>, std::remove_cvref_t&lt;Rhs&gt;&gt;,</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>        std::remove_cvref_t&lt;Lhs&gt;&gt;() and</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    (multiplication_assignable_storage&lt;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Lhs&gt;::matrix,</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Rhs&gt;::matrix&gt; or</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>     assignable_multiplication_storage&lt;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Lhs&gt;::matrix,</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Rhs&gt;::matrix&gt;);</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Matrix, <span class="keyword">typename</span> Scale&gt;</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="keyword">concept </span>scale_assignable =</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    modifiable_typed_matrix&lt;Matrix&gt; and (not rank_typed_matrix&lt;Matrix, 0&gt;) and</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <a class="code hl_concept" href="conceptfcarouge_1_1matrix__scalable__by.xhtml">fcarouge::matrix_scalable_by&lt;Matrix, Scale&gt;</a> and</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    keeps_fraction&lt;std::remove_cvref_t&lt;Scale&gt;,</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>                   <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; and</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aad4cf401e7d969448a5883e5148ee48b">is_result_assignable&lt;scaled_in_place_t&lt;std::remove_cvref_t&lt;Matrix&gt;</a>,</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>                                           std::remove_cvref_t&lt;Scale&gt;&gt;,</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>                         std::remove_cvref_t&lt;Matrix&gt;&gt;() and</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    (multiplication_assignable_storage&lt;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::matrix,</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; or</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>     assignable_multiplication_storage&lt;</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::matrix,</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::underlying&gt; or</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>     linalg_scale_assignable_storage&lt;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::matrix,</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>         <span class="keyword">typename</span> std::remove_cvref_t&lt;Matrix&gt;::underlying&gt;);</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>} <span class="comment">// namespace typed_linear_algebra::internal</span></div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span></div>
+<div class="foldopen" id="foldopen00391" data-start="{" data-end="}">
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">  391</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">operator*=</a>(<a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;lhs,</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>                          <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keyword">auto</span> &amp;</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>  <span class="keyword">requires</span> tla::multiplication_assignable&lt;<span class="keyword">decltype</span>(lhs), <span class="keyword">decltype</span>(rhs)&gt;</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>{</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>  <span class="keyword">using </span>lhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::matrix;</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>  <span class="keyword">using </span>rhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;::matrix;</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::multiplication_assignable_storage&lt;lhs_storage,</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>                                                       rhs_storage&gt;) {</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    lhs.data() *= rhs.data();</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    lhs.data() = lhs.data() * rhs.data();</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>  }</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span> </div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>}</div>
 </div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span></div>
-<div class="foldopen" id="foldopen00442" data-start="{" data-end="}">
-<div class="line"><a id="l00442" name="l00442"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#aee816753c667e5efc079ee0e64ac7501">  442</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">operator*=</a>(<a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;lhs,</div>
-<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>                          <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keyword">auto</span> &amp;</div>
-<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>  <span class="keyword">requires</span> tla::singleton_assignable&lt;std::multiplies&lt;&gt;, <span class="keyword">decltype</span>(lhs),</div>
-<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>                                     tla::element_at&lt;<span class="keyword">decltype</span>(rhs), 0, 0&gt;&gt;</div>
-<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>{</div>
-<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>  tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</div>
-<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span> </div>
-<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>}</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span></div>
+<div class="foldopen" id="foldopen00423" data-start="{" data-end="}">
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#af0b7c82dc1ef616ec1b1ec9f6e50406e">  423</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">operator*=</a>(<a class="code hl_concept" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml">same_as_typed_matrix</a> <span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;rhs)</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    -&gt; <span class="keyword">auto</span> &amp;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>  <span class="keyword">requires</span> tla::scale_assignable&lt;<span class="keyword">decltype</span>(lhs), <span class="keyword">decltype</span>(rhs)&gt;</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>{</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>  <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> = <span class="keyword">typename</span> matrix::matrix;</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span> </div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>  <span class="comment">// A copy, before the first element changes: the factor may be one of them.</span></div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>  <span class="keyword">const</span> underlying factor{<a class="code hl_variable" href="namespacefcarouge.xhtml#aa6f7f6a8d1b65520e70b3e1330e880d2">cast&lt;underlying, type&gt;</a>(rhs)};</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span> </div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::multiplication_assignable_storage&lt;storage, underlying&gt;) {</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    lhs.data() *= factor;</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::assignable_multiplication_storage&lt;<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>,</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>                                                              underlying&gt;) {</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    lhs.data() = lhs.data() * factor;</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    std::linalg::scale(factor, lhs.data());</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>  }</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span> </div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>}</div>
 </div>
-<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span></div>
-<div class="foldopen" id="foldopen00454" data-start="{" data-end="}">
-<div class="line"><a id="l00454" name="l00454"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a295412285fb2b67305945a4363ecfd9d">  454</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">operator*=</a>(<a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;rhs)</div>
-<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>    -&gt; <span class="keyword">auto</span> &amp;</div>
-<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>  <span class="keyword">requires</span> tla::singleton_assignable&lt;std::multiplies&lt;&gt;, <span class="keyword">decltype</span>(lhs),</div>
-<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>                                     <span class="keyword">decltype</span>(rhs)&gt;</div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>{</div>
-<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>  tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs);</div>
-<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span> </div>
-<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>}</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span></div>
+<div class="foldopen" id="foldopen00452" data-start="{" data-end="}">
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#aee816753c667e5efc079ee0e64ac7501">  452</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">operator*=</a>(<a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;lhs,</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>                          <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keyword">auto</span> &amp;</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>  <span class="keyword">requires</span> tla::singleton_assignable&lt;std::multiplies&lt;&gt;, <span class="keyword">decltype</span>(lhs),</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>                                     tla::element_at&lt;<span class="keyword">decltype</span>(rhs), 0, 0&gt;&gt;</div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>{</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>  tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span> </div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>}</div>
 </div>
-<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>} <span class="comment">// namespace fcarouge</span></div>
-<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span> </div>
-<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP</span></div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span></div>
+<div class="foldopen" id="foldopen00464" data-start="{" data-end="}">
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno"><a class="line" href="namespacefcarouge.xhtml#a295412285fb2b67305945a4363ecfd9d">  464</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">operator*=</a>(<a class="code hl_concept" href="conceptfcarouge_1_1rank__typed__matrix.xhtml">rank_typed_matrix&lt;0&gt;</a> <span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <a class="code hl_concept" href="conceptfcarouge_1_1other.xhtml">other</a> <span class="keyword">auto</span> &amp;rhs)</div>
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>    -&gt; <span class="keyword">auto</span> &amp;</div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>  <span class="keyword">requires</span> tla::singleton_assignable&lt;std::multiplies&lt;&gt;, <span class="keyword">decltype</span>(lhs),</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>                                     <span class="keyword">decltype</span>(rhs)&gt;</div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>{</div>
+<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>  tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs);</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span> </div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>}</div>
+</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>} <span class="comment">// namespace fcarouge</span></div>
+<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span> </div>
+<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_TYPED_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP</span></div>
 <div class="ttc" id="aclassfcarouge_1_1typed__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1typed__matrix.xhtml">fcarouge::typed_matrix</a></div><div class="ttdoc">Strongly typed matrix.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00185">typed_linear_algebra.hpp:185</a></div></div>
 <div class="ttc" id="aconceptfcarouge_1_1matrix__scalable__by_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1matrix__scalable__by.xhtml">fcarouge::matrix_scalable_by</a></div><div class="ttdoc">Concept of a typed matrix scalable by a type.</div><div class="ttdef"><b>Definition</b> <a href="#l00201">product.tpp:201</a></div></div>
 <div class="ttc" id="aconceptfcarouge_1_1multipliable__elements_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1multipliable__elements.xhtml">fcarouge::multipliable_elements</a></div><div class="ttdoc">Concept of typed matrices whose per-term products can be summed into a matrix product result.</div><div class="ttdef"><b>Definition</b> <a href="#l00103">product.tpp:103</a></div></div>
@@ -504,14 +510,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('product_8tpp_s
 <div class="ttc" id="aconceptfcarouge_1_1same__scale__terms_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1same__scale__terms.xhtml">fcarouge::same_scale_terms</a></div><div class="ttdoc">Concept of typed matrices whose per-term products can be summed from their stored numbers: convert th...</div><div class="ttdef"><b>Definition</b> <a href="#l00145">product.tpp:145</a></div></div>
 <div class="ttc" id="aconceptfcarouge_1_1scalable__by_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1scalable__by.xhtml">fcarouge::scalable_by</a></div><div class="ttdoc">Concept of a type scalable by another.</div><div class="ttdef"><b>Definition</b> <a href="#l00163">product.tpp:163</a></div></div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_a7d2a468c8303d74eee49b53932c4c569"><div class="ttname"><a href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a></div><div class="ttdeci">freestanding::matrix&lt; float, rows, columns &gt; storage</div><div class="ttdoc">The entry points of the operations, each linked alone, of the typed matrix and of its freestanding st...</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00051">configuration.cpp:51</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a0659020dfaef848bf9f5f3b745fa7690"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">fcarouge::typed_linear_algebra::internal::product</a></div><div class="ttdeci">std::invoke_result_t&lt; multiplies&lt; Lhs, Rhs &gt;, Lhs, Rhs &gt; product</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00130">utility.hpp:130</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a42e0e2614ab94a1c975e506bd556f58e"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a42e0e2614ab94a1c975e506bd556f58e">fcarouge::typed_linear_algebra::internal::scaled_in_place_t</a></div><div class="ttdeci">result_elements&lt; typename Matrix::underlying, product&lt; typename Matrix::row_indexes, Scale &gt;, typename Matrix::column_indexes &gt; scaled_in_place_t</div><div class="ttdoc">The element types of a scaled matrix held by the storage of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00291">product.tpp:291</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a6434539dd779925236870e0e78ad0341"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a6434539dd779925236870e0e78ad0341">fcarouge::typed_linear_algebra::internal::product_in_place_t</a></div><div class="ttdeci">result_elements&lt; typename Lhs::underlying, product&lt; typename Lhs::row_indexes, std::tuple_element_t&lt; 0, typename Lhs::column_indexes &gt; &gt;, product&lt; typename Rhs::column_indexes, std::tuple_element_t&lt; 0, typename Rhs::row_indexes &gt; &gt; &gt; product_in_place_t</div><div class="ttdoc">The element types of a matrix product held by the storage of the left operand.</div><div class="ttdef"><b>Definition</b> <a href="#l00281">product.tpp:281</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_aad4cf401e7d969448a5883e5148ee48b"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aad4cf401e7d969448a5883e5148ee48b">fcarouge::typed_linear_algebra::internal::is_result_assignable</a></div><div class="ttdeci">consteval auto is_result_assignable() -&gt; bool</div><div class="ttdoc">Whether each element of a result is present and assigns in place to that of the typed matrix of the s...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01169">utility.hpp:1169</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a0659020dfaef848bf9f5f3b745fa7690"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a0659020dfaef848bf9f5f3b745fa7690">fcarouge::typed_linear_algebra::internal::product</a></div><div class="ttdeci">std::invoke_result_t&lt; multiplies&lt; Lhs, Rhs &gt;, Lhs, Rhs &gt; product</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00131">utility.hpp:131</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a42e0e2614ab94a1c975e506bd556f58e"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a42e0e2614ab94a1c975e506bd556f58e">fcarouge::typed_linear_algebra::internal::scaled_in_place_t</a></div><div class="ttdeci">result_elements&lt; typename Matrix::underlying, product&lt; typename Matrix::row_indexes, Scale &gt;, typename Matrix::column_indexes &gt; scaled_in_place_t</div><div class="ttdoc">The element types of a scaled matrix held by the storage of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00301">product.tpp:301</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a6434539dd779925236870e0e78ad0341"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a6434539dd779925236870e0e78ad0341">fcarouge::typed_linear_algebra::internal::product_in_place_t</a></div><div class="ttdeci">result_elements&lt; typename Lhs::underlying, product&lt; typename Lhs::row_indexes, std::tuple_element_t&lt; 0, typename Lhs::column_indexes &gt; &gt;, product&lt; typename Rhs::column_indexes, std::tuple_element_t&lt; 0, typename Rhs::row_indexes &gt; &gt; &gt; product_in_place_t</div><div class="ttdoc">The element types of a matrix product held by the storage of the left operand.</div><div class="ttdef"><b>Definition</b> <a href="#l00291">product.tpp:291</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_aad4cf401e7d969448a5883e5148ee48b"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aad4cf401e7d969448a5883e5148ee48b">fcarouge::typed_linear_algebra::internal::is_result_assignable</a></div><div class="ttdeci">consteval auto is_result_assignable() -&gt; bool</div><div class="ttdoc">Whether each element of a result is present and assigns in place to that of the typed matrix of the s...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01208">utility.hpp:1208</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml"><div class="ttname"><a href="namespacefcarouge.xhtml">fcarouge</a></div><div class="ttdoc">Francois Carouge&#39;s projects namespace.</div><div class="ttdef"><b>Definition</b> <a href="compound__assignment_8cpp_source.xhtml#l00047">compound_assignment.cpp:47</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a09164269dac3324dcdda78393657933d"><div class="ttname"><a href="namespacefcarouge.xhtml#a09164269dac3324dcdda78393657933d">fcarouge::are_terms_multipliable</a></div><div class="ttdeci">constexpr auto are_terms_multipliable() -&gt; bool</div><div class="ttdoc">Whether every per-term product of the Lhs * Rhs matrix product converts to the type of its row-column...</div><div class="ttdef"><b>Definition</b> <a href="#l00071">product.tpp:71</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a303b231efb2cf893d3da21cab8d5f8c6"><div class="ttname"><a href="namespacefcarouge.xhtml#a303b231efb2cf893d3da21cab8d5f8c6">fcarouge::operator*</a></div><div class="ttdeci">constexpr auto operator*(const same_as_typed_matrix auto &amp;lhs, const same_as_typed_matrix auto &amp;rhs)</div><div class="ttdoc">Multiplies two matrices, or a matrix and a vector, of multipliable shapes and element types.</div><div class="ttdef"><b>Definition</b> <a href="#l00174">product.tpp:174</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_a7af4aa46cb2c02247f38817db7be9f17"><div class="ttname"><a href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">fcarouge::operator*=</a></div><div class="ttdeci">constexpr auto operator*=(same_as_typed_matrix auto &amp;lhs, const same_as_typed_matrix auto &amp;rhs) -&gt; auto &amp;</div><div class="ttdoc">Multiplication assignment of a matrix, or a row vector, by a matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00381">product.tpp:381</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_a7af4aa46cb2c02247f38817db7be9f17"><div class="ttname"><a href="namespacefcarouge.xhtml#a7af4aa46cb2c02247f38817db7be9f17">fcarouge::operator*=</a></div><div class="ttdeci">constexpr auto operator*=(same_as_typed_matrix auto &amp;lhs, const same_as_typed_matrix auto &amp;rhs) -&gt; auto &amp;</div><div class="ttdoc">Multiplication assignment of a matrix, or a row vector, by a matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00391">product.tpp:391</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_aa6f7f6a8d1b65520e70b3e1330e880d2"><div class="ttname"><a href="namespacefcarouge.xhtml#aa6f7f6a8d1b65520e70b3e1330e880d2">fcarouge::cast</a></div><div class="ttdeci">static constexpr element_caster&lt; To, From &gt; cast</div><div class="ttdoc">Matrix element and storage conversion CPO.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00722">typed_linear_algebra.hpp:722</a></div></div>
 <div class="ttc" id="anamespacefcarouge_xhtml_af663a89f72b436ec24a709fe80e595a9"><div class="ttname"><a href="namespacefcarouge.xhtml#af663a89f72b436ec24a709fe80e595a9">fcarouge::are_terms_same_scale</a></div><div class="ttdeci">constexpr auto are_terms_same_scale() -&gt; bool</div><div class="ttdoc">Whether every per-term product of the Lhs * Rhs matrix product is of the scale of its row-column&#39;s fi...</div><div class="ttdef"><b>Definition</b> <a href="#l00117">product.tpp:117</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

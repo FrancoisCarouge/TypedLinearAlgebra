@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('utility_8hpp.x
 <code>#include &lt;concepts&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;functional&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;tuple&gt;</code><br />
 <code>#include &lt;type_traits&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
@@ -241,6 +242,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a96df1bb0530f2d566558ee2f626386f3" id="r_a96df1bb0530f2d566558ee2f626386f3"><td class="memTemplParams" colspan="2">template&lt;typename From, typename To&gt; </td></tr>
 <tr class="memitem:a96df1bb0530f2d566558ee2f626386f3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a96df1bb0530f2d566558ee2f626386f3">fcarouge::typed_linear_algebra::internal::is_same_scale_typed_matrix</a> () -&gt; bool</td></tr>
 <tr class="memdesc:a96df1bb0530f2d566558ee2f626386f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether each element type of a typed matrix is of the same scale as the corresponding element type of another typed matrix of the same shape.  <br /></td></tr>
+<tr class="memitem:a084db1eaaac07ee23575e5434ee8d724" id="r_a084db1eaaac07ee23575e5434ee8d724"><td class="memTemplParams" colspan="2">template&lt;typename From, typename To&gt; </td></tr>
+<tr class="memitem:a084db1eaaac07ee23575e5434ee8d724 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a084db1eaaac07ee23575e5434ee8d724">fcarouge::typed_linear_algebra::internal::is_exact_arithmetic</a> () -&gt; bool</td></tr>
+<tr class="memdesc:a084db1eaaac07ee23575e5434ee8d724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether every value of an arithmetic type is exactly a value of another arithmetic type.  <br /></td></tr>
 <tr class="memitem:afe8cceb82d6b00b24d7d9b0004e380f8" id="r_afe8cceb82d6b00b24d7d9b0004e380f8"><td class="memTemplParams" colspan="2">template&lt;typename From, typename To, typename FromUnderlying, typename ToUnderlying&gt; </td></tr>
 <tr class="memitem:afe8cceb82d6b00b24d7d9b0004e380f8 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#afe8cceb82d6b00b24d7d9b0004e380f8">fcarouge::typed_linear_algebra::internal::is_assignable_in_place</a> () -&gt; bool</td></tr>
 <tr class="memdesc:afe8cceb82d6b00b24d7d9b0004e380f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a result of the stored numbers of elements of type <span class="tt">From</span> assigns as is to elements of type <span class="tt">To</span>.  <br /></td></tr>

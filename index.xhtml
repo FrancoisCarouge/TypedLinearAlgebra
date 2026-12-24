@@ -325,9 +325,9 @@ Operations</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-</span>  </td><td class="markdownTableBodyNone">Subtraction where the terms are of identical shapes and subtractable types. Unary negation of a singleton, row, column, or regular matrix.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">*</span>  </td><td class="markdownTableBodyNone">Multiplication where the factors are of multipliable shapes and multipliable types.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">*</span>  </td><td class="markdownTableBodyNone">Multiplication where the factors are of multipliable shapes and multipliable types. A scalar factor converts to the stored numbers' type without a loss: <span class="tt">0.5</span> does not scale an <span class="tt">int</span> matrix, nor <span class="tt">2</span> a <span class="tt">float</span> one.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">/</span>  </td><td class="markdownTableBodyNone">Solution, if there exists one, to the inverse multiplication, where the factor are of compatible shapes and types.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">/</span>  </td><td class="markdownTableBodyNone">Solution, if there exists one, to the inverse multiplication, where the factor are of compatible shapes and types. A scalar converts to the stored numbers' type without a loss.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">+</span>  </td><td class="markdownTableBodyNone">Addition where the terms are of identical shapes and addable types.  </td></tr>
 <tr class="markdownTableRowOdd">
