@@ -88,6 +88,7 @@ template <typename To, typename From> struct element_caster;
 #include <concepts>
 #include <cstddef>
 #include <functional>
+#include <limits>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -1093,6 +1094,44 @@ concept modifiable_typed_matrix =
 //! implicit conversion of a floating-point number to an integer loses.
 template <typename From, typename To>
 concept keeps_fraction = not(std::floating_point<From> and std::integral<To>);
+
+//! @brief Whether every value of an arithmetic type is exactly a value of
+//! another arithmetic type.
+//!
+//! @details A floating-point type holds every value of a floating-point type of
+//! no more digits and no wider exponent range, and of an integer type of no
+//! more digits. An integer type holds every value of an integer type of no more
+//! digits, unless only the source is signed, and of no floating-point type.
+template <typename From, typename To>
+[[nodiscard]] consteval auto is_exact_arithmetic() -> bool {
+  using from = std::numeric_limits<From>;
+  using to = std::numeric_limits<To>;
+
+  if constexpr (std::floating_point<To>) {
+    if constexpr (std::floating_point<From>) {
+      return from::radix == to::radix and from::digits <= to::digits and
+             from::max_exponent <= to::max_exponent and
+             from::min_exponent >= to::min_exponent;
+    } else {
+      return to::radix == 2 and from::digits <= to::digits;
+    }
+  } else if constexpr (std::floating_point<From>) {
+    return false;
+  } else {
+    return (to::is_signed or not from::is_signed) and
+           from::digits <= to::digits;
+  }
+}
+
+//! @brief Concept of a conversion keeping every value.
+//!
+//! @details Between arithmetic types, when the type holds every value of the
+//! other exactly. The conversion of a class type, such as a quantity, is that
+//! of its element caster.
+template <typename From, typename To>
+concept keeps_value =
+    not(std::is_arithmetic_v<From> and std::is_arithmetic_v<To>) or
+    is_exact_arithmetic<From, To>();
 
 //! @brief Whether a result of the stored numbers of elements of type `From`
 //! assigns as is to elements of type `To`.
@@ -2720,7 +2759,11 @@ namespace fcarouge {
 }
 
 [[nodiscard]] constexpr auto operator/(const other auto &lhs,
-                                       const rank_typed_matrix<1> auto &rhs) {
+                                       const rank_typed_matrix<1> auto &rhs)
+  requires tla::keeps_value<
+      std::remove_cvref_t<decltype(lhs)>,
+      typename std::remove_cvref_t<decltype(rhs)>::underlying>
+{
   static_assert(column_typed_matrix<decltype(rhs)>,
                 "Division of an element is only valid for a column vector.");
 
@@ -2743,11 +2786,21 @@ namespace fcarouge {
 
 //! @brief Divides each element of a typed matrix by a scalar.
 //!
+//! @details The divisor converts to the stored numbers' type without a loss:
+//! the stored numbers are divided as they are, so a fraction dividing integers
+//! would first become a zero. A singleton is divided by its own overload
+//! instead, into an element.
+//!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
 //! `O(1)`. At compile time, linear in the count of rows, `O(r)` template
 //! instantiations.
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
-                                       const other auto &rhs) {
+                                       const other auto &rhs)
+  requires(not rank_typed_matrix<decltype(lhs), 0>) and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(rhs)>,
+              typename std::remove_cvref_t<decltype(lhs)>::underlying>
+{
   //! @todo Should there be constraints on the type?
   using type = std::remove_cvref_t<decltype(rhs)>;
   using matrix = std::remove_cvref_t<decltype(lhs)>;
@@ -3825,13 +3878,20 @@ concept matrix_scalable_by = requires {
 //! element. The two sets are disjoint rather than ordered by constraint
 //! subsumption, which compilers do not agree on across these constraints.
 //!
+//! The scale converts to the stored numbers' type without a loss: the stored
+//! numbers are scaled as they are, so a fraction scaling integers would first
+//! become a zero. Scale by an exact value, or convert the matrix first.
+//!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
 //! `O(1)`. At compile time, linear in the count of rows, `O(r)` template
 //! instantiations.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs)
   requires(not rank_typed_matrix<decltype(lhs), 0>) and
-          matrix_scalable_by<decltype(lhs), decltype(rhs)>
+          matrix_scalable_by<decltype(lhs), decltype(rhs)> and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(rhs)>,
+              typename std::remove_cvref_t<decltype(lhs)>::underlying>
 {
   using type = std::remove_cvref_t<decltype(rhs)>;
   using matrix = std::remove_cvref_t<decltype(lhs)>;
@@ -3851,7 +3911,10 @@ concept matrix_scalable_by = requires {
 [[nodiscard]] constexpr auto operator*(const other auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
   requires(not rank_typed_matrix<decltype(rhs), 0>) and
-          matrix_scalable_by<decltype(rhs), decltype(lhs)>
+          matrix_scalable_by<decltype(rhs), decltype(lhs)> and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(lhs)>,
+              typename std::remove_cvref_t<decltype(rhs)>::underlying>
 {
   using type = std::remove_cvref_t<decltype(lhs)>;
   using matrix = std::remove_cvref_t<decltype(rhs)>;
@@ -5024,14 +5087,14 @@ typed_matrix<Matrix, RowIndexes, ColumnIndexes>::operator()(this auto &&self,
     return self.template at<indexes...>();
   } else {
     // A uniform typed matrix: every element is of the first element's type.
-    using self_t = std::remove_reference_t<decltype(self)>;
     using storage_access =
         decltype(tla::read_element<columns>(self.storage, indexes...));
 
     // An unevaluated expression template has nothing to reference, so read it
     // by value even through a non-const `self`.
-    static constexpr bool by_value{std::is_const_v<self_t> ||
-                                   not std::is_reference_v<storage_access>};
+    static constexpr bool by_value{
+        std::is_const_v<std::remove_reference_t<decltype(self)>> ||
+        not std::is_reference_v<storage_access>};
 
     using qualified_underlying =
         std::conditional_t<by_value, underlying, underlying &>;
@@ -5062,14 +5125,14 @@ typed_matrix<Matrix, RowIndexes, ColumnIndexes>::at(this auto &&self)
     -> decltype(auto)
   requires(sizeof...(Indexes) == rank)
 {
-  using self_t = std::remove_reference_t<decltype(self)>;
   using storage_access =
       decltype(tla::read_element_at<columns, Indexes...>(self.storage));
 
   // An unevaluated expression template has nothing to reference, so read it
   // by value even through a non-const `self`.
-  static constexpr bool by_value{std::is_const_v<self_t> ||
-                                 not std::is_reference_v<storage_access>};
+  static constexpr bool by_value{
+      std::is_const_v<std::remove_reference_t<decltype(self)>> ||
+      not std::is_reference_v<storage_access>};
 
   using qualified_underlying =
       std::conditional_t<by_value, underlying, underlying &>;
@@ -5212,11 +5275,17 @@ matrix_one_norm(const uniform_typed_matrix auto &value);
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs)
   requires(not rank_typed_matrix<decltype(lhs), 0>) and
-          matrix_scalable_by<decltype(lhs), decltype(rhs)>;
+          matrix_scalable_by<decltype(lhs), decltype(rhs)> and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(rhs)>,
+              typename std::remove_cvref_t<decltype(lhs)>::underlying>;
 [[nodiscard]] constexpr auto operator*(const other auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
   requires(not rank_typed_matrix<decltype(rhs), 0>) and
-          matrix_scalable_by<decltype(rhs), decltype(lhs)>;
+          matrix_scalable_by<decltype(rhs), decltype(lhs)> and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(lhs)>,
+              typename std::remove_cvref_t<decltype(rhs)>::underlying>;
 [[nodiscard]] constexpr auto operator*(const rank_typed_matrix<0> auto &lhs,
                                        const rank_typed_matrix<0> auto &rhs);
 [[nodiscard]] constexpr auto operator*(const rank_typed_matrix<0> auto &lhs,
@@ -5270,13 +5339,20 @@ constexpr auto operator*=(rank_typed_matrix<0> auto &lhs, const other auto &rhs)
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs);
 [[nodiscard]] constexpr auto operator/(const same_as_typed_matrix auto &lhs,
-                                       const other auto &rhs);
+                                       const other auto &rhs)
+  requires(not rank_typed_matrix<decltype(lhs), 0>) and
+          tla::keeps_value<
+              std::remove_cvref_t<decltype(rhs)>,
+              typename std::remove_cvref_t<decltype(lhs)>::underlying>;
 [[nodiscard]] constexpr auto operator/(const rank_typed_matrix<0> auto &lhs,
                                        const rank_typed_matrix<0> auto &rhs);
 [[nodiscard]] constexpr auto operator/(const other auto &lhs,
                                        const rank_typed_matrix<0> auto &rhs);
 [[nodiscard]] constexpr auto operator/(const other auto &lhs,
-                                       const rank_typed_matrix<1> auto &rhs);
+                                       const rank_typed_matrix<1> auto &rhs)
+  requires tla::keeps_value<
+      std::remove_cvref_t<decltype(lhs)>,
+      typename std::remove_cvref_t<decltype(rhs)>::underlying>;
 
 [[nodiscard]] constexpr auto transposed(const same_as_typed_matrix auto &value);
 
