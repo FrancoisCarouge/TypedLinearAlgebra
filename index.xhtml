@@ -303,13 +303,13 @@ Member Functions</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(conversion copy constructor)</span>  </td><td class="markdownTableBodyNone">Convert construct a row or column typed vector from elements.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(conversion copy constructor)</span>  </td><td class="markdownTableBodyNone">Convert construct a singleton typed matrix from a single value.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(conversion copy constructor)</span>  </td><td class="markdownTableBodyNone">Convert construct a singleton typed matrix from a single value its element holds exactly.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">operator[i, j]</span>  </td><td class="markdownTableBodyNone">Read the specified element.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">operator(i, j)</span>  </td><td class="markdownTableBodyNone">Read the specified element.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">at&lt;i, j&gt;()</span>  </td><td class="markdownTableBodyNone">Read, write the specified element.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">at&lt;i, j&gt;()</span>  </td><td class="markdownTableBodyNone">Read, write the specified element. A written value converts to the element without a loss: <span class="tt">0.5</span> is not written to an <span class="tt">int</span> element.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">at&lt;Type&gt;()</span>  </td><td class="markdownTableBodyNone">Read the one element whose type is implicitly convertible to <span class="tt">Type</span>.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -336,7 +336,7 @@ Operations</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">-=</span>  </td><td class="markdownTableBodyNone">Subtraction assignment, where the result keeps the types of the assigned matrix.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">*=</span>  </td><td class="markdownTableBodyNone">Multiplication assignment by a matrix or a scalar, where the product keeps the shape and the types of the assigned matrix.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">*=</span>  </td><td class="markdownTableBodyNone">Multiplication assignment by a matrix or a scalar, where the product keeps the shape and the types of the assigned matrix, and a scalar converts to the stored numbers' type without a loss.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">==</span>  </td><td class="markdownTableBodyNone">Direct, strict equality comparison, with traditional floating-point comparison pitfalls.  </td></tr>
 <tr class="markdownTableRowOdd">

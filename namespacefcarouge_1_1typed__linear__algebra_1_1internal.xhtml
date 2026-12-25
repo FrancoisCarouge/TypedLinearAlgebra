@@ -399,7 +399,7 @@ template&lt;typename Type, std::size_t RowIndex, std::size_t ColumnIndex&gt; </d
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01371">1371</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01373">1373</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
 </div>
 </div>
@@ -560,7 +560,7 @@ template&lt;typename Type, std::size_t Size&gt; </div>
 <p>An alias for making a tuple of the same type. </p>
 <p>Not <span class="tt">std::tuple_cat</span> of a <span class="tt">std::array</span>: libstdc++ nests one template instantiation per element, exceeding the depth limit near 900. </p>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01369">1369</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01371">1371</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
 </div>
 </div>
@@ -773,7 +773,7 @@ template&lt;typename... Matrices, typename Predicate&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00370">all_of_distinct_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00318">all_of_distinct_positions_detail()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00346">distinct_columns</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00338">distinct_rows</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00370">all_of_distinct_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01111">is_elementwise_assignable()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01208">is_result_assignable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00370">all_of_distinct_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01111">is_elementwise_assignable()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01210">is_result_assignable()</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -1264,20 +1264,20 @@ template&lt;typename Operation&gt; </div>
 
 <p>Assign to a singleton the result of an operation on typed elements. </p>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01184">1184</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1184</span>                                                              {</div>
-<div class="line"><span class="lineno"> 1185</span>  <span class="keyword">using </span>lhs_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at</a>&lt;<span class="keyword">decltype</span>(lhs), 0, 0&gt;;</div>
-<div class="line"><span class="lineno"> 1186</span> </div>
-<div class="line"><span class="lineno"> 1187</span>  <span class="comment">// Copy-initialization: the implicit conversion the concept verified.</span></div>
-<div class="line"><span class="lineno"> 1188</span>  <span class="keyword">const</span> lhs_element result = Operation{}(lhs.template at&lt;&gt;(), value);</div>
-<div class="line"><span class="lineno"> 1189</span> </div>
-<div class="line"><span class="lineno"> 1190</span>  lhs.template at&lt;&gt;(result);</div>
-<div class="line"><span class="lineno"> 1191</span>}</div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01186">1186</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1186</span>                                                              {</div>
+<div class="line"><span class="lineno"> 1187</span>  <span class="keyword">using </span>lhs_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at</a>&lt;<span class="keyword">decltype</span>(lhs), 0, 0&gt;;</div>
+<div class="line"><span class="lineno"> 1188</span> </div>
+<div class="line"><span class="lineno"> 1189</span>  <span class="comment">// Copy-initialization: the implicit conversion the concept verified.</span></div>
+<div class="line"><span class="lineno"> 1190</span>  <span class="keyword">const</span> lhs_element result = Operation{}(lhs.template at&lt;&gt;(), value);</div>
+<div class="line"><span class="lineno"> 1191</span> </div>
+<div class="line"><span class="lineno"> 1192</span>  lhs.template at&lt;&gt;(result);</div>
+<div class="line"><span class="lineno"> 1193</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ad49689f3003203a120076cd6c91d7c99"><div class="ttname"><a href="#ad49689f3003203a120076cd6c91d7c99">fcarouge::typed_linear_algebra::internal::element_at</a></div><div class="ttdeci">std::remove_cvref_t&lt; product&lt; std::tuple_element_t&lt; RowIndex, typename std::remove_cvref_t&lt; Type &gt;::row_indexes &gt;, std::tuple_element_t&lt; ColumnIndex, typename std::remove_cvref_t&lt; Type &gt;::column_indexes &gt; &gt; &gt; element_at</div><div class="ttdoc">The type of the element at the given row and column matrix indexes.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00752">utility.hpp:752</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01184">assign_singleton()</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01186">assign_singleton()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01184">assign_singleton()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01186">assign_singleton()</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
@@ -1321,53 +1321,53 @@ template&lt;typename To&gt; </div>
 <p>The storage of the typed matrix <span class="tt">To</span> keeping the values of <span class="tt">from</span>. </p>
 <p>Elements of one scale need no conversion: their storage is passed as-is. Otherwise, each element converts through its type, read from an evaluation of the source, which may be an expression template, and written at its compile-time position. An element the storage cannot write keeps its default value, which the concept verified the conversion keeps. </p>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01313">1313</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1313</span>                                                                              {</div>
-<div class="line"><span class="lineno"> 1314</span>  <span class="keyword">using </span>from_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(from)&gt;;</div>
-<div class="line"><span class="lineno"> 1315</span>  <span class="keyword">using </span>to_matrix = std::remove_cvref_t&lt;To&gt;;</div>
-<div class="line"><span class="lineno"> 1316</span> </div>
-<div class="line"><span class="lineno"> 1317</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_function" href="#a96df1bb0530f2d566558ee2f626386f3">is_same_scale_typed_matrix&lt;from_matrix, to_matrix&gt;</a>()) {</div>
-<div class="line"><span class="lineno"> 1318</span>    <span class="keywordflow">return</span> std::forward&lt;decltype(from)&gt;(from).data();</div>
-<div class="line"><span class="lineno"> 1319</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno"> 1320</span>    <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> = <span class="keyword">typename</span> to_matrix::matrix;</div>
-<div class="line"><span class="lineno"> 1321</span>    <span class="keyword">using </span>from_underlying = <span class="keyword">typename</span> from_matrix::underlying;</div>
-<div class="line"><span class="lineno"> 1322</span>    <span class="keyword">using </span>to_underlying = <span class="keyword">typename</span> to_matrix::underlying;</div>
-<div class="line"><span class="lineno"> 1323</span> </div>
-<div class="line"><span class="lineno"> 1324</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> evaluated{from.data()};</div>
-<div class="line"><span class="lineno"> 1325</span>    <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> result{};</div>
-<div class="line"><span class="lineno"> 1326</span> </div>
-<div class="line"><span class="lineno"> 1327</span>    <span class="comment">// The casters are named directly, the `cast` object is declared after the</span></div>
-<div class="line"><span class="lineno"> 1328</span>    <span class="comment">// class.</span></div>
-<div class="line"><span class="lineno"> 1329</span>    <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;to_matrix::rows&gt;</a>([&amp;](<span class="keyword">auto</span> i) {</div>
-<div class="line"><span class="lineno"> 1330</span>      <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;to_matrix::columns&gt;</a>([&amp;](<span class="keyword">auto</span> j) {</div>
-<div class="line"><span class="lineno"> 1331</span>        <span class="keyword">using </span>from_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;from_matrix, i, j&gt;</a>;</div>
-<div class="line"><span class="lineno"> 1332</span>        <span class="keyword">using </span>to_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;to_matrix, i, j&gt;</a>;</div>
-<div class="line"><span class="lineno"> 1333</span> </div>
-<div class="line"><span class="lineno"> 1334</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (writable_element_at&lt;storage, to_matrix::columns, i, j&gt;) {</div>
-<div class="line"><span class="lineno"> 1335</span>          <span class="comment">// Copy-initialization: the implicit conversion the concept verified.</span></div>
-<div class="line"><span class="lineno"> 1336</span>          <span class="keyword">const</span> to_element converted =</div>
-<div class="line"><span class="lineno"> 1337</span>              element_caster&lt;from_element, from_underlying&gt;{}(</div>
-<div class="line"><span class="lineno"> 1338</span>                  <a class="code hl_function" href="#a1af4442a372f6ed7487f3d0c6458db07">read_element_at</a>&lt;from_matrix::columns, <span class="keyword">decltype</span>(i)::value,</div>
-<div class="line"><span class="lineno"> 1339</span>                                  <span class="keyword">decltype</span>(j)::value&gt;(evaluated));</div>
-<div class="line"><span class="lineno"> 1340</span> </div>
-<div class="line"><span class="lineno"> 1341</span>          <a class="code hl_function" href="#af57c49d9548374b07edffc09ebed17ed">write_element_at</a>&lt;to_matrix::columns, <span class="keyword">decltype</span>(i)::value,</div>
-<div class="line"><span class="lineno"> 1342</span>                           <span class="keyword">decltype</span>(j)::value&gt;(</div>
-<div class="line"><span class="lineno"> 1343</span>              result, element_caster&lt;to_underlying, to_element&gt;{}(converted));</div>
-<div class="line"><span class="lineno"> 1344</span>        }</div>
-<div class="line"><span class="lineno"> 1345</span>      });</div>
-<div class="line"><span class="lineno"> 1346</span>    });</div>
-<div class="line"><span class="lineno"> 1347</span> </div>
-<div class="line"><span class="lineno"> 1348</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>{result};</div>
-<div class="line"><span class="lineno"> 1349</span>  }</div>
-<div class="line"><span class="lineno"> 1350</span>}</div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01315">1315</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1315</span>                                                                              {</div>
+<div class="line"><span class="lineno"> 1316</span>  <span class="keyword">using </span>from_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(from)&gt;;</div>
+<div class="line"><span class="lineno"> 1317</span>  <span class="keyword">using </span>to_matrix = std::remove_cvref_t&lt;To&gt;;</div>
+<div class="line"><span class="lineno"> 1318</span> </div>
+<div class="line"><span class="lineno"> 1319</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_function" href="#a96df1bb0530f2d566558ee2f626386f3">is_same_scale_typed_matrix&lt;from_matrix, to_matrix&gt;</a>()) {</div>
+<div class="line"><span class="lineno"> 1320</span>    <span class="keywordflow">return</span> std::forward&lt;decltype(from)&gt;(from).data();</div>
+<div class="line"><span class="lineno"> 1321</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno"> 1322</span>    <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> = <span class="keyword">typename</span> to_matrix::matrix;</div>
+<div class="line"><span class="lineno"> 1323</span>    <span class="keyword">using </span>from_underlying = <span class="keyword">typename</span> from_matrix::underlying;</div>
+<div class="line"><span class="lineno"> 1324</span>    <span class="keyword">using </span>to_underlying = <span class="keyword">typename</span> to_matrix::underlying;</div>
+<div class="line"><span class="lineno"> 1325</span> </div>
+<div class="line"><span class="lineno"> 1326</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> evaluated{from.data()};</div>
+<div class="line"><span class="lineno"> 1327</span>    <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> result{};</div>
+<div class="line"><span class="lineno"> 1328</span> </div>
+<div class="line"><span class="lineno"> 1329</span>    <span class="comment">// The casters are named directly, the `cast` object is declared after the</span></div>
+<div class="line"><span class="lineno"> 1330</span>    <span class="comment">// class.</span></div>
+<div class="line"><span class="lineno"> 1331</span>    <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;to_matrix::rows&gt;</a>([&amp;](<span class="keyword">auto</span> i) {</div>
+<div class="line"><span class="lineno"> 1332</span>      <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;to_matrix::columns&gt;</a>([&amp;](<span class="keyword">auto</span> j) {</div>
+<div class="line"><span class="lineno"> 1333</span>        <span class="keyword">using </span>from_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;from_matrix, i, j&gt;</a>;</div>
+<div class="line"><span class="lineno"> 1334</span>        <span class="keyword">using </span>to_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;to_matrix, i, j&gt;</a>;</div>
+<div class="line"><span class="lineno"> 1335</span> </div>
+<div class="line"><span class="lineno"> 1336</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (writable_element_at&lt;storage, to_matrix::columns, i, j&gt;) {</div>
+<div class="line"><span class="lineno"> 1337</span>          <span class="comment">// Copy-initialization: the implicit conversion the concept verified.</span></div>
+<div class="line"><span class="lineno"> 1338</span>          <span class="keyword">const</span> to_element converted =</div>
+<div class="line"><span class="lineno"> 1339</span>              element_caster&lt;from_element, from_underlying&gt;{}(</div>
+<div class="line"><span class="lineno"> 1340</span>                  <a class="code hl_function" href="#a1af4442a372f6ed7487f3d0c6458db07">read_element_at</a>&lt;from_matrix::columns, <span class="keyword">decltype</span>(i)::value,</div>
+<div class="line"><span class="lineno"> 1341</span>                                  <span class="keyword">decltype</span>(j)::value&gt;(evaluated));</div>
+<div class="line"><span class="lineno"> 1342</span> </div>
+<div class="line"><span class="lineno"> 1343</span>          <a class="code hl_function" href="#af57c49d9548374b07edffc09ebed17ed">write_element_at</a>&lt;to_matrix::columns, <span class="keyword">decltype</span>(i)::value,</div>
+<div class="line"><span class="lineno"> 1344</span>                           <span class="keyword">decltype</span>(j)::value&gt;(</div>
+<div class="line"><span class="lineno"> 1345</span>              result, element_caster&lt;to_underlying, to_element&gt;{}(converted));</div>
+<div class="line"><span class="lineno"> 1346</span>        }</div>
+<div class="line"><span class="lineno"> 1347</span>      });</div>
+<div class="line"><span class="lineno"> 1348</span>    });</div>
+<div class="line"><span class="lineno"> 1349</span> </div>
+<div class="line"><span class="lineno"> 1350</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>{result};</div>
+<div class="line"><span class="lineno"> 1351</span>  }</div>
+<div class="line"><span class="lineno"> 1352</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a1af4442a372f6ed7487f3d0c6458db07"><div class="ttname"><a href="#a1af4442a372f6ed7487f3d0c6458db07">fcarouge::typed_linear_algebra::internal::read_element_at</a></div><div class="ttdeci">constexpr auto read_element_at(Storage &amp;&amp;storage) -&gt; decltype(auto)</div><div class="ttdoc">Read the storage element at the given compile-time typed matrix index(es).</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00629">utility.hpp:629</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a96df1bb0530f2d566558ee2f626386f3"><div class="ttname"><a href="#a96df1bb0530f2d566558ee2f626386f3">fcarouge::typed_linear_algebra::internal::is_same_scale_typed_matrix</a></div><div class="ttdeci">constexpr auto is_same_scale_typed_matrix() -&gt; bool</div><div class="ttdoc">Whether each element type of a typed matrix is of the same scale as the corresponding element type of...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01005">utility.hpp:1005</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ae001291878746fdd7db287616a067664"><div class="ttname"><a href="#ae001291878746fdd7db287616a067664">fcarouge::typed_linear_algebra::internal::for_constexpr</a></div><div class="ttdeci">constexpr void for_constexpr(Function function)</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00193">utility.hpp:193</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_af57c49d9548374b07edffc09ebed17ed"><div class="ttname"><a href="#af57c49d9548374b07edffc09ebed17ed">fcarouge::typed_linear_algebra::internal::write_element_at</a></div><div class="ttdeci">constexpr void write_element_at(Storage &amp;&amp;storage, Value &amp;&amp;value)</div><div class="ttdoc">Write the storage element at the given compile-time typed matrix index(es).</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00691">utility.hpp:691</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01313">converted_storage()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00193">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01005">is_same_scale_typed_matrix()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00629">read_element_at()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00691">write_element_at()</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01315">converted_storage()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00193">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01005">is_same_scale_typed_matrix()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00629">read_element_at()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00691">write_element_at()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01313">converted_storage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01315">converted_storage()</a>.</p>
 <div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-24-summary" class="dynsummary">
 </div>
@@ -1694,7 +1694,7 @@ template&lt;std::size_t Size, typename Function&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00193">for_constexpr()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00186">for_constexpr_detail()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01313">converted_storage()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00193">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00952">is_convertible_typed_matrix()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01005">is_same_scale_typed_matrix()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00888">is_uniform_typed_matrix()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01232">keeps_fixed_elements()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01315">converted_storage()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00193">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00952">is_convertible_typed_matrix()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01005">is_same_scale_typed_matrix()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00888">is_uniform_typed_matrix()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01234">keeps_fixed_elements()</a>.</p>
 <div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-34-summary" class="dynsummary">
 </div>
@@ -1802,7 +1802,7 @@ template&lt;typename From, typename To, typename FromUnderlying, typename ToUnde
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01093">is_assignable_in_place()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00985">is_same_scale()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01093">is_assignable_in_place()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01208">is_result_assignable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01093">is_assignable_in_place()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01210">is_result_assignable()</a>.</p>
 <div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-38-summary" class="dynsummary">
 </div>
@@ -1852,18 +1852,18 @@ template&lt;typename Value, typename TypedMatrix&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01446">1446</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1446</span>                                                     {</div>
-<div class="line"><span class="lineno"> 1447</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
-<div class="line"><span class="lineno"> 1448</span> </div>
-<div class="line"><span class="lineno"> 1449</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad915246b688b6ba84ba9e43dc480cb77">is_constructible_tuple_like_v</a>&lt;</div>
-<div class="line"><span class="lineno"> 1450</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
-<div class="line"><span class="lineno"> 1451</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ad915246b688b6ba84ba9e43dc480cb77"><div class="ttname"><a href="#ad915246b688b6ba84ba9e43dc480cb77">fcarouge::typed_linear_algebra::internal::is_constructible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_constructible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01417">utility.hpp:1417</a></div></div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01448">1448</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1448</span>                                                     {</div>
+<div class="line"><span class="lineno"> 1449</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
+<div class="line"><span class="lineno"> 1450</span> </div>
+<div class="line"><span class="lineno"> 1451</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad915246b688b6ba84ba9e43dc480cb77">is_constructible_tuple_like_v</a>&lt;</div>
+<div class="line"><span class="lineno"> 1452</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
+<div class="line"><span class="lineno"> 1453</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_ad915246b688b6ba84ba9e43dc480cb77"><div class="ttname"><a href="#ad915246b688b6ba84ba9e43dc480cb77">fcarouge::typed_linear_algebra::internal::is_constructible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_constructible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01419">utility.hpp:1419</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01446">is_constructible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01417">is_constructible_tuple_like_v</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01448">is_constructible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01419">is_constructible_tuple_like_v</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01446">is_constructible_tuple_like()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01448">is_constructible_tuple_like()</a>.</p>
 <div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-40-summary" class="dynsummary">
 </div>
@@ -1913,18 +1913,18 @@ template&lt;typename Value, typename TypedMatrix&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01433">1433</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1433</span>                                                   {</div>
-<div class="line"><span class="lineno"> 1434</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
-<div class="line"><span class="lineno"> 1435</span> </div>
-<div class="line"><span class="lineno"> 1436</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5bc12a83411a74e5df2d27ddcb89a057">is_convertible_tuple_like_v</a>&lt;</div>
-<div class="line"><span class="lineno"> 1437</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
-<div class="line"><span class="lineno"> 1438</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a5bc12a83411a74e5df2d27ddcb89a057"><div class="ttname"><a href="#a5bc12a83411a74e5df2d27ddcb89a057">fcarouge::typed_linear_algebra::internal::is_convertible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_convertible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01407">utility.hpp:1407</a></div></div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01435">1435</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1435</span>                                                   {</div>
+<div class="line"><span class="lineno"> 1436</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;TypedMatrix&gt;;</div>
+<div class="line"><span class="lineno"> 1437</span> </div>
+<div class="line"><span class="lineno"> 1438</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5bc12a83411a74e5df2d27ddcb89a057">is_convertible_tuple_like_v</a>&lt;</div>
+<div class="line"><span class="lineno"> 1439</span>      Value, matrix, std::make_index_sequence&lt;matrix::rows * matrix::columns&gt;&gt;;</div>
+<div class="line"><span class="lineno"> 1440</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a5bc12a83411a74e5df2d27ddcb89a057"><div class="ttname"><a href="#a5bc12a83411a74e5df2d27ddcb89a057">fcarouge::typed_linear_algebra::internal::is_convertible_tuple_like_v</a></div><div class="ttdeci">constexpr bool is_convertible_tuple_like_v</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01409">utility.hpp:1409</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01433">is_convertible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01407">is_convertible_tuple_like_v</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01435">is_convertible_tuple_like()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01409">is_convertible_tuple_like_v</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01433">is_convertible_tuple_like()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01435">is_convertible_tuple_like()</a>.</p>
 <div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-42-summary" class="dynsummary">
 </div>
@@ -2190,23 +2190,23 @@ template&lt;typename From, typename To&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01208">1208</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1208</span>                                                            {</div>
-<div class="line"><span class="lineno"> 1209</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a5ec0fee7d4cfbbe127a0fb0ca0ace00b">all_of_distinct_positions&lt;To, From&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span> j) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><span class="lineno"> 1210</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <span class="keyword">typename</span> <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;From, i, j&gt;</a>; }) {</div>
-<div class="line"><span class="lineno"> 1211</span>      <span class="keywordflow">return</span> <a class="code hl_function" href="#afe8cceb82d6b00b24d7d9b0004e380f8">is_assignable_in_place</a>&lt;</div>
-<div class="line"><span class="lineno"> 1212</span>          <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;From, i, j&gt;</a>, <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;To, i, j&gt;</a>,</div>
-<div class="line"><span class="lineno"> 1213</span>          <span class="keyword">typename</span> From::underlying, <span class="keyword">typename</span> To::underlying&gt;();</div>
-<div class="line"><span class="lineno"> 1214</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno"> 1215</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno"> 1216</span>    }</div>
-<div class="line"><span class="lineno"> 1217</span>  });</div>
-<div class="line"><span class="lineno"> 1218</span>}</div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01210">1210</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1210</span>                                                            {</div>
+<div class="line"><span class="lineno"> 1211</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="#a5ec0fee7d4cfbbe127a0fb0ca0ace00b">all_of_distinct_positions&lt;To, From&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span> j) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><span class="lineno"> 1212</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <span class="keyword">typename</span> <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;From, i, j&gt;</a>; }) {</div>
+<div class="line"><span class="lineno"> 1213</span>      <span class="keywordflow">return</span> <a class="code hl_function" href="#afe8cceb82d6b00b24d7d9b0004e380f8">is_assignable_in_place</a>&lt;</div>
+<div class="line"><span class="lineno"> 1214</span>          <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;From, i, j&gt;</a>, <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;To, i, j&gt;</a>,</div>
+<div class="line"><span class="lineno"> 1215</span>          <span class="keyword">typename</span> From::underlying, <span class="keyword">typename</span> To::underlying&gt;();</div>
+<div class="line"><span class="lineno"> 1216</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno"> 1217</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno"> 1218</span>    }</div>
+<div class="line"><span class="lineno"> 1219</span>  });</div>
+<div class="line"><span class="lineno"> 1220</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_afe8cceb82d6b00b24d7d9b0004e380f8"><div class="ttname"><a href="#afe8cceb82d6b00b24d7d9b0004e380f8">fcarouge::typed_linear_algebra::internal::is_assignable_in_place</a></div><div class="ttdeci">consteval auto is_assignable_in_place() -&gt; bool</div><div class="ttdoc">Whether a result of the stored numbers of elements of type From assigns as is to elements of type To.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01093">utility.hpp:1093</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00370">all_of_distinct_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01093">is_assignable_in_place()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01208">is_result_assignable()</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00370">all_of_distinct_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01093">is_assignable_in_place()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01210">is_result_assignable()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01208">is_result_assignable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01210">is_result_assignable()</a>.</p>
 <div id="dynsection-50" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-50-summary" class="dynsummary">
 </div>
@@ -2273,7 +2273,7 @@ template&lt;typename Lhs, typename Rhs, typename LhsUnderlying, typename RhsUnde
 <div class="line"><span class="lineno">  995</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><span class="lineno">  996</span>  }</div>
 <div class="line"><span class="lineno">  997</span>}</div>
-<div class="ttc" id="astructfcarouge_1_1element__caster_xhtml"><div class="ttname"><a href="structfcarouge_1_1element__caster.xhtml">fcarouge::element_caster</a></div><div class="ttdoc">Typed matrix element conversions customization point.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00697">typed_linear_algebra.hpp:697</a></div></div>
+<div class="ttc" id="astructfcarouge_1_1element__caster_xhtml"><div class="ttname"><a href="structfcarouge_1_1element__caster.xhtml">fcarouge::element_caster</a></div><div class="ttdoc">Typed matrix element conversions customization point.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8hpp_source.xhtml#l00727">typed_linear_algebra.hpp:727</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00985">is_same_scale()</a>.</p>
 
@@ -2346,7 +2346,7 @@ template&lt;typename From, typename To&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00193">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00985">is_same_scale()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01005">is_same_scale_typed_matrix()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01313">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01005">is_same_scale_typed_matrix()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01315">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01005">is_same_scale_typed_matrix()</a>.</p>
 <div id="dynsection-54" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-54-summary" class="dynsummary">
 </div>
@@ -2455,42 +2455,42 @@ template&lt;typename From, typename To&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01232">1232</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1232</span>                                              {</div>
-<div class="line"><span class="lineno"> 1233</span>  <span class="keyword">using </span>from_matrix = std::remove_cvref_t&lt;From&gt;;</div>
-<div class="line"><span class="lineno"> 1234</span>  <span class="keyword">using </span>to_matrix = std::remove_cvref_t&lt;To&gt;;</div>
-<div class="line"><span class="lineno"> 1235</span>  <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> = <span class="keyword">typename</span> to_matrix::matrix;</div>
-<div class="line"><span class="lineno"> 1236</span>  <span class="keyword">using </span>from_underlying = <span class="keyword">typename</span> from_matrix::underlying;</div>
-<div class="line"><span class="lineno"> 1237</span>  <span class="keyword">using </span>to_underlying = <span class="keyword">typename</span> to_matrix::underlying;</div>
-<div class="line"><span class="lineno"> 1238</span>  <span class="keywordtype">bool</span> result{<span class="keyword">true</span>};</div>
-<div class="line"><span class="lineno"> 1239</span> </div>
-<div class="line"><span class="lineno"> 1240</span>  <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;to_matrix::rows&gt;</a>([&amp;result](<span class="keyword">auto</span> i) {</div>
-<div class="line"><span class="lineno"> 1241</span>    <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;to_matrix::columns&gt;</a>([&amp;result, &amp;i](<span class="keyword">auto</span> j) {</div>
-<div class="line"><span class="lineno"> 1242</span>      <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (not writable_element_at&lt;<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>, to_matrix::columns, i,</div>
-<div class="line"><span class="lineno"> 1243</span>                                            j&gt;) {</div>
-<div class="line"><span class="lineno"> 1244</span>        <span class="keyword">using </span>from_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;from_matrix, i, j&gt;</a>;</div>
-<div class="line"><span class="lineno"> 1245</span>        <span class="keyword">using </span>to_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;to_matrix, i, j&gt;</a>;</div>
-<div class="line"><span class="lineno"> 1246</span> </div>
-<div class="line"><span class="lineno"> 1247</span>        <span class="keyword">constexpr</span> to_underlying fixed{</div>
-<div class="line"><span class="lineno"> 1248</span>            <a class="code hl_function" href="#aeaac2b3147a168c0a834b924fb008364">read_element&lt;to_matrix::columns&gt;</a>(<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>{}, i, j)};</div>
-<div class="line"><span class="lineno"> 1249</span> </div>
-<div class="line"><span class="lineno"> 1250</span>        <span class="comment">// Copy-initialization: the implicit conversion the concept verifies.</span></div>
-<div class="line"><span class="lineno"> 1251</span>        <span class="keyword">const</span> to_element converted =</div>
-<div class="line"><span class="lineno"> 1252</span>            element_caster&lt;from_element, from_underlying&gt;{}(fixed);</div>
-<div class="line"><span class="lineno"> 1253</span> </div>
-<div class="line"><span class="lineno"> 1254</span>        result &amp;=</div>
-<div class="line"><span class="lineno"> 1255</span>            element_caster&lt;to_underlying, to_element&gt;{}(converted) == fixed;</div>
-<div class="line"><span class="lineno"> 1256</span>      }</div>
-<div class="line"><span class="lineno"> 1257</span>    });</div>
-<div class="line"><span class="lineno"> 1258</span>  });</div>
-<div class="line"><span class="lineno"> 1259</span> </div>
-<div class="line"><span class="lineno"> 1260</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno"> 1261</span>}</div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01234">1234</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1234</span>                                              {</div>
+<div class="line"><span class="lineno"> 1235</span>  <span class="keyword">using </span>from_matrix = std::remove_cvref_t&lt;From&gt;;</div>
+<div class="line"><span class="lineno"> 1236</span>  <span class="keyword">using </span>to_matrix = std::remove_cvref_t&lt;To&gt;;</div>
+<div class="line"><span class="lineno"> 1237</span>  <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> = <span class="keyword">typename</span> to_matrix::matrix;</div>
+<div class="line"><span class="lineno"> 1238</span>  <span class="keyword">using </span>from_underlying = <span class="keyword">typename</span> from_matrix::underlying;</div>
+<div class="line"><span class="lineno"> 1239</span>  <span class="keyword">using </span>to_underlying = <span class="keyword">typename</span> to_matrix::underlying;</div>
+<div class="line"><span class="lineno"> 1240</span>  <span class="keywordtype">bool</span> result{<span class="keyword">true</span>};</div>
+<div class="line"><span class="lineno"> 1241</span> </div>
+<div class="line"><span class="lineno"> 1242</span>  <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;to_matrix::rows&gt;</a>([&amp;result](<span class="keyword">auto</span> i) {</div>
+<div class="line"><span class="lineno"> 1243</span>    <a class="code hl_function" href="#ae001291878746fdd7db287616a067664">for_constexpr&lt;to_matrix::columns&gt;</a>([&amp;result, &amp;i](<span class="keyword">auto</span> j) {</div>
+<div class="line"><span class="lineno"> 1244</span>      <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (not writable_element_at&lt;<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>, to_matrix::columns, i,</div>
+<div class="line"><span class="lineno"> 1245</span>                                            j&gt;) {</div>
+<div class="line"><span class="lineno"> 1246</span>        <span class="keyword">using </span>from_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;from_matrix, i, j&gt;</a>;</div>
+<div class="line"><span class="lineno"> 1247</span>        <span class="keyword">using </span>to_element = <a class="code hl_typedef" href="#ad49689f3003203a120076cd6c91d7c99">element_at&lt;to_matrix, i, j&gt;</a>;</div>
+<div class="line"><span class="lineno"> 1248</span> </div>
+<div class="line"><span class="lineno"> 1249</span>        <span class="keyword">constexpr</span> to_underlying fixed{</div>
+<div class="line"><span class="lineno"> 1250</span>            <a class="code hl_function" href="#aeaac2b3147a168c0a834b924fb008364">read_element&lt;to_matrix::columns&gt;</a>(<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>{}, i, j)};</div>
+<div class="line"><span class="lineno"> 1251</span> </div>
+<div class="line"><span class="lineno"> 1252</span>        <span class="comment">// Copy-initialization: the implicit conversion the concept verifies.</span></div>
+<div class="line"><span class="lineno"> 1253</span>        <span class="keyword">const</span> to_element converted =</div>
+<div class="line"><span class="lineno"> 1254</span>            element_caster&lt;from_element, from_underlying&gt;{}(fixed);</div>
+<div class="line"><span class="lineno"> 1255</span> </div>
+<div class="line"><span class="lineno"> 1256</span>        result &amp;=</div>
+<div class="line"><span class="lineno"> 1257</span>            element_caster&lt;to_underlying, to_element&gt;{}(converted) == fixed;</div>
+<div class="line"><span class="lineno"> 1258</span>      }</div>
+<div class="line"><span class="lineno"> 1259</span>    });</div>
+<div class="line"><span class="lineno"> 1260</span>  });</div>
+<div class="line"><span class="lineno"> 1261</span> </div>
+<div class="line"><span class="lineno"> 1262</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno"> 1263</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_aeaac2b3147a168c0a834b924fb008364"><div class="ttname"><a href="#aeaac2b3147a168c0a834b924fb008364">fcarouge::typed_linear_algebra::internal::read_element</a></div><div class="ttdeci">constexpr auto read_element(Storage &amp;&amp;storage, std::convertible_to&lt; std::size_t &gt; auto... indexes) -&gt; decltype(auto)</div><div class="ttdoc">Read the storage element at the given typed matrix index(es).</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00590">utility.hpp:590</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00193">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01232">keeps_fixed_elements()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00590">read_element()</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00193">for_constexpr()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01234">keeps_fixed_elements()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00590">read_element()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01232">keeps_fixed_elements()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01234">keeps_fixed_elements()</a>.</p>
 <div id="dynsection-58" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-58-summary" class="dynsummary">
 </div>
@@ -2736,20 +2736,20 @@ template&lt;char... Digits&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01474">1474</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1474</span>                                                                     {</div>
-<div class="line"><span class="lineno"> 1475</span>  <span class="keyword">static_assert</span>(((<span class="charliteral">&#39;0&#39;</span> &lt;= Digits &amp;&amp; Digits &lt;= <span class="charliteral">&#39;9&#39;</span>) &amp;&amp; ...),</div>
-<div class="line"><span class="lineno"> 1476</span>                <span class="stringliteral">&quot;Characters must only be digits.&quot;</span>);</div>
-<div class="line"><span class="lineno"> 1477</span> </div>
-<div class="line"><span class="lineno"> 1478</span>  std::size_t number{0};</div>
-<div class="line"><span class="lineno"> 1479</span>  ((number = (number * 10) + (Digits - <span class="charliteral">&#39;0&#39;</span>)), ...);</div>
-<div class="line"><span class="lineno"> 1480</span> </div>
-<div class="line"><span class="lineno"> 1481</span>  <span class="keywordflow">return</span> number;</div>
-<div class="line"><span class="lineno"> 1482</span>}</div>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01476">1476</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1476</span>                                                                     {</div>
+<div class="line"><span class="lineno"> 1477</span>  <span class="keyword">static_assert</span>(((<span class="charliteral">&#39;0&#39;</span> &lt;= Digits &amp;&amp; Digits &lt;= <span class="charliteral">&#39;9&#39;</span>) &amp;&amp; ...),</div>
+<div class="line"><span class="lineno"> 1478</span>                <span class="stringliteral">&quot;Characters must only be digits.&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1479</span> </div>
+<div class="line"><span class="lineno"> 1480</span>  std::size_t number{0};</div>
+<div class="line"><span class="lineno"> 1481</span>  ((number = (number * 10) + (Digits - <span class="charliteral">&#39;0&#39;</span>)), ...);</div>
+<div class="line"><span class="lineno"> 1482</span> </div>
+<div class="line"><span class="lineno"> 1483</span>  <span class="keywordflow">return</span> number;</div>
+<div class="line"><span class="lineno"> 1484</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01474">parse_digits()</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01476">parse_digits()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01474">parse_digits()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01476">parse_digits()</a>.</p>
 <div id="dynsection-66" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-66-summary" class="dynsummary">
 </div>
@@ -2839,7 +2839,7 @@ template&lt;std::size_t Columns, typename Storage&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00476">access_element()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00590">read_element()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00563">storage_position()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01232">keeps_fixed_elements()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00590">read_element()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00629">read_element_at()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00651">write_element()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01234">keeps_fixed_elements()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00590">read_element()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00629">read_element_at()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00651">write_element()</a>.</p>
 <div id="dynsection-68" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-68-summary" class="dynsummary">
 </div>
@@ -2917,7 +2917,7 @@ template&lt;std::size_t Columns, auto... Indexes, typename Storage&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00590">read_element()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00629">read_element_at()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00563">storage_position()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01313">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00629">read_element_at()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01315">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00629">read_element_at()</a>.</p>
 <div id="dynsection-70" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-70-summary" class="dynsummary">
 </div>
@@ -3190,7 +3190,7 @@ template&lt;std::size_t Columns, auto... Indexes, typename Storage, typename Val
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00563">storage_position()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00651">write_element()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00691">write_element_at()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01313">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00691">write_element_at()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01315">converted_storage()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00691">write_element_at()</a>.</p>
 <div id="dynsection-78" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-78-summary" class="dynsummary">
 </div>
@@ -3413,9 +3413,9 @@ template&lt;typename Value, typename Matrix, typename Indexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01417">1417</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01419">1419</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01446">is_constructible_tuple_like()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01448">is_constructible_tuple_like()</a>.</p>
 
 </div>
 </div>
@@ -3447,7 +3447,7 @@ template&lt;typename Value, typename Matrix, std::size_t... Indexes&gt; </div>
 <div class="line">     ...)}</div>
 <div class="ttc" id="anamespacefcarouge_xhtml_a0756c9c3868ee00a5fbc858c522a048b"><div class="ttname"><a href="namespacefcarouge.xhtml#a0756c9c3868ee00a5fbc858c522a048b">fcarouge::get</a></div><div class="ttdeci">auto get(rank_typed_matrix&lt; 1 &gt; auto &amp;&amp;value) -&gt; decltype(auto)</div><div class="ttdoc">Get function argument-dependent lookup overload.</div><div class="ttdef"><b>Definition</b> <a href="typed__linear__algebra_8tpp_source.xhtml#l00360">typed_linear_algebra.tpp:360</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01420">1420</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01422">1422</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
 </div>
 </div>
@@ -3473,9 +3473,9 @@ template&lt;typename Value, typename Matrix, typename Indexes&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01407">1407</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01409">1409</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01433">is_convertible_tuple_like()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01435">is_convertible_tuple_like()</a>.</p>
 
 </div>
 </div>
@@ -3506,7 +3506,7 @@ template&lt;typename Value, typename Matrix, std::size_t... Indexes&gt; </div>
 <div class="line">    ...)}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a9382a03c870ee0c7618bf220b95ed7a7"><div class="ttname"><a href="#a9382a03c870ee0c7618bf220b95ed7a7">fcarouge::typed_linear_algebra::internal::element</a></div><div class="ttdeci">element_t&lt; Type, Indexes... &gt;::type element</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00803">utility.hpp:803</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01410">1410</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l01412">1412</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
 </div>
 </div>

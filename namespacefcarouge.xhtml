@@ -296,7 +296,7 @@ template&lt;typename Matrix, typename... RowIndexes&gt; </div>
 </div><!-- fragment -->
 <p>Strongly typed column vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00690">690</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00720">720</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -318,7 +318,7 @@ template&lt;typename Matrix, typename... ColumnIndexes&gt; </div>
 </div><!-- fragment -->
 <p>Strongly typed row vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00685">685</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00715">715</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -640,7 +640,7 @@ template&lt;std::size_t Index&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">get()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00365">get()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">get()</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00509">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00365">get()</a>, <a class="el" href="typed__linear__algebra_8tpp_source.xhtml#l00360">get()</a>, and <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00529">fcarouge::typed_matrix&lt; Matrix, tla::identity_index, std::tuple&lt; ColumnIndexes... &gt; &gt;::typed_matrix()</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -1257,12 +1257,12 @@ template&lt;std::size_t Index&gt; </div>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#aee816753c667e5efc079ee0e64ac7501" title="Multiplication assignment of a singleton, computed on typed elements.">operator*=(rank_typed_matrix&lt;0&gt; auto &amp;, const rank_typed_matrix&lt;0&gt; auto
 &amp;)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00464">464</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  468</span>{</div>
-<div class="line"><span class="lineno">  469</span>  tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs);</div>
-<div class="line"><span class="lineno">  470</span> </div>
-<div class="line"><span class="lineno">  471</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  472</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00467">467</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  471</span>{</div>
+<div class="line"><span class="lineno">  472</span>  tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs);</div>
+<div class="line"><span class="lineno">  473</span> </div>
+<div class="line"><span class="lineno">  474</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  475</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00391">operator*=()</a>.</p>
 <div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1302,14 +1302,15 @@ template&lt;std::size_t Index&gt; </div>
 </div><div class="memdoc">
 
 <p>Multiplication assignment of a singleton, computed on typed elements. </p>
+<p>Available when the factor converts to the element without a loss.</p>
 <dl class="section user"><dt>Complexity</dt><dd>Constant time and space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00452">452</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  456</span>{</div>
-<div class="line"><span class="lineno">  457</span>  tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</div>
-<div class="line"><span class="lineno">  458</span> </div>
-<div class="line"><span class="lineno">  459</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  460</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00455">455</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  459</span>{</div>
+<div class="line"><span class="lineno">  460</span>  tla::assign_singleton&lt;std::multiplies&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</div>
+<div class="line"><span class="lineno">  461</span> </div>
+<div class="line"><span class="lineno">  462</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  463</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00391">operator*=()</a>.</p>
 <div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1349,33 +1350,33 @@ template&lt;std::size_t Index&gt; </div>
 </div><div class="memdoc">
 
 <p>Scaling assignment of a vector or a matrix. </p>
-<p>Computes <span class="tt">lhs = lhs * rhs</span> in place, through the backend's scaling assignment, the standard linear algebra <span class="tt">scale</span> of a view, or, for a backend without either, the assignment of the backend's scaling. Available when each scaled element converts implicitly to that of <span class="tt">lhs</span>, at the same scale and without losing its fraction: a factor with a dimension does not compile. The factor may be an element of <span class="tt">lhs</span>.</p>
+<p>Computes <span class="tt">lhs = lhs * rhs</span> in place, through the backend's scaling assignment, the standard linear algebra <span class="tt">scale</span> of a view, or, for a backend without either, the assignment of the backend's scaling. Available when each scaled element converts implicitly to that of <span class="tt">lhs</span>, at the same scale and without losing its fraction, and the factor converts to the stored numbers' type without a loss: a factor with a dimension, or <span class="tt">0.5</span> scaling a <span class="tt">float</span> matrix, does not compile. The factor may be an element of <span class="tt">lhs</span>.</p>
 <dl class="section return"><dt>Returns</dt><dd>The assigned matrix.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements, <span class="tt">O(rc)</span>. Constant space, <span class="tt">O(1)</span>, for a backend operating in place. At compile time, linear in the counts of rows and columns, and in the count <span class="tt">d</span> of distinct element types, <span class="tt">O(r + c + d)</span> template instantiations. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00423">423</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  426</span>{</div>
-<div class="line"><span class="lineno">  427</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
-<div class="line"><span class="lineno">  428</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">  429</span>  <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> = <span class="keyword">typename</span> matrix::matrix;</div>
-<div class="line"><span class="lineno">  430</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
-<div class="line"><span class="lineno">  431</span> </div>
-<div class="line"><span class="lineno">  432</span>  <span class="comment">// A copy, before the first element changes: the factor may be one of them.</span></div>
-<div class="line"><span class="lineno">  433</span>  <span class="keyword">const</span> underlying factor{cast&lt;underlying, type&gt;(rhs)};</div>
-<div class="line"><span class="lineno">  434</span> </div>
-<div class="line"><span class="lineno">  435</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::multiplication_assignable_storage&lt;storage, underlying&gt;) {</div>
-<div class="line"><span class="lineno">  436</span>    lhs.data() *= factor;</div>
-<div class="line"><span class="lineno">  437</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::assignable_multiplication_storage&lt;<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>,</div>
-<div class="line"><span class="lineno">  438</span>                                                              <a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a>&gt;) {</div>
-<div class="line"><span class="lineno">  439</span>    lhs.data() = lhs.data() * factor;</div>
-<div class="line"><span class="lineno">  440</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
-<div class="line"><span class="lineno">  441</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  442</span>    std::linalg::scale(factor, lhs.data());</div>
-<div class="line"><span class="lineno">  443</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">  444</span>  }</div>
-<div class="line"><span class="lineno">  445</span> </div>
-<div class="line"><span class="lineno">  446</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  447</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00424">424</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  427</span>{</div>
+<div class="line"><span class="lineno">  428</span>  <span class="keyword">using </span>type = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;;</div>
+<div class="line"><span class="lineno">  429</span>  <span class="keyword">using </span>matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">  430</span>  <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a> = <span class="keyword">typename</span> matrix::matrix;</div>
+<div class="line"><span class="lineno">  431</span>  <span class="keyword">using </span>underlying = <span class="keyword">typename</span> matrix::underlying;</div>
+<div class="line"><span class="lineno">  432</span> </div>
+<div class="line"><span class="lineno">  433</span>  <span class="comment">// A copy, before the first element changes: the factor may be one of them.</span></div>
+<div class="line"><span class="lineno">  434</span>  <span class="keyword">const</span> underlying factor{cast&lt;underlying, type&gt;(rhs)};</div>
+<div class="line"><span class="lineno">  435</span> </div>
+<div class="line"><span class="lineno">  436</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::multiplication_assignable_storage&lt;storage, underlying&gt;) {</div>
+<div class="line"><span class="lineno">  437</span>    lhs.data() *= factor;</div>
+<div class="line"><span class="lineno">  438</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::assignable_multiplication_storage&lt;<a class="code hl_typedef" href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a>,</div>
+<div class="line"><span class="lineno">  439</span>                                                              <a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a>&gt;) {</div>
+<div class="line"><span class="lineno">  440</span>    lhs.data() = lhs.data() * factor;</div>
+<div class="line"><span class="lineno">  441</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
+<div class="line"><span class="lineno">  442</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  443</span>    std::linalg::scale(factor, lhs.data());</div>
+<div class="line"><span class="lineno">  444</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  445</span>  }</div>
+<div class="line"><span class="lineno">  446</span> </div>
+<div class="line"><span class="lineno">  447</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  448</span>}</div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_a7d2a468c8303d74eee49b53932c4c569"><div class="ttname"><a href="configuration_8cpp.xhtml#a7d2a468c8303d74eee49b53932c4c569">storage</a></div><div class="ttdeci">freestanding::matrix&lt; float, rows, columns &gt; storage</div><div class="ttdoc">The entry points of the operations, each linked alone, of the typed matrix and of its freestanding st...</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00051">configuration.cpp:51</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00391">operator*=()</a>.</p>
@@ -1437,7 +1438,7 @@ template&lt;std::size_t Index&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00391">operator*=()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00464">operator*=()</a>, <a class="el" href="product_8tpp_source.xhtml#l00452">operator*=()</a>, <a class="el" href="product_8tpp_source.xhtml#l00423">operator*=()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00391">operator*=()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00467">operator*=()</a>, <a class="el" href="product_8tpp_source.xhtml#l00455">operator*=()</a>, <a class="el" href="product_8tpp_source.xhtml#l00424">operator*=()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00391">operator*=()</a>.</p>
 <div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-27-summary" class="dynsummary">
 </div>
@@ -1792,14 +1793,14 @@ template&lt;std::size_t Index&gt; </div>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a07680e013e2215d708668f883e2fdce7" title="Element-wise addition assignment of two typed matrices of the same shape.">operator+=(same_as_typed_matrix auto &amp;, const same_as_typed_matrix auto
 &amp;)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00256">256</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  259</span>{</div>
-<div class="line"><span class="lineno">  260</span>  tla::assign_singleton&lt;std::plus&lt;&gt;&gt;(lhs, rhs);</div>
-<div class="line"><span class="lineno">  261</span> </div>
-<div class="line"><span class="lineno">  262</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  263</span>}</div>
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00257">257</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  260</span>{</div>
+<div class="line"><span class="lineno">  261</span>  tla::assign_singleton&lt;std::plus&lt;&gt;&gt;(lhs, rhs);</div>
+<div class="line"><span class="lineno">  262</span> </div>
+<div class="line"><span class="lineno">  263</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  264</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00221">operator+=()</a>.</p>
+<p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00222">operator+=()</a>.</p>
 <div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-35-summary" class="dynsummary">
 </div>
@@ -1838,14 +1839,14 @@ template&lt;std::size_t Index&gt; </div>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a07680e013e2215d708668f883e2fdce7" title="Element-wise addition assignment of two typed matrices of the same shape.">operator+=(same_as_typed_matrix auto &amp;, const same_as_typed_matrix auto
 &amp;)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00244">244</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  248</span>{</div>
-<div class="line"><span class="lineno">  249</span>  tla::assign_singleton&lt;std::plus&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</div>
-<div class="line"><span class="lineno">  250</span> </div>
-<div class="line"><span class="lineno">  251</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  252</span>}</div>
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00245">245</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  249</span>{</div>
+<div class="line"><span class="lineno">  250</span>  tla::assign_singleton&lt;std::plus&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</div>
+<div class="line"><span class="lineno">  251</span> </div>
+<div class="line"><span class="lineno">  252</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  253</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00221">operator+=()</a>.</p>
+<p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00222">operator+=()</a>.</p>
 <div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-36-summary" class="dynsummary">
 </div>
@@ -1883,33 +1884,33 @@ template&lt;std::size_t Index&gt; </div>
 </div><div class="memdoc">
 
 <p>Element-wise addition assignment of two typed matrices of the same shape. </p>
-<p>Computes <span class="tt">lhs = lhs + rhs</span> in place, through the backend's addition assignment, the standard linear algebra <span class="tt">add</span> of a view, or, for a backend without either, the assignment of the backend's addition. Available when each result element converts implicitly to that of <span class="tt">lhs</span>, without losing its fraction, the operands are of one scale and one storage type, and the storage of <span class="tt">lhs</span> can hold the result: the type of <span class="tt">lhs</span> cannot change. A singleton computes on typed elements instead, of any scale.</p>
+<p>Computes <span class="tt">lhs = lhs + rhs</span> in place, through the backend's addition assignment, the standard linear algebra <span class="tt">add</span> of a view, or, for a backend without either, the assignment of the backend's addition. Available when each result element converts implicitly to that of <span class="tt">lhs</span>, without losing its fraction, the operands are of one scale and one storage type, and the storage of <span class="tt">lhs</span> can hold the result: the type of <span class="tt">lhs</span> cannot change. A singleton computes on typed elements instead, of any scale, with an operand converting to its element without a loss.</p>
 <dl class="section pre"><dt>Precondition</dt><dd>As for the backend's assignment, <span class="tt">rhs</span> does not read elements of <span class="tt">lhs</span> at other positions, as a transposition of <span class="tt">lhs</span> does: evaluate it first.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>The assigned matrix.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements, <span class="tt">O(rc)</span>. Constant space, <span class="tt">O(1)</span>, for a backend operating in place. At compile time, linear in the counts of rows and columns, and in the count <span class="tt">d</span> of distinct element types, <span class="tt">O(r + c + d)</span> template instantiations. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00221">221</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  224</span>{</div>
-<div class="line"><span class="lineno">  225</span>  <span class="keyword">using </span>lhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::matrix;</div>
-<div class="line"><span class="lineno">  226</span>  <span class="keyword">using </span>rhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;::matrix;</div>
-<div class="line"><span class="lineno">  227</span> </div>
-<div class="line"><span class="lineno">  228</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::addition_assignable_storage&lt;lhs_storage, rhs_storage&gt;) {</div>
-<div class="line"><span class="lineno">  229</span>    lhs.data() += rhs.data();</div>
-<div class="line"><span class="lineno">  230</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::assignable_addition_storage&lt;lhs_storage,</div>
-<div class="line"><span class="lineno">  231</span>                                                        rhs_storage&gt;) {</div>
-<div class="line"><span class="lineno">  232</span>    lhs.data() = lhs.data() + rhs.data();</div>
-<div class="line"><span class="lineno">  233</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
-<div class="line"><span class="lineno">  234</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  235</span>    std::linalg::add(lhs.data(), rhs.data(), lhs.data());</div>
-<div class="line"><span class="lineno">  236</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">  237</span>  }</div>
-<div class="line"><span class="lineno">  238</span> </div>
-<div class="line"><span class="lineno">  239</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  240</span>}</div>
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00222">222</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  225</span>{</div>
+<div class="line"><span class="lineno">  226</span>  <span class="keyword">using </span>lhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::matrix;</div>
+<div class="line"><span class="lineno">  227</span>  <span class="keyword">using </span>rhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;::matrix;</div>
+<div class="line"><span class="lineno">  228</span> </div>
+<div class="line"><span class="lineno">  229</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::addition_assignable_storage&lt;lhs_storage, rhs_storage&gt;) {</div>
+<div class="line"><span class="lineno">  230</span>    lhs.data() += rhs.data();</div>
+<div class="line"><span class="lineno">  231</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::assignable_addition_storage&lt;lhs_storage,</div>
+<div class="line"><span class="lineno">  232</span>                                                        rhs_storage&gt;) {</div>
+<div class="line"><span class="lineno">  233</span>    lhs.data() = lhs.data() + rhs.data();</div>
+<div class="line"><span class="lineno">  234</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
+<div class="line"><span class="lineno">  235</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  236</span>    std::linalg::add(lhs.data(), rhs.data(), lhs.data());</div>
+<div class="line"><span class="lineno">  237</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  238</span>  }</div>
+<div class="line"><span class="lineno">  239</span> </div>
+<div class="line"><span class="lineno">  240</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  241</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00221">operator+=()</a>.</p>
+<p class="reference">References <a class="el" href="add_8tpp_source.xhtml#l00222">operator+=()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="add_8tpp_source.xhtml#l00256">operator+=()</a>, <a class="el" href="add_8tpp_source.xhtml#l00244">operator+=()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00221">operator+=()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="add_8tpp_source.xhtml#l00257">operator+=()</a>, <a class="el" href="add_8tpp_source.xhtml#l00245">operator+=()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00222">operator+=()</a>.</p>
 <div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-37-summary" class="dynsummary">
 </div>
@@ -1951,7 +1952,7 @@ template&lt;std::size_t Index&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000014">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000012">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00205">205</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  206</span>                                                                             {</div>
@@ -1994,7 +1995,7 @@ template&lt;std::size_t Index&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000015">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000013">Todo</a></b></dt><dd>Should there be constraints on the type? </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00211">211</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  212</span>                                                              {</div>
@@ -2276,7 +2277,7 @@ template&lt;std::size_t Index&gt; </div>
 
 <p>Element-wise subtraction of two typed matrices of the same shape. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements, <span class="tt">O(rc)</span>. Constant space, <span class="tt">O(1)</span>. At compile time, linear in the counts of rows and columns, and in the count <span class="tt">d</span> of distinct element types, <span class="tt">O(r + c + d)</span> template instantiations.</dd></dl>
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000013">Todo</a></b></dt><dd>Requires, assert that the element types are compatible. </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000011">Todo</a></b></dt><dd>Requires, assert that the element types are compatible. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00100">100</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  101</span>                                                                             {</div>
@@ -2426,14 +2427,14 @@ template&lt;std::size_t Index&gt; </div>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa18728c6081b96bb11a477e5063271e2" title="Element-wise subtraction assignment of two typed matrices of the same shape.">operator-=(same_as_typed_matrix auto &amp;, const same_as_typed_matrix auto
 &amp;)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00292">292</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  295</span>{</div>
-<div class="line"><span class="lineno">  296</span>  tla::assign_singleton&lt;std::minus&lt;&gt;&gt;(lhs, rhs);</div>
-<div class="line"><span class="lineno">  297</span> </div>
-<div class="line"><span class="lineno">  298</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  299</span>}</div>
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00293">293</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  296</span>{</div>
+<div class="line"><span class="lineno">  297</span>  tla::assign_singleton&lt;std::minus&lt;&gt;&gt;(lhs, rhs);</div>
+<div class="line"><span class="lineno">  298</span> </div>
+<div class="line"><span class="lineno">  299</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  300</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00238">operator-=()</a>.</p>
+<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00239">operator-=()</a>.</p>
 <div id="dynsection-48" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-48-summary" class="dynsummary">
 </div>
@@ -2472,14 +2473,14 @@ template&lt;std::size_t Index&gt; </div>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa18728c6081b96bb11a477e5063271e2" title="Element-wise subtraction assignment of two typed matrices of the same shape.">operator-=(same_as_typed_matrix auto &amp;, const same_as_typed_matrix auto
 &amp;)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00280">280</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  284</span>{</div>
-<div class="line"><span class="lineno">  285</span>  tla::assign_singleton&lt;std::minus&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</div>
-<div class="line"><span class="lineno">  286</span> </div>
-<div class="line"><span class="lineno">  287</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  288</span>}</div>
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00281">281</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  285</span>{</div>
+<div class="line"><span class="lineno">  286</span>  tla::assign_singleton&lt;std::minus&lt;&gt;&gt;(lhs, rhs.template at&lt;&gt;());</div>
+<div class="line"><span class="lineno">  287</span> </div>
+<div class="line"><span class="lineno">  288</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  289</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00238">operator-=()</a>.</p>
+<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00239">operator-=()</a>.</p>
 <div id="dynsection-49" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-49-summary" class="dynsummary">
 </div>
@@ -2517,54 +2518,54 @@ template&lt;std::size_t Index&gt; </div>
 </div><div class="memdoc">
 
 <p>Element-wise subtraction assignment of two typed matrices of the same shape. </p>
-<p>Computes <span class="tt">lhs = lhs - rhs</span> in place, through the backend's subtraction assignment, the standard linear algebra <span class="tt">add</span> of a view, or, for a backend without either, the assignment of the backend's subtraction. The unsigned elements of a view, without a negative scale, subtract one by one. Available when each result element converts implicitly to that of <span class="tt">lhs</span>, without losing its fraction, the operands are of one scale and one storage type, and the storage of <span class="tt">lhs</span> can hold the result: the type of <span class="tt">lhs</span> cannot change. A singleton computes on typed elements instead, of any scale.</p>
+<p>Computes <span class="tt">lhs = lhs - rhs</span> in place, through the backend's subtraction assignment, the standard linear algebra <span class="tt">add</span> of a view, or, for a backend without either, the assignment of the backend's subtraction. The unsigned elements of a view, without a negative scale, subtract one by one. Available when each result element converts implicitly to that of <span class="tt">lhs</span>, without losing its fraction, the operands are of one scale and one storage type, and the storage of <span class="tt">lhs</span> can hold the result: the type of <span class="tt">lhs</span> cannot change. A singleton computes on typed elements instead, of any scale, with an operand converting to its element without a loss.</p>
 <dl class="section pre"><dt>Precondition</dt><dd>As for the backend's assignment, <span class="tt">rhs</span> does not read elements of <span class="tt">lhs</span> at other positions, as a transposition of <span class="tt">lhs</span> does: evaluate it first.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>The assigned matrix.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements, <span class="tt">O(rc)</span>. Constant space, <span class="tt">O(1)</span>, for a backend operating in place. At compile time, linear in the counts of rows and columns, and in the count <span class="tt">d</span> of distinct element types, <span class="tt">O(r + c + d)</span> template instantiations. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00238">238</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  241</span>{</div>
-<div class="line"><span class="lineno">  242</span>  <span class="keyword">using </span>lhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::matrix;</div>
-<div class="line"><span class="lineno">  243</span>  <span class="keyword">using </span>rhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;::matrix;</div>
-<div class="line"><span class="lineno">  244</span> </div>
-<div class="line"><span class="lineno">  245</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::subtraction_assignable_storage&lt;lhs_storage, rhs_storage&gt;) {</div>
-<div class="line"><span class="lineno">  246</span>    lhs.data() -= rhs.data();</div>
-<div class="line"><span class="lineno">  247</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::assignable_subtraction_storage&lt;lhs_storage,</div>
-<div class="line"><span class="lineno">  248</span>                                                           rhs_storage&gt;) {</div>
-<div class="line"><span class="lineno">  249</span>    lhs.data() = lhs.data() - rhs.data();</div>
-<div class="line"><span class="lineno">  250</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
-<div class="line"><span class="lineno">  251</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::unsigned_integral&lt;tla::underlying_t&lt;lhs_storage&gt;&gt;) {</div>
-<div class="line"><span class="lineno">  252</span>    <span class="comment">// Unsigned elements have no negative scale: scaling by the wrapped -1</span></div>
-<div class="line"><span class="lineno">  253</span>    <span class="comment">// overflows, so subtract the elements themselves.</span></div>
-<div class="line"><span class="lineno">  254</span>    <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
-<div class="line"><span class="lineno">  255</span>    <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a> = <span class="keyword">typename</span> lhs_matrix::underlying;</div>
-<div class="line"><span class="lineno">  256</span> </div>
-<div class="line"><span class="lineno">  257</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; lhs_matrix::rows; ++i) {</div>
-<div class="line"><span class="lineno">  258</span>      <span class="keywordflow">for</span> (std::size_t j{0}; j &lt; lhs_matrix::columns; ++j) {</div>
-<div class="line"><span class="lineno">  259</span>        <span class="keyword">auto</span> &amp;&amp;<a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a9382a03c870ee0c7618bf220b95ed7a7">element</a>{</div>
-<div class="line"><span class="lineno">  260</span>            <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aeaac2b3147a168c0a834b924fb008364">tla::read_element&lt;lhs_matrix::columns&gt;</a>(lhs.data(), i, j)};</div>
-<div class="line"><span class="lineno">  261</span>        <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a9382a03c870ee0c7618bf220b95ed7a7">element</a> = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a><span class="keyword">&gt;</span>(</div>
-<div class="line"><span class="lineno">  262</span>            <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a9382a03c870ee0c7618bf220b95ed7a7">element</a> - <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aeaac2b3147a168c0a834b924fb008364">tla::read_element&lt;lhs_matrix::columns&gt;</a>(rhs.data(), i, j));</div>
-<div class="line"><span class="lineno">  263</span>      }</div>
-<div class="line"><span class="lineno">  264</span>    }</div>
-<div class="line"><span class="lineno">  265</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  266</span>    <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a> = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::underlying;</div>
-<div class="line"><span class="lineno">  267</span> </div>
-<div class="line"><span class="lineno">  268</span>    std::linalg::add(</div>
-<div class="line"><span class="lineno">  269</span>        lhs.data(),</div>
-<div class="line"><span class="lineno">  270</span>        std::linalg::scaled(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a><span class="keyword">&gt;</span>(-1), rhs.data()),</div>
-<div class="line"><span class="lineno">  271</span>        lhs.data());</div>
-<div class="line"><span class="lineno">  272</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">  273</span>  }</div>
-<div class="line"><span class="lineno">  274</span> </div>
-<div class="line"><span class="lineno">  275</span>  <span class="keywordflow">return</span> lhs;</div>
-<div class="line"><span class="lineno">  276</span>}</div>
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00239">239</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  242</span>{</div>
+<div class="line"><span class="lineno">  243</span>  <span class="keyword">using </span>lhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::matrix;</div>
+<div class="line"><span class="lineno">  244</span>  <span class="keyword">using </span>rhs_storage = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(rhs)&gt;::matrix;</div>
+<div class="line"><span class="lineno">  245</span> </div>
+<div class="line"><span class="lineno">  246</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::subtraction_assignable_storage&lt;lhs_storage, rhs_storage&gt;) {</div>
+<div class="line"><span class="lineno">  247</span>    lhs.data() -= rhs.data();</div>
+<div class="line"><span class="lineno">  248</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (tla::assignable_subtraction_storage&lt;lhs_storage,</div>
+<div class="line"><span class="lineno">  249</span>                                                           rhs_storage&gt;) {</div>
+<div class="line"><span class="lineno">  250</span>    lhs.data() = lhs.data() - rhs.data();</div>
+<div class="line"><span class="lineno">  251</span><span class="preprocessor">#ifdef __cpp_lib_linalg</span></div>
+<div class="line"><span class="lineno">  252</span>  } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::unsigned_integral&lt;tla::underlying_t&lt;lhs_storage&gt;&gt;) {</div>
+<div class="line"><span class="lineno">  253</span>    <span class="comment">// Unsigned elements have no negative scale: scaling by the wrapped -1</span></div>
+<div class="line"><span class="lineno">  254</span>    <span class="comment">// overflows, so subtract the elements themselves.</span></div>
+<div class="line"><span class="lineno">  255</span>    <span class="keyword">using </span>lhs_matrix = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;;</div>
+<div class="line"><span class="lineno">  256</span>    <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a> = <span class="keyword">typename</span> lhs_matrix::underlying;</div>
+<div class="line"><span class="lineno">  257</span> </div>
+<div class="line"><span class="lineno">  258</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; lhs_matrix::rows; ++i) {</div>
+<div class="line"><span class="lineno">  259</span>      <span class="keywordflow">for</span> (std::size_t j{0}; j &lt; lhs_matrix::columns; ++j) {</div>
+<div class="line"><span class="lineno">  260</span>        <span class="keyword">auto</span> &amp;&amp;<a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a9382a03c870ee0c7618bf220b95ed7a7">element</a>{</div>
+<div class="line"><span class="lineno">  261</span>            <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aeaac2b3147a168c0a834b924fb008364">tla::read_element&lt;lhs_matrix::columns&gt;</a>(lhs.data(), i, j)};</div>
+<div class="line"><span class="lineno">  262</span>        <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a9382a03c870ee0c7618bf220b95ed7a7">element</a> = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a><span class="keyword">&gt;</span>(</div>
+<div class="line"><span class="lineno">  263</span>            <a class="code hl_typedef" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a9382a03c870ee0c7618bf220b95ed7a7">element</a> - <a class="code hl_function" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aeaac2b3147a168c0a834b924fb008364">tla::read_element&lt;lhs_matrix::columns&gt;</a>(rhs.data(), i, j));</div>
+<div class="line"><span class="lineno">  264</span>      }</div>
+<div class="line"><span class="lineno">  265</span>    }</div>
+<div class="line"><span class="lineno">  266</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  267</span>    <span class="keyword">using </span><a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a> = <span class="keyword">typename</span> std::remove_cvref_t&lt;<span class="keyword">decltype</span>(lhs)&gt;::underlying;</div>
+<div class="line"><span class="lineno">  268</span> </div>
+<div class="line"><span class="lineno">  269</span>    std::linalg::add(</div>
+<div class="line"><span class="lineno">  270</span>        lhs.data(),</div>
+<div class="line"><span class="lineno">  271</span>        std::linalg::scaled(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_023x3_8cpp_03.xhtml#ac2cd833b011989a5b7ec64b36ee3d8fe">underlying</a><span class="keyword">&gt;</span>(-1), rhs.data()),</div>
+<div class="line"><span class="lineno">  272</span>        lhs.data());</div>
+<div class="line"><span class="lineno">  273</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  274</span>  }</div>
+<div class="line"><span class="lineno">  275</span> </div>
+<div class="line"><span class="lineno">  276</span>  <span class="keywordflow">return</span> lhs;</div>
+<div class="line"><span class="lineno">  277</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_a9382a03c870ee0c7618bf220b95ed7a7"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#a9382a03c870ee0c7618bf220b95ed7a7">fcarouge::typed_linear_algebra::internal::element</a></div><div class="ttdeci">element_t&lt; Type, Indexes... &gt;::type element</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00803">utility.hpp:803</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1typed__linear__algebra_1_1internal_xhtml_aeaac2b3147a168c0a834b924fb008364"><div class="ttname"><a href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#aeaac2b3147a168c0a834b924fb008364">fcarouge::typed_linear_algebra::internal::read_element</a></div><div class="ttdeci">constexpr auto read_element(Storage &amp;&amp;storage, std::convertible_to&lt; std::size_t &gt; auto... indexes) -&gt; decltype(auto)</div><div class="ttdoc">Read the storage element at the given typed matrix index(es).</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00590">utility.hpp:590</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00238">operator-=()</a>.</p>
+<p class="reference">References <a class="el" href="subtract_8tpp_source.xhtml#l00239">operator-=()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00292">operator-=()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00280">operator-=()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00238">operator-=()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00293">operator-=()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00281">operator-=()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00239">operator-=()</a>.</p>
 <div id="dynsection-50" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-50-summary" class="dynsummary">
 </div>
@@ -3273,7 +3274,7 @@ template&lt;typename To, typename From&gt; </div>
 <p>Matrix element and storage conversion CPO. </p>
 <p>Customization point object (CPO) for the element caster function objects which allows the end-user to specialize conversion of their element types to/from the storage underlying types. </p>
 
-<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00722">722</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="typed__linear__algebra_8hpp_source.xhtml#l00752">752</a> of file <a class="el" href="typed__linear__algebra_8hpp_source.xhtml">typed_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
