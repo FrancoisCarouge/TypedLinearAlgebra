@@ -151,14 +151,15 @@ concept addition_assignable =
           }),
       "Matrix addition requires compatible element types.");
   static_assert(
-      tla::all_of_indexes<lhs_matrix::rows * lhs_matrix::columns>(
-          [](auto i) -> bool {
-            using lhs_element = typename lhs_matrix::template element<i>;
-            using rhs_element = typename rhs_matrix::template element<i>;
+      tla::all_of_indexes<lhs_matrix::rows * lhs_matrix::columns>([](auto i)
+                                                                      -> bool {
+        using lhs_element = typename lhs_matrix::template element<i>;
+        using rhs_element = typename rhs_matrix::template element<i>;
 
-            return tla::is_same_scale<lhs_element, rhs_element,
-                                      typename lhs_matrix::underlying>();
-          }),
+        return tla::is_same_scale_operation<std::plus<>, lhs_element,
+                                            rhs_element,
+                                            typename lhs_matrix::underlying>();
+      }),
       "Matrix addition requires elements of the same scale, convert first.");
 
   using row_indexes = tla::addition<typename lhs_matrix::row_indexes,

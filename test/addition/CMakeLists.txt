@@ -45,6 +45,9 @@ fail(
   "1x2_nholthaus_eigen_fail"
   BACKENDS "nholthaus_eigen" "nholthaus_armadillo")
 fail(
+  "1x2_time_point_period_chrono_eigen_fail"
+  BACKENDS "chrono_eigen" "chrono_armadillo")
+fail(
   "3x3_mp_units_eigen_fail"
   BACKENDS "mp_units_eigen" "mp_units_armadillo" "mp_units_sparse")
 

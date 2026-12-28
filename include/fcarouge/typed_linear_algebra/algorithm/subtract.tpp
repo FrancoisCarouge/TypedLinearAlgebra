@@ -163,14 +163,15 @@ concept subtraction_assignable =
           }),
       "Matrix subtraction requires compatible element types.");
   static_assert(
-      tla::all_of_indexes<lhs_matrix::rows * lhs_matrix::columns>(
-          [](auto i) -> bool {
-            using lhs_element = typename lhs_matrix::template element<i>;
-            using rhs_element = typename rhs_matrix::template element<i>;
+      tla::all_of_indexes<lhs_matrix::rows * lhs_matrix::columns>([](auto i)
+                                                                      -> bool {
+        using lhs_element = typename lhs_matrix::template element<i>;
+        using rhs_element = typename rhs_matrix::template element<i>;
 
-            return tla::is_same_scale<lhs_element, rhs_element,
-                                      typename lhs_matrix::underlying>();
-          }),
+        return tla::is_same_scale_operation<std::minus<>, lhs_element,
+                                            rhs_element,
+                                            typename lhs_matrix::underlying>();
+      }),
       "Matrix subtraction requires elements of the same scale, "
       "convert first.");
 

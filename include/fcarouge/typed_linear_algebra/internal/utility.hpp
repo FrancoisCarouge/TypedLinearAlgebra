@@ -1053,6 +1053,41 @@ constexpr auto is_same_scale() -> bool {
   }
 }
 
+//! @brief Whether an operation on the stored numbers of two element types is
+//! that on their typed values.
+//!
+//! @details The operands of one scale qualify. So do the operands without a
+//! common type whose typed operation is of the scale of its result: a time
+//! point and a duration of the same period add up to a time point.
+//!
+//! @tparam Operation The function object of the addition or subtraction.
+//! @tparam Lhs The left operand element type.
+//! @tparam Rhs The right operand element type.
+//! @tparam Underlying The storage type of the elements.
+template <typename Operation, typename Lhs, typename Rhs, typename Underlying>
+constexpr auto is_same_scale_operation() -> bool {
+  if constexpr (is_same_scale<Lhs, Rhs, Underlying>()) {
+    return true;
+  } else if constexpr (requires { typename std::common_type_t<Lhs, Rhs>; }) {
+    return false;
+  } else if constexpr (std::invocable<Operation, Lhs, Rhs>) {
+    using result =
+        std::remove_cvref_t<std::invoke_result_t<Operation, Lhs, Rhs>>;
+
+    const auto is_same{[](Underlying lhs, Underlying rhs) -> bool {
+      return Operation{}(element_caster<Lhs, Underlying>{}(lhs),
+                         element_caster<Rhs, Underlying>{}(rhs)) ==
+             element_caster<result, Underlying>{}(Operation{}(lhs, rhs));
+    }};
+
+    return is_same(Underlying{0}, Underlying{0}) and
+           is_same(Underlying{1}, Underlying{0}) and
+           is_same(Underlying{1}, Underlying{1});
+  } else {
+    return false;
+  }
+}
+
 //! @brief Whether each element type of a typed matrix is of the same scale as
 //! the corresponding element type of another typed matrix of the same shape.
 //!
