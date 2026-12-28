@@ -38,7 +38,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #endif
 
-#include <tuple>
 #include <type_traits>
 #include <utility>
 
