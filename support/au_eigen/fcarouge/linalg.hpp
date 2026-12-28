@@ -41,7 +41,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/au.hpp"
 
-#include <cstddef>
 #include <tuple>
 
 namespace fcarouge {

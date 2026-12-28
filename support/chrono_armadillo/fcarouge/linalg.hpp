@@ -40,7 +40,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/armadillo.hpp"
 #include "fcarouge/typed_linear_algebra.hpp"
 
-#include <cstddef>
 #include <tuple>
 
 namespace fcarouge {
