@@ -41,6 +41,7 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/typed_linear_algebra.hpp"
 
 #include <concepts>
+#include <type_traits>
 
 #include <mp-units/framework/customization_points.h>
 #include <mp-units/framework/quantity.h>
