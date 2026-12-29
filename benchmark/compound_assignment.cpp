@@ -35,6 +35,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <nanobench.h>
 
 #include <cstddef>
+#include <cstdlib>
 #include <format>
 #include <fstream>
 #include <ios>
@@ -208,5 +209,5 @@ auto main() -> int {
   benchmark::bench("p -= k * h", size, matrix, benchmark::correct,
                    benchmark::correct_assign, gain, observation);
 
-  return 0;
+  return EXIT_SUCCESS;
 }
