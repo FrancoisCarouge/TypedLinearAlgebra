@@ -43,6 +43,9 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/au.hpp"
 
+#include <cstddef>
+#include <tuple>
+
 namespace fcarouge {
 //! @brief Quantity matrix with Au and std::linalg implementations.
 template <typename Representation, typename RowIndexes, typename ColumnIndexes>

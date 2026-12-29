@@ -41,6 +41,9 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/mdspan"
 #include "fcarouge/typed_linear_algebra.hpp"
 
+#include <cstddef>
+#include <tuple>
+
 namespace fcarouge {
 //! @brief Time quantity matrix with std::chrono and std::linalg
 //! implementations.
