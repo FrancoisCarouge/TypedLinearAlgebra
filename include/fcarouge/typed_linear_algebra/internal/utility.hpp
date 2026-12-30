@@ -120,6 +120,14 @@ struct divides<std::tuple<Types1...>, std::tuple<Types2...>> {
 // templates deducing their operands, so that an ill-formed product is a
 // substitution failure: `product` is then not a type, which a `requires`
 // expression detects, instead of a hard error.
+//
+// I used my own CPO for multiplies because I needed to specialize it for
+// `std::` types, e.g. `std::tuple`.
+// I think I could have used the `std::multiplies` <void> specialization,
+// if I don't let `std::` type-list through.
+// I'd need to retype the type list.
+// Retyping would also permit to workaround the compile-time performance issues
+// of `std::tuple`. This seems promising. To be evaluateed...
 template <typename Lhs, typename Rhs> struct multiplies {
   template <typename Factor>
   [[nodiscard]] static constexpr auto operator()(const Factor &lhs,
