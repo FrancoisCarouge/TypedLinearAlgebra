@@ -141,7 +141,8 @@ EXCLUDE_SYMLINKS       = NO
 EXCLUDE_PATTERNS       = */documentation/html/* \
                          */support/*
 EXCLUDE_SYMBOLS        = *::typed_linear_algebra::internal::*
-EXAMPLE_PATH           = ../sample
+EXAMPLE_PATH           = ../sample \
+                         ../documentation
 EXAMPLE_PATTERNS       = *
 EXAMPLE_RECURSIVE      = NO
 IMAGE_PATH             = ../
