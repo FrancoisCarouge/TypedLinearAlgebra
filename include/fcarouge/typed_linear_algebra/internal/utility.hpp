@@ -181,6 +181,63 @@ struct multiplies<std::tuple<Types1...>, std::tuple<Types2...>> {
       -> std::tuple<product<Factors1, Factors2>...>;
 };
 
+//! @brief Linear algebra adds expression type specialization point.
+//!
+//! @details Element-wise addition of two same-shape typed matrices' row or
+//! column index tuples, position by position, deducing whatever type each
+//! position's addition naturally produces rather than assuming it matches
+//! either operand's index type. Needed because some element types, notably
+//! `std::chrono::time_point`, do not return their own type from every
+//! addition (`duration + time_point` yields a `time_point`).
+template <typename Lhs, typename Rhs> struct adds {
+  [[nodiscard]] static constexpr auto operator()(const Lhs &lhs, const Rhs &rhs)
+      -> decltype(lhs + rhs);
+};
+
+template <typename Lhs, typename Rhs>
+using addition = std::invoke_result_t<adds<Lhs, Rhs>, Lhs, Rhs>;
+
+template <> struct adds<std::identity, std::identity> {
+  [[nodiscard]] static constexpr auto operator()(const std::identity &lhs,
+                                                 const std::identity &rhs)
+      -> std::identity;
+};
+
+template <typename... Types1, typename... Types2>
+struct adds<std::tuple<Types1...>, std::tuple<Types2...>> {
+  [[nodiscard]] static constexpr auto
+  operator()(const std::tuple<Types1...> &lhs, const std::tuple<Types2...> &rhs)
+      -> std::tuple<addition<Types1, Types2>...>;
+};
+
+//! @brief Linear algebra subtracts expression type specialization point.
+//!
+//! @details Mirrors `adds`/`addition`: element-wise subtraction of two
+//! same-shape typed matrices' row or column index tuples, deducing each
+//! position's result type rather than assuming it matches either operand's
+//! index type. `std::chrono::time_point` is again the motivating case:
+//! `time_point - time_point` yields a `duration`, not a `time_point`.
+template <typename Lhs, typename Rhs> struct subtracts {
+  [[nodiscard]] static constexpr auto operator()(const Lhs &lhs, const Rhs &rhs)
+      -> decltype(lhs - rhs);
+};
+
+template <typename Lhs, typename Rhs>
+using subtraction = std::invoke_result_t<subtracts<Lhs, Rhs>, Lhs, Rhs>;
+
+template <> struct subtracts<std::identity, std::identity> {
+  [[nodiscard]] static constexpr auto operator()(const std::identity &lhs,
+                                                 const std::identity &rhs)
+      -> std::identity;
+};
+
+template <typename... Types1, typename... Types2>
+struct subtracts<std::tuple<Types1...>, std::tuple<Types2...>> {
+  [[nodiscard]] static constexpr auto
+  operator()(const std::tuple<Types1...> &lhs, const std::tuple<Types2...> &rhs)
+      -> std::tuple<subtraction<Types1, Types2>...>;
+};
+
 template <std::size_t... Is, typename F>
 constexpr void
 for_constexpr_detail([[maybe_unused]] std::index_sequence<Is...> indexes,
@@ -993,6 +1050,41 @@ constexpr auto is_same_scale() -> bool {
 
     return lhs_caster{}(LhsUnderlying{1}) == rhs_caster{}(RhsUnderlying{1}) and
            lhs_caster{}(LhsUnderlying{0}) == rhs_caster{}(RhsUnderlying{0});
+  } else {
+    return false;
+  }
+}
+
+//! @brief Whether an operation on the stored numbers of two element types is
+//! that on their typed values.
+//!
+//! @details The operands of one scale qualify. So do the operands without a
+//! common type whose typed operation is of the scale of its result: a time
+//! point and a duration of the same period add up to a time point.
+//!
+//! @tparam Operation The function object of the addition or subtraction.
+//! @tparam Lhs The left operand element type.
+//! @tparam Rhs The right operand element type.
+//! @tparam Underlying The storage type of the elements.
+template <typename Operation, typename Lhs, typename Rhs, typename Underlying>
+constexpr auto is_same_scale_operation() -> bool {
+  if constexpr (is_same_scale<Lhs, Rhs, Underlying>()) {
+    return true;
+  } else if constexpr (requires { typename std::common_type_t<Lhs, Rhs>; }) {
+    return false;
+  } else if constexpr (std::invocable<Operation, Lhs, Rhs>) {
+    using result =
+        std::remove_cvref_t<std::invoke_result_t<Operation, Lhs, Rhs>>;
+
+    const auto is_same{[](Underlying lhs, Underlying rhs) -> bool {
+      return Operation{}(element_caster<Lhs, Underlying>{}(lhs),
+                         element_caster<Rhs, Underlying>{}(rhs)) ==
+             element_caster<result, Underlying>{}(Operation{}(lhs, rhs));
+    }};
+
+    return is_same(Underlying{0}, Underlying{0}) and
+           is_same(Underlying{1}, Underlying{0}) and
+           is_same(Underlying{1}, Underlying{1});
   } else {
     return false;
   }

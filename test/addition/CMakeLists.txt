@@ -45,6 +45,9 @@ fail(
   "1x2_nholthaus_eigen_fail"
   BACKENDS "nholthaus_eigen" "nholthaus_armadillo")
 fail(
+  "1x2_time_point_period_chrono_eigen_fail"
+  BACKENDS "chrono_eigen" "chrono_armadillo")
+fail(
   "3x3_mp_units_eigen_fail"
   BACKENDS "mp_units_eigen" "mp_units_armadillo" "mp_units_sparse")
 
@@ -66,6 +69,7 @@ pass("1x2_au_eigen" BACKENDS "au_eigen" "au_armadillo" "au_sparse")
 pass(
   "1x2_chrono_eigen"
   BACKENDS "chrono_eigen" "chrono_armadillo" "chrono_sparse")
+pass("1x2_chrono_eigen_time_point" BACKENDS "chrono_eigen" "chrono_armadillo")
 pass(
   "1x2_eigen"
   BACKENDS
