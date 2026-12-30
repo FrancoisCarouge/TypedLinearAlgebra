@@ -288,7 +288,7 @@ namespace typed_linear_algebra::internal {
 //! @brief The element types of a matrix product held by the storage of the left
 //! operand.
 template <typename Lhs, typename Rhs>
-using product_in_place_t = result_elements<
+using product_in_place = result_elements<
     typename Lhs::underlying,
     product<typename Lhs::row_indexes,
             std::tuple_element_t<0, typename Lhs::column_indexes>>,
@@ -298,7 +298,7 @@ using product_in_place_t = result_elements<
 //! @brief The element types of a scaled matrix held by the storage of the
 //! matrix.
 template <typename Matrix, typename Scale>
-using scaled_in_place_t =
+using scaled_in_place =
     result_elements<typename Matrix::underlying,
                     product<typename Matrix::row_indexes, Scale>,
                     typename Matrix::column_indexes>;
@@ -340,7 +340,7 @@ concept multiplication_assignable =
     std::same_as<typename std::remove_cvref_t<Rhs>::underlying,
                  typename std::remove_cvref_t<Lhs>::underlying> and
     is_result_assignable<
-        product_in_place_t<std::remove_cvref_t<Lhs>, std::remove_cvref_t<Rhs>>,
+        product_in_place<std::remove_cvref_t<Lhs>, std::remove_cvref_t<Rhs>>,
         std::remove_cvref_t<Lhs>>() and
     (multiplication_assignable_storage<
          typename std::remove_cvref_t<Lhs>::matrix,
@@ -357,8 +357,8 @@ concept scale_assignable =
     fcarouge::matrix_scalable_by<Matrix, Scale> and
     keeps_value<std::remove_cvref_t<Scale>,
                 typename std::remove_cvref_t<Matrix>::underlying> and
-    is_result_assignable<scaled_in_place_t<std::remove_cvref_t<Matrix>,
-                                           std::remove_cvref_t<Scale>>,
+    is_result_assignable<scaled_in_place<std::remove_cvref_t<Matrix>,
+                                         std::remove_cvref_t<Scale>>,
                          std::remove_cvref_t<Matrix>>() and
     (multiplication_assignable_storage<
          typename std::remove_cvref_t<Matrix>::matrix,

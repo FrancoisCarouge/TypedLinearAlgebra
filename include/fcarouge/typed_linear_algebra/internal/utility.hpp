@@ -258,7 +258,7 @@ using index_types_at = index_types<std::tuple_element_t<Index, Indexes>...>;
 
 //! @brief The first index of each distinct combination of the types of several
 //! index tuples, in increasing order, and their count.
-template <std::size_t Size> struct distinct_indexes_t {
+template <std::size_t Size> struct distinct_index_list {
   std::array<std::size_t, Size> indexes{};
   std::size_t count{0};
 };
@@ -272,11 +272,11 @@ template <std::size_t Size> struct distinct_indexes_t {
 template <std::size_t Size, typename... Indexes, std::size_t... Is>
 [[nodiscard]] consteval auto
 distinct_indexes([[maybe_unused]] std::index_sequence<Is...> indexes)
-    -> distinct_indexes_t<Size> {
+    -> distinct_index_list<Size> {
   const std::array<const char *, Size> tokens{
       &type_token<index_types_at<Is, Indexes...>>...};
   std::array<const char *, Size> distinct_tokens{};
-  distinct_indexes_t<Size> result;
+  distinct_index_list<Size> result;
   auto distinct_token{distinct_tokens.begin()};
   auto distinct_index{result.indexes.begin()};
   std::size_t index{0};
@@ -536,7 +536,7 @@ struct index_candidate : std::bool_constant<Matches> {
 //! unsigned `uword`. Otherwise `std::size_t`, for an access taking any index
 //! type and converting it itself, such as `std::mdspan`'s.
 template <typename Storage>
-using storage_index_t = typename std::disjunction<
+using storage_index = typename std::disjunction<
     index_candidate<std::size_t, indexed_by<Storage, std::size_t>>,
     index_candidate<std::ptrdiff_t, indexed_by<Storage, std::ptrdiff_t>>,
     index_candidate<int, indexed_by<Storage, int>>,
@@ -553,7 +553,7 @@ using storage_index_t = typename std::disjunction<
 //! @brief The storage row and column of the given typed matrix index(es).
 //!
 //! @details Two indexes as-is, the linear index of a one-dimension matrix split
-//! row-major as `element_t` does, no index to the origin.
+//! row-major as `element` does, no index to the origin.
 //!
 //! @tparam Columns The count of columns of the typed matrix.
 //!
@@ -595,10 +595,10 @@ read_element(Storage &&storage,
   if constexpr (same_as_typed_matrix<Storage>) {
     return read_element<Columns>(storage.data(), indexes...);
   } else if constexpr (requires { access_element(storage, row, column); }) {
-    using storage_index = storage_index_t<std::remove_reference_t<Storage>>;
+    using index = storage_index<std::remove_reference_t<Storage>>;
 
-    return access_element(storage, static_cast<storage_index>(row),
-                          static_cast<storage_index>(column));
+    return access_element(storage, static_cast<index>(row),
+                          static_cast<index>(column));
   } else if constexpr (requires { storage.eval(); }) {
     // `auto{...}` copies the element out of the local evaluation before it
     // goes out of scope.
@@ -705,7 +705,8 @@ constexpr void write_element_at(Storage &&storage, Value &&value) {
   }
 }
 
-//! @brief The scalar representation type stored by a linear algebra backend.
+//! @brief Deduces the scalar representation type stored by a linear algebra
+//! backend.
 //!
 //! @details The type obtained by reading a backend's first element, decayed,
 //! recursing through this library's own alias for a composed `typed_matrix`
@@ -713,7 +714,7 @@ constexpr void write_element_at(Storage &&storage, Value &&value) {
 //! `std::mdspan`'s `element_type`, ...) is spelled: the probe rides on the same
 //! element access `typed_matrix` already relies on for every backend it
 //! composes. See `read_element`.
-template <typename Type> struct underlying {
+template <typename Type> struct underlying_deducer {
   [[nodiscard]] static constexpr auto operator()() {
     using matrix = std::remove_cvref_t<Type>;
 
@@ -728,7 +729,8 @@ template <typename Type> struct underlying {
 };
 
 template <typename Type>
-using underlying_t = typename std::invoke_result_t<underlying<Type>>::type;
+using underlying =
+    typename std::invoke_result_t<underlying_deducer<Type>>::type;
 
 template <std::size_t Rows, std::size_t Columns>
 constexpr std::size_t rank{[] {
@@ -745,7 +747,7 @@ constexpr std::size_t rank{[] {
 //! indexes.
 //!
 //! @details Internal helper, oblivious to the matrix's rank. Reused by the
-//! rank-checked `element_t` specializations below and by algorithms that
+//! rank-checked `element_selector` specializations below and by algorithms that
 //! must visit every row and column position of a matrix regardless of its
 //! rank, for example homogeneity checks.
 template <typename Type, std::size_t RowIndex, std::size_t ColumnIndex>
@@ -759,14 +761,14 @@ using element_at = std::remove_cvref_t<product<
 //!
 //! @details The count of indexes must match the rank of the matrix: no
 //! index for a singleton matrix, one index for a row or column vector, two
-//! indexes for any other matrix. Naming `element_t<Type, Indexes...>::type`
-//! is always well-formed regardless of the count of indexes matching the
-//! rank of the matrix: standard library facilities may need to complete
-//! this placeholder `type` while probing members excluded by their own
-//! `requires` clause, so completion must stay harmless. Only an actual
-//! construction attempt, the signature of a genuine mismatch, is
-//! diagnosed, by deleting every constructor.
-template <typename Type, std::size_t... Indexes> struct element_t {
+//! indexes for any other matrix. Naming
+//! `element_selector<Type, Indexes...>::type` is always well-formed regardless
+//! of the count of indexes matching the rank of the matrix: standard library
+//! facilities may need to complete this placeholder `type` while probing
+//! members excluded by their own `requires` clause, so completion must stay
+//! harmless. Only an actual construction attempt, the signature of a genuine
+//! mismatch, is diagnosed, by deleting every constructor.
+template <typename Type, std::size_t... Indexes> struct element_selector {
   struct type {
     type() = delete;
     type(const type &) = delete;
@@ -780,14 +782,14 @@ template <typename Type, std::size_t... Indexes> struct element_t {
 template <typename Type, std::size_t RowIndex, std::size_t ColumnIndex>
   requires(rank<std::remove_cvref_t<Type>::rows,
                 std::remove_cvref_t<Type>::columns> == 2)
-struct element_t<Type, RowIndex, ColumnIndex> {
+struct element_selector<Type, RowIndex, ColumnIndex> {
   using type = element_at<Type, RowIndex, ColumnIndex>;
 };
 
 template <typename Type, std::size_t Index>
   requires(rank<std::remove_cvref_t<Type>::rows,
                 std::remove_cvref_t<Type>::columns> == 1)
-struct element_t<Type, Index> {
+struct element_selector<Type, Index> {
   using type = element_at<Type, Index / std::remove_cvref_t<Type>::columns,
                           Index % std::remove_cvref_t<Type>::columns>;
 };
@@ -795,12 +797,12 @@ struct element_t<Type, Index> {
 template <typename Type>
   requires(rank<std::remove_cvref_t<Type>::rows,
                 std::remove_cvref_t<Type>::columns> == 0)
-struct element_t<Type> {
+struct element_selector<Type> {
   using type = element_at<Type, 0, 0>;
 };
 
 template <typename Type, std::size_t... Indexes>
-using element = element_t<Type, Indexes...>::type;
+using element = element_selector<Type, Indexes...>::type;
 
 //! @brief The row-major tuple of every element type of the typed matrix.
 //!
@@ -810,7 +812,7 @@ using element = element_t<Type, Indexes...>::type;
 //! position is exactly the one `at<Row, Column>()` yields there.
 //!
 //! @tparam Type The typed matrix type to enumerate.
-template <same_as_typed_matrix Type> struct tuple_typed_matrix_t {
+template <same_as_typed_matrix Type> struct typed_matrix_tupler {
   using matrix = std::remove_cvref_t<Type>;
 
   template <typename = std::make_index_sequence<matrix::rows * matrix::columns>>
@@ -826,7 +828,7 @@ template <same_as_typed_matrix Type> struct tuple_typed_matrix_t {
 };
 
 template <same_as_typed_matrix Type>
-using tuple_typed_matrix = typename tuple_typed_matrix_t<Type>::type;
+using tuple_typed_matrix = typename typed_matrix_tupler<Type>::type;
 
 //! @brief The linear position of the first `Tuple` element implicitly
 //! convertible to `To`, or `std::tuple_size_v<Tuple>` when none is.
