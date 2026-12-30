@@ -78,6 +78,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     INTERFACE
       "-D_FORTIFY_SOURCE=3"
       "-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST"
+      "-fbracket-depth=898"
       "-fcf-protection=full"
       "-fconstexpr-backtrace-limit=0"
       "-fdiagnostics-absolute-paths"
