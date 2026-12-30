@@ -197,7 +197,7 @@ public:
   using column_indexes = ColumnIndexes;
 
   //! @brief The type of the element's underlying storage.
-  using underlying = tla::underlying_t<Matrix>;
+  using underlying = tla::underlying<Matrix>;
 
   //! @brief The type of the element at the given matrix indexes position.
   //!

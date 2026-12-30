@@ -61,11 +61,11 @@ concept assignable_subtraction_storage =
 //! @brief Concept of a storage the standard linear algebra subtracts from in
 //! place.
 template <typename Lhs, typename Rhs>
-concept linalg_subtraction_assignable_storage = requires(Lhs &lhs,
-                                                         const Rhs &rhs) {
-  std::linalg::add(
-      lhs, std::linalg::scaled(std::declval<underlying_t<Lhs>>(), rhs), lhs);
-};
+concept linalg_subtraction_assignable_storage =
+    requires(Lhs &lhs, const Rhs &rhs) {
+      std::linalg::add(
+          lhs, std::linalg::scaled(std::declval<underlying<Lhs>>(), rhs), lhs);
+    };
 
 #else
 
@@ -249,7 +249,7 @@ constexpr auto operator-=(same_as_typed_matrix auto &lhs,
                                                            rhs_storage>) {
     lhs.data() = lhs.data() - rhs.data();
 #ifdef __cpp_lib_linalg
-  } else if constexpr (std::unsigned_integral<tla::underlying_t<lhs_storage>>) {
+  } else if constexpr (std::unsigned_integral<tla::underlying<lhs_storage>>) {
     // Unsigned elements have no negative scale: scaling by the wrapped -1
     // overflows, so subtract the elements themselves.
     using lhs_matrix = std::remove_cvref_t<decltype(lhs)>;
