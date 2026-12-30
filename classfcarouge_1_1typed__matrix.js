@@ -4,7 +4,7 @@ var classfcarouge_1_1typed__matrix =
     [ "element", "classfcarouge_1_1typed__matrix.xhtml#a240af7a39b0d2a71206ae7029667438f", null ],
     [ "matrix", "classfcarouge_1_1typed__matrix.xhtml#a000f121ceff4e3ab93b1bc333fa15647", null ],
     [ "row_indexes", "classfcarouge_1_1typed__matrix.xhtml#a67a638bf31384a9120a5def3c74b641a", null ],
-    [ "underlying", "classfcarouge_1_1typed__matrix.xhtml#a9904db59b08b0dfa24fe08ef574039b3", null ],
+    [ "underlying", "classfcarouge_1_1typed__matrix.xhtml#aab0fb012af347a08ab63fcdb1949d3ea", null ],
     [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a6ff67c3079ecd22045c71eec9f030a85", null ],
     [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a61debbe8e973b969b79ed4efad933054", null ],
     [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml#a01a3060309b0adf3a17736a0c2e0331e", null ],
