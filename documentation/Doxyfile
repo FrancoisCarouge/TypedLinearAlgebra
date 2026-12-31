@@ -315,7 +315,8 @@ INCLUDE_FILE_PATTERNS  =
 PREDEFINED             = explicit(x)=explicit \
                          and=&& \
                          or=|| \
-                         not=!
+                         not=! \
+                         __STDC_HOSTED__=1
 EXPAND_AS_DEFINED      =
 SKIP_FUNCTION_MACROS   = YES
 #---------------------------------------------------------------------------
