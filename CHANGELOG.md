@@ -16,6 +16,7 @@ All notable changes to TypedLinearAlgebra are documented here. The format follow
 ### Fixed
 
 - `matrix_rank_1_update` with an addend rejects an addend, or products, of another scale than the result: 5 mm² plus 1 m² gave 6 m².
+- `dot` no longer converts its result to the type of the numbers stored by the left vector: with integers on the left, it lost the fractions of the floating-point numbers on the right.
 - An element read by value from a constant matrix is constant, as from a modifiable one: a write to it, by assignment or by a modifying function of a class element type, would otherwise compile and be lost.
 - `matrix_product` rejects operands and a result whose shapes do not match: a 2 x 2 matrix times a 3 x 2 one compiled.
 

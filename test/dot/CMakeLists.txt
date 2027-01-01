@@ -54,3 +54,7 @@ pass(
   BACKENDS "chrono_eigen" "chrono_armadillo" "chrono_sparse")
 pass("1x2_chrono_std" BACKENDS "chrono_std")
 pass("position_velocity_au_eigen" BACKENDS "au_eigen" "au_sparse")
+pass("representation_armadillo" BACKENDS "armadilloxed")
+pass("representation_chrono_std" BACKENDS "chrono_std")
+pass("representation_mp_units_std" BACKENDS "mp_units_std")
+pass("promoted_representation_chrono_std" BACKENDS "chrono_std")
