@@ -201,7 +201,7 @@ The following useful operations are supported. This library attempts to align it
 | `matrix_product` | General matrix-matrix product. |
 | `matrix_rank_1_update` | Outer product `A = x yᵀ` of two vectors, or its sum `A = E + x yᵀ` with a matrix. |
 | `matrix_vector_product` | Matrix-vector product. |
-| `scale` | Multiply matrix elements by a scalar. |
+| `scale` | Multiply matrix elements by a scalar, which converts without a loss as that of `*`. |
 | `transposed` | Transpose the input matrix. |
 
 The compound assignments follow the aliasing rules of the backend: evaluate a right operand such as `transposed(a)` before `a += transposed(a)`.

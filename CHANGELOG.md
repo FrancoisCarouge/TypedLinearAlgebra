@@ -11,6 +11,7 @@ All notable changes to TypedLinearAlgebra are documented here. The format follow
 ### Changed
 
 - Requires CMake 4.5, up from 4.3.
+- `scale` rejects a factor which does not convert to the stored numbers' type without a loss, as `*=` does: scaling the integers 3 and 5 by `0.5` gave 1 and 2.
 
 ### Fixed
 
