@@ -17,7 +17,9 @@ var searchData=
   ['update_5fchrono_5fstd_2ecpp_14',['update_chrono_std.cpp',['../update__chrono__std_8cpp.xhtml',1,'']]],
   ['update_5fmp_5funits_5fstd_2ecpp_15',['update_mp_units_std.cpp',['../update__mp__units__std_8cpp.xhtml',1,'']]],
   ['update_5fnholthaus_5fstd_2ecpp_16',['update_nholthaus_std.cpp',['../update__nholthaus__std_8cpp.xhtml',1,'']]],
-  ['usage_17',['Installation &amp;amp; Usage',['../index.xhtml#installation--usage',1,'']]],
-  ['use_20cases_18',['Use Cases',['../index.xhtml#use-cases',1,'']]],
-  ['utility_2ehpp_19',['utility.hpp',['../utility_8hpp.xhtml',1,'']]]
+  ['update_5frepresentation_5fchrono_5fstd_2ecpp_17',['update_representation_chrono_std.cpp',['../update__representation__chrono__std_8cpp.xhtml',1,'']]],
+  ['update_5ftime_5fpoint_5fchrono_5fstd_2ecpp_18',['update_time_point_chrono_std.cpp',['../update__time__point__chrono__std_8cpp.xhtml',1,'']]],
+  ['usage_19',['Installation &amp;amp; Usage',['../index.xhtml#installation--usage',1,'']]],
+  ['use_20cases_20',['Use Cases',['../index.xhtml#use-cases',1,'']]],
+  ['utility_2ehpp_21',['utility.hpp',['../utility_8hpp.xhtml',1,'']]]
 ];

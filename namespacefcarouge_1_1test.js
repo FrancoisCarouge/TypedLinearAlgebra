@@ -733,6 +733,9 @@ var namespacefcarouge_1_1test =
     [ "anonymous_namespace{matrix_product_repeated_rows_mp_units_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__product__repeated__rows__mp__units__std__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__product__repeated__rows__mp__units__std__fail_8cpp_03.xhtml#ac95e850f84749123b4d5a9ddc450cd87", null ]
     ] ],
+    [ "anonymous_namespace{matrix_rank_1_update_addend_chrono_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__addend__chrono__std__fail_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__addend__chrono__std__fail_8cpp_03.xhtml#a11a8689fdd58cbdfd0012af6f3e78633", null ]
+    ] ],
     [ "anonymous_namespace{matrix_rank_1_update_au_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__au__std__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__au__std__fail_8cpp_03.xhtml#a8485e8b6ea55c1a7ada69496e2d8408d", null ]
     ] ],
@@ -744,6 +747,9 @@ var namespacefcarouge_1_1test =
     ] ],
     [ "anonymous_namespace{matrix_rank_1_update_nholthaus_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__nholthaus__std__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__nholthaus__std__fail_8cpp_03.xhtml#a40350da60cddcaff5616004866f98861", null ]
+    ] ],
+    [ "anonymous_namespace{matrix_rank_1_update_product_chrono_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__product__chrono__std__fail_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rank__1__update__product__chrono__std__fail_8cpp_03.xhtml#ac3e7b9cdd8a617ffb2ec0e7cb607345b", null ]
     ] ],
     [ "anonymous_namespace{matrix_rhs_au_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rhs__au__std__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__rhs__au__std__fail_8cpp_03.xhtml#a6f5617d6d10b5746129af41c3dee541e", null ]
@@ -1075,6 +1081,12 @@ var namespacefcarouge_1_1test =
     ] ],
     [ "anonymous_namespace{update_nholthaus_std.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02update__nholthaus__std_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02update__nholthaus__std_8cpp_03.xhtml#a050b462f831a234633e0f7e2627b2f4e", null ]
+    ] ],
+    [ "anonymous_namespace{update_representation_chrono_std.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02update__representation__chrono__std_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02update__representation__chrono__std_8cpp_03.xhtml#a053b1a20e669a25ea36fd3372aee4f51", null ]
+    ] ],
+    [ "anonymous_namespace{update_time_point_chrono_std.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02update__time__point__chrono__std_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02update__time__point__chrono__std_8cpp_03.xhtml#a4cbc18b431acf44e219c44149f051e09", null ]
     ] ],
     [ "anonymous_namespace{vector_lhs_au_std_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02vector__lhs__au__std__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02vector__lhs__au__std__fail_8cpp_03.xhtml#aa54529297159d0c31fbe51d6fbb9ecbf", null ]

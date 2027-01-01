@@ -11,5 +11,7 @@ var searchData=
   ['update_5fchrono_5fstd_2ecpp_8',['update_chrono_std.cpp',['../update__chrono__std_8cpp.xhtml',1,'']]],
   ['update_5fmp_5funits_5fstd_2ecpp_9',['update_mp_units_std.cpp',['../update__mp__units__std_8cpp.xhtml',1,'']]],
   ['update_5fnholthaus_5fstd_2ecpp_10',['update_nholthaus_std.cpp',['../update__nholthaus__std_8cpp.xhtml',1,'']]],
-  ['utility_2ehpp_11',['utility.hpp',['../utility_8hpp.xhtml',1,'']]]
+  ['update_5frepresentation_5fchrono_5fstd_2ecpp_11',['update_representation_chrono_std.cpp',['../update__representation__chrono__std_8cpp.xhtml',1,'']]],
+  ['update_5ftime_5fpoint_5fchrono_5fstd_2ecpp_12',['update_time_point_chrono_std.cpp',['../update__time__point__chrono__std_8cpp.xhtml',1,'']]],
+  ['utility_2ehpp_13',['utility.hpp',['../utility_8hpp.xhtml',1,'']]]
 ];

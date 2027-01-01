@@ -134,6 +134,7 @@ Changed</h2>
 <h2 class="doxsection"><a class="anchor" id="fixed"></a>
 Fixed</h2>
 <ul>
+<li><span class="tt">matrix_rank_1_update</span> with an addend rejects an addend, or products, of another scale than the result: 5 mm² plus 1 m² gave 6 m².</li>
 <li>An element read by value from a constant matrix is constant, as from a modifiable one: a write to it, by assignment or by a modifying function of a class element type, would otherwise compile and be lost.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md040---2026-11-27"></a>

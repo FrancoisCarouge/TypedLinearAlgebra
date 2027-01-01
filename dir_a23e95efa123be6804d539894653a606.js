@@ -15,5 +15,7 @@ var dir_a23e95efa123be6804d539894653a606 =
     [ "update_au_std.cpp", "update__au__std_8cpp.xhtml", "update__au__std_8cpp" ],
     [ "update_chrono_std.cpp", "update__chrono__std_8cpp.xhtml", "update__chrono__std_8cpp" ],
     [ "update_mp_units_std.cpp", "update__mp__units__std_8cpp.xhtml", "update__mp__units__std_8cpp" ],
-    [ "update_nholthaus_std.cpp", "update__nholthaus__std_8cpp.xhtml", "update__nholthaus__std_8cpp" ]
+    [ "update_nholthaus_std.cpp", "update__nholthaus__std_8cpp.xhtml", "update__nholthaus__std_8cpp" ],
+    [ "update_representation_chrono_std.cpp", "update__representation__chrono__std_8cpp.xhtml", "update__representation__chrono__std_8cpp" ],
+    [ "update_time_point_chrono_std.cpp", "update__time__point__chrono__std_8cpp.xhtml", "update__time__point__chrono__std_8cpp" ]
 ];
