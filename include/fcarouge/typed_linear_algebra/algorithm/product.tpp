@@ -41,6 +41,7 @@ For more information, please refer to <https://unlicense.org> */
 #endif
 
 namespace fcarouge {
+namespace typed_linear_algebra::internal {
 //! @brief Concept of typed matrix shapes admitting a matrix product.
 //!
 //! @details Excludes singleton by singleton, an ordinary scalar product
@@ -164,6 +165,20 @@ concept scalable_by = requires {
   std::declval<const Scaled &>() * std::declval<const Scale &>();
 };
 
+//! @brief Concept of a typed matrix scalable by a type.
+//!
+//! @details The scaled matrix's row indexes are those of the typed matrix
+//! times the scale, column indexes unchanged, so each row index must multiply
+//! by the scale. Named for the reasons of `scalable_by`: `mp-units` probes
+//! whether a typed matrix multiplies by one of its unit magnitudes, which an
+//! unconstrained overload would answer with a hard error rather than `false`.
+template <typename Matrix, typename Scale>
+concept matrix_scalable_by = requires {
+  typename tla::product<typename std::remove_cvref_t<Matrix>::row_indexes,
+                        std::remove_cvref_t<Scale>>;
+};
+} // namespace typed_linear_algebra::internal
+
 //! @brief Multiplies two matrices, or a matrix and a vector, of multipliable
 //! shapes and element types.
 //!
@@ -173,7 +188,7 @@ concept scalable_by = requires {
 //! columns, `O(r + k + c)` template instantiations.
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
-  requires multipliable<decltype(lhs), decltype(rhs)>
+  requires tla::multipliable<decltype(lhs), decltype(rhs)>
 {
   using lhs_matrix = std::remove_cvref_t<decltype(lhs)>;
   using rhs_matrix = std::remove_cvref_t<decltype(rhs)>;
@@ -189,19 +204,6 @@ concept scalable_by = requires {
   return typed_matrix<std::invoke_result_t<decltype(product)>, row_indexes,
                       column_indexes>{std::in_place, product};
 }
-
-//! @brief Concept of a typed matrix scalable by a type.
-//!
-//! @details The scaled matrix's row indexes are those of the typed matrix
-//! times the scale, column indexes unchanged, so each row index must multiply
-//! by the scale. Named for the reasons of `scalable_by`: `mp-units` probes
-//! whether a typed matrix multiplies by one of its unit magnitudes, which an
-//! unconstrained overload would answer with a hard error rather than `false`.
-template <typename Matrix, typename Scale>
-concept matrix_scalable_by = requires {
-  typename tla::product<typename std::remove_cvref_t<Matrix>::row_indexes,
-                        std::remove_cvref_t<Scale>>;
-};
 
 //! @brief Scales a vector or a matrix.
 //!
@@ -219,7 +221,7 @@ concept matrix_scalable_by = requires {
 [[nodiscard]] constexpr auto operator*(const same_as_typed_matrix auto &lhs,
                                        const other auto &rhs)
   requires(not rank_typed_matrix<decltype(lhs), 0>) and
-          matrix_scalable_by<decltype(lhs), decltype(rhs)> and
+          tla::matrix_scalable_by<decltype(lhs), decltype(rhs)> and
           tla::keeps_value<
               std::remove_cvref_t<decltype(rhs)>,
               typename std::remove_cvref_t<decltype(lhs)>::underlying>
@@ -242,7 +244,7 @@ concept matrix_scalable_by = requires {
 [[nodiscard]] constexpr auto operator*(const other auto &lhs,
                                        const same_as_typed_matrix auto &rhs)
   requires(not rank_typed_matrix<decltype(rhs), 0>) and
-          matrix_scalable_by<decltype(rhs), decltype(lhs)> and
+          tla::matrix_scalable_by<decltype(rhs), decltype(lhs)> and
           tla::keeps_value<
               std::remove_cvref_t<decltype(lhs)>,
               typename std::remove_cvref_t<decltype(rhs)>::underlying>
@@ -263,8 +265,9 @@ concept matrix_scalable_by = requires {
 
 [[nodiscard]] constexpr auto operator*(const other auto &lhs,
                                        const rank_typed_matrix<0> auto &rhs)
-  requires scalable_by<decltype(lhs), typename std::remove_cvref_t<
-                                          decltype(rhs)>::template element<>>
+  requires tla::scalable_by<
+      decltype(lhs),
+      typename std::remove_cvref_t<decltype(rhs)>::template element<>>
 {
   return lhs * rhs.template at<>();
 }
@@ -272,7 +275,7 @@ concept matrix_scalable_by = requires {
 //! @see operator*(const other auto &, const rank_typed_matrix<0> auto &)
 [[nodiscard]] constexpr auto operator*(const rank_typed_matrix<0> auto &lhs,
                                        const other auto &rhs)
-  requires scalable_by<
+  requires tla::scalable_by<
       typename std::remove_cvref_t<decltype(lhs)>::template element<>,
       decltype(rhs)>
 {
@@ -334,7 +337,7 @@ concept linalg_scale_assignable_storage = false;
 //! product is of the shape and of the element types of the left operand.
 template <typename Lhs, typename Rhs>
 concept multiplication_assignable =
-    modifiable_typed_matrix<Lhs> and fcarouge::multipliable<Lhs, Rhs> and
+    modifiable_typed_matrix<Lhs> and multipliable<Lhs, Rhs> and
     (not rank_typed_matrix<Lhs, 0>) and
     (std::remove_cvref_t<Rhs>::columns == std::remove_cvref_t<Lhs>::columns) and
     std::same_as<typename std::remove_cvref_t<Rhs>::underlying,
@@ -354,7 +357,7 @@ concept multiplication_assignable =
 template <typename Matrix, typename Scale>
 concept scale_assignable =
     modifiable_typed_matrix<Matrix> and (not rank_typed_matrix<Matrix, 0>) and
-    fcarouge::matrix_scalable_by<Matrix, Scale> and
+    matrix_scalable_by<Matrix, Scale> and
     keeps_value<std::remove_cvref_t<Scale>,
                 typename std::remove_cvref_t<Matrix>::underlying> and
     is_result_assignable<scaled_in_place<std::remove_cvref_t<Matrix>,
