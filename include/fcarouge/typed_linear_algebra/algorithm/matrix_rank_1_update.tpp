@@ -113,9 +113,10 @@ constexpr void matrix_rank_1_update(const rank_typed_matrix<1> auto &lhs,
 //! @details The element of the result at row `i` and column `j` is the sum
 //! of the corresponding typed element of `addend` and the product of the `i`-th
 //! element of `lhs` and the `j`-th element of `rhs`, and must be assignable to
-//! the corresponding typed element of `result`. The `addend` and `result`
-//! matrices may be the same object, for an in-place update
-//! `result += lhs rhsᵀ`.
+//! the corresponding typed element of `result`. The `addend` and the products
+//! must be of the scale of `result`: the stored numbers are computed on
+//! directly. The `addend` and `result` matrices may be the same object, for an
+//! in-place update `result += lhs rhsᵀ`.
 //!
 //! @see std::linalg::matrix_rank_1_update
 //!
@@ -163,6 +164,33 @@ constexpr void matrix_rank_1_update(const rank_typed_matrix<1> auto &lhs,
             };
           }),
       "Matrix rank-1 update requires compatible element types.");
+
+  // The products are of the scale of the difference of two results, rather than
+  // of a result: a duration, not a time point, adds up to a time point.
+  static_assert(
+      tla::all_of_positions<result_matrix::rows, result_matrix::columns>(
+          [](auto i, auto j) -> bool {
+            using lhs_element = typename lhs_matrix::template element<i>;
+            using rhs_element = typename rhs_matrix::template element<j>;
+            using addend_element =
+                typename addend_matrix::template element<i, j>;
+            using result_element =
+                typename result_matrix::template element<i, j>;
+            using difference =
+                std::remove_cvref_t<decltype(std::declval<result_element>() -
+                                             std::declval<result_element>())>;
+
+            return tla::is_same_scale<addend_element, result_element,
+                                      typename addend_matrix::underlying,
+                                      typename result_matrix::underlying>() and
+                   tla::is_same_scale<
+                       tla::product<lhs_element, rhs_element>, difference,
+                       tla::product<typename lhs_matrix::underlying,
+                                    typename rhs_matrix::underlying>,
+                       typename result_matrix::underlying>();
+          }),
+      "Matrix rank-1 update requires an addend and a result of the same scale "
+      "as its products, convert first.");
 
   using std::linalg::matrix_rank_1_update;
   matrix_rank_1_update(tla::as_vector_span(lhs), tla::as_vector_span(rhs),

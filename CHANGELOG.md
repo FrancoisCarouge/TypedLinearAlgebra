@@ -14,6 +14,7 @@ All notable changes to TypedLinearAlgebra are documented here. The format follow
 
 ### Fixed
 
+- `matrix_rank_1_update` with an addend rejects an addend, or products, of another scale than the result: 5 mm² plus 1 m² gave 6 m².
 - An element read by value from a constant matrix is constant, as from a modifiable one: a write to it, by assignment or by a modifying function of a class element type, would otherwise compile and be lost.
 
 ## [0.4.0] - 2026-11-27
