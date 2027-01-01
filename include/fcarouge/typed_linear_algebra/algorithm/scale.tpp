@@ -43,11 +43,22 @@ namespace fcarouge {
 
 //! @brief Multiply the elements of an object in place by a scalar.
 //!
+//! @details The scalar converts to the stored numbers' type without a loss, as
+//! that of `operator*=`: `0.5` does not scale an `int` matrix, nor `2` a
+//! `float` one.
+//!
 //! @see std::linalg::scale
 //!
 //! @complexity Linear in the count of elements, `O(rc)`. Constant space,
 //! `O(1)`.
 constexpr void scale(const auto &α, same_as_typed_matrix auto &result) {
+  static_assert(
+      tla::keeps_value<
+          std::remove_cvref_t<decltype(α)>,
+          typename std::remove_cvref_t<decltype(result)>::underlying>,
+      "Matrix scaling requires a scalar converting to the type of the stored "
+      "numbers without a loss, convert first.");
+
   using std::linalg::scale;
   scale(α, result.data());
 }

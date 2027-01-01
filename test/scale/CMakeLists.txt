@@ -29,6 +29,8 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+fail("fraction_chrono_std_fail" BACKENDS "chrono_std")
+
 pass("1x1_au_std" BACKENDS "au_std")
 pass("1x1_mp_units_std" BACKENDS "mp_units_std")
 pass("1x2_au_std" BACKENDS "au_std")
@@ -39,3 +41,4 @@ pass("2x2_mp_units_std" BACKENDS "mp_units_std")
 pass("column_au_std" BACKENDS "au_std")
 pass("column_chrono_std" BACKENDS "chrono_std")
 pass("column_mp_units_std" BACKENDS "mp_units_std")
+pass("integral_factor_chrono_std" BACKENDS "chrono_std")
