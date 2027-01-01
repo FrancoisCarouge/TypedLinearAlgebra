@@ -204,6 +204,8 @@ var NAVTREEINDEX3 =
 "format_8tpp_source.xhtml":[16,0,1,0,0,5],
 "formattable_8cpp.xhtml":[16,0,3,15,8],
 "formattable_8cpp_source.xhtml":[16,0,3,15,8],
+"fraction__chrono__std__fail_8cpp.xhtml":[16,0,3,35,10],
+"fraction__chrono__std__fail_8cpp_source.xhtml":[16,0,3,35,10],
 "freestanding_8cpp.xhtml":[16,0,3,16,4],
 "freestanding_8cpp_source.xhtml":[16,0,3,16,4],
 "functions.xhtml":[15,3,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "index.xhtml#plug-ins":[0,2,5],
 "index.xhtml#projects":[0,3,5],
 "index.xhtml#public-api":[0,2,3],
-"index.xhtml#reference":[0,2],
-"index.xhtml#resources":[0,3,6],
-"index.xhtml#roadmap--vision":[0,3,2]
+"index.xhtml#reference":[0,2]
 };

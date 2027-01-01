@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"index.xhtml#resources":[0,3,6],
+"index.xhtml#roadmap--vision":[0,3,2],
 "index.xhtml#samples":[0,1],
 "index.xhtml#sponsors":[0,3,9],
 "index.xhtml#structure-element-caster":[0,2,13],
@@ -8,6 +10,10 @@ var NAVTREEINDEX4 =
 "index.xhtml#use-cases":[0,3,0],
 "initializer__lists_8cpp.xhtml":[16,0,3,9,14],
 "initializer__lists_8cpp_source.xhtml":[16,0,3,9,14],
+"inner__size__chrono__std__fail_8cpp.xhtml":[16,0,3,22,10],
+"inner__size__chrono__std__fail_8cpp_source.xhtml":[16,0,3,22,10],
+"integral__factor__chrono__std_8cpp.xhtml":[16,0,3,35,11],
+"integral__factor__chrono__std_8cpp_source.xhtml":[16,0,3,35,11],
 "literal__2x2_8cpp.xhtml":[16,0,3,30,9],
 "literal__2x2_8cpp_source.xhtml":[16,0,3,30,9],
 "magnitude_21x2__au__eigen_8cpp.xhtml":[16,0,3,18,0],
@@ -243,11 +249,5 @@ var NAVTREEINDEX4 =
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added":[1,0,0],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-1":[1,1,0],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-2":[1,2,0],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-3":[1,3,0],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-4":[1,4,0],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md010---2026-03-16":[1,4],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md020---2026-06-30":[1,3],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md030---2026-09-12":[1,2],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md040---2026-11-27":[1,1],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#breaking-changes--build-requirements":[1,3,2]
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-3":[1,3,0]
 };

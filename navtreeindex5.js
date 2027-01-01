@@ -1,5 +1,11 @@
 var NAVTREEINDEX5 =
 {
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-4":[1,4,0],
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md010---2026-03-16":[1,4],
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md020---2026-06-30":[1,3],
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md030---2026-09-12":[1,2],
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md040---2026-11-27":[1,1],
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#breaking-changes--build-requirements":[1,3,2],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed":[1,0,1],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1":[1,1,1],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-2":[1,2,1],
@@ -243,11 +249,5 @@ var NAVTREEINDEX5 =
 "namespacefcarouge.xhtml#aee816753c667e5efc079ee0e64ac7501":[13,0,4,45],
 "namespacefcarouge.xhtml#af0b7c82dc1ef616ec1b1ec9f6e50406e":[13,0,4,46],
 "namespacefcarouge.xhtml#af663a89f72b436ec24a709fe80e595a9":[13,0,4,30],
-"namespacefcarouge.xhtml#afe3f2e90c3f9e23db17ae1e05fbc14d2":[13,0,4,65],
-"namespacefcarouge_1_1benchmark.xhtml":[13,0,4,0],
-"namespacefcarouge_1_1benchmark.xhtml#a4dc78361b37fd2f2621a67ea2079d1f1":[13,0,4,0,9],
-"namespacefcarouge_1_1benchmark.xhtml#a52c4842a109d9c121084177d15b8afbe":[13,0,4,0,8],
-"namespacefcarouge_1_1benchmark.xhtml#a5d432f4b82e803aeb6a4c33c64549fa6":[13,0,4,0,14],
-"namespacefcarouge_1_1benchmark.xhtml#a7d2a468c8303d74eee49b53932c4c569":[13,0,4,0,7],
-"namespacefcarouge_1_1benchmark.xhtml#a8e01150776a1154ce1699518976abf20":[13,0,4,0,11]
+"namespacefcarouge.xhtml#afe3f2e90c3f9e23db17ae1e05fbc14d2":[13,0,4,65]
 };

@@ -9,5 +9,8 @@ var dir_0a5c94c6b1800719290ff7c8ab5d7918 =
     [ "2x2_au_std.cpp", "matrix__product_22x2__au__std_8cpp.xhtml", null ],
     [ "2x2_mp_units_std.cpp", "matrix__product_22x2__mp__units__std_8cpp.xhtml", null ],
     [ "2x2_nholthaus_std.cpp", "matrix__product_22x2__nholthaus__std_8cpp.xhtml", null ],
-    [ "64x64_mp_units_std.cpp", "64x64__mp__units__std_8cpp.xhtml", "64x64__mp__units__std_8cpp" ]
+    [ "64x64_mp_units_std.cpp", "64x64__mp__units__std_8cpp.xhtml", "64x64__mp__units__std_8cpp" ],
+    [ "inner_size_chrono_std_fail.cpp", "inner__size__chrono__std__fail_8cpp.xhtml", "inner__size__chrono__std__fail_8cpp" ],
+    [ "result_columns_chrono_std_fail.cpp", "result__columns__chrono__std__fail_8cpp.xhtml", "result__columns__chrono__std__fail_8cpp" ],
+    [ "result_rows_chrono_std_fail.cpp", "result__rows__chrono__std__fail_8cpp.xhtml", "result__rows__chrono__std__fail_8cpp" ]
 ];
