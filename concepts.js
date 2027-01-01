@@ -53,6 +53,8 @@ var concepts =
           [ "writable_at_0_1", "conceptfcarouge_1_1test_1_1anonymous__namespace_02write__constraint_8cpp_03_1_1writable__at__0__1.xhtml", null ]
         ] ]
       ] ],
+      [ "chrono_duration", "conceptfcarouge_1_1chrono__duration.xhtml", null ],
+      [ "chrono_time_point", "conceptfcarouge_1_1chrono__time__point.xhtml", null ],
       [ "column_typed_matrix", "conceptfcarouge_1_1column__typed__matrix.xhtml", null ],
       [ "convertible_typed_matrix", "conceptfcarouge_1_1convertible__typed__matrix.xhtml", null ],
       [ "index", "conceptfcarouge_1_1index.xhtml", null ],

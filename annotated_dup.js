@@ -60,14 +60,17 @@ var annotated_dup =
           [ "counted_storage", "classfcarouge_1_1test_1_1anonymous__namespace_02underlying__count_8cpp_03_1_1counted__storage.xhtml", "classfcarouge_1_1test_1_1anonymous__namespace_02underlying__count_8cpp_03_1_1counted__storage" ]
         ] ]
       ] ],
-      [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml", "classfcarouge_1_1typed__matrix" ],
-      [ "element_caster", "structfcarouge_1_1element__caster.xhtml", "structfcarouge_1_1element__caster" ]
+      [ "element_caster", "structfcarouge_1_1element__caster.xhtml", "structfcarouge_1_1element__caster" ],
+      [ "element_caster&lt; To &amp;, From &amp; &gt;", "structfcarouge_1_1element__caster_3_01_to_01_6_00_01_from_01_6_01_4.xhtml", "structfcarouge_1_1element__caster_3_01_to_01_6_00_01_from_01_6_01_4" ],
+      [ "element_caster&lt; To, From &gt;", "structfcarouge_1_1element__caster_3_01_to_00_01_from_01_4.xhtml", "structfcarouge_1_1element__caster_3_01_to_00_01_from_01_4" ],
+      [ "typed_matrix", "classfcarouge_1_1typed__matrix.xhtml", "classfcarouge_1_1typed__matrix" ]
     ] ],
     [ "mp_units", null, [
       [ "component_vectors&lt; flight_velocity &gt;", "structmp__units_1_1component__vectors_3_01flight__velocity_01_4.xhtml", null ]
     ] ],
     [ "std", null, [
       [ "common_type&lt; fcarouge::typed_matrix&lt; Lhs, RowIndexes, ColumnIndexes &gt;, fcarouge::typed_matrix&lt; Rhs, RowIndexes, ColumnIndexes &gt; &gt;", "structstd_1_1common__type_3_01fcarouge_1_1typed__matrix_3_01_lhs_00_01_row_indexes_00_01_column_ccacb55bf48feab07d96e32446be20aa.xhtml", "structstd_1_1common__type_3_01fcarouge_1_1typed__matrix_3_01_lhs_00_01_row_indexes_00_01_column_ccacb55bf48feab07d96e32446be20aa" ],
+      [ "formatter&lt; fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;, Char &gt;", "structstd_1_1formatter_3_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indexes_00_01_column_indexes_01_4_00_01_char_01_4.xhtml", "structstd_1_1formatter_3_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indexes_00_01_column_indexes_01_4_00_01_char_01_4" ],
       [ "tuple_element&lt; Index, fcarouge::test::self_sized&lt; Types... &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1test_1_1self__sized_3_01_types_8_8_8_01_4_01_4.xhtml", null ],
       [ "tuple_element&lt; Index, fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indeb33418e526c435dc804d06276edd5598.xhtml", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indeb33418e526c435dc804d06276edd5598" ],
       [ "tuple_size&lt; fcarouge::test::self_sized&lt; Types... &gt; &gt;", "structstd_1_1tuple__size_3_01fcarouge_1_1test_1_1self__sized_3_01_types_8_8_8_01_4_01_4.xhtml", null ],

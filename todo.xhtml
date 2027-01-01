@@ -119,11 +119,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('todo.xhtml',''
 <div class="contents">
 <div class="textblock"><dl class="reflist">
 <dt>Member <a class="el" href="namespacefcarouge.xhtml#a851f07d816a2f625ad6deeebdf91576e">fcarouge::operator-</a>  (const rank_typed_matrix&lt; 2 &gt; auto &amp;lhs, const rank_typed_matrix&lt; 2 &gt; auto &amp;rhs)</dt>
-<dd><a class="anchor" id="_todo000013"></a>Requires, assert that the element types are compatible.  </dd>
+<dd><a class="anchor" id="_todo000011"></a>Requires, assert that the element types are compatible.  </dd>
 <dt>Member <a class="el" href="namespacefcarouge.xhtml#ae6f2fed3e944cb891edc8ae34fd43b57">fcarouge::operator-</a>  (const other auto &amp;lhs, const rank_typed_matrix&lt; 0 &gt; auto &amp;rhs)</dt>
-<dd><a class="anchor" id="_todo000014"></a>Should there be constraints on the type?  </dd>
+<dd><a class="anchor" id="_todo000012"></a>Should there be constraints on the type?  </dd>
 <dt>Member <a class="el" href="namespacefcarouge.xhtml#a476be0a8c07e74b003ee7c132dd84017">fcarouge::operator-</a>  (const rank_typed_matrix&lt; 0 &gt; auto &amp;lhs, const other auto &amp;rhs)</dt>
-<dd><a class="anchor" id="_todo000015"></a>Should there be constraints on the type?  </dd>
+<dd><a class="anchor" id="_todo000013"></a>Should there be constraints on the type?  </dd>
 <dt>Member <a class="el" href="namespacefcarouge.xhtml#a4a42c4c8d581da180467e6b5596343ff">fcarouge::operator/</a>  (const <a class="el" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml" title="Concept of a typed matrix type.">same_as_typed_matrix</a> auto &amp;lhs, const <a class="el" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml" title="Concept of a typed matrix type.">same_as_typed_matrix</a> auto &amp;rhs)</dt>
 <dd><p class="startdd"><a class="anchor" id="_todo000001"></a>Combine? Generalize? </p>
 <p class="enddd"><a class="anchor" id="_todo000002"></a>Convert to a requires clause?  </p>
@@ -137,31 +137,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('todo.xhtml',''
 <dt>Member <a class="el" href="namespacefcarouge.xhtml#a58d8a212ce0b17ab08ebbf7348d85ee9">fcarouge::operator/</a>  (const <a class="el" href="conceptfcarouge_1_1same__as__typed__matrix.xhtml" title="Concept of a typed matrix type.">same_as_typed_matrix</a> auto &amp;lhs, const other auto &amp;rhs)</dt>
 <dd><a class="anchor" id="_todo000006"></a>Should there be constraints on the type?  </dd>
 <dt>Member <a class="el" href="namespacefcarouge_1_1typed__linear__algebra_1_1internal.xhtml#ae001291878746fdd7db287616a067664">fcarouge::typed_linear_algebra::internal::for_constexpr</a>  (Function function)</dt>
-<dd><a class="anchor" id="_todo000024"></a>Remove for C++26 P1789 Library Support for Expansion Statements.  </dd>
+<dd><a class="anchor" id="_todo000025"></a>Remove for C++26 P1789 Library Support for Expansion Statements.  </dd>
 <dt>Class <a class="el" href="classfcarouge_1_1typed__matrix.xhtml">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;</a>  </dt>
-<dd><p class="startdd"><a class="anchor" id="_todo000009"></a>Don't limit the dimension to two? Use parameter pack of index tuples for tensor types. </p>
+<dd><p class="startdd"><a class="anchor" id="_todo000015"></a>Don't limit the dimension to two? Use parameter pack of index tuples for tensor types. </p>
 <p class="interdd"></p>
 <p class="enddd">Document the lack of bound checking on the classical API or remove altogether?  </p>
 </dd>
 <dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#aa089bf4b786570b264ad30dd3f9e0eb1">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::operator=</a>  (const convertible_typed_matrix&lt; typed_matrix &gt; auto &amp;other) -&gt; <a class="el" href="classfcarouge_1_1typed__matrix.xhtml" title="Strongly typed matrix.">typed_matrix</a> &amp;</dt>
-<dd><a class="anchor" id="_todo000017"></a>Verify storage (?) compatibility.  </dd>
-<dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a3b79f2d4fbd4c9b93e51ee9dc5d71ba1">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::operator=</a>  (tla::other_convertible_typed_matrix&lt; typed_matrix &gt; auto &amp;&amp;other) -&gt; <a class="el" href="classfcarouge_1_1typed__matrix.xhtml" title="Strongly typed matrix.">typed_matrix</a> &amp;</dt>
-<dd><a class="anchor" id="_todo000019"></a>Verify storage (?) compatibility.  </dd>
-<dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a9306bc4bf71f7ab43cda2f24ede44e91">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::operator=</a>  (const <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a240af7a39b0d2a71206ae7029667438f" title="The type of the element at the given matrix indexes position.">element&lt;&gt;</a> &amp;value) -&gt; <a class="el" href="classfcarouge_1_1typed__matrix.xhtml" title="Strongly typed matrix.">typed_matrix</a> &amp;</dt>
-<dd><a class="anchor" id="_todo000021"></a>How to handle all combinations of storage and value types?  </dd>
-<dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a496f53730f48e6964c0897e0716b8f05">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::typed_matrix</a>  (const convertible_typed_matrix&lt; typed_matrix &gt; auto &amp;other)</dt>
-<dd><a class="anchor" id="_todo000016"></a>Verify storage (?) compatibility.  </dd>
-<dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a059e78ea9e55906df804bf7b0e27a37c">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::typed_matrix</a>  (tla::other_convertible_typed_matrix&lt; typed_matrix &gt; auto &amp;&amp;other)</dt>
 <dd><a class="anchor" id="_todo000018"></a>Verify storage (?) compatibility.  </dd>
+<dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a3b79f2d4fbd4c9b93e51ee9dc5d71ba1">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::operator=</a>  (tla::other_convertible_typed_matrix&lt; typed_matrix &gt; auto &amp;&amp;other) -&gt; <a class="el" href="classfcarouge_1_1typed__matrix.xhtml" title="Strongly typed matrix.">typed_matrix</a> &amp;</dt>
+<dd><a class="anchor" id="_todo000020"></a>Verify storage (?) compatibility.  </dd>
+<dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a9306bc4bf71f7ab43cda2f24ede44e91">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::operator=</a>  (const <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a240af7a39b0d2a71206ae7029667438f" title="The type of the element at the given matrix indexes position.">element&lt;&gt;</a> &amp;value) -&gt; <a class="el" href="classfcarouge_1_1typed__matrix.xhtml" title="Strongly typed matrix.">typed_matrix</a> &amp;</dt>
+<dd><a class="anchor" id="_todo000022"></a>How to handle all combinations of storage and value types?  </dd>
+<dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a496f53730f48e6964c0897e0716b8f05">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::typed_matrix</a>  (const convertible_typed_matrix&lt; typed_matrix &gt; auto &amp;other)</dt>
+<dd><a class="anchor" id="_todo000017"></a>Verify storage (?) compatibility.  </dd>
+<dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a059e78ea9e55906df804bf7b0e27a37c">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::typed_matrix</a>  (tla::other_convertible_typed_matrix&lt; typed_matrix &gt; auto &amp;&amp;other)</dt>
+<dd><a class="anchor" id="_todo000019"></a>Verify storage (?) compatibility.  </dd>
 <dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a9a15f4fadae2872d17581ae3b4f732ab">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::typed_matrix</a>  (const <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a240af7a39b0d2a71206ae7029667438f" title="The type of the element at the given matrix indexes position.">element&lt;&gt;</a> &amp;value)</dt>
-<dd><a class="anchor" id="_todo000020"></a>How to handle all combinations of storage and value types?  </dd>
+<dd><a class="anchor" id="_todo000021"></a>How to handle all combinations of storage and value types?  </dd>
 <dt>Member <a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a11e2205f0d772bd9a39d1fe3b520fa7b">fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;::typed_matrix</a>  (std::initializer_list&lt; std::initializer_list&lt; Type &gt; &gt; row_list)</dt>
-<dd><p class="startdd"><a class="anchor" id="_todo000022"></a>Verify the list sizes at runtime? Deprecate? </p>
+<dd><p class="startdd"><a class="anchor" id="_todo000023"></a>Verify the list sizes at runtime? Deprecate? </p>
 <p class="interdd"></p>
 <p class="enddd">Verify <span class="tt">Type</span> is <span class="tt"><a class="el" href="classfcarouge_1_1typed__matrix.xhtml#a240af7a39b0d2a71206ae7029667438f" title="The type of the element at the given matrix indexes position.">element</a>&lt;0, 0&gt;</span>-compatible-safe?  </p>
 </dd>
 <dt>Concept <a class="el" href="conceptfcarouge_1_1uniform__typed__matrix.xhtml">fcarouge::uniform_typed_matrix</a>  </dt>
-<dd><a class="anchor" id="_todo000007"></a>Identical types may be too conservative. Convertible may be intended. </dd>
+<dd><a class="anchor" id="_todo000014"></a>Identical types may be too conservative. Convertible may be intended.  </dd>
+<dt>Member <a class="el" href="structstd_1_1formatter_3_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indexes_00_01_column_indexes_01_4_00_01_char_01_4.xhtml#a14e60e6fe32258bf42d42e16f9cb3812">std::formatter&lt; fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;, Char &gt;::parse</a>  (std::basic_format_parse_context&lt; Char &gt; &amp;parse_context)</dt>
+<dd><p class="startdd"><a class="anchor" id="_todo000016"></a>Add a pretty, multi-line, aligned format option? </p>
+<p class="interdd"></p>
+<p class="enddd">Add a debug, showing index-types, format option? </p>
+</dd>
 </dl>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

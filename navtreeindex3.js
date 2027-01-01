@@ -1,5 +1,9 @@
 var NAVTREEINDEX3 =
 {
+"dir_c79a22093641195bc122213b64dc8191.xhtml":[16,0,3,35],
+"dir_d14f5c435c62ead2135e63bab969fae5.xhtml":[16,0,3,34],
+"dir_d44c64559bbebec7f509842c48db8b23.xhtml":[16,0,1],
+"dir_df5deb2192b04082d8407ec09bc6e3ec.xhtml":[16,0,3,8],
 "dir_e63a96e5306ed2401e4f4403334a8083.xhtml":[16,0,3,0],
 "dir_ea5954d6bf726df20589d7aa478e6f13.xhtml":[16,0,3,21],
 "dir_ee1764ef7e89f8bab90de731673224c8.xhtml":[16,0,3,27],
@@ -196,7 +200,7 @@ var NAVTREEINDEX3 =
 "format_23x3_8cpp.xhtml":[16,0,3,15,3],
 "format_23x3_8cpp_source.xhtml":[16,0,3,15,3],
 "format_8tpp.xhtml":[16,0,1,0,0,5],
-"format_8tpp.xhtml#a6c9525f5095cbe9303b58e7c2a192822":[16,0,1,0,0,5,0],
+"format_8tpp.xhtml#a6c9525f5095cbe9303b58e7c2a192822":[16,0,1,0,0,5,1],
 "format_8tpp_source.xhtml":[16,0,1,0,0,5],
 "formattable_8cpp.xhtml":[16,0,3,15,8],
 "formattable_8cpp_source.xhtml":[16,0,3,15,8],
@@ -245,9 +249,5 @@ var NAVTREEINDEX3 =
 "index.xhtml#public-api":[0,2,3],
 "index.xhtml#reference":[0,2],
 "index.xhtml#resources":[0,3,6],
-"index.xhtml#roadmap--vision":[0,3,2],
-"index.xhtml#samples":[0,1],
-"index.xhtml#sponsors":[0,3,9],
-"index.xhtml#structure-element-caster":[0,2,13],
-"index.xhtml#template-parameters":[0,2,6,1]
+"index.xhtml#roadmap--vision":[0,3,2]
 };

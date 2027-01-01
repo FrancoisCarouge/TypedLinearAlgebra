@@ -1,5 +1,9 @@
 var NAVTREEINDEX4 =
 {
+"index.xhtml#samples":[0,1],
+"index.xhtml#sponsors":[0,3,9],
+"index.xhtml#structure-element-caster":[0,2,13],
+"index.xhtml#template-parameters":[0,2,6,1],
 "index.xhtml#third-party-acknowledgement":[0,3,7],
 "index.xhtml#use-cases":[0,3,0],
 "initializer__lists_8cpp.xhtml":[16,0,3,9,14],
@@ -245,9 +249,5 @@ var NAVTREEINDEX4 =
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed":[1,0,1],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1":[1,1,1],
 "md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-2":[1,2,1],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-3":[1,3,1],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build":[1,1,3],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build-1":[1,2,2],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build-2":[1,4,1],
-"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#dependencies":[1,2,4]
+"md__2home_2runner_2work_2_typed_linear_algebra_2_typed_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-3":[1,3,1]
 };

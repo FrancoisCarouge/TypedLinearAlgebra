@@ -12,7 +12,10 @@ var hierarchy =
     [ "std::common_type&lt; fcarouge::typed_matrix&lt; Lhs, RowIndexes, ColumnIndexes &gt;, fcarouge::typed_matrix&lt; Rhs, RowIndexes, ColumnIndexes &gt; &gt;", "structstd_1_1common__type_3_01fcarouge_1_1typed__matrix_3_01_lhs_00_01_row_indexes_00_01_column_ccacb55bf48feab07d96e32446be20aa.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{underlying_count.cpp}::counted_storage", "classfcarouge_1_1test_1_1anonymous__namespace_02underlying__count_8cpp_03_1_1counted__storage.xhtml", null ],
     [ "fcarouge::element_caster&lt; To, From &gt;", "structfcarouge_1_1element__caster.xhtml", null ],
+    [ "fcarouge::element_caster&lt; To &amp;, From &amp; &gt;", "structfcarouge_1_1element__caster_3_01_to_01_6_00_01_from_01_6_01_4.xhtml", null ],
+    [ "fcarouge::element_caster&lt; To, From &gt;", "structfcarouge_1_1element__caster_3_01_to_00_01_from_01_4.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{same_as_typed_matrix.cpp}::fake", "structfcarouge_1_1test_1_1anonymous__namespace_02same__as__typed__matrix_8cpp_03_1_1fake.xhtml", null ],
+    [ "std::formatter&lt; fcarouge::typed_matrix&lt; Matrix, RowIndexes, ColumnIndexes &gt;, Char &gt;", "structstd_1_1formatter_3_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indexes_00_01_column_indexes_01_4_00_01_char_01_4.xhtml", null ],
     [ "std::integral_constant", null, [
       [ "std::tuple_size< fcarouge::test::self_sized< Types... > >", "structstd_1_1tuple__size_3_01fcarouge_1_1test_1_1self__sized_3_01_types_8_8_8_01_4_01_4.xhtml", null ],
       [ "std::tuple_size< fcarouge::typed_matrix< Matrix, RowIndexes, ColumnIndexes > >", "structstd_1_1tuple__size_3_01fcarouge_1_1typed__matrix_3_01_matrix_00_01_row_indexes_00_01_column_indexes_01_4_01_4.xhtml", null ],
