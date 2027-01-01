@@ -40,6 +40,9 @@ For more information, please refer to <https://unlicense.org> */
 
 #endif
 
+#include <concepts>
+#include <type_traits>
+
 namespace fcarouge {
 [[nodiscard]] constexpr auto dot(const rank_typed_matrix<1> auto &lhs,
                                  const rank_typed_matrix<1> auto &rhs);
@@ -75,7 +78,8 @@ namespace typed_linear_algebra::internal {
 //! @brief Sum of the products of the corresponding elements of two vectors.
 //!
 //! @details Row or column orientation is not required to match between the
-//! two vectors, only their element count.
+//! two vectors, only their element count. The vectors may store numbers of
+//! different types: the result does not depend on the order of the operands.
 //!
 //! @param lhs The first vector.
 //! @param rhs The second vector.
@@ -97,6 +101,11 @@ namespace typed_linear_algebra::internal {
   using first_term = tla::product<typename lhs_matrix::template element<0>,
                                   typename rhs_matrix::template element<0>>;
 
+  // The vectors may store numbers of different types. Neither type alone may
+  // hold the result: integers do not hold the fractions of the other operand.
+  using underlying = std::common_type_t<typename lhs_matrix::underlying,
+                                        typename rhs_matrix::underlying>;
+
   static_assert(
       tla::all_of_indexes<lhs_matrix::rows * lhs_matrix::columns>(
           [](auto i) -> bool {
@@ -112,14 +121,17 @@ namespace typed_linear_algebra::internal {
             using term = tla::product<typename lhs_matrix::template element<i>,
                                       typename rhs_matrix::template element<i>>;
 
-            return tla::is_same_scale<term, first_term,
-                                      typename lhs_matrix::underlying>();
+            return tla::is_same_scale<term, first_term, underlying>();
           }),
       "Dot product requires terms of the same scale, convert first.");
 
-  using underlying = typename lhs_matrix::underlying;
-
-  return cast<first_term, underlying>(tla::dot(lhs, rhs));
+  // A number already of the type of the result is not converted: the sum of the
+  // promoted products of small integers would be lost in their type.
+  if constexpr (std::same_as<decltype(tla::dot(lhs, rhs)), first_term>) {
+    return tla::dot(lhs, rhs);
+  } else {
+    return cast<first_term, underlying>(tla::dot(lhs, rhs));
+  }
 }
 } // namespace fcarouge
 
