@@ -29,6 +29,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+fail("inner_size_chrono_std_fail" BACKENDS "chrono_std")
+fail("result_columns_chrono_std_fail" BACKENDS "chrono_std")
+fail("result_rows_chrono_std_fail" BACKENDS "chrono_std")
+
 pass("1x1_au_std" BACKENDS "au_std")
 pass("1x1_mp_units_std" BACKENDS "mp_units_std")
 pass("2x2_au_std" BACKENDS "au_std")
