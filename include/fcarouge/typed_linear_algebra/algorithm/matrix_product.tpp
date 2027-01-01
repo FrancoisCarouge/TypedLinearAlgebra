@@ -41,9 +41,10 @@ namespace fcarouge {
 
 //! @brief Computes the product of two matrices.
 //!
-//! @details Every term summed into an element of the result must be of the
-//! scale of that element: the stored numbers are computed on directly. Convert
-//! the operands first otherwise.
+//! @details The column count of `lhs` is the row count of `rhs`, and the result
+//! has the rows of `lhs` and the columns of `rhs`. Every term summed into an
+//! element of the result must be of the scale of that element: the stored
+//! numbers are computed on directly. Convert the operands first otherwise.
 //!
 //! @see std::linalg::matrix_product
 //!
@@ -56,6 +57,15 @@ constexpr void matrix_product(const same_as_typed_matrix auto &lhs,
   using rhs_matrix = std::remove_cvref_t<decltype(rhs)>;
   using result_matrix = std::remove_cvref_t<decltype(result)>;
 
+  static_assert(lhs_matrix::columns == rhs_matrix::rows,
+                "Matrix product requires the rhs row count to match the lhs "
+                "column count.");
+  static_assert(result_matrix::rows == lhs_matrix::rows,
+                "Matrix product requires the result row count to match the lhs "
+                "row count.");
+  static_assert(result_matrix::columns == rhs_matrix::columns,
+                "Matrix product requires the result column count to match the "
+                "rhs column count.");
   static_assert(
       tla::all_of_distinct_terms<lhs_matrix, rhs_matrix, result_matrix>(
           [](auto i, auto j, auto k) -> bool {
